@@ -35,7 +35,7 @@ There are no test or lint commands configured.
 Routes are defined in `App.tsx`. Pages are lazy-loaded via `React.lazy` + `Suspense`. Three layout modes:
 - **Main site** (`/`, `/contact`): Header + Footer chrome
 - **Booking flow** (`/book/:serviceId`): No site chrome, focused checkout
-- **Standalone** (`/admin`, `/admin/:slug`, `/lookbook`, `/lookbook/:slug`): Own layouts, no site chrome
+- **Standalone** (`/admin`, `/admin/:slug`, `/lookbook`, `/lookbook/:slug`, `/p/:token`): Own layouts, no site chrome
 
 ### Data Flow
 
@@ -45,9 +45,10 @@ All serverless functions are in `netlify/functions/`. They share a storage abstr
 
 ### Key Pages
 
-- **`pages/Admin.tsx`** — CMS for managing lookbooks. Handles CRUD for lookbook entries, shopping items, shopping links, and tips. The admin has a tab-based UI (`looks`, `shopping`, `tips`). Two views: lookbook list (at `/admin`) and lookbook detail (at `/admin/:slug`).
+- **`pages/Admin.tsx`** — CMS for managing lookbooks. Handles CRUD for lookbook entries, shopping items, shopping links, and tips. The admin has a tab-based UI (`looks`, `shopping`, `tips`, `ai`). The `ai` tab (AI Picks, `components/admin/ForageTab.tsx`) is Roz's review queue for AI-sourced products. Two views: lookbook list (at `/admin`) and lookbook detail (at `/admin/:slug`).
 - **`pages/Lookbook.tsx`** — Client-facing lookbook viewer. Displays photo gallery, shopping list, and tips via slide-up action sheets.
-- **`pages/BookingPage.tsx`** — Multi-step booking wizard with Stripe payment integration.
+- **`pages/LookbookLink.tsx`** — Opens a lookbook from its private link (`/p/:token`) and stores the token for later visits (`utils/lookbookAccess.ts`).
+- **`pages/BookingPage.tsx`** — Multi-step booking wizard with Stripe payment integration. Services with `unlisted` are bookable by direct link only; `noAppointment` skips the calendar.
 
 ### State Management
 
@@ -56,7 +57,7 @@ Local `useState` only — no Redux or Context. The `BookingWizard` uses a single
 ### Serverless Functions
 
 CMS functions follow a pattern: single function per entity type handling GET/POST/PATCH/DELETE via method switching. Key functions:
-- `cms-auth.ts` — Passcode validation (admin + lookbook codes)
+- `cms-auth.ts` — Admin passcode, lookbook codes, private-link tokens (rate limited per IP via `lib/auth.ts`)
 - `cms-lookbooks.ts` — Lookbook CRUD
 - `cms-shopping.ts` — Shopping list items
 - `cms-links.ts` — Shopping links
@@ -64,6 +65,10 @@ CMS functions follow a pattern: single function per entity type handling GET/POS
 - `cms-upload.ts` — Image upload with Sharp resizing
 - `create-payment-intent.ts` — Stripe Payment Intents
 - `fetch-link-preview.ts` — OG metadata scraping for link previews
+- `forage-background.ts` — Background function: Claude plans searches, SerpApi (Google Shopping, Canada) finds products, Claude shortlists them (`lib/forage.ts`)
+- `forage.ts` — AI Picks review queue, client profile and brand list (admin only)
+
+Lookbook view credentials (`X-View-Passcode`) may be the 4-digit code or the lookbook's private-link token.
 
 ## Design System
 
@@ -99,3 +104,6 @@ Required in `.env` (server-side unless `VITE_` prefixed):
 - `VITE_STRIPE_PUBLISHABLE_KEY` — Stripe publishable key (client-side)
 - `RESEND_API_KEY` — Resend email API
 - `RESEND_FROM_EMAIL` — Sender email address (optional)
+- `ANTHROPIC_API_KEY` — Claude API, for AI Picks
+- `ANTHROPIC_MODEL` — Optional model override for AI Picks (default `claude-sonnet-5-5`)
+- `SERPAPI_API_KEY` — SerpApi Google Shopping search, for AI Picks
