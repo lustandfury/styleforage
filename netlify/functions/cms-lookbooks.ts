@@ -1,6 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-import { generateId, isAdminValid } from './lib/auth';
+import { generateId, generateAccessToken, isAdminValid } from './lib/auth';
 
 export type Season = 'spring' | 'summer' | 'fall' | 'winter';
 
@@ -11,6 +11,10 @@ export interface Lookbook {
   title?: string;
   description?: string;
   passcode: string;
+  /** Unguessable token for the client's private link (/p/:token) */
+  accessToken?: string;
+  /** Optional ISO date after which the private link stops working */
+  accessTokenExpiresAt?: string;
   season?: Season;
   createdAt: string;
 }
@@ -57,6 +61,18 @@ const handler: Handler = async (event: HandlerEvent) => {
     if (event.httpMethod === 'GET') {
       const lookbooksData = await store.get('lookbooks', { type: 'json' });
       const lookbooks: Lookbook[] = lookbooksData || [];
+
+      // Give older lookbooks a private link the first time Roz opens the admin
+      let backfilled = false;
+      for (const lookbook of lookbooks) {
+        if (!lookbook.accessToken) {
+          lookbook.accessToken = generateAccessToken();
+          backfilled = true;
+        }
+      }
+      if (backfilled) {
+        await store.setJSON('lookbooks', lookbooks);
+      }
       
       // Sort by creation date (newest first)
       lookbooks.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
@@ -109,6 +125,7 @@ const handler: Handler = async (event: HandlerEvent) => {
         title: title?.trim() || undefined,
         description: description?.trim() || undefined,
         passcode: generatePasscode(),
+        accessToken: generateAccessToken(),
         season: lookbookSeason,
         createdAt: new Date().toISOString(),
       };
@@ -130,7 +147,15 @@ const handler: Handler = async (event: HandlerEvent) => {
     // PATCH - Update a lookbook
     if (event.httpMethod === 'PATCH') {
       const body = JSON.parse(event.body || '{}');
-      const { slug, title, description, season, passcode: passcodeBody } = body;
+      const { slug, title, description, season, passcode: passcodeBody, regenerateLink, linkExpiresAt } = body;
+
+      // Optional link expiry: ISO date string, or null to remove
+      if (linkExpiresAt !== undefined && linkExpiresAt !== null && isNaN(new Date(linkExpiresAt).getTime())) {
+        return {
+          statusCode: 400,
+          body: JSON.stringify({ error: 'Link expiry must be a valid date' }),
+        };
+      }
 
       if (!slug) {
         return {
@@ -176,6 +201,16 @@ const handler: Handler = async (event: HandlerEvent) => {
       }
       if (passcodeBody !== undefined) {
         lookbooks[lookbookIndex].passcode = (typeof passcodeBody === 'string' ? passcodeBody.trim() : '').padStart(4, '0');
+      }
+
+      // Replacing the link revokes the old one immediately
+      if (regenerateLink === true) {
+        lookbooks[lookbookIndex].accessToken = generateAccessToken();
+      }
+      if (linkExpiresAt !== undefined) {
+        lookbooks[lookbookIndex].accessTokenExpiresAt = linkExpiresAt
+          ? new Date(linkExpiresAt).toISOString()
+          : undefined;
       }
 
       await store.setJSON('lookbooks', lookbooks);

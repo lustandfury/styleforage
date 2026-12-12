@@ -25,7 +25,7 @@ export const Services: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {SERVICES.map((service) => {
+          {SERVICES.filter((service) => !service.unlisted).map((service) => {
             const wide = service.id === 'corporate-workshops';
             return (
               <ServiceCard

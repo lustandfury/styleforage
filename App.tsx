@@ -11,6 +11,7 @@ const BookingPage = lazy(() => import('./pages/BookingPage').then(module => ({ d
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
 const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default: module.Lookbook })));
 const LookbookLogin = lazy(() => import('./pages/LookbookLogin').then(module => ({ default: module.LookbookLogin })));
+const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({ default: module.LookbookLink })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
 /** Set to true to show the AI Stylist chat on non-booking pages */
@@ -44,7 +45,7 @@ const AppLayout = () => {
   const isBookingFlow = location.pathname.startsWith('/book/');
   // Admin and Lookbook pages have their own layouts without main site chrome
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
-  const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/');
+  const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
   // Home page has hero that extends behind the header, so no padding needed
   const isHomePage = location.pathname === '/';
@@ -69,6 +70,7 @@ const AppLayout = () => {
               <Route path="/admin/:slug/:tab" element={<Admin />} />
               <Route path="/lookbook" element={<LookbookLogin />} />
               <Route path="/lookbook/:slug" element={<Lookbook />} />
+              <Route path="/p/:token" element={<LookbookLink />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

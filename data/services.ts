@@ -94,4 +94,27 @@ export const SERVICES: Service[] = [
     durationMin: 60,
     image: '/images/services/corproate-workshop.webp',
   },
+  {
+    id: 'event-edit',
+    title: 'The Event Edit',
+    unlisted: true,
+    noAppointment: true,
+    description:
+      'Ready for one occasion — a talk, an interview, a dinner — mostly from what you already own.',
+    longDescription:
+      'Tell me about the event and I\'ll put together one or two outfits, mostly from your own wardrobe, with a few pieces to fill any gaps. Delivered to your lookbook within three business days. Credited in full toward a membership if you join within 30 days.',
+    features: [
+      'One or two complete outfits',
+      'Built mostly from what you already own',
+      'A few pieces to fill gaps, with the size to order',
+      'A short note on how to wear it',
+      'Delivered within 3 business days',
+    ],
+    price: 95,
+    priceLabel: 'online',
+    durationMin: 30,
+    notesLabel: 'About your event',
+    notesPlaceholder: 'What is it, when, and where? Dress code, how you want to come across, and anything you already plan to wear.',
+    image: '/images/special-events-wardrobe.webp',
+  },
 ];
