@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
+import { GetReadySheet } from './GetReadySheet';
 
 /**
  * Roz's number for the message boxes until the texting service is set up. Once it is, the number
@@ -257,6 +258,9 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const [focused, setFocused] = useState(false);
   const [step, setStep] = useState<'compose' | 'number' | 'sent' | 'direct'>('compose');
   const [copied, setCopied] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  // The text they actually send: their request plus their answers from the sheet
+  const [outgoing, setOutgoing] = useState('');
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
   const [consent, setConsent] = useState(false);
@@ -265,14 +269,15 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const [onPhone] = useState(isPhone);
 
   const typing = focused || draft.length > 0;
-  const { text: typed, word: occasion } = useTypewriter(OCCASIONS, typing || collapsed || step !== 'compose');
-  const active = typing || step !== 'compose';
+  const { text: typed, word: occasion } = useTypewriter(OCCASIONS, typing || collapsed || sheetOpen || step !== 'compose');
+  const active = typing || sheetOpen || step !== 'compose';
   useEffect(() => {
     onActiveChange?.(active);
   }, [active, onActiveChange]);
   const marker = primary ? { 'data-text-start': '' } : {};
   // Untouched, they're sending the example on screen: always the whole occasion, never a half-typed one
-  const message = (draft.trim() || `${PREFIX}${occasion}.`).slice(0, 500);
+  const request = (draft.trim() || `${PREFIX}${occasion}.`).slice(0, 500);
+  const message = (outgoing || request).slice(0, 700);
 
   const launch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -280,6 +285,13 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       onExpand?.();
       return;
     }
+    // Three quick taps first (who, when, how much), then the text opens
+    setSheetOpen(true);
+  };
+
+  const send = (text: string) => {
+    setOutgoing(text);
+    setSheetOpen(false);
     const live = !!info?.enabled;
     const number = live ? info?.number : ROZ_NUMBER;
     if (!number) {
@@ -288,7 +300,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     }
     if (onPhone || !live) {
       // Open a text to Roz with their request filled in (Messages on phones and Macs)
-      window.location.href = `sms:${number}?&body=${encodeURIComponent(message)}`;
+      window.location.href = `sms:${number}?&body=${encodeURIComponent(text)}`;
       // On a computer nothing may open, so also show the number and the message to copy
       if (!onPhone) setStep('direct');
       return;
@@ -349,7 +361,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <p className="font-medium text-stone-900">Text Roz at {ROZ_NUMBER_LABEL}</p>
             <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
           </div>
-          <button type="button" onClick={() => setStep('compose')} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
+          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
             Edit
           </button>
         </div>
@@ -383,7 +395,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <p className="font-medium text-stone-900">Where should Roz text you?</p>
             <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
           </div>
-          <button type="button" onClick={() => setStep('compose')} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
+          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
             Edit
           </button>
         </div>
@@ -469,6 +481,13 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         </div>
       </form>
       {info?.enabled && !collapsed && showNote ? <AvailabilityNote info={info} /> : null}
+      <GetReadySheet
+        open={sheetOpen}
+        request={request}
+        assistant={!!info?.enabled}
+        onClose={() => setSheetOpen(false)}
+        onDone={(text) => send(text)}
+      />
     </div>
   );
 };
