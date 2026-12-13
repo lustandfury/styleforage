@@ -105,13 +105,14 @@ export const SERVICES: Service[] = [
     description:
       'Your wardrobe, handled all year. Starts with your Wardrobe Plan session.',
     longDescription:
-      'Membership begins with your Wardrobe Plan: a closet edit and a map of your next 12 months, from talks and trips to seasons and life changes. From there I prepare you for every event on the plan, send a curated selection each season, and I am a text away. Pick a time for your Wardrobe Plan session and we will confirm quarterly ($900) or annual ($3,000) billing together.',
+      'Membership begins with your Wardrobe Plan: a closet edit and a map of your next 12 months, from talks and trips to seasons and life changes. From there I prepare you for every event on the plan, send a curated selection each season, and I am a text away. Pick a time for your Wardrobe Plan session and we will confirm quarterly ($900) or annual ($3,000) billing together. The 30-day promise: if your first month isn\'t right, I\'ll make it right, and if I can\'t, you get every dollar of your membership back.',
     features: [
       'Wardrobe Plan: closet edit + your next 12 months',
       'Prep for every event on your plan',
       'A curated selection each season',
       'Text me anytime, replies within one business day',
       'Quarterly check-ins',
+      '30-day promise: made right, or every dollar back',
     ],
     price: 300,
     priceLabel: '/ month',

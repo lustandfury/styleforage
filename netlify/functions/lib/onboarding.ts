@@ -515,7 +515,7 @@ export async function handleRozCommand(event: HandlerEvent, body: string): Promi
 
 const TIER_NAMES: Record<Tier, string> = {
   'event-edit': 'The Event Edit ($95, one occasion, credited toward membership within 30 days)',
-  membership: 'Membership ($300/month: $900 quarterly or $3,000/year; starts with a Wardrobe Plan)',
+  membership: "Membership ($300/month: $900 quarterly or $3,000/year; starts with a Wardrobe Plan; 30-day promise: if the first month isn't right Roz makes it right, and if she can't, the membership is refunded in full)",
   concierge: 'Concierge (by conversation, for public-facing leaders)',
 };
 

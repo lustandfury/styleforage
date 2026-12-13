@@ -46,6 +46,7 @@ const TIERS: Tier[] = [
       'Text me anytime. Replies within one business day',
       'A quarterly check-in as life and your calendar change',
     ],
+    note: "The 30-day promise: if your first month isn't right, I'll make it right, or refund every dollar.",
     cta: { label: 'Start your membership', to: '/book/membership' },
     featured: true,
   },
@@ -147,9 +148,15 @@ export const Membership: React.FC = () => (
           <TextRoz />
         </div>
 
-        {/* How Roz is paid: the counter-position */}
-        <div className="mt-12 md:mt-16 grid md:grid-cols-[auto_1fr] gap-4 md:gap-10 items-start max-w-4xl">
-          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] md:pt-1">How I'm paid</span>
+        {/* Trust lines: the 30-day promise, and how Roz is paid (the counter-position) */}
+        <div className="mt-12 md:mt-16 grid md:grid-cols-[9rem_1fr] gap-x-10 gap-y-4 md:gap-y-10 items-start max-w-4xl">
+          <span id="promise" className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] md:pt-1 scroll-mt-28">My promise</span>
+          <p className="text-stone-700 text-base md:text-lg leading-relaxed font-light">
+            If your first month isn't right, tell me. I'll make it right, and if I can't, you get every dollar of your
+            membership back. Paying quarterly or for the year, the promise covers it all, as long as you've done your
+            Wardrobe Plan with me and told me what isn't working within 30 days.
+          </p>
+          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] md:pt-1 mt-4 md:mt-0">How I'm paid</span>
           <p className="text-stone-700 text-base md:text-lg leading-relaxed font-light">
             Your membership is my fee. I don't mark up clothes or earn more when you buy more. You order directly from
             the store, and some retailers pay me a small referral fee that never changes your price. Sometimes the best
