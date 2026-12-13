@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { DockingComposer } from './TextRoz';
 
 // ─── Copy (easy to modify) ─────────────────────────────────────────────────
 const LINE1 = 'Let me handle';
@@ -61,7 +62,7 @@ export const FooterRevealSection: React.FC = () => {
     <section
       id="footer-reveal"
       className="relative z-20 min-h-[80vh] flex flex-col items-start justify-center px-6 md:px-12 lg:px-20 py-12 bg-stone-50"
-      aria-label="Book your consultation"
+      aria-label="Text Roz"
     >
       <h2
         ref={headingRef}
@@ -91,6 +92,10 @@ export const FooterRevealSection: React.FC = () => {
           ))}
         </span>
       </h2>
+      {/* The floating "Text Roz" button settles here and opens into the message box */}
+      <div className="mt-8 md:mt-10 w-full max-w-5xl">
+        <DockingComposer />
+      </div>
     </section>
   );
 };

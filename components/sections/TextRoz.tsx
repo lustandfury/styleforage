@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check } from 'lucide-react';
 
@@ -222,7 +222,28 @@ function useTypewriter(words: string[], paused: boolean): { text: string; word: 
  * opens Messages on a phone with the request ready to send, or asks for a number elsewhere
  * (the request becomes their first message, so the reply answers it).
  */
-export const HeroComposer: React.FC = () => {
+interface ComposerProps {
+  /** id for the text box (two composers can be on the page) */
+  inputId?: string;
+  /** Shrunk to just the "Text Roz" pill (the floating button). Tapping it calls onExpand. */
+  collapsed?: boolean;
+  onExpand?: () => void;
+  /** True while the visitor is typing or giving their number, so the floating version stays open. */
+  onActiveChange?: (active: boolean) => void;
+  /** Marks this as a primary call to action, so the floating button hides while it's on screen. */
+  primary?: boolean;
+  /** Show the "Roz is in now" line under the box (off while it floats over the page) */
+  showNote?: boolean;
+}
+
+export const HeroComposer: React.FC<ComposerProps> = ({
+  inputId = 'hero-request',
+  collapsed = false,
+  onExpand,
+  onActiveChange,
+  primary = true,
+  showNote = true,
+}) => {
   const info = useTextStart();
   const navigate = useNavigate();
   const [draft, setDraft] = useState('');
@@ -236,12 +257,21 @@ export const HeroComposer: React.FC = () => {
   const [onPhone] = useState(isPhone);
 
   const typing = focused || draft.length > 0;
-  const { text: typed, word: occasion } = useTypewriter(OCCASIONS, typing || step !== 'compose');
+  const { text: typed, word: occasion } = useTypewriter(OCCASIONS, typing || collapsed || step !== 'compose');
+  const active = typing || step !== 'compose';
+  useEffect(() => {
+    onActiveChange?.(active);
+  }, [active, onActiveChange]);
+  const marker = primary ? { 'data-text-start': '' } : {};
   // Untouched, they're sending the example on screen: always the whole occasion, never a half-typed one
   const message = (draft.trim() || `${PREFIX}${occasion}.`).slice(0, 500);
 
   const launch = (e: React.FormEvent) => {
     e.preventDefault();
+    if (collapsed) {
+      onExpand?.();
+      return;
+    }
     if (!info?.enabled) {
       navigate('/book/membership');
       return;
@@ -278,7 +308,7 @@ export const HeroComposer: React.FC = () => {
 
   if (step === 'sent') {
     return (
-      <div className="flex items-start gap-3 rounded-3xl bg-white border border-stone-200 p-5 shadow-sm" role="status">
+      <div {...marker} className="flex items-start gap-3 rounded-3xl bg-white border border-stone-200 p-5 shadow-lg" role="status">
         <Check className="text-sage-600 flex-shrink-0 mt-0.5" size={22} />
         <div>
           <p className="font-medium text-stone-900">Check your phone.</p>
@@ -290,7 +320,7 @@ export const HeroComposer: React.FC = () => {
 
   if (step === 'number') {
     return (
-      <form onSubmit={submitNumber} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-sm space-y-3" noValidate>
+      <form {...marker} onSubmit={submitNumber} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3" noValidate>
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-medium text-stone-900">Where should Roz text you?</p>
@@ -325,44 +355,174 @@ export const HeroComposer: React.FC = () => {
   }
 
   return (
-    <div className="space-y-4">
-      <form onSubmit={launch} className="rounded-3xl bg-white border border-stone-200 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] p-2 md:p-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-          <div className="relative flex-1 min-w-0">
-            <label htmlFor="hero-request" className="sr-only">What do you need help with?</label>
-            <textarea
-              id="hero-request"
-              rows={2}
-              value={draft}
-              onChange={(e) => setDraft(e.target.value.slice(0, 500))}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setFocused(false)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  (e.currentTarget.form as HTMLFormElement).requestSubmit();
-                }
-              }}
-              className="block w-full resize-none bg-transparent px-4 py-3 text-base md:text-lg text-stone-900 leading-snug focus:outline-none cursor-text"
-            />
-            {!typing && (
-              <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
-                {PREFIX}
-                <span className="font-semibold text-stone-900">{typed}</span>
-                <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-sage-600 animate-pulse motion-reduce:animate-none" />
-              </div>
-            )}
+    <div {...marker} className={collapsed ? '' : 'space-y-4'}>
+      <form
+        onSubmit={launch}
+        className={`rounded-3xl border transition-[background-color,border-color,box-shadow,padding] duration-300 motion-reduce:transition-none ${
+          collapsed
+            ? 'bg-transparent border-transparent shadow-none p-0'
+            : 'bg-white border-stone-200 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] p-2 md:p-2.5'
+        }`}
+      >
+        <div className={`flex flex-col sm:flex-row sm:items-center ${collapsed ? 'gap-0' : 'gap-2'}`}>
+          {/* Collapses to nothing for the floating pill, then opens up (height on phones, width on wider screens) */}
+          <div
+            className={`grid flex-1 min-w-0 transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
+              collapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+            }`}
+            aria-hidden={collapsed || undefined}
+          >
+            <div className="relative min-h-0 overflow-hidden">
+              <label htmlFor={inputId} className="sr-only">What do you need help with?</label>
+              <textarea
+                id={inputId}
+                rows={2}
+                tabIndex={collapsed ? -1 : undefined}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value.slice(0, 500))}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    (e.currentTarget.form as HTMLFormElement).requestSubmit();
+                  }
+                }}
+                className="block w-full resize-none bg-transparent px-4 py-3 text-base md:text-lg text-stone-900 leading-snug focus:outline-none cursor-text"
+              />
+              {!typing && (
+                <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
+                  {PREFIX}
+                  <span className="font-semibold text-stone-900">{typed}</span>
+                  <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-sage-600 animate-pulse motion-reduce:animate-none" />
+                </div>
+              )}
+            </div>
           </div>
           <button
             type="submit"
-            className="h-14 sm:h-12 px-6 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
+            aria-label={collapsed ? 'Text Roz: open the message box' : undefined}
+            className={`px-6 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
+              collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(28,25,23,0.45)]' : 'h-14 sm:h-12'
+            }`}
           >
             <MessageCircle size={18} />
             Text Roz
           </button>
         </div>
       </form>
-      {info?.enabled ? <AvailabilityNote info={info} /> : null}
+      {info?.enabled && !collapsed && showNote ? <AvailabilityNote info={info} /> : null}
+    </div>
+  );
+};
+
+/**
+ * Floating "Text Roz" button that docks into the closing section.
+ *
+ * Once the hero's message box has scrolled away, a "Text Roz" pill rises from the bottom of the screen.
+ * Tapping it opens the message box right there. Scrolling down to the closing section, the pill settles
+ * under "Let me handle the year ahead." and opens into the same animated message box as the hero.
+ * It hides whenever another full message box (the hero, "Just text Roz.") is on screen.
+ */
+export const DockingComposer: React.FC = () => {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const lastRect = useRef<DOMRect | null>(null);
+  const tapScrollY = useRef(0);
+  const [docked, setDocked] = useState(false);
+  const [tapped, setTapped] = useState(false);
+  const [active, setActive] = useState(false);
+  const [othersVisible, setOthersVisible] = useState(true);
+
+  // Hide while another message box is on screen (and at the very top, where the hero's is)
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setOthersVisible(visible.size > 0);
+    });
+    const observe = () => document.querySelectorAll('[data-text-start]').forEach((el) => io.observe(el));
+    observe();
+    // The boxes swap elements as their steps change, and the "Just text Roz." block appears once texting info loads
+    const mo = new MutationObserver(observe);
+    mo.observe(document.getElementById('main-content') || document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+
+  // Dock when the slot under the heading reaches where the pill floats; undock (with a little slack) above it
+  useEffect(() => {
+    const onScroll = () => {
+      const slot = slotRef.current;
+      if (!slot) return;
+      const vh = window.innerHeight;
+      const top = slot.getBoundingClientRect().top;
+      const dockLine = vh - 16 - 56;
+      setDocked((was) => {
+        const next = was ? top <= dockLine + 24 : top <= dockLine;
+        if (next !== was && boxRef.current) lastRect.current = boxRef.current.getBoundingClientRect();
+        return next;
+      });
+      // A tapped-open floating box closes again once they scroll on without using it
+      if (Math.abs(window.scrollY - tapScrollY.current) > 160) setTapped(false);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  // Glide between the floating spot and the docked spot instead of jumping
+  useLayoutEffect(() => {
+    const el = boxRef.current;
+    const from = lastRect.current;
+    lastRect.current = null;
+    if (!el || !from || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const to = el.getBoundingClientRect();
+    const dx = from.left - to.left;
+    const dy = from.top - to.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], {
+      duration: 450,
+      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    });
+  }, [docked]);
+
+  const expanded = docked || tapped || active;
+  const hidden = !docked && !active && othersVisible;
+
+  return (
+    <div ref={slotRef} className="w-full min-h-[11rem] sm:min-h-[7rem]">
+      <div
+        ref={boxRef}
+        className={`transition-[max-width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
+          expanded ? 'max-w-2xl' : 'max-w-[9.75rem]'
+        } ${docked ? 'relative w-full' : 'fixed z-40 left-4 right-4 mx-auto bottom-[calc(1rem+env(safe-area-inset-bottom))]'}`}
+      >
+        <div
+          className={`transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
+            hidden ? 'opacity-0 translate-y-[150%] pointer-events-none' : 'opacity-100 translate-y-0'
+          }`}
+          aria-hidden={hidden || undefined}
+        >
+          <HeroComposer
+            inputId="closing-request"
+            primary={false}
+            showNote={docked}
+            collapsed={!expanded}
+            onExpand={() => {
+              tapScrollY.current = window.scrollY;
+              setTapped(true);
+            }}
+            onActiveChange={setActive}
+          />
+        </div>
+      </div>
     </div>
   );
 };
@@ -377,7 +537,7 @@ export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   const text = dark ? 'text-white' : 'text-stone-900';
   const muted = dark ? 'text-sage-300' : 'text-stone-500';
   return (
-    <div id="text-roz" className={`rounded-sm p-6 md:p-10 border ${dark ? 'bg-[#122318] leather-texture border-sage-700' : 'bg-white border-stone-100'}`}>
+    <div id="text-roz" data-text-start className={`rounded-sm p-6 md:p-10 border ${dark ? 'bg-[#122318] leather-texture border-sage-700' : 'bg-white border-stone-100'}`}>
       <div className="md:grid md:grid-cols-[1fr_1.1fr] md:gap-12 md:items-center">
         <div className="mb-6 md:mb-0 space-y-3">
           <span className={`font-sans text-xs uppercase tracking-[0.3em] ${muted}`}>The easiest way to start</span>
