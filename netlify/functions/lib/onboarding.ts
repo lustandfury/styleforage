@@ -42,6 +42,8 @@ export interface Draft {
   body: string;
   purpose: 'question' | 'first_look' | 'offer' | 'other';
   status: 'pending' | 'sent' | 'discarded' | 'superseded';
+  /** Sent by the AI on its own, outside business hours */
+  autoSent?: boolean;
   createdAt: string;
   decidedAt?: string;
   sentBody?: string;
@@ -83,8 +85,21 @@ export interface IndexEntry {
   createdAt: string;
 }
 
+export interface BusinessHours {
+  /** IANA time zone, e.g. America/Toronto */
+  timezone: string;
+  /** Days Roz is available: 0 = Sunday … 6 = Saturday */
+  days: number[];
+  /** 24h "HH:MM" */
+  start: string;
+  end: string;
+  /** Outside hours, let the AI send getting-to-know-you questions on its own */
+  afterHoursAutoReply: boolean;
+}
+
 export interface OnboardingSettings {
   assistantName: string;
+  hours: BusinessHours;
   welcomeWeb: string;
   welcomeTextIn: string;
   paymentLinks: { eventEdit?: string; membershipQuarterly?: string; membershipAnnual?: string };
@@ -93,10 +108,11 @@ export interface OnboardingSettings {
 
 export const DEFAULT_SETTINGS: OnboardingSettings = {
   assistantName: 'Forager',
+  hours: { timezone: 'America/Toronto', days: [1, 2, 3, 4, 5], start: '09:00', end: '18:00', afterHoursAutoReply: true },
   welcomeWeb:
-    "Hi{name}! I'm {assistant}, Roz's assistant at Style Forage. I'm an AI, and Roz personally reviews every reply I send, so answers usually come within a few hours during the day. To start: what's coming up for you in the next few months? Reply STOP anytime to opt out.",
+    "Hi{name}! I'm {assistant}, Roz's assistant at Style Forage, and I'm an AI. {availability} To start: what's coming up for you in the next few months? Reply STOP anytime to opt out.",
   welcomeTextIn:
-    "Thanks for reaching out to Style Forage! I'm {assistant}, Roz's assistant. I'm an AI, and Roz personally reviews every reply I send, so you'll hear back within a few hours during the day. Reply STOP anytime to opt out.",
+    "Thanks for reaching out to Style Forage! I'm {assistant}, Roz's assistant, and I'm an AI. {availability} Reply STOP anytime to opt out.",
   paymentLinks: {},
   bookingLink: 'https://styleforage.com/book/membership',
 };
@@ -106,6 +122,7 @@ const KEYS = {
   index: 'onboarding/index',
   settings: 'onboarding/settings',
   approvals: 'onboarding/approval-queue',
+  digest: 'onboarding/last-digest',
 };
 
 const STOP_WORDS = new Set(['STOP', 'STOPALL', 'UNSUBSCRIBE', 'CANCEL', 'END', 'QUIT', 'ARRET', 'ARRÊT']);
@@ -130,10 +147,80 @@ export function displayPhone(phone: string): string {
   return m ? `(${m[1]}) ${m[2]}-${m[3]}` : phone;
 }
 
-export function fillTemplate(template: string, vars: { name?: string; assistant: string }): string {
+export function fillTemplate(template: string, vars: { name?: string; assistant: string; availability?: string }): string {
   return template
     .replace(/\{name\}/g, vars.name ? ` ${vars.name}` : '')
-    .replace(/\{assistant\}/g, vars.assistant);
+    .replace(/\{assistant\}/g, vars.assistant)
+    .replace(/\{availability\}/g, vars.availability || '')
+    .replace(/ {2,}/g, ' ')
+    .trim();
+}
+
+// ---------------------------------------------------------------- business hours
+
+/** Day of week (0–6), minutes since midnight and calendar date in the given time zone. */
+function localNow(timezone: string, now: Date): { day: number; minutes: number; date: string } {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const get = (type: string) => parts.find(p => p.type === type)?.value || '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const hour = Number(get('hour')) % 24;
+  return { day, minutes: hour * 60 + Number(get('minute')), date: `${get('year')}-${get('month')}-${get('day')}` };
+}
+
+function toMinutes(hhmm: string): number {
+  const [h, m] = hhmm.split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+}
+
+/** Is Roz "in" right now? */
+export function isWithinHours(hours: BusinessHours, now: Date = new Date()): boolean {
+  try {
+    const { day, minutes } = localNow(hours.timezone, now);
+    return hours.days.includes(day) && minutes >= toMinutes(hours.start) && minutes < toMinutes(hours.end);
+  } catch {
+    return true; // bad time zone: fail safe to "Roz approves"
+  }
+}
+
+/** Calendar date (YYYY-MM-DD) in Roz's time zone, for once-a-day jobs. */
+export function localDate(hours: BusinessHours, now: Date = new Date()): string {
+  return localNow(hours.timezone, now).date;
+}
+
+function formatTime(hhmm: string): string {
+  const total = toMinutes(hhmm);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  const suffix = h >= 12 ? 'pm' : 'am';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return m ? `${h12}:${String(m).padStart(2, '0')}${suffix}` : `${h12}${suffix}`;
+}
+
+/** e.g. "weekdays, 9am–6pm" */
+export function hoursLabel(hours: BusinessHours): string {
+  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const sorted = [...hours.days].sort();
+  const days =
+    sorted.join() === '1,2,3,4,5' ? 'weekdays'
+    : sorted.length === 7 ? 'every day'
+    : sorted.map(d => names[d]).join(', ');
+  return `${days}, ${formatTime(hours.start)}–${formatTime(hours.end)}`;
+}
+
+/** The sentence the welcome uses to set expectations. */
+export function availabilityLine(hours: BusinessHours, now: Date = new Date()): string {
+  return isWithinHours(hours, now)
+    ? 'Roz is in today and personally reviews every reply I send.'
+    : "Roz is offline right now, so I'll get us started and she'll pick things up when she's back.";
 }
 
 export function isStopWord(body: string): boolean {
@@ -157,7 +244,12 @@ export function store(event: HandlerEvent) {
 
 export async function getSettings(event: HandlerEvent): Promise<OnboardingSettings> {
   const saved = (await store(event).get(KEYS.settings, { type: 'json' })) as Partial<OnboardingSettings> | null;
-  return { ...DEFAULT_SETTINGS, ...(saved || {}), paymentLinks: { ...DEFAULT_SETTINGS.paymentLinks, ...(saved?.paymentLinks || {}) } };
+  return {
+    ...DEFAULT_SETTINGS,
+    ...(saved || {}),
+    hours: { ...DEFAULT_SETTINGS.hours, ...(saved?.hours || {}) },
+    paymentLinks: { ...DEFAULT_SETTINGS.paymentLinks, ...(saved?.paymentLinks || {}) },
+  };
 }
 
 export async function saveSettings(event: HandlerEvent, settings: OnboardingSettings): Promise<void> {
@@ -242,14 +334,14 @@ export function rozPhone(): string | null {
 }
 
 /** Ask the background function to draft the next reply for a conversation. */
-export async function requestDraft(event: HandlerEvent, phone: string): Promise<void> {
+export async function requestDraft(event: HandlerEvent, phone: string, manual = false): Promise<void> {
   const origin = event.rawUrl ? new URL(event.rawUrl).origin : process.env.URL;
   if (!origin) return;
   try {
     await fetch(`${origin}/.netlify/functions/onboarding-draft-background`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': process.env.ADMIN_PASSCODE || '' },
-      body: JSON.stringify({ phone }),
+      body: JSON.stringify({ phone, manual }),
     });
   } catch (error) {
     console.error('Could not request a draft:', error);
@@ -305,7 +397,8 @@ export async function sendDraft(
   event: HandlerEvent,
   convo: Conversation,
   draftId: string,
-  overrideBody?: string
+  overrideBody?: string,
+  author: 'roz' | 'assistant' = 'roz'
 ): Promise<Conversation> {
   const draft = convo.drafts.find(d => d.id === draftId);
   if (!draft || draft.status !== 'pending') throw new Error('That draft is no longer waiting');
@@ -318,7 +411,12 @@ export async function sendDraft(
   draft.status = 'sent';
   draft.decidedAt = new Date().toISOString();
   draft.sentBody = body;
-  addMessage(convo, 'out', body, 'roz', body !== draft.body);
+  if (author === 'assistant') {
+    draft.autoSent = true;
+    addMessage(convo, 'out', body, 'assistant');
+  } else {
+    addMessage(convo, 'out', body, 'roz', body !== draft.body);
+  }
   if (draft.purpose === 'first_look') addEvent(convo, 'first_look_sent');
   if (draft.purpose === 'offer') {
     addEvent(convo, 'offer_sent');
@@ -327,6 +425,31 @@ export async function sendDraft(
   await saveConversation(event, convo);
   await removeFromQueue(event, convo.phone, draftId);
   return convo;
+}
+
+/** Text Roz every draft that waited outside business hours. Once per local day. */
+export async function sendMorningDigest(event: HandlerEvent, now: Date = new Date()): Promise<number> {
+  const settings = await getSettings(event);
+  if (!rozPhone() || !isWithinHours(settings.hours, now)) return 0;
+  const today = localDate(settings.hours, now);
+  const last = await store(event).get(KEYS.digest, { type: 'text' });
+  if (last === today) return 0;
+  await store(event).set(KEYS.digest, today);
+
+  const waiting = (await getIndex(event)).filter(e => e.pendingDraft && e.status === 'active');
+  let sent = 0;
+  for (const entry of waiting) {
+    const convo = await getConversation(event, entry.phone);
+    const draft = convo?.drafts.find(d => d.status === 'pending');
+    if (convo && draft) {
+      await notifyRoz(event, convo, draft);
+      sent++;
+    }
+  }
+  if (sent > 1) {
+    await sendMessage(rozPhone()!, `Good morning! ${sent} conversations are waiting for you. Each draft above has its code.`).catch(() => {});
+  }
+  return sent;
 }
 
 export async function discardDraft(event: HandlerEvent, convo: Conversation, draftId: string): Promise<Conversation> {
@@ -414,6 +537,7 @@ interface DraftResult {
 /** Ask Claude for the next reply. Applies intake updates to the conversation and returns the new pending draft. */
 export async function draftNextReply(event: HandlerEvent, convo: Conversation): Promise<Draft> {
   const settings = await getSettings(event);
+  const afterHours = !isWithinHours(settings.hours);
   const links = settings.paymentLinks;
 
   let lookbookLink = '';
@@ -439,6 +563,9 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `If the client asks something you can't answer, say Roz will follow up.`;
 
   const user =
+    (afterHours
+      ? `ROZ IS OFFLINE (outside ${hoursLabel(settings.hours)}). This reply may be sent without her review, so during intake only ask the next getting-to-know-you question. Do not promise picks, prices, offers or timing beyond "Roz will pick this up when she's back".\n`
+      : '') +
     `CURRENT STAGE: ${convo.stage}\n` +
     `WHAT WE KNOW: ${JSON.stringify(convo.intake)}\n` +
     `RECOMMENDED TIER SO FAR: ${convo.recommendedTier || 'none'}\n` +

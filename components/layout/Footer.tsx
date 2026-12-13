@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-sage-300">
               Style Forage is Roslyn Costanzo. I help elevate your everyday style with intention and grace.
-              Book your consultation today and step into your best self.
+              Membership is a wardrobe that keeps up with you. Text Roz to start.
             </p>
           </div>
 
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
               {[
                 { to: '/',             label: 'Home' },
                 { to: '/#about',       label: 'About' },
-                { to: '/#services',    label: 'Services' },
+                { to: '/#services',    label: 'Membership' },
                 { to: '/#testimonials',label: 'Testimonials' },
                 { to: '/contact',      label: 'Contact' },
               ].map(({ to, label }) => (

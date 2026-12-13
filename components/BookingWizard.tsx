@@ -87,7 +87,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
 
   const renderServices = () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-      {SERVICES.filter((service) => !service.unlisted || service.id === state.selectedService?.id).map((service) => {
+      {SERVICES.filter((service) => !service.archived || service.id === state.selectedService?.id).map((service) => {
         const isHovered = hoveredServiceId === service.id;
         return (
           <button
@@ -138,7 +138,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
         <Button variant="ghost" size="sm" onClick={() => setChangingService(false)}>Cancel</Button>
       </div>
       <div className="space-y-3">
-        {SERVICES.filter((service) => !service.unlisted || service.id === state.selectedService?.id).map((service) => {
+        {SERVICES.filter((service) => !service.archived || service.id === state.selectedService?.id).map((service) => {
           const isSelected = state.selectedService?.id === service.id;
           return (
             <button

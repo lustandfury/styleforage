@@ -9,6 +9,8 @@ import {
   getConversation,
   getIndex,
   getSettings,
+  hoursLabel,
+  isWithinHours,
   normalizePhone,
   requestDraft,
   rozPhone,
@@ -63,6 +65,8 @@ const handler: Handler = async (event: HandlerEvent) => {
         draftsSent: edits.length,
         draftsSentUnedited: edits.filter(d => d.sentBody === d.body).length,
         settings,
+        open: isWithinHours(settings.hours),
+        hoursLabel: hoursLabel(settings.hours),
         setup: {
           provider: activeProvider(),
           messaging: isMessagingConfigured(),
@@ -80,8 +84,18 @@ const handler: Handler = async (event: HandlerEvent) => {
       const current = await getSettings(event);
       const str = (v: unknown, max: number, fallback: string) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : fallback);
       const link = (v: unknown) => (typeof v === 'string' && /^https:\/\//.test(v.trim()) ? v.trim().slice(0, 500) : undefined);
+      const time = (v: unknown, fallback: string) => (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : fallback);
+      const h = incoming.hours;
+      const days = Array.isArray(h?.days) ? h!.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : current.hours.days;
       const next: OnboardingSettings = {
         assistantName: str(incoming.assistantName, 40, current.assistantName),
+        hours: {
+          timezone: current.hours.timezone,
+          days: [...new Set(days)].sort(),
+          start: time(h?.start, current.hours.start),
+          end: time(h?.end, current.hours.end),
+          afterHoursAutoReply: typeof h?.afterHoursAutoReply === 'boolean' ? h.afterHoursAutoReply : current.hours.afterHoursAutoReply,
+        },
         welcomeWeb: str(incoming.welcomeWeb, 600, current.welcomeWeb),
         welcomeTextIn: str(incoming.welcomeTextIn, 600, current.welcomeTextIn),
         bookingLink: link(incoming.bookingLink) ?? current.bookingLink,
@@ -108,7 +122,7 @@ const handler: Handler = async (event: HandlerEvent) => {
       case 'discard':
         return json(200, await discardDraft(event, convo, body.draftId));
       case 'regenerate':
-        await requestDraft(event, phone);
+        await requestDraft(event, phone, true);
         return json(202, { ok: true });
       case 'message': {
         const text = typeof body.body === 'string' ? body.body.trim().slice(0, 1200) : '';

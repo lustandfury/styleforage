@@ -204,7 +204,7 @@ export const Testimonials: React.FC = () => {
       <FadeInOnScroll>
         <div className="container mx-auto px-4 relative z-10">
           <EditorialSectionHeader
-            number="04"
+            number="05"
             label="Testimonials"
             heading="Client Love"
             description="Real stories from real wardrobes."

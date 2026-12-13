@@ -22,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
 const SCROLL_THRESHOLD = 100;
 /** Scroll distance (px) over which mobile pill backgrounds fade from transparent to full opacity */
 const PILL_FADE_SCROLL = 120;
-/** Scroll distance (px) over which original wordmark/Book Now fade up and pill versions fade down */
+/** Scroll distance (px) over which original wordmark/Text Roz fade up and pill versions fade down */
 const HEADER_FADE_SCROLL = 120;
 
 export const Header: React.FC = () => {
@@ -113,6 +113,12 @@ export const Header: React.FC = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  // Pages load lazily, so re-check the background under the nav once the new page has rendered
+  useEffect(() => {
+    const timers = [100, 500, 1200].map((t) => window.setTimeout(() => window.dispatchEvent(new Event('scroll')), t));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [location.pathname]);
 
   const updatePillPosition = () => {
     const container = navItemsContainerRef.current;
@@ -215,7 +221,7 @@ export const Header: React.FC = () => {
             </span>
           </div>
 
-          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Book Now inside pill */}
+          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Text Roz inside pill */}
           <div className="min-w-0 w-0 overflow-hidden md:w-auto md:overflow-visible md:flex justify-self-center">
             <nav className="hidden md:flex justify-self-center min-w-0" aria-label="Main navigation">
               <div
@@ -307,7 +313,7 @@ export const Header: React.FC = () => {
                   );
                 })}
               </div>
-              {/* Book Now: fade down on scroll; fixed space, aligned end */}
+              {/* Text Roz: fade down on scroll; fixed space, aligned end */}
               <span
                 className="min-w-[6.5rem] overflow-hidden shrink-0 flex justify-end ml-6"
                 style={{
@@ -319,14 +325,14 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  onClick={() => scrollToAnchor('services')}
+                  onClick={() => scrollToAnchor('start')}
                   className={`nav-link-item relative px-5 py-2 text-sm font-medium rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 focus:ring-offset-transparent transition-colors duration-300 whitespace-nowrap inline-block ${
                     isNavDark
                       ? 'bg-white text-stone-900 hover:bg-sage-100'
                       : 'bg-stone-900 text-white hover:bg-sage-500 hover:text-white'
                   }`}
                 >
-                  Book Now
+                  Text Roz
                 </button>
               </span>
               </div>
@@ -353,7 +359,7 @@ export const Header: React.FC = () => {
             >
               {isMobileMenuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
             </button>
-            {/* Desktop: Book Now – fades up on scroll */}
+            {/* Desktop: Text Roz – fades up on scroll */}
             <div
               className="hidden md:block md:transition-none"
               style={
@@ -369,10 +375,10 @@ export const Header: React.FC = () => {
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => scrollToAnchor('services')}
-                className="px-6 rounded-full"
+                onClick={() => scrollToAnchor('start')}
+                className={`px-6 rounded-full ${isNavDark ? '!bg-white !text-stone-900 hover:!bg-[#FDD245]' : ''}`}
               >
-                Book Now
+                Text Roz
               </Button>
             </div>
           </div>
@@ -440,7 +446,7 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Book Now — animates in last */}
+        {/* Text Roz — animates in last */}
         <div
           className={`px-6 pb-12 pt-8 shrink-0 transition-[opacity,transform] duration-500 ${
             isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -452,10 +458,10 @@ export const Header: React.FC = () => {
             className="w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-sage-900 transition-colors cursor-pointer"
             onClick={() => {
               closeMobileMenu();
-              scrollToAnchor('services');
+              scrollToAnchor('start');
             }}
           >
-            Book Now
+            Text Roz
           </button>
         </div>
       </div>

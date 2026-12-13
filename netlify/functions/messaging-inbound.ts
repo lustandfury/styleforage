@@ -3,12 +3,14 @@ import { activeProvider, inboundAck, parseInbound, sendMessage } from './lib/mes
 import {
   addEvent,
   addMessage,
+  availabilityLine,
   displayPhone,
   fillTemplate,
   getConversation,
   getSettings,
   handleRozCommand,
   isStartWord,
+  isWithinHours,
   isStopWord,
   newConversation,
   normalizePhone,
@@ -76,11 +78,14 @@ const handler: Handler = async (event: HandlerEvent) => {
       // New person texting in: they started the conversation, so this is consent to reply
       convo = newConversation(phone, 'text-in');
       addMessage(convo, 'in', body, 'client');
-      const welcome = fillTemplate(settings.welcomeTextIn, { assistant: settings.assistantName });
+      const welcome = fillTemplate(settings.welcomeTextIn, {
+        assistant: settings.assistantName,
+        availability: availabilityLine(settings.hours),
+      });
       await sendMessage(phone, welcome);
       addMessage(convo, 'out', welcome, 'assistant');
       await saveConversation(event, convo);
-      if (roz) {
+      if (roz && isWithinHours(settings.hours)) {
         await sendMessage(roz, `New conversation from ${displayPhone(phone)}: "${body.slice(0, 160)}". A draft reply is on its way.`).catch(() => {});
       }
     } else {

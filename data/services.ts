@@ -7,6 +7,7 @@ import type { Service } from '../types';
 export const SERVICES: Service[] = [
   {
     id: 'style-upgrade',
+    archived: true,
     title: 'The Complete Style Upgrade',
     badge: 'Most Popular',
     combo: 'Closet Edit + Personal Shop',
@@ -34,6 +35,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'closet-reset',
+    archived: true,
     title: 'The Closet Edit',
     description:
       'A strategic, in-home wardrobe edit designed to help you see what you already own differently — and build real outfits from it.',
@@ -54,6 +56,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'style-refresh',
+    archived: true,
     title: 'The Style Refresh',
     description:
       'For travel, events, seasonal updates, or focused wardrobe additions. No Closet Edit required.',
@@ -78,6 +81,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'corporate-workshops',
+    archived: true,
     title: 'Corporate Style Workshops',
     description:
       'Practical style talks for teams so everyone can show up with confidence and consistency. Sessions cover dress codes, building a work-ready capsule, and small tweaks that make a big impact—tailored to your company culture and goals.',

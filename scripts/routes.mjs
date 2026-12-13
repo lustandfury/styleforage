@@ -8,7 +8,7 @@ export function getPublicRoutes() {
   return [
     { path: '/', priority: 1.0, changefreq: 'weekly' },
     { path: '/contact', priority: 0.9, changefreq: 'monthly' },
-    ...SERVICES.filter((service) => !service.unlisted).map((service) => ({
+    ...SERVICES.filter((service) => !service.unlisted && !service.archived).map((service) => ({
       path: `/book/${service.id}`,
       priority: 0.8,
       changefreq: 'monthly',

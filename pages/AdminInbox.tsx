@@ -51,6 +51,7 @@ interface Conversation {
 
 interface Settings {
   assistantName: string;
+  hours: { timezone: string; days: number[]; start: string; end: string; afterHoursAutoReply: boolean };
   welcomeWeb: string;
   welcomeTextIn: string;
   bookingLink?: string;
@@ -63,6 +64,8 @@ interface Overview {
   draftsSent: number;
   draftsSentUnedited: number;
   settings: Settings;
+  open: boolean;
+  hoursLabel: string;
   setup: { provider: string | null; messaging: boolean; rozPhone: boolean; ai: boolean };
 }
 
@@ -318,6 +321,17 @@ export const AdminInbox: React.FC = () => {
           <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm" role="alert">{error}</div>
         )}
 
+        {overview && (
+          <p className="text-sm text-stone-600 flex items-center gap-2">
+            <span className={`w-2 h-2 rounded-full ${overview.open ? 'bg-sage-500' : 'bg-stone-400'}`} aria-hidden />
+            {overview.open
+              ? `You're in (${overview.hoursLabel}). New drafts are texted to you for approval.`
+              : overview.settings.hours.afterHoursAutoReply
+                ? `After hours (you're in ${overview.hoursLabel}). ${overview.settings.assistantName} asks getting-to-know-you questions on its own; everything else waits for your morning text.`
+                : `After hours (you're in ${overview.hoursLabel}). Drafts wait for your morning text.`}
+          </p>
+        )}
+
         {/* Funnel */}
         {overview && (
           <section className="bg-white rounded-2xl border border-stone-100 p-4 md:p-5" aria-label="Conversion funnel">
@@ -466,7 +480,7 @@ export const AdminInbox: React.FC = () => {
                           {m.body}
                         </div>
                         <p className={`text-[11px] text-stone-400 mt-1 ${m.direction === 'in' ? '' : 'text-right'}`}>
-                          {m.author === 'assistant' ? 'Automatic' : m.author === 'roz' ? (m.edited ? 'Roz (edited draft)' : 'Approved by Roz') : ''}
+                          {m.author === 'assistant' ? `${overview?.settings.assistantName || 'Assistant'} (AI)` : m.author === 'roz' ? (m.edited ? 'Roz (edited draft)' : 'Approved by Roz') : ''}
                           {m.author !== 'client' && ' · '}
                           {new Date(m.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                         </p>
@@ -567,10 +581,52 @@ export const AdminInbox: React.FC = () => {
               <label htmlFor="s-name" className={labelClass}>Assistant's name</label>
               <input id="s-name" className={inputClass} value={settingsDraft.assistantName} onChange={(e) => setSettingsDraft({ ...settingsDraft, assistantName: e.target.value })} />
             </div>
+            <div className="space-y-2">
+              <p className={labelClass}>Your hours</p>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Days">
+                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label, day) => {
+                  const on = settingsDraft.hours.days.includes(day);
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() =>
+                        setSettingsDraft({
+                          ...settingsDraft,
+                          hours: { ...settingsDraft.hours, days: on ? settingsDraft.hours.days.filter((d) => d !== day) : [...settingsDraft.hours.days, day] },
+                        })
+                      }
+                      className={`px-3 py-1.5 rounded-full text-sm border-2 cursor-pointer ${on ? 'border-stone-900 bg-white text-stone-900' : 'border-transparent bg-stone-50 text-stone-500'}`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-2">
+                <input aria-label="Start time" type="time" className={`${inputClass} w-auto`} value={settingsDraft.hours.start} onChange={(e) => setSettingsDraft({ ...settingsDraft, hours: { ...settingsDraft.hours, start: e.target.value } })} />
+                <span className="text-stone-400 text-sm">to</span>
+                <input aria-label="End time" type="time" className={`${inputClass} w-auto`} value={settingsDraft.hours.end} onChange={(e) => setSettingsDraft({ ...settingsDraft, hours: { ...settingsDraft.hours, end: e.target.value } })} />
+                <span className="text-xs text-stone-400">Toronto time</span>
+              </div>
+              <label className="flex items-start gap-2 text-sm text-stone-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="mt-1 cursor-pointer"
+                  checked={settingsDraft.hours.afterHoursAutoReply}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, hours: { ...settingsDraft.hours, afterHoursAutoReply: e.target.checked } })}
+                />
+                <span>
+                  After hours, let {settingsDraft.assistantName} ask getting-to-know-you questions on its own.
+                  <span className="block text-xs text-stone-400">First looks, prices and offers always wait for you.</span>
+                </span>
+              </label>
+            </div>
             <div>
               <label htmlFor="s-web" className={labelClass}>Welcome: signed up on the site</label>
               <textarea id="s-web" rows={4} className={inputClass} value={settingsDraft.welcomeWeb} onChange={(e) => setSettingsDraft({ ...settingsDraft, welcomeWeb: e.target.value })} />
-              <p className="text-xs text-stone-400 mt-1">{'{name}'} and {'{assistant}'} are filled in. Keep the AI disclosure and the STOP line.</p>
+              <p className="text-xs text-stone-400 mt-1">{'{name}'}, {'{assistant}'} and {'{availability}'} (whether you're in right now) are filled in. Keep the AI disclosure and the STOP line.</p>
             </div>
             <div>
               <label htmlFor="s-in" className={labelClass}>Welcome: texted in first</label>

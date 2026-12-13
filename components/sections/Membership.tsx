@@ -36,7 +36,7 @@ const TIERS: Tier[] = [
   {
     id: 'membership',
     name: 'Membership',
-    tagline: 'Your wardrobe, handled all year, so you are ready for every room that matters.',
+    tagline: "Your wardrobe, handled all year, so you're ready for whatever's next.",
     price: <>$300</>,
     priceNote: 'per month, billed quarterly ($900) or $3,000 a year: two months free',
     includes: [

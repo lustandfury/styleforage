@@ -3,10 +3,13 @@ import { checkRateLimit, RATE_LIMITED_RESPONSE } from './lib/auth';
 import { businessNumber, isMessagingConfigured, sendMessage } from './lib/messaging';
 import {
   addMessage,
+  availabilityLine,
   displayPhone,
   fillTemplate,
   getConversation,
   getSettings,
+  hoursLabel,
+  isWithinHours,
   newConversation,
   normalizePhone,
   rozPhone,
@@ -26,7 +29,13 @@ const json = (statusCode: number, body: unknown) => ({
  */
 const handler: Handler = async (event: HandlerEvent) => {
   if (event.httpMethod === 'GET') {
-    return json(200, { enabled: isMessagingConfigured(), number: isMessagingConfigured() ? businessNumber() : null });
+    const settings = await getSettings(event).catch(() => null);
+    return json(200, {
+      enabled: isMessagingConfigured(),
+      number: isMessagingConfigured() ? businessNumber() : null,
+      open: settings ? isWithinHours(settings.hours) : null,
+      hours: settings ? hoursLabel(settings.hours) : null,
+    });
   }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
   if (!isMessagingConfigured()) return json(503, { error: 'Texting is not set up yet. Please use the contact form.' });
@@ -51,13 +60,17 @@ const handler: Handler = async (event: HandlerEvent) => {
     const settings = await getSettings(event);
     const ip = event.headers['x-nf-client-connection-ip'] || undefined;
     const convo = newConversation(phone, 'web', name || undefined, ip);
-    const welcome = fillTemplate(settings.welcomeWeb, { name: name || undefined, assistant: settings.assistantName });
+    const welcome = fillTemplate(settings.welcomeWeb, {
+      name: name || undefined,
+      assistant: settings.assistantName,
+      availability: availabilityLine(settings.hours),
+    });
     await sendMessage(phone, welcome);
     addMessage(convo, 'out', welcome, 'assistant');
     await saveConversation(event, convo);
 
     const roz = rozPhone();
-    if (roz) {
+    if (roz && isWithinHours(settings.hours)) {
       await sendMessage(roz, `New from the website: ${name || 'someone'} ${displayPhone(phone)}. Welcome sent; I'll draft replies as they answer.`).catch(() => {});
     }
     return json(200, { ok: true });
