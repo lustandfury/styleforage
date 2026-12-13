@@ -553,6 +553,20 @@ export const FloatingComposer: React.FC = () => {
   const expanded = tapped || active;
   const hidden = !active && othersVisible;
 
+  // Let the page know when the floating button is showing (Roz's look messages sit just above it)
+  useEffect(() => {
+    const html = document.documentElement;
+    html.toggleAttribute('data-floating-cta', !hidden);
+    window.dispatchEvent(new Event('sf-floating-cta'));
+  }, [hidden]);
+  useEffect(
+    () => () => {
+      document.documentElement.removeAttribute('data-floating-cta');
+      window.dispatchEvent(new Event('sf-floating-cta'));
+    },
+    []
+  );
+
   return (
     <div
       className={`fixed z-40 left-4 right-4 mx-auto bottom-[calc(1rem+env(safe-area-inset-bottom))] transition-[max-width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
