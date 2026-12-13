@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { DockingComposer } from './TextRoz';
+import { ClosingComposer } from './TextRoz';
 
 // ─── Copy (easy to modify) ─────────────────────────────────────────────────
 const LINE1 = 'Let me handle';
@@ -92,9 +92,9 @@ export const FooterRevealSection: React.FC = () => {
           ))}
         </span>
       </h2>
-      {/* The floating "Text Roz" button settles here and opens into the message box */}
+      {/* The floating button hands over to this message box as it comes into view */}
       <div className="mt-8 md:mt-10 w-full max-w-5xl">
-        <DockingComposer />
+        <ClosingComposer />
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ const REVEAL_START_DELAY = 0.25;
 /**
  * Hero: light, text-first and mobile-first, and about the outcome (how it works, including the AI,
  * is explained further down in Team). The call to action is a message box: an example request
- * types itself out, and "Text Roz" opens a text conversation.
+ * types itself out, and "Get my first look" opens a text conversation.
  */
 export const Hero: React.FC = () => {
   const [headingVisible, setHeadingVisible] = useState(false);

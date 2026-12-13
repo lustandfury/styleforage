@@ -6,6 +6,7 @@ import { Team } from '../components/sections/Team';
 import { Membership } from '../components/sections/Membership';
 import { Testimonials } from '../components/sections/Testimonials';
 import { FooterRevealSection } from '../components/sections/FooterRevealSection';
+import { FloatingComposer } from '../components/sections/TextRoz';
 
 export const Home: React.FC = () => {
   // On load/refresh, always start at the top so the hero plays from the beginning
@@ -43,6 +44,7 @@ export const Home: React.FC = () => {
         {/* Section anchored above footer: letter-by-letter reveal CTA */}
         <FooterRevealSection />
       </div>
+      <FloatingComposer />
     </div>
   );
 };

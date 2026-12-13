@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check } from 'lucide-react';
 
@@ -218,14 +218,14 @@ function useTypewriter(words: string[], paused: boolean): { text: string; word: 
 
 /**
  * Hero composer, in the spirit of Boardy's prompt box and Instinct's "just text us":
- * an example request types itself out; the visitor can write their own; "Text Roz"
+ * an example request types itself out; the visitor can write their own; "Get my first look"
  * opens Messages on a phone with the request ready to send, or asks for a number elsewhere
  * (the request becomes their first message, so the reply answers it).
  */
 interface ComposerProps {
   /** id for the text box (two composers can be on the page) */
   inputId?: string;
-  /** Shrunk to just the "Text Roz" pill (the floating button). Tapping it calls onExpand. */
+  /** Shrunk to just the button (the floating button). Tapping it calls onExpand. */
   collapsed?: boolean;
   onExpand?: () => void;
   /** True while the visitor is typing or giving their number, so the floating version stays open. */
@@ -401,13 +401,13 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           </div>
           <button
             type="submit"
-            aria-label={collapsed ? 'Text Roz: open the message box' : undefined}
+            aria-label={collapsed ? 'Get my first look: open the message box' : undefined}
             className={`px-6 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
               collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(28,25,23,0.45)]' : 'h-14 sm:h-12'
             }`}
           >
             <MessageCircle size={18} />
-            Text Roz
+            Get my first look
           </button>
         </div>
       </form>
@@ -417,24 +417,19 @@ export const HeroComposer: React.FC<ComposerProps> = ({
 };
 
 /**
- * Floating "Text Roz" button that docks into the closing section.
+ * Floating "Get my first look" button.
  *
- * Once the hero's message box has scrolled away, a "Text Roz" pill rises from the bottom of the screen.
- * Tapping it opens the message box right there. Scrolling down to the closing section, the pill settles
- * under "Let me handle the year ahead." and opens into the same animated message box as the hero.
- * It hides whenever another full message box (the hero, "Just text Roz.") is on screen.
+ * Once the hero's message box has scrolled away, the pill rises gently from the bottom of the screen.
+ * Tapping it opens the message box right there. It fades away whenever another message box is on screen
+ * (the hero, "Just text Roz.", and the one under "Let me handle the year ahead."), so near the end of the
+ * page it quietly hands over to the box in the closing section.
  */
-export const DockingComposer: React.FC = () => {
-  const slotRef = useRef<HTMLDivElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const lastRect = useRef<DOMRect | null>(null);
+export const FloatingComposer: React.FC = () => {
   const tapScrollY = useRef(0);
-  const [docked, setDocked] = useState(false);
   const [tapped, setTapped] = useState(false);
   const [active, setActive] = useState(false);
   const [othersVisible, setOthersVisible] = useState(true);
 
-  // Hide while another message box is on screen (and at the very top, where the hero's is)
   useEffect(() => {
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
@@ -452,77 +447,66 @@ export const DockingComposer: React.FC = () => {
     };
   }, []);
 
-  // Dock when the slot under the heading reaches where the pill floats; undock (with a little slack) above it
+  // A tapped-open box closes again once they scroll on without using it
   useEffect(() => {
+    if (!tapped) return;
     const onScroll = () => {
-      const slot = slotRef.current;
-      if (!slot) return;
-      const vh = window.innerHeight;
-      const top = slot.getBoundingClientRect().top;
-      const dockLine = vh - 16 - 56;
-      setDocked((was) => {
-        const next = was ? top <= dockLine + 24 : top <= dockLine;
-        if (next !== was && boxRef.current) lastRect.current = boxRef.current.getBoundingClientRect();
-        return next;
-      });
-      // A tapped-open floating box closes again once they scroll on without using it
       if (Math.abs(window.scrollY - tapScrollY.current) > 160) setTapped(false);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [tapped]);
 
-  // Glide between the floating spot and the docked spot instead of jumping
-  useLayoutEffect(() => {
-    const el = boxRef.current;
-    const from = lastRect.current;
-    lastRect.current = null;
-    if (!el || !from || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const to = el.getBoundingClientRect();
-    const dx = from.left - to.left;
-    const dy = from.top - to.top;
-    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], {
-      duration: 450,
-      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
-    });
-  }, [docked]);
-
-  const expanded = docked || tapped || active;
-  const hidden = !docked && !active && othersVisible;
+  const expanded = tapped || active;
+  const hidden = !active && othersVisible;
 
   return (
-    <div ref={slotRef} className="w-full min-h-[11rem] sm:min-h-[7rem]">
+    <div
+      className={`fixed z-40 left-4 right-4 mx-auto bottom-[calc(1rem+env(safe-area-inset-bottom))] transition-[max-width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
+        expanded ? 'max-w-2xl' : 'max-w-[13.5rem]'
+      }`}
+    >
       <div
-        ref={boxRef}
-        className={`transition-[max-width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
-          expanded ? 'max-w-2xl' : 'max-w-[9.75rem]'
-        } ${docked ? 'relative w-full' : 'fixed z-40 left-4 right-4 mx-auto bottom-[calc(1rem+env(safe-area-inset-bottom))]'}`}
+        className={`transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+          hidden ? 'opacity-0 translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0'
+        }`}
+        aria-hidden={hidden || undefined}
       >
-        <div
-          className={`transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
-            hidden ? 'opacity-0 translate-y-[150%] pointer-events-none' : 'opacity-100 translate-y-0'
-          }`}
-          aria-hidden={hidden || undefined}
-        >
-          <HeroComposer
-            inputId="closing-request"
-            primary={false}
-            showNote={docked}
-            collapsed={!expanded}
-            onExpand={() => {
-              tapScrollY.current = window.scrollY;
-              setTapped(true);
-            }}
-            onActiveChange={setActive}
-          />
-        </div>
+        <HeroComposer
+          inputId="floating-request"
+          primary={false}
+          showNote={false}
+          collapsed={!expanded}
+          onExpand={() => {
+            tapScrollY.current = window.scrollY;
+            setTapped(true);
+          }}
+          onActiveChange={setActive}
+        />
       </div>
+    </div>
+  );
+};
+
+/** The message box under "Let me handle the year ahead.": settles in softly as it scrolls into view. */
+export const ClosingComposer: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={`max-w-2xl transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+        shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+      }`}
+    >
+      <HeroComposer inputId="closing-request" />
     </div>
   );
 };
