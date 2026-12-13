@@ -421,3 +421,17 @@ html, body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
   background-size: 300px 300px;
 }
+
+/* Instagram link: the gradient drifts slowly left to right, drawing the eye along the call to action */
+.ig-sheen {
+  background-image: linear-gradient(to right, #FFDC80, #F77737, #E1306C, #C13584, #833AB4, #C13584, #E1306C, #F77737, #FFDC80);
+  background-size: 200% 100%;
+  animation: ig-sheen 7s linear infinite;
+}
+@keyframes ig-sheen {
+  from { background-position: 0% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-sheen { animation: none; }
+}

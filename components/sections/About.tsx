@@ -116,11 +116,8 @@ export const About: React.FC = () => {
                       Follow @styleforage on Instagram
                     </span>
                     <span
-                      className="absolute inset-0 bg-clip-text text-transparent whitespace-nowrap"
-                      style={{
-                        backgroundImage: 'linear-gradient(to right, #FFDC80, #F77737, #E1306C, #C13584, #833AB4)',
-                        ...linkShowStyle,
-                      }}
+                      className="absolute inset-0 bg-clip-text text-transparent whitespace-nowrap ig-sheen"
+                      style={linkShowStyle}
                     >
                       Follow @styleforage on Instagram
                     </span>
