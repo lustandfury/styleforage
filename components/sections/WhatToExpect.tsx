@@ -4,20 +4,20 @@ import { ChatPreview } from './ChatPreview';
 
 const STEPS = [
   {
-    title: "Text us what's coming up",
-    body: "The date, the place, and what it asks of you. I'll ask a couple of quick things to fill in the rest: your size, what you already love.",
+    title: 'Start with a quick chat',
+    body: "Text us, and I'll get to know you: your sizes, what you already love, and what's ahead this year. Your first look comes out of that chat.",
   },
   {
-    title: 'Get your first look',
-    body: "I'll send you a link to pieces I've hand-picked, built around what you own and in your size.",
+    title: 'Text whenever something comes up',
+    body: 'A keynote, a trip, a new role. Because I already know you and your wardrobe, one text is enough.',
   },
   {
-    title: 'Keep what you love',
-    body: "Order straight from the link, or just reply with what's working. Then I'll plan what's next.",
+    title: 'Get your look, keep what you love',
+    body: "I send a link to hand-picked pieces that work with what you own. Order straight from it, or just reply with what's working.",
   },
 ];
 
-/** "What to expect": three steps beside an example conversation that plays once it scrolls into view. */
+/** "What to expect": three steps beside an example conversation with a member that plays once it scrolls into view. */
 export const WhatToExpect: React.FC = () => {
   const chatRef = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(false);
