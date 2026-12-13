@@ -3,10 +3,10 @@ import { ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
 
-// ─── Bio copy ───────────────────────────────────────────────────────────────
-const P1_TEXT = "I've spent my career developing an eye for what works. As an editorial stylist at national magazines, a fashion writer for luxury publications, and a PR strategist for leading lifestyle brands, I learned to move through the industry with precision, identifying quality, spotting potential, and knowing when something is exactly right.";
-const P2_TEXT = "With a graduate degree in art history, I bring a curator's sensibility to the personal work of building wardrobes that actually function. For real bodies, real schedules, and lives that refuse to sit still.";
-const P3_TEXT = "I founded Style Forage to offer the kind of attentive, dedicated wardrobe and lifestyle partnership that's usually reserved for those with teams of people behind them. Made personal, considered, and accessible.";
+// ─── Bio copy: why she founded Style Forage first (what clients connect with), then why she's qualified ───
+const P1_TEXT = "I founded Style Forage to offer the kind of attentive, dedicated wardrobe and lifestyle partnership that's usually reserved for those with teams of people behind them. Made personal, considered, and accessible.";
+const P2_TEXT = "I've spent my career developing an eye for what works. As an editorial stylist at national magazines, a fashion writer for luxury publications, and a PR strategist for leading lifestyle brands, I learned to move through the industry with precision, identifying quality, spotting potential, and knowing when something is exactly right.";
+const P3_TEXT = "With a graduate degree in art history, I bring a curator's sensibility to the personal work of building wardrobes that actually function. For real bodies, real schedules, and lives that refuse to sit still.";
 
 const P1_WORDS = P1_TEXT.split(' ');
 const P2_WORDS = P2_TEXT.split(' ');
