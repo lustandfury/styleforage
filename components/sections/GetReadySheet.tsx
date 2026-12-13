@@ -4,7 +4,7 @@ import { ChevronRight, X, ArrowLeft, MessageCircle } from 'lucide-react';
 
 /**
  * Three quick taps before the text opens, in the spirit of Boardy's "Who are you looking to meet?" sheet.
- * The answers segment the client (who they are, how soon, how much to hand off) and are folded into the
+ * The answers segment the client (who they are, how soon, what they need most) and are folded into the
  * text they send, so Roz's first reply can be specific instead of starting with questions.
  */
 
@@ -16,9 +16,8 @@ interface Option {
 }
 
 interface Question {
-  id: 'who' | 'when' | 'scope';
+  id: 'who' | 'when' | 'need';
   title: string;
-  subtitle: string;
   options: Option[];
 }
 
@@ -26,7 +25,6 @@ const QUESTIONS: Question[] = [
   {
     id: 'who',
     title: 'Which sounds most like you?',
-    subtitle: 'So Roz knows where your wardrobe has to work.',
     options: [
       { id: 'stage', label: "I'm on stage or on camera", phrase: "I'm often on stage or on camera" },
       { id: 'new-role', label: "I'm starting a new role", phrase: "I'm starting a new role" },
@@ -38,7 +36,6 @@ const QUESTIONS: Question[] = [
   {
     id: 'when',
     title: "When's the next date that matters?",
-    subtitle: 'Roz plans backwards from it.',
     options: [
       { id: 'week', label: 'This week', phrase: 'the date is this week' },
       { id: 'month', label: 'Within a month', phrase: 'the date is within a month' },
@@ -47,13 +44,13 @@ const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 'scope',
-    title: 'How much would you like to hand off?',
-    subtitle: 'Either way, it starts with a first look.',
+    id: 'need',
+    title: 'What do you need most?',
     options: [
-      { id: 'one', label: 'Just this occasion', phrase: "I'd love help with this one" },
-      { id: 'year', label: 'My whole year', phrase: "I'd love help with my whole year" },
-      { id: 'unsure', label: 'Not sure yet', phrase: "I'm not sure yet how much I'd hand off" },
+      { id: 'occasion', label: 'The right look for one occasion', phrase: 'what I need most is the right look for this occasion' },
+      { id: 'fit', label: 'Pieces that actually fit', phrase: 'what I need most is pieces that actually fit' },
+      { id: 'everyday', label: 'A wardrobe that works every day', phrase: 'what I need most is a wardrobe that works every day' },
+      { id: 'year', label: 'Someone to keep me ready all year', phrase: 'what I need most is someone to keep me ready all year' },
     ],
   },
 ];
@@ -94,13 +91,21 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     setStep(0);
     setAnswers({});
     const id = requestAnimationFrame(() => setShown(true));
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const scrollY = window.scrollY;
+    const body = document.body.style;
+    const prev = { position: body.position, top: body.top, left: body.left, right: body.right, width: body.width, overflow: body.overflow };
+    Object.assign(body, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0', width: '100%', overflow: 'hidden' });
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
     window.addEventListener('keydown', onKey);
     return () => {
       cancelAnimationFrame(id);
-      document.body.style.overflow = prevOverflow;
+      Object.assign(body, prev);
+      // Put the page back exactly where it was (instantly, not with the site's smooth scrolling)
+      const html = document.documentElement;
+      const prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollY);
+      html.style.scrollBehavior = prevBehavior;
       window.removeEventListener('keydown', onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -133,24 +138,24 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         type="button"
         aria-label="Close"
         onClick={close}
-        className={`absolute inset-0 bg-stone-900/40 backdrop-blur-[2px] cursor-pointer transition-opacity duration-300 motion-reduce:transition-none ${shown ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 touch-none bg-stone-900/40 backdrop-blur-[2px] cursor-pointer transition-opacity duration-300 motion-reduce:transition-none ${shown ? 'opacity-100' : 'opacity-0'}`}
       />
       <div
         ref={panelRef}
-        className={`relative w-full md:max-w-lg max-h-[92svh] overflow-y-auto bg-sand-50 rounded-t-[2rem] md:rounded-[2rem] shadow-2xl px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-8 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`relative w-full md:max-w-lg max-h-[92svh] overflow-y-auto overscroll-contain bg-sand-50 rounded-t-[2rem] md:rounded-[2rem] shadow-2xl px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-8 transition-transform duration-300 ease-out motion-reduce:transition-none ${
           shown ? 'translate-y-0' : 'translate-y-full md:translate-y-8'
         }`}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-stone-300 md:hidden" aria-hidden />
+        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-stone-300 md:hidden" aria-hidden />
 
         <div className="flex items-start gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-sage-600 text-white font-serif font-bold text-xl flex items-center justify-center flex-shrink-0" aria-hidden>
+          <div className="w-11 h-11 rounded-2xl bg-sage-600 text-white font-serif font-bold text-lg flex items-center justify-center flex-shrink-0" aria-hidden>
             R
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-900">Roz · Style Forage</p>
             <p className="text-sm text-stone-500">Your style team</p>
-            <p className="mt-1 text-xs font-semibold tracking-[0.15em] text-stone-500 tabular-nums">
+            <p className="mt-0.5 text-xs font-semibold tracking-[0.15em] text-stone-500 tabular-nums">
               {String(Math.min(step + 1, total)).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </p>
           </div>
@@ -167,12 +172,11 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         </div>
 
         {question ? (
-          <div key={question.id} className="mt-6 animate-fade-in">
-            <h2 id="get-ready-title" className="font-serif font-bold text-[1.9rem] md:text-3xl leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
+          <div key={question.id} className="mt-5 animate-fade-in">
+            <h2 id="get-ready-title" className="font-serif font-bold text-[1.6rem] md:text-[1.75rem] leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
               {question.title}
             </h2>
-            <p className="mt-2 text-base text-stone-600">{question.subtitle}</p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {question.options.map((o, i) => {
                 const selected = answers[question.id] === o.id;
                 return (
@@ -181,7 +185,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
                       type="button"
                       data-autofocus={i === 0 ? '' : undefined}
                       onClick={() => choose(question, o.id)}
-                      className={`w-full min-h-[3.75rem] px-5 rounded-2xl border bg-white text-left text-[17px] text-stone-900 flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
+                      className={`w-full min-h-[3.25rem] px-4 py-2.5 rounded-2xl border bg-white text-left text-base text-stone-900 flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
                         selected ? 'border-stone-900' : 'border-stone-200 hover:border-stone-400'
                       }`}
                     >
@@ -194,19 +198,18 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             </ul>
           </div>
         ) : (
-          <div className="mt-6 animate-fade-in">
-            <h2 id="get-ready-title" className="font-serif font-bold text-[1.9rem] md:text-3xl leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
+          <div className="mt-5 animate-fade-in">
+            <h2 id="get-ready-title" className="font-serif font-bold text-[1.6rem] md:text-[1.75rem] leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
               Here's your text to Roz.
             </h2>
-            <p className="mt-2 text-base text-stone-600">Send it as is, or change anything in Messages.</p>
-            <div className="mt-6 flex justify-end">
+            <div className="mt-4 flex justify-end">
               <p className="max-w-[88%] rounded-3xl rounded-br-md bg-[#2f7ef6] text-white px-4 py-3 text-[16px] leading-snug">{message}</p>
             </div>
             <button
               type="button"
               data-autofocus=""
               onClick={() => onDone(message, answers)}
-              className="mt-6 w-full h-14 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-5 w-full h-14 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <MessageCircle size={18} />
               Text Roz

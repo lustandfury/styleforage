@@ -285,7 +285,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       onExpand?.();
       return;
     }
-    // Three quick taps first (who, when, how much), then the text opens
+    // Three quick taps first (who, when, what they need most), then the text opens
     setSheetOpen(true);
   };
 
