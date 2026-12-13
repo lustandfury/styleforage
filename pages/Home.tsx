@@ -18,16 +18,16 @@ export const Home: React.FC = () => {
   return (
     <div className="animate-fade-in">
       <Helmet>
-        <title>Style Forage | Never wonder what to wear again · Wardrobe membership in Toronto</title>
-        <meta name="description" content="Never wonder what to wear again. Your own style team in Toronto: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
+        <title>Style Forage | Never wonder what to wear again · Wardrobe membership by text</title>
+        <meta name="description" content="Never wonder what to wear again. Your own style team, by text: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
         <link rel="canonical" href="https://styleforage.com/" />
         <meta property="og:url" content="https://styleforage.com/" />
-        <meta property="og:title" content="Style Forage | Never wonder what to wear again · Wardrobe membership in Toronto" />
-        <meta property="og:description" content="Never wonder what to wear again. Your own style team in Toronto: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
+        <meta property="og:title" content="Style Forage | Never wonder what to wear again · Wardrobe membership by text" />
+        <meta property="og:description" content="Never wonder what to wear again. Your own style team, by text: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
         <meta property="og:image" content="https://styleforage.com/images/meta-image.webp" />
         <meta property="twitter:url" content="https://styleforage.com/" />
-        <meta property="twitter:title" content="Style Forage | Never wonder what to wear again · Wardrobe membership in Toronto" />
-        <meta property="twitter:description" content="Never wonder what to wear again. Your own style team in Toronto: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
+        <meta property="twitter:title" content="Style Forage | Never wonder what to wear again · Wardrobe membership by text" />
+        <meta property="twitter:description" content="Never wonder what to wear again. Your own style team, by text: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
         <meta property="twitter:image" content="https://styleforage.com/images/meta-image.webp" />
       </Helmet>
 
