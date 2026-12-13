@@ -6,20 +6,17 @@ type Bubble =
   | { from: 'roz'; link: true };
 
 /**
- * Mirrors what really happens: the client's first text is exactly what the site's three questions
- * compose, the welcome is the service's fixed welcome, and the next question skips what they already said.
+ * Mirrors what really happens: the client's first text is exactly what the site's three questions compose,
+ * and Roz replies herself (AI helps her behind the scenes; the site explains that in "Your team"),
+ * asking only for what they haven't already said.
  */
 const FIRST_TEXT = composeMessage('Help me get ready for a keynote in March.', { who: 'stage', when: 'month', need: 'occasion' });
 
 const CONVERSATION: Bubble[] = [
   { from: 'client', text: FIRST_TEXT },
-  {
-    from: 'assistant',
-    text: "Thanks for reaching out to Style Forage! I'm Forager, Roz's assistant, and I'm an AI. Roz is in today and personally reviews every reply I send.",
-  },
-  { from: 'assistant', text: 'A keynote next month: love it. Is there a piece you already own and love that we should build around?' },
+  { from: 'roz', text: "Hi, it's Roz! A keynote next month: love it. Is there a piece you already own and love that we should build around?" },
   { from: 'client', text: 'My black boots. Usually a size 6.' },
-  { from: 'roz', text: "Hi, it's Roz! Your first look is ready: built around your black boots, everything in your size." },
+  { from: 'roz', text: 'Perfect. Your first look is ready: built around your black boots, everything in your size.' },
   { from: 'roz', link: true },
 ];
 
@@ -86,7 +83,7 @@ export const ChatPreview: React.FC<{ play?: boolean }> = ({ play = true }) => {
             >
               {showLabel && (
                 <span className="text-[10px] uppercase tracking-[0.15em] text-stone-500 mb-1 px-1">
-                  {b.from === 'roz' ? 'Roz' : 'Style Forage assistant'}
+                  {b.from === 'roz' ? 'Roz' : 'Style Forage'}
                 </span>
               )}
               {'link' in b ? (
