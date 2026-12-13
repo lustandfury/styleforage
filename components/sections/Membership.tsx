@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
+import { TextRoz } from './TextRoz';
 
 interface Tier {
   id: string;
@@ -139,6 +140,11 @@ export const Membership: React.FC = () => (
           {TIERS.map((tier) => (
             <TierCard key={tier.id} tier={tier} />
           ))}
+        </div>
+
+        {/* Chat-first start (shows once texting is configured) */}
+        <div className="mt-12 md:mt-16">
+          <TextRoz />
         </div>
 
         {/* How Roz is paid: the counter-position */}

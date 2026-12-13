@@ -17,7 +17,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Lock, Upload, Trash2, Edit3, Save, X, LogOut, Image as ImageIcon, ArrowLeft, Plus, Users, Copy, Check, FolderOpen, Eye, Camera, ShoppingBag, DollarSign, Square, CheckSquare, Lightbulb, Sparkles, ChevronUp, ChevronDown, Share2, GripVertical } from 'lucide-react';
+import { Lock, Upload, Trash2, Edit3, Save, X, LogOut, Image as ImageIcon, ArrowLeft, Plus, Users, Copy, Check, FolderOpen, Eye, Camera, ShoppingBag, DollarSign, Square, CheckSquare, Lightbulb, Sparkles, MessageCircle, ChevronUp, ChevronDown, Share2, GripVertical } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { ForageTab } from '../components/admin/ForageTab';
 import { normalizePastedText } from '../utils/normalizeText';
@@ -690,6 +690,14 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
             </Link>
             <h1 className="font-serif text-lg md:text-xl text-stone-900">Lookbook Admin</h1>
           </div>
+          <div className="flex items-center gap-1">
+          <Link
+            to="/admin/inbox"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm text-stone-700 hover:text-sage-700 hover:bg-sage-50 transition-colors cursor-pointer"
+          >
+            <MessageCircle size={16} />
+            Inbox
+          </Link>
           <Button
             onClick={onLogout}
             variant="ghost"
@@ -699,6 +707,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
             <LogOut size={16} />
             <span className="hidden sm:inline">Log out</span>
           </Button>
+          </div>
         </div>
       </header>
 

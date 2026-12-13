@@ -1,0 +1,148 @@
+import type { Handler, HandlerEvent } from '@netlify/functions';
+import { isAdminValid } from './lib/auth';
+import { activeProvider, isMessagingConfigured, sendMessage } from './lib/messaging';
+import {
+  addEvent,
+  addMessage,
+  deleteConversation,
+  discardDraft,
+  getConversation,
+  getIndex,
+  getSettings,
+  normalizePhone,
+  requestDraft,
+  rozPhone,
+  saveConversation,
+  saveSettings,
+  sendDraft,
+  type Conversation,
+  type FunnelEventType,
+  type OnboardingSettings,
+  type Stage,
+} from './lib/onboarding';
+
+const json = (statusCode: number, body: unknown) => ({
+  statusCode,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+const FUNNEL: FunnelEventType[] = ['started', 'replied', 'intake_complete', 'first_look_sent', 'offer_sent', 'won', 'lost', 'stopped'];
+
+/**
+ * Inbox - Roz's view of onboarding conversations (admin only)
+ * GET                 → { conversations, funnel, settings, setup }
+ * GET  ?phone=…       → full conversation
+ * PUT  { settings }   → save assistant name, welcome texts, payment links
+ * POST { phone, action, … } → send | discard | regenerate | message | stage | link-lookbook | delete
+ */
+const handler: Handler = async (event: HandlerEvent) => {
+  if (!isAdminValid(event)) return json(401, { error: 'Unauthorized' });
+
+  try {
+    if (event.httpMethod === 'GET') {
+      const phoneParam = event.queryStringParameters?.phone;
+      if (phoneParam) {
+        const phone = normalizePhone(phoneParam);
+        const convo = phone ? await getConversation(event, phone) : null;
+        return convo ? json(200, convo) : json(404, { error: 'Conversation not found' });
+      }
+
+      const index = await getIndex(event);
+      // Funnel: how many conversations reached each step (small volumes, so read each conversation)
+      const convos = (await Promise.all(index.slice(0, 300).map(e => getConversation(event, e.phone)))).filter(
+        (c): c is Conversation => !!c
+      );
+      const funnel = Object.fromEntries(FUNNEL.map(t => [t, convos.filter(c => c.events.some(e => e.type === t)).length]));
+      const edits = convos.flatMap(c => c.drafts.filter(d => d.status === 'sent'));
+      const settings = await getSettings(event);
+
+      return json(200, {
+        conversations: index,
+        funnel,
+        draftsSent: edits.length,
+        draftsSentUnedited: edits.filter(d => d.sentBody === d.body).length,
+        settings,
+        setup: {
+          provider: activeProvider(),
+          messaging: isMessagingConfigured(),
+          rozPhone: !!rozPhone(),
+          ai: !!process.env.ANTHROPIC_API_KEY,
+        },
+      });
+    }
+
+    const body = JSON.parse(event.body || '{}');
+
+    if (event.httpMethod === 'PUT') {
+      const incoming = body.settings as Partial<OnboardingSettings> | undefined;
+      if (!incoming) return json(400, { error: 'Settings are required' });
+      const current = await getSettings(event);
+      const str = (v: unknown, max: number, fallback: string) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : fallback);
+      const link = (v: unknown) => (typeof v === 'string' && /^https:\/\//.test(v.trim()) ? v.trim().slice(0, 500) : undefined);
+      const next: OnboardingSettings = {
+        assistantName: str(incoming.assistantName, 40, current.assistantName),
+        welcomeWeb: str(incoming.welcomeWeb, 600, current.welcomeWeb),
+        welcomeTextIn: str(incoming.welcomeTextIn, 600, current.welcomeTextIn),
+        bookingLink: link(incoming.bookingLink) ?? current.bookingLink,
+        paymentLinks: {
+          eventEdit: link(incoming.paymentLinks?.eventEdit),
+          membershipQuarterly: link(incoming.paymentLinks?.membershipQuarterly),
+          membershipAnnual: link(incoming.paymentLinks?.membershipAnnual),
+        },
+      };
+      await saveSettings(event, next);
+      return json(200, next);
+    }
+
+    if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
+
+    const phone = normalizePhone(body.phone || '');
+    if (!phone) return json(400, { error: 'Phone is required' });
+    const convo = await getConversation(event, phone);
+    if (!convo) return json(404, { error: 'Conversation not found' });
+
+    switch (body.action) {
+      case 'send':
+        return json(200, await sendDraft(event, convo, body.draftId, typeof body.body === 'string' ? body.body : undefined));
+      case 'discard':
+        return json(200, await discardDraft(event, convo, body.draftId));
+      case 'regenerate':
+        await requestDraft(event, phone);
+        return json(202, { ok: true });
+      case 'message': {
+        const text = typeof body.body === 'string' ? body.body.trim().slice(0, 1200) : '';
+        if (!text) return json(400, { error: 'Message is empty' });
+        if (convo.status === 'stopped') return json(409, { error: 'This person has opted out of texts' });
+        await sendMessage(phone, text);
+        addMessage(convo, 'out', text, 'roz');
+        await saveConversation(event, convo);
+        return json(200, convo);
+      }
+      case 'stage': {
+        const stage = body.stage as Stage;
+        if (!['intake', 'first_look', 'offer', 'won', 'lost'].includes(stage)) return json(400, { error: 'Invalid stage' });
+        convo.stage = stage;
+        if (stage === 'won') addEvent(convo, 'won');
+        if (stage === 'lost') addEvent(convo, 'lost');
+        if (stage !== 'intake') addEvent(convo, 'intake_complete');
+        await saveConversation(event, convo);
+        return json(200, convo);
+      }
+      case 'link-lookbook':
+        convo.lookbookSlug = typeof body.slug === 'string' && body.slug ? body.slug.slice(0, 100) : undefined;
+        await saveConversation(event, convo);
+        return json(200, convo);
+      case 'delete':
+        await deleteConversation(event, phone);
+        return json(200, { ok: true });
+      default:
+        return json(400, { error: 'Unknown action' });
+    }
+  } catch (error) {
+    console.error('Inbox error:', error);
+    return json(500, { error: error instanceof Error ? error.message : 'Failed to process request' });
+  }
+};
+
+export { handler };

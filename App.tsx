@@ -11,6 +11,7 @@ const BookingPage = lazy(() => import('./pages/BookingPage').then(module => ({ d
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
 const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default: module.Lookbook })));
 const LookbookLogin = lazy(() => import('./pages/LookbookLogin').then(module => ({ default: module.LookbookLogin })));
+const AdminInbox = lazy(() => import('./pages/AdminInbox').then(module => ({ default: module.AdminInbox })));
 const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({ default: module.LookbookLink })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
@@ -66,6 +67,7 @@ const AppLayout = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/book/:serviceId" element={<BookingPage />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/admin/inbox" element={<AdminInbox />} />
               <Route path="/admin/:slug" element={<Admin />} />
               <Route path="/admin/:slug/:tab" element={<Admin />} />
               <Route path="/lookbook" element={<LookbookLogin />} />

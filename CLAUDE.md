@@ -35,7 +35,7 @@ There are no test or lint commands configured.
 Routes are defined in `App.tsx`. Pages are lazy-loaded via `React.lazy` + `Suspense`. Three layout modes:
 - **Main site** (`/`, `/contact`): Header + Footer chrome
 - **Booking flow** (`/book/:serviceId`): No site chrome, focused checkout
-- **Standalone** (`/admin`, `/admin/:slug`, `/lookbook`, `/lookbook/:slug`, `/p/:token`): Own layouts, no site chrome
+- **Standalone** (`/admin`, `/admin/inbox`, `/admin/:slug`, `/lookbook`, `/lookbook/:slug`, `/p/:token`): Own layouts, no site chrome
 
 ### Data Flow
 
@@ -47,6 +47,7 @@ All serverless functions are in `netlify/functions/`. They share a storage abstr
 
 - **`pages/Admin.tsx`** — CMS for managing lookbooks. Handles CRUD for lookbook entries, shopping items, shopping links, and tips. The admin has a tab-based UI (`looks`, `shopping`, `tips`, `ai`). The `ai` tab (AI Picks, `components/admin/ForageTab.tsx`) is Roz's review queue for AI-sourced products. Two views: lookbook list (at `/admin`) and lookbook detail (at `/admin/:slug`).
 - **`pages/Lookbook.tsx`** — Client-facing lookbook viewer. Displays photo gallery, shopping list, and tips via slide-up action sheets.
+- **`pages/AdminInbox.tsx`** — Chat-first onboarding inbox (`/admin/inbox`): conversations, AI draft approval (send / edit / redraft / discard), conversion funnel, settings (assistant name, welcome texts, payment links).
 - **`pages/LookbookLink.tsx`** — Opens a lookbook from its private link (`/p/:token`) and stores the token for later visits (`utils/lookbookAccess.ts`).
 - **`pages/BookingPage.tsx`** — Multi-step booking wizard with Stripe payment integration. Services with `unlisted` are bookable by direct link only; `noAppointment` skips the calendar.
 
@@ -67,6 +68,12 @@ CMS functions follow a pattern: single function per entity type handling GET/POS
 - `fetch-link-preview.ts` — OG metadata scraping for link previews
 - `forage-background.ts` — Background function: Claude plans searches, SerpApi (Google Shopping, Canada) finds products, Claude shortlists them (`lib/forage.ts`)
 - `forage.ts` — AI Picks review queue, client profile and brand list (admin only)
+- `messaging-inbound.ts` — Webhook for incoming texts (Sendblue iMessage or Twilio SMS, via `lib/messaging.ts`). Handles STOP/START, new conversations (openly-AI welcome), and Roz's approval replies from `ROZ_PHONE` ("1" send, "0" skip, own text = send her wording, "K7 …" targets a draft)
+- `onboarding-draft-background.ts` — Background: Claude drafts the next reply (`lib/onboarding.ts`) and texts it to Roz for approval
+- `onboarding-start.ts` — Public: start a conversation from the site (number + consent), rate limited
+- `inbox.ts` — Admin API for the inbox and funnel
+
+Onboarding rule: after the fixed welcome, nothing is sent to a client without Roz's approval.
 
 Lookbook view credentials (`X-View-Passcode`) may be the 4-digit code or the lookbook's private-link token.
 
@@ -107,3 +114,7 @@ Required in `.env` (server-side unless `VITE_` prefixed):
 - `ANTHROPIC_API_KEY` — Claude API, for AI Picks
 - `ANTHROPIC_MODEL` — Optional model override for AI Picks (default `claude-sonnet-5-5`)
 - `SERPAPI_API_KEY` — SerpApi Google Shopping search, for AI Picks
+- `MESSAGING_PROVIDER` — `sendblue` or `twilio` (optional; defaults to whichever is configured)
+- `SENDBLUE_API_KEY`, `SENDBLUE_API_SECRET`, `SENDBLUE_FROM_NUMBER`, `SENDBLUE_WEBHOOK_SECRET` — Sendblue (iMessage). Register the receive webhook as `/.netlify/functions/messaging-inbound?key=<SENDBLUE_WEBHOOK_SECRET>`
+- `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER` — Twilio (SMS). Point the number's incoming-message webhook at `/.netlify/functions/messaging-inbound`
+- `ROZ_PHONE` — Roz's mobile; drafts are texted here for approval
