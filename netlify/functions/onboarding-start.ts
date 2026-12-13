@@ -3,9 +3,8 @@ import { checkRateLimit, RATE_LIMITED_RESPONSE } from './lib/auth';
 import { businessNumber, isMessagingConfigured, sendMessage } from './lib/messaging';
 import {
   addMessage,
-  availabilityLine,
+  beginFirstContact,
   displayPhone,
-  fillTemplate,
   getConversation,
   getSettings,
   hoursLabel,
@@ -65,15 +64,13 @@ const handler: Handler = async (event: HandlerEvent) => {
     // If they wrote a request in the hero, it's their first message; the welcome acknowledges it
     // (no opening question) and a draft reply to their request follows.
     if (firstMessage) addMessage(convo, 'in', firstMessage, 'client');
-    const template = firstMessage ? settings.welcomeTextIn : settings.welcomeWeb;
-    const welcome = fillTemplate(template, {
+    // In business hours the front desk checks whether Roz is free; otherwise the usual welcome
+    // (which asks an opening question only when they didn't write a request)
+    const outcome = await beginFirstContact(event, convo, settings, {
       name: name || undefined,
-      assistant: settings.assistantName,
-      availability: availabilityLine(settings.hours),
+      fallbackTemplate: firstMessage ? settings.welcomeTextIn : settings.welcomeWeb,
     });
-    await sendMessage(phone, welcome);
-    addMessage(convo, 'out', welcome, 'assistant');
-    await saveConversation(event, convo);
+    if (outcome === 'checking') return json(200, { ok: true });
     if (firstMessage) await requestDraft(event, phone);
 
     const roz = rozPhone();

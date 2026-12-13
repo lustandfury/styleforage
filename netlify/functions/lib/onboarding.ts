@@ -1,9 +1,14 @@
 /**
  * Chat-first onboarding by text message.
  *
- * A prospect messages (iMessage via Sendblue, or SMS via Twilio; see ./messaging.ts) or enters their number on the site → the assistant persona sends a fixed,
- * openly-AI welcome → every later reply is drafted by Claude and waits for Roz's approval
- * (by text to her phone, or in the admin Inbox). Every step is logged as a funnel event.
+ * A prospect messages (iMessage via Sendblue, or SMS via Twilio; see ./messaging.ts) or enters their number on the site.
+ * The assistant acts as Roz's front desk, openly an AI:
+ * - In business hours it says it's checking whether Roz is free to chat, and texts Roz. If she takes it
+ *   (reply 1, or her own hello), she chats live: Claude drafts her replies in her voice and she sends them.
+ *   If she's busy (0) or doesn't answer within a few minutes, the assistant says so and starts gathering
+ *   details so she's ready; anything beyond getting-to-know-you questions still waits for her.
+ * - After hours it says Roz is offline and starts gathering details; the rest waits for her morning text.
+ * Every step is logged as a funnel event.
  */
 import type { HandlerEvent } from '@netlify/functions';
 import { getStorage } from './storage';
@@ -24,7 +29,10 @@ export type FunnelEventType =
   | 'won'
   | 'lost'
   | 'stopped'
-  | 'restarted';
+  | 'restarted'
+  | 'live_check'
+  | 'roz_live'
+  | 'roz_busy';
 
 export interface Message {
   id: string;
@@ -63,8 +71,20 @@ export interface Intake {
   notes?: string;
 }
 
+/** The front desk's "let me see if Roz is free" check */
+export interface LiveCheck {
+  /** checking: waiting for Roz · live: Roz took it · missed: Roz was busy or didn't answer in time */
+  status: 'checking' | 'live' | 'missed';
+  code: string;
+  askedAt: string;
+  decidedAt?: string;
+  reason?: 'declined' | 'timeout';
+}
+
 export interface Conversation {
   phone: string;
+  /** The live check, when the conversation started in business hours (absent for older or after-hours ones) */
+  live?: LiveCheck;
   status: ConvoStatus;
   stage: Stage;
   consent: { at: string; source: 'web' | 'text-in'; ip?: string };
@@ -106,6 +126,10 @@ export interface OnboardingSettings {
   hours: BusinessHours;
   welcomeWeb: string;
   welcomeTextIn: string;
+  /** In business hours: the front desk checks whether Roz is free */
+  welcomeCheck: string;
+  /** When Roz is busy or doesn't answer in time */
+  busyText: string;
   paymentLinks: { eventEdit?: string; membershipQuarterly?: string; membershipAnnual?: string };
   bookingLink?: string;
 }
@@ -117,6 +141,10 @@ export const DEFAULT_SETTINGS: OnboardingSettings = {
     "Hi{name}! I'm {assistant}, Roz's assistant at Style Forage, and I'm an AI. {availability} To start: what's coming up for you in the next few months? Reply STOP anytime to opt out.",
   welcomeTextIn:
     "Thanks for reaching out to Style Forage! I'm {assistant}, Roz's assistant, and I'm an AI. {availability} Reply STOP anytime to opt out.",
+  welcomeCheck:
+    "Hi{name}! I'm {assistant}, Roz's assistant at Style Forage, and I'm an AI. Let me see if Roz is free to chat now. One moment! (Reply STOP anytime to opt out.)",
+  busyText:
+    "Roz is with a client right now, so I'll get you started. She'll pick this up as soon as she's free today.",
   paymentLinks: {},
   bookingLink: 'https://styleforage.com/book/membership',
 };
@@ -356,9 +384,11 @@ export async function requestDraft(event: HandlerEvent, phone: string, manual = 
 
 interface QueueItem {
   phone: string;
+  /** Empty for a live check */
   draftId: string;
   code: string;
   at: string;
+  kind?: 'draft' | 'live';
 }
 
 async function getApprovalQueue(event: HandlerEvent): Promise<QueueItem[]> {
@@ -375,7 +405,7 @@ export async function notifyRoz(event: HandlerEvent, convo: Conversation, draft:
   const roz = rozPhone();
   if (!roz) return;
   const queue = (await getApprovalQueue(event)).filter(q => !(q.phone === convo.phone));
-  queue.push({ phone: convo.phone, draftId: draft.id, code: draft.code, at: new Date().toISOString() });
+  queue.push({ phone: convo.phone, draftId: draft.id, code: draft.code, at: new Date().toISOString(), kind: 'draft' });
   await setApprovalQueue(event, queue);
 
   const who = convo.intake.name ? `${convo.intake.name} ${displayPhone(convo.phone)}` : displayPhone(convo.phone);
@@ -420,6 +450,7 @@ export async function sendDraft(
     addMessage(convo, 'out', body, 'assistant');
   } else {
     addMessage(convo, 'out', body, 'roz', body !== draft.body);
+    markRozJoined(convo);
   }
   if (draft.purpose === 'first_look') addEvent(convo, 'first_look_sent');
   if (draft.purpose === 'offer') {
@@ -497,6 +528,8 @@ export async function handleRozCommand(event: HandlerEvent, body: string): Promi
   }
   const who = convo.intake.name || displayPhone(convo.phone);
 
+  if (item.kind === 'live') return answerLiveCheck(event, convo, item, text, who);
+
   try {
     if (/^(1|y|yes|send|ok)$/i.test(text)) {
       await sendDraft(event, convo, item.draftId);
@@ -513,6 +546,141 @@ export async function handleRozCommand(event: HandlerEvent, body: string): Promi
     await removeFromQueue(event, item.phone, item.draftId);
     return error instanceof Error ? error.message : 'Could not send.';
   }
+}
+
+// ---------------------------------------------------------------- front desk: is Roz free?
+
+/** How long the front desk waits for Roz before getting started without her */
+export function liveWaitMs(): number {
+  const seconds = Number(process.env.LIVE_CHECK_WAIT_SECONDS);
+  return (Number.isFinite(seconds) && seconds >= 0 ? seconds : 300) * 1000;
+}
+
+/** Roz sent something herself: she has the conversation from here (drafts switch to her voice). */
+function markRozJoined(convo: Conversation): void {
+  if (!convo.live) {
+    convo.live = { status: 'live', code: '', askedAt: new Date().toISOString(), decidedAt: new Date().toISOString() };
+  } else if (convo.live.status !== 'live') {
+    convo.live.status = 'live';
+    convo.live.decidedAt = new Date().toISOString();
+  }
+  addEvent(convo, 'roz_live');
+}
+
+/**
+ * First contact. In business hours (and with Roz's phone set), the front desk says it's checking whether
+ * Roz is free and texts her; otherwise it sends the usual welcome and starts gathering details.
+ * The conversation should already hold the client's first message, if they wrote one.
+ */
+export async function beginFirstContact(
+  event: HandlerEvent,
+  convo: Conversation,
+  settings: OnboardingSettings,
+  opts: { name?: string; fallbackTemplate: string }
+): Promise<'checking' | 'welcomed'> {
+  const roz = rozPhone();
+  if (roz && isWithinHours(settings.hours)) {
+    const hello = fillTemplate(settings.welcomeCheck, { name: opts.name, assistant: settings.assistantName });
+    await sendMessage(convo.phone, hello);
+    addMessage(convo, 'out', hello, 'assistant');
+    convo.live = { status: 'checking', code: draftCode(), askedAt: new Date().toISOString() };
+    addEvent(convo, 'live_check');
+    await saveConversation(event, convo);
+
+    const queue = (await getApprovalQueue(event)).filter(q => q.phone !== convo.phone);
+    queue.push({ phone: convo.phone, draftId: '', code: convo.live.code, at: convo.live.askedAt, kind: 'live' });
+    await setApprovalQueue(event, queue);
+    const lastIn = [...convo.messages].reverse().find(m => m.direction === 'in');
+    const who = opts.name ? `${opts.name} ${displayPhone(convo.phone)}` : displayPhone(convo.phone);
+    const minutes = Math.max(1, Math.round(liveWaitMs() / 60000));
+    await sendMessage(
+      roz,
+      `[${convo.live.code}] New client, free to chat? ${who}` +
+        (lastIn ? `\nThey said: "${lastIn.body.slice(0, 200)}"` : '') +
+        `\n\nReply 1 to chat now (I'll draft your hello), 0 if you're busy, or type your own hello. ` +
+        `If I don't hear back in ${minutes} min, I'll get them started.` +
+        (queue.length > 1 ? ` Start with ${convo.live.code} to answer this one.` : '')
+    ).catch(err => console.error('Could not text Roz:', err));
+    await startLiveTimer(event, convo.phone);
+    return 'checking';
+  }
+
+  const welcome = fillTemplate(opts.fallbackTemplate, {
+    name: opts.name,
+    assistant: settings.assistantName,
+    availability: availabilityLine(settings.hours),
+  });
+  await sendMessage(convo.phone, welcome);
+  addMessage(convo, 'out', welcome, 'assistant');
+  await saveConversation(event, convo);
+  return 'welcomed';
+}
+
+/** Ask the background timer to hand over to the assistant if Roz doesn't answer in time. */
+async function startLiveTimer(event: HandlerEvent, phone: string): Promise<void> {
+  const origin = event.rawUrl ? new URL(event.rawUrl).origin : process.env.URL;
+  if (!origin) return;
+  try {
+    await fetch(`${origin}/.netlify/functions/onboarding-live-timeout-background`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Passcode': process.env.ADMIN_PASSCODE || '' },
+      body: JSON.stringify({ phone }),
+    });
+  } catch (error) {
+    console.error('Could not start the live-check timer:', error);
+  }
+}
+
+/**
+ * Roz is busy (she said 0, or didn't answer in time): tell the client honestly, then start gathering details.
+ * Returns false if the check was already settled.
+ */
+export async function rozUnavailable(event: HandlerEvent, convo: Conversation, reason: 'declined' | 'timeout'): Promise<boolean> {
+  if (convo.live?.status !== 'checking') return false;
+  const settings = await getSettings(event);
+  convo.live.status = 'missed';
+  convo.live.decidedAt = new Date().toISOString();
+  convo.live.reason = reason;
+  addEvent(convo, 'roz_busy');
+  if (convo.status === 'active') {
+    await sendMessage(convo.phone, settings.busyText);
+    addMessage(convo, 'out', settings.busyText, 'assistant');
+  }
+  await saveConversation(event, convo);
+  const queue = await getApprovalQueue(event);
+  await setApprovalQueue(event, queue.filter(q => !(q.phone === convo.phone && q.kind === 'live')));
+  if (convo.status === 'active') await requestDraft(event, convo.phone);
+  return true;
+}
+
+/** Roz answered a live check by text: 1 = chat now, 0 = busy, anything else = her own hello. */
+async function answerLiveCheck(event: HandlerEvent, convo: Conversation, item: QueueItem, text: string, who: string): Promise<string> {
+  const queue = await getApprovalQueue(event);
+  await setApprovalQueue(event, queue.filter(q => !(q.phone === item.phone && q.kind === 'live')));
+  if (convo.live?.status !== 'checking') {
+    return convo.live?.status === 'missed'
+      ? `Too late for a live hello: I've already started with ${who}. Their drafts will come to you.`
+      : `You're already chatting with ${who}.`;
+  }
+  if (/^(0|n|no|skip|busy|later)$/i.test(text)) {
+    await rozUnavailable(event, convo, 'declined');
+    return `No problem. I've told ${who} you'll pick this up later today and started getting details.`;
+  }
+  if (!text) return "Reply 1 to chat now, 0 if you're busy, or type your own hello.";
+  if (convo.status === 'stopped') return `${who} has opted out of texts.`;
+
+  if (/^(1|y|yes|ok|sure)$/i.test(text)) {
+    markRozJoined(convo);
+    await saveConversation(event, convo);
+    await requestDraft(event, convo.phone);
+    return `Great. Drafting your hello to ${who} now.`;
+  }
+  // Her own hello goes straight to the client
+  await sendMessage(convo.phone, text);
+  addMessage(convo, 'out', text, 'roz');
+  markRozJoined(convo);
+  await saveConversation(event, convo);
+  return `Sent. You're chatting with ${who}; I'll draft your replies as they answer.`;
 }
 
 // ---------------------------------------------------------------- drafting
@@ -552,12 +720,22 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     if (lb?.accessToken) lookbookLink = `${origin}/p/${lb.accessToken}`;
   }
 
+  // Once Roz has taken the conversation, drafts are written for her to send in her own voice
+  const asRoz = convo.live?.status === 'live';
+  const rozHasWritten = convo.messages.some(m => m.direction === 'out' && m.author === 'roz');
+  const who = asRoz
+    ? `You draft text messages that Roz Costanzo, a personal stylist (Style Forage), sends to prospective clients in her own voice. ` +
+      `She reviews, edits and sends every one herself. Write as Roz, in the first person. ` +
+      (rozHasWritten ? '' : `This is her first message to them: open with "Hi, it's Roz!" and pick up naturally from what her assistant (${settings.assistantName}, an AI) already said. `) +
+      `Roz has an editorial styling and PR background. She serves busy, visible professionals: people who speak, travel, meet clients and appear on camera.\n\n`
+    : `You are ${settings.assistantName}, the openly-AI assistant for Roz Costanzo, a personal stylist (Style Forage). ` +
+      `Roz has an editorial styling and PR background. She serves busy, visible professionals: people who speak, travel, meet clients and appear on camera. ` +
+      `You text prospects to understand what's coming up for them, then Roz decides how to help.\n\n`;
   const system =
-    `You are ${settings.assistantName}, the openly-AI assistant for Roz Costanzo, a Toronto personal stylist (Style Forage). ` +
-    `Roz has an editorial styling and PR background. She serves busy, visible professionals: people who speak, travel, meet clients and appear on camera. ` +
-    `You text prospects to understand what's coming up for them, then Roz decides how to help. Roz reviews and approves every message you draft before it is sent.\n\n` +
+    who +
     `Voice: warm, brief, curious, first person, plain words, no emojis unless the client uses them, never salesy. One question per message. Under 300 characters unless sending an offer.\n` +
-    `Never claim to be Roz or a human. Never invent prices, availability, discounts or promises. Never give medical or body-related judgments; talk about clothes and occasions.\n\n` +
+    (asRoz ? '' : `Never claim to be Roz or a human. `) +
+    `Never invent prices, availability, discounts or promises. Never give medical or body-related judgments; talk about clothes and occasions.\n\n` +
     `OFFERINGS\n- ${TIER_NAMES['event-edit']}\n- ${TIER_NAMES.membership}\n- ${TIER_NAMES.concierge}\n` +
     `Roz is paid by the client's fee only; she does not mark up clothes.\n\n` +
     `STAGES\n` +
@@ -567,9 +745,10 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `3. offer: after the first look, write as Style Forage: say Roz would love to work with them, recommend ONE offering that fits (event-only → Event Edit; ongoing or several events → Membership; on stage, on camera or travelling constantly → Concierge), and include the matching payment link if provided. If no link is provided for it, offer to set it up and ask a simple yes/no.\n` +
     `If the client asks something you can't answer, say Roz will follow up.`;
 
+  const rozAway = afterHours || convo.live?.status === 'missed';
   const user =
-    (afterHours
-      ? `ROZ IS OFFLINE (outside ${hoursLabel(settings.hours)}). This reply may be sent without her review, so during intake only ask the next getting-to-know-you question. Do not promise picks, prices, offers or timing beyond "Roz will pick this up when she's back".\n`
+    (!asRoz && rozAway
+      ? `ROZ IS ${afterHours ? 'OFFLINE' : 'BUSY'}${afterHours ? ` (outside ${hoursLabel(settings.hours)})` : ''}. This reply may be sent without her review, so during intake only ask the next getting-to-know-you question. Do not promise picks, prices, offers or timing beyond "Roz will pick this up when she's free".\n`
       : '') +
     `CURRENT STAGE: ${convo.stage}\n` +
     `WHAT WE KNOW: ${JSON.stringify(convo.intake)}\n` +

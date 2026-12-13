@@ -3,9 +3,8 @@ import { activeProvider, inboundAck, parseInbound, sendMessage } from './lib/mes
 import {
   addEvent,
   addMessage,
-  availabilityLine,
+  beginFirstContact,
   displayPhone,
-  fillTemplate,
   getConversation,
   getSettings,
   handleRozCommand,
@@ -78,13 +77,9 @@ const handler: Handler = async (event: HandlerEvent) => {
       // New person texting in: they started the conversation, so this is consent to reply
       convo = newConversation(phone, 'text-in');
       addMessage(convo, 'in', body, 'client');
-      const welcome = fillTemplate(settings.welcomeTextIn, {
-        assistant: settings.assistantName,
-        availability: availabilityLine(settings.hours),
-      });
-      await sendMessage(phone, welcome);
-      addMessage(convo, 'out', welcome, 'assistant');
-      await saveConversation(event, convo);
+      // In business hours the front desk checks whether Roz is free (and Roz decides); otherwise welcome + details
+      const outcome = await beginFirstContact(event, convo, settings, { fallbackTemplate: settings.welcomeTextIn });
+      if (outcome === 'checking') return inboundAck();
       if (roz && isWithinHours(settings.hours)) {
         await sendMessage(roz, `New conversation from ${displayPhone(phone)}: "${body.slice(0, 160)}". A draft reply is on its way.`).catch(() => {});
       }
@@ -93,6 +88,8 @@ const handler: Handler = async (event: HandlerEvent) => {
       // Any message after our welcome counts as a reply (recorded once per conversation)
       addEvent(convo, 'replied');
       await saveConversation(event, convo);
+      // Still waiting to hear whether Roz is free: she'll see this when she picks it up
+      if (convo.live?.status === 'checking') return inboundAck();
     }
 
     await requestDraft(event, phone);

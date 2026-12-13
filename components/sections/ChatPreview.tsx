@@ -3,17 +3,20 @@ import { composeMessage } from './GetReadySheet';
 
 type Bubble =
   | { from: 'client' | 'assistant' | 'roz'; text: string }
-  | { from: 'roz'; link: true };
+  | { from: 'roz'; link: true }
+  /** A quiet status line, like "Roz joined" */
+  | { from: 'status'; text: string };
 
 /**
  * Mirrors what really happens: the client's first text is exactly what the site's three questions compose,
- * and Roz replies herself (AI helps her behind the scenes; the site explains that in "Your team"),
- * asking only for what they haven't already said.
+ * her assistant (openly an AI) checks whether she's free, and Roz joins and replies herself, asking only for
+ * what they haven't already said (AI helps her behind the scenes; the site explains that in "Your team").
  */
 const FIRST_TEXT = composeMessage('Help me get ready for a keynote in March.', { who: 'stage', when: 'month', need: 'occasion' });
 
 const CONVERSATION: Bubble[] = [
   { from: 'client', text: FIRST_TEXT },
+  { from: 'status', text: "Roz's assistant checked if she was free · Roz joined" },
   { from: 'roz', text: "Hi, it's Roz! A keynote next month: love it. Is there a piece you already own and love that we should build around?" },
   { from: 'client', text: 'My black boots. Usually a size 6.' },
   { from: 'roz', text: 'Perfect. Your first look is ready: built around your black boots, everything in your size.' },
@@ -74,6 +77,17 @@ export const ChatPreview: React.FC<{ play?: boolean }> = ({ play = true }) => {
       </div>
       <ol className="space-y-2.5">
         {CONVERSATION.map((b, i) => {
+          if (b.from === 'status') {
+            return (
+              <li
+                key={i}
+                className={`text-center text-[11px] text-stone-500 py-1 ${play ? 'chat-pop' : 'opacity-0 motion-reduce:opacity-100'}`}
+                style={play ? { animationDelay: `${0.3 + i * 1.1}s` } : undefined}
+              >
+                {b.text}
+              </li>
+            );
+          }
           const showLabel = b.from !== 'client' && CONVERSATION[i - 1]?.from !== b.from;
           return (
             <li

@@ -221,7 +221,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             </button>
             <p className="mt-3 text-center text-xs text-stone-500">
               {assistant
-                ? "That's Roz and her team. Her AI assistant may ask a quick question first; Roz signs off on every look."
+                ? "That's Roz and her team. Her assistant (an AI) will check if she's free to chat."
                 : "That's Roz and her team. You'll hear back personally."}
             </p>
           </div>

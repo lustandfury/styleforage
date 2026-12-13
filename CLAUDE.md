@@ -69,12 +69,13 @@ CMS functions follow a pattern: single function per entity type handling GET/POS
 - `forage-background.ts` — Background function: Claude plans searches, SerpApi (Google Shopping, Canada) finds products, Claude shortlists them (`lib/forage.ts`)
 - `forage.ts` — AI Picks review queue, client profile and brand list (admin only)
 - `messaging-inbound.ts` — Webhook for incoming texts (Sendblue iMessage or Twilio SMS, via `lib/messaging.ts`). Handles STOP/START, new conversations (openly-AI welcome), and Roz's approval replies from `ROZ_PHONE` ("1" send, "0" skip, own text = send her wording, "K7 …" targets a draft)
-- `onboarding-draft-background.ts` — Background: Claude drafts the next reply (`lib/onboarding.ts`). In business hours it's texted to Roz for approval; after hours, getting-to-know-you questions may go out from the AI on its own (if enabled) and everything else waits
+- `onboarding-draft-background.ts` — Background: Claude drafts the next reply (`lib/onboarding.ts`), in Roz's voice once she has taken the conversation. In business hours it's texted to Roz for approval; when she's away (after hours, or busy when a new client texted), getting-to-know-you questions may go out from the AI on its own (if enabled) and everything else waits
+- `onboarding-live-timeout-background.ts` — Background: after the front desk asks Roz whether she's free, waits `LIVE_CHECK_WAIT_SECONDS` (default 300); if she hasn't answered, tells the client she's with a client and starts gathering details
 - `onboarding-morning.ts` — Scheduled every 15 min: once business hours start, texts Roz the drafts that waited overnight (once per day)
 - `onboarding-start.ts` — Public: start a conversation from the site (number + consent), rate limited
 - `inbox.ts` — Admin API for the inbox and funnel
 
-Onboarding rule: after the fixed welcome, nothing is sent to a client without Roz's approval, except after-hours intake questions from the openly-AI assistant (Inbox setting, on by default). First looks, prices and offers always wait for Roz. Business hours live in the Inbox settings (default weekdays 9–6, Toronto).
+Onboarding rule: the AI assistant is Roz's front desk and always says it's an AI. In business hours a new client gets "let me see if Roz is free to chat" and Roz gets a text: 1 = chat now (her hello is drafted for her), 0 = busy, or her own hello. Busy or no answer in 5 minutes → the client is told she's with a client and the assistant starts on details. After the first fixed message, nothing is sent without Roz's approval except intake questions from the assistant while she's away (after hours, or busy; Inbox setting, on by default). First looks, prices and offers always wait for Roz. Business hours live in the Inbox settings (default weekdays 9–6, Toronto).
 
 Lookbook view credentials (`X-View-Passcode`) may be the 4-digit code or the lookbook's private-link token.
 
@@ -118,4 +119,5 @@ Required in `.env` (server-side unless `VITE_` prefixed):
 - `MESSAGING_PROVIDER` — `sendblue` or `twilio` (optional; defaults to whichever is configured)
 - `SENDBLUE_API_KEY`, `SENDBLUE_API_SECRET`, `SENDBLUE_FROM_NUMBER`, `SENDBLUE_WEBHOOK_SECRET` — Sendblue (iMessage). Register the receive webhook as `/.netlify/functions/messaging-inbound?key=<SENDBLUE_WEBHOOK_SECRET>`
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER` — Twilio (SMS). Point the number's incoming-message webhook at `/.netlify/functions/messaging-inbound`
-- `ROZ_PHONE` — Roz's mobile; drafts are texted here for approval
+- `ROZ_PHONE` — Roz's mobile; "free to chat?" checks and drafts are texted here
+- `LIVE_CHECK_WAIT_SECONDS` — Optional: how long the front desk waits for Roz before starting without her (default 300)

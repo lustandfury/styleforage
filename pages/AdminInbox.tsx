@@ -54,6 +54,8 @@ interface Settings {
   hours: { timezone: string; days: number[]; start: string; end: string; afterHoursAutoReply: boolean };
   welcomeWeb: string;
   welcomeTextIn: string;
+  welcomeCheck: string;
+  busyText: string;
   bookingLink?: string;
   paymentLinks: { eventEdit?: string; membershipQuarterly?: string; membershipAnnual?: string };
 }
@@ -325,7 +327,7 @@ export const AdminInbox: React.FC = () => {
           <p className="text-sm text-stone-600 flex items-center gap-2">
             <span className={`w-2 h-2 rounded-full ${overview.open ? 'bg-sage-500' : 'bg-stone-400'}`} aria-hidden />
             {overview.open
-              ? `You're in (${overview.hoursLabel}). New drafts are texted to you for approval.`
+              ? `You're in (${overview.hoursLabel}). New clients: ${overview.settings.assistantName} checks if you're free to chat and texts you. Drafts are texted to you for approval.`
               : overview.settings.hours.afterHoursAutoReply
                 ? `After hours (you're in ${overview.hoursLabel}). ${overview.settings.assistantName} asks getting-to-know-you questions on its own; everything else waits for your morning text.`
                 : `After hours (you're in ${overview.hoursLabel}). Drafts wait for your morning text.`}
@@ -618,18 +620,29 @@ export const AdminInbox: React.FC = () => {
                   onChange={(e) => setSettingsDraft({ ...settingsDraft, hours: { ...settingsDraft.hours, afterHoursAutoReply: e.target.checked } })}
                 />
                 <span>
-                  After hours, let {settingsDraft.assistantName} ask getting-to-know-you questions on its own.
+                  When you're away (after hours, or busy when a new client texts), let {settingsDraft.assistantName} ask getting-to-know-you questions on its own.
                   <span className="block text-xs text-stone-400">First looks, prices and offers always wait for you.</span>
                 </span>
               </label>
             </div>
             <div>
-              <label htmlFor="s-web" className={labelClass}>Welcome: signed up on the site</label>
+              <label htmlFor="s-check" className={labelClass}>In hours: checking if you're free</label>
+              <textarea id="s-check" rows={3} className={inputClass} value={settingsDraft.welcomeCheck} onChange={(e) => setSettingsDraft({ ...settingsDraft, welcomeCheck: e.target.value })} />
+              <p className="text-xs text-stone-400 mt-1">
+                Sent right away in business hours; you get a text: 1 to chat now, 0 if you're busy, or type your own hello. If you don't answer in 5 minutes, the message below goes out and {settingsDraft.assistantName} starts getting details. Keep the AI disclosure and the STOP line.
+              </p>
+            </div>
+            <div>
+              <label htmlFor="s-busy" className={labelClass}>When you're busy</label>
+              <textarea id="s-busy" rows={2} className={inputClass} value={settingsDraft.busyText} onChange={(e) => setSettingsDraft({ ...settingsDraft, busyText: e.target.value })} />
+            </div>
+            <div>
+              <label htmlFor="s-web" className={labelClass}>After hours welcome: signed up on the site</label>
               <textarea id="s-web" rows={4} className={inputClass} value={settingsDraft.welcomeWeb} onChange={(e) => setSettingsDraft({ ...settingsDraft, welcomeWeb: e.target.value })} />
               <p className="text-xs text-stone-400 mt-1">{'{name}'}, {'{assistant}'} and {'{availability}'} (whether you're in right now) are filled in. Keep the AI disclosure and the STOP line.</p>
             </div>
             <div>
-              <label htmlFor="s-in" className={labelClass}>Welcome: texted in first</label>
+              <label htmlFor="s-in" className={labelClass}>After hours welcome: texted in first</label>
               <textarea id="s-in" rows={4} className={inputClass} value={settingsDraft.welcomeTextIn} onChange={(e) => setSettingsDraft({ ...settingsDraft, welcomeTextIn: e.target.value })} />
             </div>
             <div className="space-y-3">

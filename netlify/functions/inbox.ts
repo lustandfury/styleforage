@@ -98,6 +98,8 @@ const handler: Handler = async (event: HandlerEvent) => {
         },
         welcomeWeb: str(incoming.welcomeWeb, 600, current.welcomeWeb),
         welcomeTextIn: str(incoming.welcomeTextIn, 600, current.welcomeTextIn),
+        welcomeCheck: str(incoming.welcomeCheck, 600, current.welcomeCheck),
+        busyText: str(incoming.busyText, 600, current.busyText),
         bookingLink: link(incoming.bookingLink) ?? current.bookingLink,
         paymentLinks: {
           eventEdit: link(incoming.paymentLinks?.eventEdit),
