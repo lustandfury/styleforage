@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { HeroComposer } from './TextRoz';
 import { ChatPreview } from './ChatPreview';
 
-const HEADING_LINE1 = 'Always';
-const HEADING_LINE2 = 'in season.';
+const HEADING_LINE1 = 'Never wonder';
+const HEADING_LINE2 = 'what to wear again.';
 const REVEAL_START_DELAY = 0.25;
 
 /**
@@ -38,7 +38,7 @@ export const Hero: React.FC = () => {
             </div>
 
             <h1
-              className={`hero-heading-in font-serif font-black text-stone-900 leading-[0.95] tracking-tight text-[clamp(3rem,15vw,4.2rem)] md:text-[clamp(4rem,6.5vw,7rem)] ${headingVisible ? 'is-visible' : ''}`}
+              className={`hero-heading-in font-serif font-black text-stone-900 leading-[1] tracking-tight text-[clamp(2.4rem,11.2vw,4.2rem)] md:text-[clamp(3.5rem,4.6vw,5.5rem)] ${headingVisible ? 'is-visible' : ''}`}
               style={{ fontWeight: 900 }}
             >
               <span className="hero-reveal-line block">
@@ -54,8 +54,8 @@ export const Hero: React.FC = () => {
               </span>
             </h1>
 
-            <p className="text-stone-700 text-[17px] md:text-lg md:text-stone-600 md:font-light leading-relaxed max-w-md">
-              Text Style Forage what's coming up. Roz and her team hand-pick what you need and keep you put together, all year.
+            <p className="text-stone-700 text-[17px] md:text-lg md:text-stone-600 md:font-light leading-relaxed max-w-md text-pretty">
+              A keynote, a new role, ten days in Milan. Text Style Forage what's coming up, and Roz and her team will have you ready, all year.
             </p>
 
             <HeroComposer />
