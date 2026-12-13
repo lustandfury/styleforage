@@ -2,15 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { HeroTextStart } from './TextRoz';
 import { ChatPreview } from './ChatPreview';
 
-const HEADING_LINE1 = 'A wardrobe that';
-const HEADING_LINE2 = 'keeps up with you.';
+const HEADING_LINE1 = 'Always';
+const HEADING_LINE2 = 'in season.';
 const LINE1_WORDS = HEADING_LINE1.split(' ');
 const WORD_STAGGER = 0.08;
 const REVEAL_START_DELAY = 0.25;
 
 /**
- * Hero: text-first and mobile-first. No photography; the dark sage leather texture,
- * the headline, and an example conversation carry it. The call to action is texting Roz.
+ * Hero: text-first and mobile-first, and about the outcome (how it works, including the AI,
+ * is explained further down in Team). No photography; the dark sage leather texture,
+ * the headline and an example conversation carry it. The call to action is texting Roz.
  */
 export const Hero: React.FC = () => {
   const [headingVisible, setHeadingVisible] = useState(false);
@@ -62,7 +63,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             <p className="text-sage-100/90 text-base md:text-lg font-light leading-relaxed max-w-md">
-              Text Roz what's coming up: talks, trips, a new role. She plans ahead and handles the sourcing, so you just show up.
+              Text Roz what's coming up. She and her team hand-pick what you need and keep you put together, all year.
             </p>
 
             <HeroTextStart />

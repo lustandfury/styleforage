@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-sage-300">
               Style Forage is Roslyn Costanzo. I help elevate your everyday style with intention and grace.
-              Membership is a wardrobe that keeps up with you. Text Roz to start.
+              Always in season. Text Roz to start.
             </p>
           </div>
 

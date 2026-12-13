@@ -29,7 +29,7 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
         </div>
         <div className="leading-tight">
           <p className="text-white text-sm font-medium">Roz · Style Forage</p>
-          <p className="text-sage-400 text-xs">with Forager, her AI assistant</p>
+          <p className="text-sage-400 text-xs">Your style team</p>
         </div>
       </div>
       <ol className="space-y-2.5">
@@ -41,7 +41,7 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
           >
             {b.from !== 'client' && (
               <span className="text-[10px] uppercase tracking-[0.15em] text-sage-400 mb-1 px-1">
-                {b.from === 'roz' ? 'Roz' : 'Forager · AI'}
+                {b.from === 'roz' ? 'Roz' : 'Style Forage'}
               </span>
             )}
             <span
@@ -59,8 +59,8 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
         ))}
       </ol>
       <figcaption className="sr-only">
-        A client says they are speaking at a conference. Roz's AI assistant asks what their work involves, and Roz replies
-        that she'll send a first look that evening.
+        A client says they are speaking at a conference. Style Forage asks what their work involves, and Roz replies that
+        she'll send a first look that evening.
       </figcaption>
     </figure>
   );

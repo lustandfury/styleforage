@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Hero } from '../components/sections/Hero';
 import { About } from '../components/sections/About';
-import { ThoughtfulApproach } from '../components/sections/ThoughtfulApproach';
+import { Team } from '../components/sections/Team';
 import { Membership } from '../components/sections/Membership';
 import { Testimonials } from '../components/sections/Testimonials';
 import { FooterRevealSection } from '../components/sections/FooterRevealSection';
@@ -16,16 +16,16 @@ export const Home: React.FC = () => {
   return (
     <div className="animate-fade-in">
       <Helmet>
-        <title>Style Forage | A wardrobe that keeps up with you · Toronto</title>
-        <meta name="description" content="A year-round wardrobe partner in Toronto for busy professionals. Membership plans ahead for your events, sources pieces for you, and keeps you ready for every room that matters." />
+        <title>Style Forage | Always in season · Wardrobe membership in Toronto</title>
+        <meta name="description" content="Always in season. Your own style team in Toronto: Roz plans ahead for the talks, trips and changes in your year, hand-picks what you need, and keeps you put together." />
         <link rel="canonical" href="https://styleforage.com/" />
         <meta property="og:url" content="https://styleforage.com/" />
-        <meta property="og:title" content="Style Forage | A wardrobe that keeps up with you · Toronto" />
-        <meta property="og:description" content="A year-round wardrobe partner in Toronto for busy professionals. Membership plans ahead for your events, sources pieces for you, and keeps you ready for every room that matters." />
+        <meta property="og:title" content="Style Forage | Always in season · Wardrobe membership in Toronto" />
+        <meta property="og:description" content="Always in season. Your own style team in Toronto: Roz plans ahead for the talks, trips and changes in your year, hand-picks what you need, and keeps you put together." />
         <meta property="og:image" content="https://styleforage.com/images/meta-image.webp" />
         <meta property="twitter:url" content="https://styleforage.com/" />
-        <meta property="twitter:title" content="Style Forage | A wardrobe that keeps up with you · Toronto" />
-        <meta property="twitter:description" content="A year-round wardrobe partner in Toronto for busy professionals. Membership plans ahead for your events, sources pieces for you, and keeps you ready for every room that matters." />
+        <meta property="twitter:title" content="Style Forage | Always in season · Wardrobe membership in Toronto" />
+        <meta property="twitter:description" content="Always in season. Your own style team in Toronto: Roz plans ahead for the talks, trips and changes in your year, hand-picks what you need, and keeps you put together." />
         <meta property="twitter:image" content="https://styleforage.com/images/meta-image.webp" />
       </Helmet>
 
@@ -33,7 +33,7 @@ export const Home: React.FC = () => {
 
       <div className="relative">
         <About />
-        <ThoughtfulApproach />
+        <Team />
         <Membership />
         <section className="bg-sand-50 pb-20 md:pb-32">
           <div className="container mx-auto px-4">

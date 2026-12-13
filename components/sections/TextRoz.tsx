@@ -58,7 +58,7 @@ export const AvailabilityNote: React.FC<{ info: TextStartInfo; dark?: boolean }>
       <span>
         {info.open
           ? 'Roz is in now and replies personally.'
-          : `Roz is offline right now${info.hours ? ` (she's around ${info.hours})` : ''}. Her AI assistant can get you started in the meantime.`}
+          : `Roz is offline right now${info.hours ? ` (she's around ${info.hours})` : ''}. Her team can get you started in the meantime.`}
       </span>
     </p>
   );
