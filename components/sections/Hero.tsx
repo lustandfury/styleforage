@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { HeroComposer } from './TextRoz';
+import { OccasionCountdown } from './OccasionCountdown';
 
 const HEADING_LINE1 = 'Never wonder';
 const HEADING_LINE2 = 'what to wear again.';
@@ -11,6 +12,7 @@ const HEADING_LINE2 = 'what to wear again.';
  */
 export const Hero: React.FC = () => {
   const [headingVisible, setHeadingVisible] = useState(false);
+  const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setHeadingVisible(true));
@@ -28,7 +30,8 @@ export const Hero: React.FC = () => {
 
       <div className="relative container mx-auto px-4">
         <div className="space-y-6 md:space-y-8 max-w-3xl">
-          <p className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em]">Your style team, one text away</p>
+          {/* Countdown to the next dress-up moment of the year; that occasion is also the first one the box types */}
+          <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
 
           {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly */}
           <h1
@@ -44,7 +47,7 @@ export const Hero: React.FC = () => {
           </p>
 
           <div className="max-w-xl">
-            <HeroComposer />
+            <HeroComposer leadOccasion={leadOccasion} />
           </div>
         </div>
       </div>

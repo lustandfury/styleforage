@@ -201,6 +201,14 @@ function useTypewriter(words: string[], paused: boolean): { text: string; word: 
   const [deleting, setDeleting] = useState(false);
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+  // A new list (the hero's countdown occasion arrives just after load): start over with its first word
+  const first = words[0];
+  useEffect(() => {
+    setIndex(0);
+    setText('');
+    setDeleting(false);
+  }, [first]);
+
   useEffect(() => {
     if (paused) return;
     if (reduced) {
@@ -242,6 +250,8 @@ interface ComposerProps {
   primary?: boolean;
   /** Show the "Roz is in now" line under the box (off while it floats over the page) */
   showNote?: boolean;
+  /** An occasion to type first (the hero passes the next dress-up date of the year) */
+  leadOccasion?: string;
 }
 
 export const HeroComposer: React.FC<ComposerProps> = ({
@@ -251,6 +261,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   onActiveChange,
   primary = true,
   showNote = true,
+  leadOccasion,
 }) => {
   const info = useTextStart();
   const navigate = useNavigate();
@@ -269,7 +280,11 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const [onPhone] = useState(isPhone);
 
   const typing = focused || draft.length > 0;
-  const { text: typed, word: occasion } = useTypewriter(OCCASIONS, typing || collapsed || sheetOpen || step !== 'compose');
+  const occasions = React.useMemo(
+    () => (leadOccasion ? [leadOccasion, ...OCCASIONS.filter((o) => o !== leadOccasion)] : OCCASIONS),
+    [leadOccasion],
+  );
+  const { text: typed, word: occasion } = useTypewriter(occasions, typing || collapsed || sheetOpen || step !== 'compose');
   const active = typing || sheetOpen || step !== 'compose';
   useEffect(() => {
     onActiveChange?.(active);
