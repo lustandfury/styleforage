@@ -130,6 +130,11 @@
           document.documentElement.dataset.look = sfLook.look;
           document.documentElement.dataset.accent = sfLook.accent;
         }
+        var sfPath = location.pathname;
+        var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
+        if (sfMainSite && (/[?&]welcome\b/.test(location.search) || (!sfLook && !navigator.webdriver))) {
+          document.documentElement.classList.add('sf-welcoming');
+        }
       } catch (e) {}
     </script>
     <!-- Preconnect for fonts (performance optimization) -->

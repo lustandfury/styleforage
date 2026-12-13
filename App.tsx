@@ -63,11 +63,14 @@ const AppLayout = () => {
     }
     const saved = getSavedLook();
     if (saved && document.documentElement.dataset.look !== saved.look) applyLook(saved);
-    if (shouldWelcome()) setWelcoming(true);
+    if (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome()) setWelcoming(true);
+    else document.documentElement.classList.remove('sf-welcoming');
   }, [isStandalonePage]);
   
   return (
-    <div className="min-h-screen flex flex-col font-sans text-stone-900">
+    <>
+    {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
+    <div className="min-h-screen flex flex-col font-sans text-stone-900" data-site>
       {!isStandalonePage && <Header />}
       {/* pt-20 added to offset the fixed header height, except on home page where hero overlays header */}
       <main
@@ -94,13 +97,13 @@ const AppLayout = () => {
       </main>
       {!isStandalonePage && <Footer />}
       {!isStandalonePage && <LookToast />}
-      {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
       {SHOW_AI_CHAT && !isStandalonePage && (
         <Suspense fallback={null}>
           <AiStylist />
         </Suspense>
       )}
     </div>
+    </>
   );
 };
 

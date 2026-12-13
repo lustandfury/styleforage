@@ -29,12 +29,16 @@ export const LookToast: React.FC = () => {
   };
 
   useEffect(() => {
-    const onChange = () => {
-      setQuip(nextQuip());
-      setKey((k) => k + 1);
-      setVisible(true);
-      // After the welcome fades, give the site a beat before the message arrives
-      schedule();
+    const onChange = (e: Event) => {
+      const show = () => {
+        setQuip(nextQuip());
+        setKey((k) => k + 1);
+        setVisible(true);
+        schedule();
+      };
+      // After the welcome, let the site finish revealing before the message arrives
+      if ((e as CustomEvent<{ source?: string }>).detail?.source === 'welcome') window.setTimeout(show, 1100);
+      else show();
     };
     window.addEventListener(LOOK_EVENT, onChange);
     return () => {

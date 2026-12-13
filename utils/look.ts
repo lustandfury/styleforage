@@ -87,11 +87,11 @@ export function getSavedLook(): LookChoice | null {
   return null;
 }
 
-/** Dress the page (with a short, gentle colour transition). Doesn't save. */
-export function applyLook(choice: LookChoice | null): void {
+/** Dress the page (with a short, gentle colour transition unless `animate` is false). Doesn't save. */
+export function applyLook(choice: LookChoice | null, animate = true): void {
   const html = document.documentElement;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced) {
+  if (animate && !reduced) {
     html.classList.add('look-transition');
     window.setTimeout(() => html.classList.remove('look-transition'), 700);
   }
@@ -111,7 +111,7 @@ export function chooseLook(choice: LookChoice, source: 'welcome' | 'menu'): void
   } catch {
     /* still applied for this visit */
   }
-  applyLook(choice);
+  applyLook(choice, source === 'menu');
   window.dispatchEvent(new CustomEvent(LOOK_EVENT, { detail: { ...choice, source } }));
 }
 

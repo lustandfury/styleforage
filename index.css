@@ -486,10 +486,36 @@ html.look-transition *::after {
 }
 
 /* Welcome screen and Roz's little messages */
-@keyframes sf-screen-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
-.sf-screen-in { animation: sf-screen-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* While the welcome is up, the site waits underneath, unseen (set before first paint in index.html) */
+html.sf-welcoming body { background-color: #FBF7EF; }
+html.sf-welcoming [data-site] { visibility: hidden; }
+
+/* Entrance: each piece rises into place, one after another (delay set inline) */
+@keyframes sf-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.sf-rise { animation: sf-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* Headline lines slide up from behind a mask */
+@keyframes sf-line-up { from { transform: translateY(105%); } to { transform: none; } }
+.sf-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.sf-line { display: block; animation: sf-line-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Roz's messages pop in like a text arriving */
+@keyframes sf-bubble { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
+.sf-bubble { animation: sf-bubble 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 0 100%; }
+
+/* Picking a look: its colour floods out from where you tapped */
+@keyframes sf-flood { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+.sf-flood { animation: sf-flood 0.65s cubic-bezier(0.65, 0, 0.25, 1) forwards; }
+
+/* Done: the welcome wipes up and away, and the site rises in beneath it */
+@keyframes sf-wipe-up { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.sf-wipe-up { animation: sf-wipe-up 0.85s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes sf-site-in { from { opacity: 0.4; transform: translateY(40px) scale(0.985); } to { opacity: 1; transform: none; } }
+html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 0; }
+
 @keyframes sf-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
 .sf-toast-in { animation: sf-toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom right; }
+
 @media (prefers-reduced-motion: reduce) {
-  .sf-screen-in, .sf-toast-in { animation: none; }
+  .sf-rise, .sf-line, .sf-bubble, .sf-flood, .sf-wipe-up, .sf-toast-in, html.sf-reveal [data-site] { animation: none; }
+  .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
