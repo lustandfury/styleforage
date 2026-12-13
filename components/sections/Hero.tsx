@@ -28,11 +28,7 @@ export const Hero: React.FC = () => {
 
       <div className="relative container mx-auto px-4">
         <div className="space-y-6 md:space-y-8 max-w-3xl">
-          <div className="flex items-center gap-4">
-            <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] shrink-0">Wardrobe membership</span>
-            <div className="h-px w-8 bg-stone-400 shrink-0" />
-            <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] shrink-0">By text</span>
-          </div>
+          <p className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em]">Your style team, one text away</p>
 
           {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly */}
           <h1
