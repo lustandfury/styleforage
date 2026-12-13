@@ -65,7 +65,7 @@ export const About: React.FC = () => {
       <FadeInOnScroll>
         <div className="container mx-auto px-4">
           <div className="max-w-xl">
-            <EditorialSectionLabel number="01" label="Editor-in-Chief" className="mb-6 md:mb-8" />
+            <EditorialSectionLabel number="02" label="Editor-in-Chief" className="mb-6 md:mb-8" />
             <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight mb-6 md:mb-8" style={{ fontWeight: 700 }}>
               Roslyn Costanzo
             </h2>
@@ -155,7 +155,7 @@ export const About: React.FC = () => {
 
             {/* Who are you? */}
             <div id="who-are-you" className="mt-16 md:mt-20">
-              <EditorialSectionLabel number="02" label="Who are you?" className="mb-6 md:mb-8" />
+              <EditorialSectionLabel number="03" label="Who are you?" className="mb-6 md:mb-8" />
               <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight mb-6 md:mb-8" style={{ fontWeight: 700 }}>Your life is full by design.</h2>
               <div className="pl-4 md:pl-6 relative">
                 <div className="absolute left-0 top-0 bottom-0 w-px bg-stone-200" />

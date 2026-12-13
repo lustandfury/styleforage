@@ -55,7 +55,7 @@ export const Team: React.FC = () => (
       <div className="container mx-auto px-4">
         <div className="mb-10 md:mb-16 flex items-center gap-8">
           <div>
-            <EditorialSectionLabel number="03" label="Your team" dark className="mb-8 md:mb-12" />
+            <EditorialSectionLabel number="04" label="Your team" dark className="mb-8 md:mb-12" />
             <h2 className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight max-w-md text-white" style={{ fontWeight: 700 }}>
               Your own style team
             </h2>
@@ -83,7 +83,18 @@ export const Team: React.FC = () => (
                   m.lead ? 'bg-[#1a3322] border-[#FDD245]/40' : 'bg-[#122318] border-sage-700'
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-3 mb-1">
+                <div className="flex items-center gap-3 mb-1">
+                  {m.lead && (
+                    <img
+                      src="/images/roz-avatar.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      className="w-10 h-10 rounded-full object-cover ring-1 ring-[#FDD245]/50"
+                    />
+                  )}
                   <h3 className="font-serif font-bold text-xl md:text-2xl text-white" style={{ fontWeight: 700 }}>{m.name}</h3>
                 </div>
                 <p className="text-xs uppercase tracking-[0.15em] text-sage-400 mb-4">{m.role}</p>

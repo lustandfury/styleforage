@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Hero } from '../components/sections/Hero';
+import { WhatToExpect } from '../components/sections/WhatToExpect';
 import { About } from '../components/sections/About';
 import { Team } from '../components/sections/Team';
 import { Membership } from '../components/sections/Membership';
@@ -31,6 +32,7 @@ export const Home: React.FC = () => {
       </Helmet>
 
       <Hero />
+      <WhatToExpect />
 
       <div className="relative">
         <About />

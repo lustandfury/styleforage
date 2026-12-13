@@ -131,7 +131,7 @@ export const Membership: React.FC = () => (
     <FadeInOnScroll>
       <div className="container mx-auto px-4">
         <EditorialSectionHeader
-          number="04"
+          number="05"
           label="Membership"
           heading="A wardrobe partner, not a shopping trip"
           description="Most people don't need a stylist. If your calendar is full and your work keeps you visible, membership keeps you ready all year: planned ahead, sourced for you, a text away."
