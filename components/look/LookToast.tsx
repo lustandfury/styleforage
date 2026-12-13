@@ -2,14 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { LOOK_EVENT, nextQuip } from '../../utils/look';
 
-const SHOW_MS = 6000;
+const SHOW_MS = 4500;
+/** How long the exit (scrolling up and away, like an old message in a thread) takes */
+const OUT_MS = 420;
 
 /**
  * When the look changes (after the welcome, or from the menu), Roz sends a little message: an
  * iPhone-style bubble in the top right, under the menu. If the floating "Get my first look" button
  * is showing, it sits just above that instead, as if the button is texting you, and glides between
- * the two if the button comes or goes. It fades after a few seconds (paused while hovered or
- * focused), and can be dismissed.
+ * the two if the button comes or goes. It pops in like a Messages bubble and, after a few seconds
+ * (paused while hovered or focused) or when dismissed, scrolls up and away like an old message in a
+ * long thread.
  */
 
 /** Whether the floating "Get my first look" button is on screen (it marks <html> when it is) */
@@ -26,6 +29,7 @@ function useFloatingCta(): boolean {
 export const LookToast: React.FC = () => {
   const [quip, setQuip] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [key, setKey] = useState(0);
   const timer = useRef<number | undefined>(undefined);
   const aboveCta = useFloatingCta();
@@ -33,12 +37,16 @@ export const LookToast: React.FC = () => {
 
   const hide = () => {
     window.clearTimeout(timer.current);
-    setVisible(false);
+    setLeaving(true);
+    timer.current = window.setTimeout(() => {
+      setVisible(false);
+      setLeaving(false);
+    }, OUT_MS);
   };
   const schedule = () => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      if (!paused.current) setVisible(false);
+      if (!paused.current) hide();
     }, SHOW_MS);
   };
 
@@ -47,11 +55,12 @@ export const LookToast: React.FC = () => {
       const show = () => {
         setQuip(nextQuip());
         setKey((k) => k + 1);
+        setLeaving(false);
         setVisible(true);
         schedule();
       };
       // After the welcome, let the site finish revealing before the message arrives
-      if ((e as CustomEvent<{ source?: string }>).detail?.source === 'welcome') window.setTimeout(show, 1100);
+      if ((e as CustomEvent<{ source?: string }>).detail?.source === 'welcome') window.setTimeout(show, 450);
       else show();
     };
     window.addEventListener(LOOK_EVENT, onChange);
@@ -77,7 +86,8 @@ export const LookToast: React.FC = () => {
       {visible && (
         <div
           key={key}
-          className={`${aboveCta ? 'sf-toast-in' : 'sf-toast-down'} pointer-events-auto`}
+          className={`${leaving ? 'sf-thread-out' : 'sf-im-pop'} pointer-events-auto`}
+          style={{ transformOrigin: aboveCta ? '100% 100%' : '100% 0' }}
           onMouseEnter={() => (paused.current = true)}
           onMouseLeave={() => {
             paused.current = false;

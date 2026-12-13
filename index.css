@@ -543,3 +543,8 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
   .sf-im-pop, .sf-im-pop-out, .sf-im-dot, .sf-tray-up { animation: none; }
   .sf-tray-down { transition: none; }
 }
+
+/* Roz's look message leaves like an old text scrolling up a long thread */
+@keyframes sf-thread-out { 0% { transform: none; opacity: 1; } 65% { opacity: 1; } 100% { transform: translateY(calc(-100% - 7rem)); opacity: 0; } }
+.sf-thread-out { animation: sf-thread-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@media (prefers-reduced-motion: reduce) { .sf-thread-out { animation: none; opacity: 0; } }
