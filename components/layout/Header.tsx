@@ -22,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
 const SCROLL_THRESHOLD = 100;
 /** Scroll distance (px) over which mobile pill backgrounds fade from transparent to full opacity */
 const PILL_FADE_SCROLL = 120;
-/** Scroll distance (px) over which original wordmark/Text Roz fade up and pill versions fade down */
+/** Scroll distance (px) over which original wordmark/Text us fade up and pill versions fade down */
 const HEADER_FADE_SCROLL = 120;
 
 export const Header: React.FC = () => {
@@ -221,7 +221,7 @@ export const Header: React.FC = () => {
             </span>
           </div>
 
-          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Text Roz inside pill */}
+          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Text us inside pill */}
           <div className="min-w-0 w-0 overflow-hidden md:w-auto md:overflow-visible md:flex justify-self-center">
             <nav className="hidden md:flex justify-self-center min-w-0" aria-label="Main navigation">
               <div
@@ -313,7 +313,7 @@ export const Header: React.FC = () => {
                   );
                 })}
               </div>
-              {/* Text Roz: fade down on scroll; fixed space, aligned end */}
+              {/* Text us: fade down on scroll; fixed space, aligned end */}
               <span
                 className="min-w-[6.5rem] overflow-hidden shrink-0 flex justify-end ml-6"
                 style={{
@@ -332,7 +332,7 @@ export const Header: React.FC = () => {
                       : 'bg-stone-900 text-white hover:bg-sage-500 hover:text-white'
                   }`}
                 >
-                  Text Roz
+                  Text us
                 </button>
               </span>
               </div>
@@ -359,7 +359,7 @@ export const Header: React.FC = () => {
             >
               {isMobileMenuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
             </button>
-            {/* Desktop: Text Roz – fades up on scroll */}
+            {/* Desktop: Text us – fades up on scroll */}
             <div
               className="hidden md:block md:transition-none"
               style={
@@ -378,7 +378,7 @@ export const Header: React.FC = () => {
                 onClick={() => scrollToAnchor('start')}
                 className={`px-6 rounded-full ${isNavDark ? '!bg-white !text-stone-900 hover:!bg-[#FDD245]' : ''}`}
               >
-                Text Roz
+                Text us
               </Button>
             </div>
           </div>
@@ -446,7 +446,7 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Text Roz — animates in last */}
+        {/* Text us — animates in last */}
         <div
           className={`px-6 pb-12 pt-8 shrink-0 transition-[opacity,transform] duration-500 ${
             isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -461,7 +461,7 @@ export const Header: React.FC = () => {
               scrollToAnchor('start');
             }}
           >
-            Text Roz
+            Text us
           </button>
         </div>
       </div>

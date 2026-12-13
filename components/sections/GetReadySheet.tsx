@@ -61,19 +61,19 @@ export type Answers = Partial<Record<Question['id'], string>>;
 export function composeMessage(request: string, answers: Answers): string {
   const phrases = QUESTIONS.map((q) => q.options.find((o) => o.id === answers[q.id])?.phrase).filter(Boolean) as string[];
   const first = request.trim().replace(/[.!?]*$/, '.');
-  if (!phrases.length) return `Hi Roz! ${first}`;
+  if (!phrases.length) return `Hi! ${first}`;
   const joined =
     phrases.length === 1
       ? phrases[0]
       : `${phrases.slice(0, -1).join(', ')}${phrases.length > 2 ? ',' : ''} and ${phrases[phrases.length - 1]}`;
-  return `Hi Roz! ${first} ${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
+  return `Hi! ${first} ${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
 }
 
 interface Props {
   open: boolean;
   request: string;
   onClose: () => void;
-  /** Called with the finished text and the answers when they tap "Text Roz" */
+  /** Called with the finished text and the answers when they tap "Text Style Forage" */
   onDone: (message: string, answers: Answers) => void;
   /** Is the AI assistant answering texts yet? (Changes the expectation line.) */
   assistant?: boolean;
@@ -149,12 +149,17 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-stone-300 md:hidden" aria-hidden />
 
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-sage-600 text-white font-serif font-bold text-lg flex items-center justify-center flex-shrink-0" aria-hidden>
-            R
-          </div>
+          <img
+            src="/images/roz-avatar.jpg"
+            alt=""
+            aria-hidden="true"
+            width={44}
+            height={44}
+            className="w-11 h-11 rounded-2xl object-cover flex-shrink-0 bg-sand-200"
+          />
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-900">Roz · Style Forage</p>
-            <p className="text-sm text-stone-500">Your style team</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-900">Style Forage</p>
+            <p className="text-sm text-stone-500">Roz and her team</p>
             <p className="mt-0.5 text-xs font-semibold tracking-[0.15em] text-stone-500 tabular-nums">
               {String(Math.min(step + 1, total)).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </p>
@@ -200,7 +205,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         ) : (
           <div className="mt-5 animate-fade-in">
             <h2 id="get-ready-title" className="font-serif font-bold text-[1.6rem] md:text-[1.75rem] leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
-              Here's your text to Roz.
+              Here's your text to Style Forage.
             </h2>
             <div className="mt-4 flex justify-end">
               <p className="max-w-[88%] rounded-3xl rounded-br-md bg-[#2f7ef6] text-white px-4 py-3 text-[16px] leading-snug">{message}</p>
@@ -212,10 +217,12 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
               className="mt-5 w-full h-14 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <MessageCircle size={18} />
-              Text Roz
+              Text Style Forage
             </button>
             <p className="mt-3 text-center text-xs text-stone-500">
-              {assistant ? 'Roz replies personally. Her AI assistant may ask a quick question first.' : 'Roz replies personally.'}
+              {assistant
+                ? "That's Roz and her team. Her AI assistant may ask a quick question first; Roz signs off on every look."
+                : "That's Roz and her team. You'll hear back personally."}
             </p>
           </div>
         )}

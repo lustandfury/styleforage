@@ -24,12 +24,17 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
       aria-label="Example conversation with Style Forage"
     >
       <div className="flex items-center gap-3 pb-3 mb-3 border-b border-stone-100">
-        <div className="w-9 h-9 rounded-full bg-sage-600 text-white font-serif font-bold flex items-center justify-center" aria-hidden>
-          R
-        </div>
+        <img
+          src="/images/roz-avatar.jpg"
+          alt=""
+          aria-hidden="true"
+          width={36}
+          height={36}
+          className="w-9 h-9 rounded-full object-cover bg-sand-200"
+        />
         <div className="leading-tight">
-          <p className="text-stone-900 text-sm font-medium">Roz · Style Forage</p>
-          <p className="text-stone-400 text-xs">Your style team</p>
+          <p className="text-stone-900 text-sm font-medium">Style Forage</p>
+          <p className="text-stone-500 text-xs">Roz and her team</p>
         </div>
       </div>
       <ol className="space-y-2.5">

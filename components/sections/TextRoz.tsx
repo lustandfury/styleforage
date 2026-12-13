@@ -10,7 +10,7 @@ import { GetReadySheet } from './GetReadySheet';
 const ROZ_NUMBER = '+16462924851';
 const ROZ_NUMBER_LABEL = '(646) 292-4851';
 
-const PREFILLED_TEXT = "Hi Roz! I'd love help getting ready for what's coming up.";
+const PREFILLED_TEXT = "Hi! I'd love help getting ready for what's coming up.";
 
 export interface TextStartInfo {
   enabled: boolean;
@@ -133,7 +133,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
     <div className="space-y-3">
       {canTap && (
         <a href={smsHref(info.number!)} className={`flex items-center justify-center gap-2 h-14 rounded-full text-base font-medium transition-colors cursor-pointer ${primary}`}>
-          <MessageCircle size={20} /> Text Roz
+          <MessageCircle size={20} /> Text Style Forage
         </a>
       )}
       {canTap && !showForm && (
@@ -299,7 +299,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       return;
     }
     if (onPhone || !live) {
-      // Open a text to Roz with their request filled in (Messages on phones and Macs)
+      // Open a text to Style Forage with their request filled in (Messages on phones and Macs)
       window.location.href = `sms:${number}?&body=${encodeURIComponent(text)}`;
       // On a computer nothing may open, so also show the number and the message to copy
       if (!onPhone) setStep('direct');
@@ -358,7 +358,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       <div {...marker} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-medium text-stone-900">Text Roz at {ROZ_NUMBER_LABEL}</p>
+            <p className="font-medium text-stone-900">Text Style Forage at {ROZ_NUMBER_LABEL}</p>
             <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
           </div>
           <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
@@ -497,7 +497,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
  *
  * Once the hero's message box has scrolled away, the pill rises gently from the bottom of the screen.
  * Tapping it opens the message box right there. It fades away whenever another message box is on screen
- * (the hero, "Just text Roz.", and the one under "Let me handle the year ahead."), so near the end of the
+ * (the hero, "Just text us.", and the one under "Let me handle the year ahead."), so near the end of the
  * page it quietly hands over to the box in the closing section.
  */
 export const FloatingComposer: React.FC = () => {
@@ -515,7 +515,7 @@ export const FloatingComposer: React.FC = () => {
     // The footer too: past the closing message box, the pill shouldn't sit over the footer
     const observe = () => document.querySelectorAll('[data-text-start], footer').forEach((el) => io.observe(el));
     observe();
-    // The boxes swap elements as their steps change, and the "Just text Roz." block appears once texting info loads
+    // The boxes swap elements as their steps change, and the "Just text us." block appears once texting info loads
     const mo = new MutationObserver(observe);
     mo.observe(document.getElementById('main-content') || document.body, { childList: true, subtree: true });
     return () => {
@@ -589,7 +589,7 @@ export const ClosingComposer: React.FC = () => {
 };
 
 /**
- * "Just text Roz." block further down the page. Renders nothing until texting is configured.
+ * "Just text us." block further down the page. Renders nothing until texting is configured.
  */
 export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   const info = useTextStart();
@@ -603,7 +603,7 @@ export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
         <div className="mb-6 md:mb-0 space-y-3">
           <span className={`font-sans text-xs uppercase tracking-[0.3em] ${muted}`}>The easiest way to start</span>
           <h3 className={`font-serif font-bold text-2xl md:text-4xl ${text}`} style={{ fontWeight: 700 }}>
-            Just text Roz.
+            Just text us.
           </h3>
           <p className={`text-sm md:text-base leading-relaxed ${muted}`}>
             No forms, no app. Tell us what's coming up and you'll get a few quick questions, then a first look for your next

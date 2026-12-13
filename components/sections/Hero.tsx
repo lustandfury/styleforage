@@ -55,7 +55,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             <p className="text-stone-700 text-[17px] md:text-lg md:text-stone-600 md:font-light leading-relaxed max-w-md">
-              Text Roz what's coming up. She and her team hand-pick what you need and keep you put together, all year.
+              Text Style Forage what's coming up. Roz and her team hand-pick what you need and keep you put together, all year.
             </p>
 
             <HeroComposer />

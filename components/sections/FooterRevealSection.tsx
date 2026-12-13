@@ -62,7 +62,7 @@ export const FooterRevealSection: React.FC = () => {
     <section
       id="footer-reveal"
       className="relative z-20 md:min-h-[80vh] flex flex-col items-start justify-center px-4 md:px-12 lg:px-20 pt-16 pb-24 md:py-12 bg-stone-50"
-      aria-label="Text Roz"
+      aria-label="Text Style Forage"
     >
       <h2
         ref={headingRef}
