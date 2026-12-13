@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { activeProvider, inboundAck, parseInbound, sendMessage } from './lib/messaging';
+import { visitFromText } from './lib/visit';
 import {
   addEvent,
   addMessage,
@@ -77,6 +78,9 @@ const handler: Handler = async (event: HandlerEvent) => {
       // New person texting in: they started the conversation, so this is consent to reply
       convo = newConversation(phone, 'text-in');
       addMessage(convo, 'in', body, 'client');
+      // Texted from the website? Link the visit it came from (what they asked, their answers, their look)
+      const visit = await visitFromText(event, body);
+      if (visit) convo.visit = visit;
       // In business hours the front desk checks whether Roz is free (and Roz decides); otherwise welcome + details
       const outcome = await beginFirstContact(event, convo, settings, { fallbackTemplate: settings.welcomeTextIn });
       if (outcome === 'checking') return inboundAck();

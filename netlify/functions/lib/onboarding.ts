@@ -14,6 +14,7 @@ import type { HandlerEvent } from '@netlify/functions';
 import { getStorage } from './storage';
 import { generateId } from './auth';
 import { askClaude, parseJsonObject } from './forage';
+import type { Visit } from './visit';
 
 // ---------------------------------------------------------------- types
 
@@ -91,6 +92,8 @@ export interface Conversation {
   intake: Intake;
   recommendedTier?: Tier;
   lookbookSlug?: string;
+  /** The website visit the first text came from, when it carried a "(ref …)" */
+  visit?: Visit;
   messages: Message[];
   drafts: Draft[];
   events: { type: FunnelEventType; at: string }[];

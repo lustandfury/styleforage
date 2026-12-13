@@ -1,6 +1,7 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { checkRateLimit, RATE_LIMITED_RESPONSE } from './lib/auth';
 import { businessNumber, isMessagingConfigured, sendMessage } from './lib/messaging';
+import { visitFromText } from './lib/visit';
 import {
   addMessage,
   beginFirstContact,
@@ -45,7 +46,7 @@ const handler: Handler = async (event: HandlerEvent) => {
     const body = JSON.parse(event.body || '{}');
     const phone = normalizePhone(typeof body.phone === 'string' ? body.phone : '');
     const name = typeof body.name === 'string' ? body.name.trim().slice(0, 60) : '';
-    const firstMessage = typeof body.message === 'string' ? body.message.trim().slice(0, 500) : '';
+    const firstMessage = typeof body.message === 'string' ? body.message.trim().slice(0, 700) : '';
     if (!phone) return json(400, { error: 'Please enter a valid mobile number.' });
     if (body.consent !== true) return json(400, { error: 'Please agree to receive texts so we can reply.' });
 
@@ -63,7 +64,11 @@ const handler: Handler = async (event: HandlerEvent) => {
     const convo = newConversation(phone, 'web', name || undefined, ip);
     // If they wrote a request in the hero, it's their first message; the welcome acknowledges it
     // (no opening question) and a draft reply to their request follows.
-    if (firstMessage) addMessage(convo, 'in', firstMessage, 'client');
+    if (firstMessage) {
+      addMessage(convo, 'in', firstMessage, 'client');
+      const visit = await visitFromText(event, firstMessage);
+      if (visit) convo.visit = visit;
+    }
     // In business hours the front desk checks whether Roz is free; otherwise the usual welcome
     // (which asks an opening question only when they didn't write a request)
     const outcome = await beginFirstContact(event, convo, settings, {

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
-import { GetReadySheet } from './GetReadySheet';
+import { GetReadySheet, type Answers } from './GetReadySheet';
+import { recordVisit, withRef } from '../../utils/visit';
 
 /**
  * Roz's number for the message boxes until the texting service is set up. Once it is, the number
@@ -305,7 +306,10 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     setSheetOpen(true);
   };
 
-  const send = (text: string) => {
+  const send = (composed: string, answers: Answers = {}) => {
+    // Note what this visit did and tag the text with its reference, so the conversation can be traced back to it
+    const ref = recordVisit({ request, answers, device: onPhone ? 'phone' : 'computer' });
+    const text = withRef(composed, ref).slice(0, 700);
     setOutgoing(text);
     setSheetOpen(false);
     const live = !!info?.enabled;
@@ -502,7 +506,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         request={request}
         assistant={!!info?.enabled}
         onClose={() => setSheetOpen(false)}
-        onDone={(text) => send(text)}
+        onDone={(text, answers) => send(text, answers)}
       />
     </div>
   );

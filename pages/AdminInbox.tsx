@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, Loader2, RefreshCw, Send, Settings, Sparkles, Trash2, X, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { QUESTIONS } from '../components/sections/GetReadySheet';
+import { ACCENTS, LOOKS } from '../utils/look';
 
 const PASSCODE_KEY = 'admin_passcode';
 
@@ -44,10 +46,64 @@ interface Conversation {
   intake: Record<string, string | undefined>;
   recommendedTier?: string;
   lookbookSlug?: string;
+  visit?: Visit;
   messages: Message[];
   drafts: Draft[];
   events: { type: string; at: string }[];
 }
+
+/** The website visit a text came from (see netlify/functions/lib/visit.ts) */
+interface Visit {
+  ref: string;
+  at: string;
+  request?: string;
+  answers?: Record<string, string>;
+  look?: string;
+  accent?: string;
+  landing?: string;
+  referrer?: string;
+  utm?: Record<string, string>;
+  device?: 'phone' | 'computer';
+}
+
+/** What the visitor did on the site before texting: their request, answers, look and where they came from */
+const VisitDetails: React.FC<{ visit: Visit }> = ({ visit }) => {
+  const rows: [string, string][] = [];
+  if (visit.request) rows.push(['Asked for', visit.request]);
+  for (const q of QUESTIONS) {
+    const id = visit.answers?.[q.id];
+    const label = q.options.find((o) => o.id === id)?.label;
+    if (label) rows.push([q.title, label]);
+  }
+  const look = LOOKS.find((l) => l.id === visit.look)?.name;
+  const accent = ACCENTS.find((a) => a.id === visit.accent)?.id;
+  if (look) rows.push(['Picked the look', accent ? `${look} · ${accent}` : look]);
+  const source = [visit.utm?.source, visit.utm?.medium, visit.utm?.campaign].filter(Boolean).join(' / ');
+  rows.push(['Came from', source || visit.referrer || 'Direct, or a link with no source']);
+  if (visit.landing && visit.landing !== '/') rows.push(['Landed on', visit.landing]);
+  if (visit.device) rows.push(['On a', visit.device]);
+  const hasDetails = rows.length > 1 || !!visit.request;
+  return (
+    <div className="rounded-xl bg-stone-50 border border-stone-100 p-3">
+      <p className="text-xs text-stone-500 mb-2">
+        From the website · ref <span className="font-mono text-stone-700">{visit.ref}</span> ·{' '}
+        {new Date(visit.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+      </p>
+      {hasDetails ? (
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          {rows.map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-xs text-stone-400">{k}</dt>
+              <dd className="text-stone-700">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="text-sm text-stone-500">The text had a reference, but no visit was recorded for it.</p>
+      )}
+    </div>
+  );
+};
 
 interface Settings {
   assistantName: string;
@@ -137,6 +193,21 @@ export const AdminInbox: React.FC = () => {
   const [settingsDraft, setSettingsDraft] = useState<Settings | null>(null);
   const [lookbooks, setLookbooks] = useState<{ slug: string; clientName: string }[]>([]);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [refQuery, setRefQuery] = useState('');
+  const [refResult, setRefResult] = useState<Visit | 'missing' | null>(null);
+
+  // Look up a "(ref K7Q2)" from a text, e.g. one that went straight to Roz's phone
+  const lookUpRef = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const ref = refQuery.replace(/^.*ref\s*/i, '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+    if (!ref) return;
+    try {
+      const res = await fetch(`/.netlify/functions/visit?ref=${encodeURIComponent(ref)}`, { headers });
+      setRefResult(res.ok ? await res.json() : 'missing');
+    } catch {
+      setRefResult('missing');
+    }
+  };
 
   useEffect(() => {
     if (!passcode) navigate('/admin', { replace: true });
@@ -334,6 +405,29 @@ export const AdminInbox: React.FC = () => {
           </p>
         )}
 
+        {/* Look up a visit by the reference at the end of a text */}
+        <section className="bg-white rounded-2xl border border-stone-100 p-4 md:p-5 space-y-3" aria-label="Look up a reference">
+          <form onSubmit={lookUpRef} className="flex flex-wrap items-center gap-2">
+            <label htmlFor="ref-lookup" className="text-sm text-stone-600">
+              Texts from the site end with <span className="font-mono">(ref K7Q2)</span>. Look one up:
+            </label>
+            <input
+              id="ref-lookup"
+              value={refQuery}
+              onChange={(e) => {
+                setRefQuery(e.target.value);
+                setRefResult(null);
+              }}
+              placeholder="K7Q2"
+              className="w-28 px-3 py-2 rounded-xl border border-stone-200 bg-white text-sm font-mono uppercase"
+              autoComplete="off"
+            />
+            <Button type="submit" variant="secondary" size="sm" disabled={!refQuery.trim()}>Look up</Button>
+          </form>
+          {refResult === 'missing' && <p className="text-sm text-stone-500">No visit with that reference.</p>}
+          {refResult && refResult !== 'missing' && <VisitDetails visit={refResult} />}
+        </section>
+
         {/* Funnel */}
         {overview && (
           <section className="bg-white rounded-2xl border border-stone-100 p-4 md:p-5" aria-label="Conversion funnel">
@@ -442,6 +536,8 @@ export const AdminInbox: React.FC = () => {
                       ) : null
                     )}
                   </dl>
+
+                  {convo.visit && <VisitDetails visit={convo.visit} />}
 
                   {/* Lookbook for the first look */}
                   <div className="flex flex-wrap items-center gap-2 pt-1">

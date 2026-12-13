@@ -21,7 +21,7 @@ interface Question {
   options: Option[];
 }
 
-const QUESTIONS: Question[] = [
+export const QUESTIONS: Question[] = [
   {
     id: 'who',
     title: 'Which sounds most like you?',
