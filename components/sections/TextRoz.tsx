@@ -493,7 +493,8 @@ export const FloatingComposer: React.FC = () => {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
       setOthersVisible(visible.size > 0);
     });
-    const observe = () => document.querySelectorAll('[data-text-start]').forEach((el) => io.observe(el));
+    // The footer too: past the closing message box, the pill shouldn't sit over the footer
+    const observe = () => document.querySelectorAll('[data-text-start], footer').forEach((el) => io.observe(el));
     observe();
     // The boxes swap elements as their steps change, and the "Just text Roz." block appears once texting info loads
     const mo = new MutationObserver(observe);

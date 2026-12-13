@@ -89,23 +89,23 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
       >
         {tier.name}
       </h3>
-      <p className={`text-sm md:text-base leading-relaxed mb-6 ${dark ? 'text-sage-300' : 'text-stone-500'}`}>{tier.tagline}</p>
+      <p className={`text-[15px] md:text-base leading-relaxed mb-6 ${dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-600 md:text-stone-500'}`}>{tier.tagline}</p>
 
       <div className={`pb-6 mb-6 border-b ${dark ? 'border-sage-700' : 'border-stone-100'}`}>
         <div className={`font-serif font-bold text-3xl md:text-4xl ${dark ? 'text-white' : 'text-stone-900'}`}>{tier.price}</div>
-        <p className={`mt-1 text-xs tracking-wide ${dark ? 'text-sage-300' : 'text-stone-400'}`}>{tier.priceNote}</p>
+        <p className={`mt-1 text-xs tracking-wide ${dark ? 'text-sage-300' : 'text-stone-500'}`}>{tier.priceNote}</p>
       </div>
 
       <ul className="space-y-2.5 mb-6">
         {tier.includes.map((item) => (
-          <li key={item} className={`flex items-start text-sm ${dark ? 'text-sage-100' : 'text-stone-600'}`}>
+          <li key={item} className={`flex items-start text-[15px] md:text-sm ${dark ? 'text-sage-100' : 'text-stone-700 md:text-stone-600'}`}>
             <Check size={14} className={`mr-2 flex-shrink-0 mt-1 ${dark ? 'text-[#FDD245]' : 'text-sage-500'}`} aria-hidden />
             <span>{item}</span>
           </li>
         ))}
       </ul>
 
-      {tier.note && <p className={`text-xs italic mb-6 ${dark ? 'text-sage-300' : 'text-stone-400'}`}>{tier.note}</p>}
+      {tier.note && <p className={`text-[13px] md:text-xs italic mb-6 ${dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-500'}`}>{tier.note}</p>}
 
       <Link
         to={tier.cta.to}
@@ -150,14 +150,14 @@ export const Membership: React.FC = () => (
 
         {/* Trust lines: the 30-day promise, and how Roz is paid (the counter-position) */}
         <div className="mt-12 md:mt-16 grid md:grid-cols-[9rem_1fr] gap-x-10 gap-y-4 md:gap-y-10 items-start max-w-4xl">
-          <span id="promise" className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] md:pt-1 scroll-mt-28">My promise</span>
-          <p className="text-stone-700 text-base md:text-lg leading-relaxed font-light">
+          <span id="promise" className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1 scroll-mt-28">My promise</span>
+          <p className="text-stone-700 text-base md:text-lg leading-relaxed md:font-light">
             If your first month isn't right, tell me. I'll make it right, and if I can't, you get every dollar of your
             membership back. Paying quarterly or for the year, the promise covers it all, as long as you've done your
             Wardrobe Plan with me and told me what isn't working within 30 days.
           </p>
-          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] md:pt-1 mt-4 md:mt-0">How I'm paid</span>
-          <p className="text-stone-700 text-base md:text-lg leading-relaxed font-light">
+          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1 mt-4 md:mt-0">How I'm paid</span>
+          <p className="text-stone-700 text-base md:text-lg leading-relaxed md:font-light">
             Your membership is my fee. I don't mark up clothes or earn more when you buy more. You order directly from
             the store, and some retailers pay me a small referral fee that never changes your price. Sometimes the best
             advice is to wear what you already own.

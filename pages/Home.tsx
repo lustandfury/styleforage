@@ -36,10 +36,8 @@ export const Home: React.FC = () => {
         <About />
         <Team />
         <Membership />
-        <section className="bg-sand-50 pb-20 md:pb-32">
-          <div className="container mx-auto px-4">
-            <Testimonials />
-          </div>
+        <section className="bg-sand-50 pb-12 md:pb-32">
+          <Testimonials />
         </section>
         {/* Section anchored above footer: letter-by-letter reveal CTA */}
         <FooterRevealSection />

@@ -32,9 +32,9 @@ export const Hero: React.FC = () => {
         <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-16 items-center">
           <div className="space-y-6 md:space-y-8 max-w-xl">
             <div className="flex items-center gap-4">
-              <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] shrink-0">Wardrobe membership</span>
+              <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] shrink-0">Wardrobe membership</span>
               <div className="h-px w-8 bg-stone-400 shrink-0" />
-              <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] shrink-0">Toronto</span>
+              <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] shrink-0">Toronto</span>
             </div>
 
             <h1
@@ -54,7 +54,7 @@ export const Hero: React.FC = () => {
               </span>
             </h1>
 
-            <p className="text-stone-600 text-base md:text-lg font-light leading-relaxed max-w-md">
+            <p className="text-stone-700 text-[17px] md:text-lg md:text-stone-600 md:font-light leading-relaxed max-w-md">
               Text Roz what's coming up. She and her team hand-pick what you need and keep you put together, all year.
             </p>
 

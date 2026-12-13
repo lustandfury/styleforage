@@ -56,10 +56,10 @@ export const Team: React.FC = () => (
         <div className="mb-10 md:mb-16 flex items-center gap-8">
           <div>
             <EditorialSectionLabel number="03" label="Your team" dark className="mb-8 md:mb-12" />
-            <h2 className="font-serif font-bold text-3xl md:text-5xl max-w-md text-white" style={{ fontWeight: 700 }}>
+            <h2 className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight max-w-md text-white" style={{ fontWeight: 700 }}>
               Your own style team
             </h2>
-            <p className="mt-4 text-sage-300 text-sm md:text-base leading-relaxed font-light max-w-lg">
+            <p className="mt-4 text-sage-200 text-base leading-relaxed md:text-sage-300 md:font-light max-w-lg">
               The kind of team people in the spotlight have: a lead stylist with the taste, and a crew that never misses a detail.
               Roz leads and signs off on everything. Her AI-powered crew does the legwork, around the clock.
             </p>
@@ -87,7 +87,7 @@ export const Team: React.FC = () => (
                   <h3 className="font-serif font-bold text-xl md:text-2xl text-white" style={{ fontWeight: 700 }}>{m.name}</h3>
                 </div>
                 <p className="text-xs uppercase tracking-[0.15em] text-sage-400 mb-4">{m.role}</p>
-                <p className="text-sm text-sage-200 leading-relaxed mb-6">{m.description}</p>
+                <p className="text-[15px] md:text-sm text-sage-200 leading-relaxed mb-6">{m.description}</p>
                 <div className="mt-auto rounded-md border border-sage-800 bg-black/20 px-3 py-2.5 font-mono text-[11px] leading-snug">
                   <span className={`inline-flex items-center gap-1.5 uppercase tracking-wider ${state.text}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${state.dot}`} aria-hidden />
@@ -99,7 +99,7 @@ export const Team: React.FC = () => (
             );
           })}
         </ul>
-        <p className="mt-6 text-xs text-sage-500">Status cards are examples. Roz approves every recommendation before you see it.</p>
+        <p className="mt-6 text-xs text-sage-400">Status cards are examples. Roz approves every recommendation before you see it.</p>
       </div>
     </FadeInOnScroll>
   </section>

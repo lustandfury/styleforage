@@ -272,13 +272,13 @@ export const Testimonials: React.FC = () => {
                         />
                         <Quote className="absolute top-6 left-6 md:top-8 md:left-8 text-sage-500/10" size={48} aria-hidden />
                         <div className="relative z-10 flex-grow pt-4 md:pt-6 flex flex-col">
-                          <p className="font-sans text-stone-700 leading-relaxed mb-6 md:mb-8 font-light italic text-lg md:text-xl text-center flex-grow">
+                          <p className="font-sans text-stone-700 leading-relaxed mb-6 md:mb-8 md:font-light italic text-lg md:text-xl text-center flex-grow">
                             "{t.text}"
                           </p>
                         </div>
                         <div className="flex flex-col items-center pt-6 md:pt-8 border-t border-stone-200 mt-auto">
                           <h4 className="font-serif font-bold text-xl text-stone-900 leading-tight">{t.name}</h4>
-                          <span className="text-xs text-stone-400 uppercase tracking-[0.2em] font-semibold mt-1 block">{t.role}</span>
+                          <span className="text-xs text-stone-500 uppercase tracking-[0.2em] font-semibold mt-1 block">{t.role}</span>
                         </div>
                       </div>
                     </div>

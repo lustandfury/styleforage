@@ -61,12 +61,12 @@ export const FooterRevealSection: React.FC = () => {
   return (
     <section
       id="footer-reveal"
-      className="relative z-20 min-h-[80vh] flex flex-col items-start justify-center px-6 md:px-12 lg:px-20 py-12 bg-stone-50"
+      className="relative z-20 md:min-h-[80vh] flex flex-col items-start justify-center px-4 md:px-12 lg:px-20 pt-16 pb-24 md:py-12 bg-stone-50"
       aria-label="Text Roz"
     >
       <h2
         ref={headingRef}
-        className="relative font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-medium text-stone-900 tracking-tight leading-[1.2] whitespace-pre-wrap pb-3 pr-8 md:pr-16 text-left max-w-5xl overflow-visible"
+        className="relative font-serif text-[2.6rem] sm:text-5xl md:text-6xl lg:text-7xl font-medium text-stone-900 tracking-tight leading-[1.2] whitespace-pre-wrap pb-3 pr-8 md:pr-16 text-left max-w-5xl overflow-visible"
         aria-hidden="true"
       >
         <span className="hero-reveal-line bottom-reveal-line block">
