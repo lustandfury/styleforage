@@ -123,18 +123,12 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             >
               Glad you found us! Pick your style below.
             </h1>
-            <p
-              className="sf-bubble rounded-[1.4rem] rounded-bl-md bg-[#e9e9eb] text-[#2d2a27] px-4 py-2.5 text-[15px] leading-snug"
-              style={{ animationDelay: '0.75s' }}
-            >
-              Go with your gut. I'll dress the whole site to match and remember it, so I'll only ask once.
-            </p>
           </div>
         </div>
 
         <ul className="mt-2 space-y-3">
           {LOOKS.map((l, i) => (
-            <li key={l.id} {...rise(1.05 + i * 0.09)}>
+            <li key={l.id} {...rise(0.7 + i * 0.09)}>
               <button
                 type="button"
                 data-autofocus={i === 0 ? '' : undefined}
@@ -165,7 +159,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           type="button"
           onClick={(e) => pickLook('classic', e)}
           className="sf-rise mt-auto self-center py-3 px-2 text-sm underline underline-offset-4 text-[#4a4642] cursor-pointer"
-          style={{ animationDelay: '1.4s' }}
+          style={{ animationDelay: '1.05s' }}
         >
           Can't decide? I'll pick for you
         </button>
