@@ -20,16 +20,16 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
   const bubbles = compact ? CONVERSATION.filter((_, i) => i !== 2) : CONVERSATION;
   return (
     <figure
-      className="relative w-full max-w-sm mx-auto rounded-[2rem] border border-sage-700 bg-black/20 backdrop-blur-sm p-4 md:p-5 shadow-2xl"
+      className="relative w-full max-w-sm mx-auto rounded-[2rem] border border-stone-200 bg-white p-4 md:p-5 shadow-[0_24px_60px_-24px_rgba(28,25,23,0.25)]"
       aria-label="Example conversation with Style Forage"
     >
-      <div className="flex items-center gap-3 pb-3 mb-3 border-b border-sage-800">
-        <div className="w-9 h-9 rounded-full bg-[#FDD245] text-stone-900 font-serif font-bold flex items-center justify-center" aria-hidden>
+      <div className="flex items-center gap-3 pb-3 mb-3 border-b border-stone-100">
+        <div className="w-9 h-9 rounded-full bg-sage-600 text-white font-serif font-bold flex items-center justify-center" aria-hidden>
           R
         </div>
         <div className="leading-tight">
-          <p className="text-white text-sm font-medium">Roz · Style Forage</p>
-          <p className="text-sage-400 text-xs">Your style team</p>
+          <p className="text-stone-900 text-sm font-medium">Roz · Style Forage</p>
+          <p className="text-stone-400 text-xs">Your style team</p>
         </div>
       </div>
       <ol className="space-y-2.5">
@@ -40,7 +40,7 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
             style={{ animationDelay: `${0.6 + i * 0.9}s` }}
           >
             {b.from !== 'client' && (
-              <span className="text-[10px] uppercase tracking-[0.15em] text-sage-400 mb-1 px-1">
+              <span className="text-[10px] uppercase tracking-[0.15em] text-stone-400 mb-1 px-1">
                 {b.from === 'roz' ? 'Roz' : 'Style Forage'}
               </span>
             )}
@@ -49,8 +49,8 @@ export const ChatPreview: React.FC<{ compact?: boolean }> = ({ compact = false }
                 b.from === 'client'
                   ? 'bg-[#2f7ef6] text-white rounded-br-md'
                   : b.from === 'roz'
-                    ? 'bg-white text-stone-900 rounded-bl-md'
-                    : 'bg-sage-800 text-sage-100 rounded-bl-md'
+                    ? 'bg-sage-100 text-stone-900 rounded-bl-md'
+                    : 'bg-stone-100 text-stone-800 rounded-bl-md'
               }`}
             >
               {b.text}

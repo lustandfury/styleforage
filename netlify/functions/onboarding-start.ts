@@ -12,6 +12,7 @@ import {
   isWithinHours,
   newConversation,
   normalizePhone,
+  requestDraft,
   rozPhone,
   saveConversation,
 } from './lib/onboarding';
@@ -45,6 +46,7 @@ const handler: Handler = async (event: HandlerEvent) => {
     const body = JSON.parse(event.body || '{}');
     const phone = normalizePhone(typeof body.phone === 'string' ? body.phone : '');
     const name = typeof body.name === 'string' ? body.name.trim().slice(0, 60) : '';
+    const firstMessage = typeof body.message === 'string' ? body.message.trim().slice(0, 500) : '';
     if (!phone) return json(400, { error: 'Please enter a valid mobile number.' });
     if (body.consent !== true) return json(400, { error: 'Please agree to receive texts so we can reply.' });
 
@@ -60,7 +62,11 @@ const handler: Handler = async (event: HandlerEvent) => {
     const settings = await getSettings(event);
     const ip = event.headers['x-nf-client-connection-ip'] || undefined;
     const convo = newConversation(phone, 'web', name || undefined, ip);
-    const welcome = fillTemplate(settings.welcomeWeb, {
+    // If they wrote a request in the hero, it's their first message; the welcome acknowledges it
+    // (no opening question) and a draft reply to their request follows.
+    if (firstMessage) addMessage(convo, 'in', firstMessage, 'client');
+    const template = firstMessage ? settings.welcomeTextIn : settings.welcomeWeb;
+    const welcome = fillTemplate(template, {
       name: name || undefined,
       assistant: settings.assistantName,
       availability: availabilityLine(settings.hours),
@@ -68,6 +74,7 @@ const handler: Handler = async (event: HandlerEvent) => {
     await sendMessage(phone, welcome);
     addMessage(convo, 'out', welcome, 'assistant');
     await saveConversation(event, convo);
+    if (firstMessage) await requestDraft(event, phone);
 
     const roz = rozPhone();
     if (roz && isWithinHours(settings.hours)) {

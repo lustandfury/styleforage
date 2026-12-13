@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check } from 'lucide-react';
 
 const PREFILLED_TEXT = "Hi Roz! I'd love help getting ready for what's coming up.";
@@ -171,37 +171,198 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
   );
 };
 
-/** Before texting is set up: book directly instead. */
-const BookingFallback: React.FC<{ dark?: boolean }> = ({ dark }) => (
-  <div className="flex flex-col sm:flex-row gap-3">
-    <Link
-      to="/book/membership"
-      className={`sm:flex-1 inline-flex items-center justify-center h-14 rounded-full text-base font-medium transition-colors cursor-pointer ${
-        dark ? 'bg-white text-stone-900 hover:bg-[#FDD245]' : 'bg-stone-900 text-white hover:bg-stone-700'
-      }`}
-    >
-      Start your membership
-    </Link>
-    <Link
-      to="/book/event-edit"
-      className={`sm:flex-1 inline-flex items-center justify-center h-14 rounded-full text-base transition-colors cursor-pointer ${
-        dark ? 'border border-sage-600 text-white hover:border-white' : 'border border-stone-300 text-stone-900 hover:border-stone-900'
-      }`}
-    >
-      Try an Event Edit, $95
-    </Link>
-  </div>
-);
+/** Occasions the hero composer cycles through: "Help me get ready for …" */
+const OCCASIONS = [
+  'a keynote in March',
+  'a new role in finance',
+  'ten days in Milan',
+  'my first board meeting',
+  'a wedding in June',
+  'a TV interview next week',
+  'a wardrobe that fits again',
+];
+const PREFIX = 'Help me get ready for ';
 
-/** Hero call to action: text-first when live, booking otherwise. */
-export const HeroTextStart: React.FC = () => {
+/**
+ * Types each occasion out, holds, deletes, moves on. Stops while the visitor is typing.
+ * Returns what's on screen and the full occasion being shown (used if they send it untouched).
+ */
+function useTypewriter(words: string[], paused: boolean): { text: string; word: string } {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  useEffect(() => {
+    if (paused) return;
+    if (reduced) {
+      setText(words[0]);
+      return;
+    }
+    const word = words[index % words.length];
+    let delay = deleting ? 28 : 55;
+    if (!deleting && text === word) delay = 1900;
+    if (deleting && text === '') delay = 250;
+    const t = window.setTimeout(() => {
+      if (!deleting && text === word) setDeleting(true);
+      else if (deleting && text === '') {
+        setDeleting(false);
+        setIndex((i) => i + 1);
+      } else setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1));
+    }, delay);
+    return () => window.clearTimeout(t);
+  }, [text, deleting, index, paused, words, reduced]);
+
+  return { text, word: words[index % words.length] };
+}
+
+/**
+ * Hero composer, in the spirit of Boardy's prompt box and Instinct's "just text us":
+ * an example request types itself out; the visitor can write their own; "Text Roz"
+ * opens Messages on a phone with the request ready to send, or asks for a number elsewhere
+ * (the request becomes their first message, so the reply answers it).
+ */
+export const HeroComposer: React.FC = () => {
   const info = useTextStart();
-  if (!info) return <div className="h-14" aria-hidden />;
-  if (!info.enabled) return <BookingFallback dark />;
+  const navigate = useNavigate();
+  const [draft, setDraft] = useState('');
+  const [focused, setFocused] = useState(false);
+  const [step, setStep] = useState<'compose' | 'number' | 'sent'>('compose');
+  const [phone, setPhone] = useState('');
+  const [name, setName] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+  const [onPhone] = useState(isPhone);
+
+  const typing = focused || draft.length > 0;
+  const { text: typed, word: occasion } = useTypewriter(OCCASIONS, typing || step !== 'compose');
+  // Untouched, they're sending the example on screen: always the whole occasion, never a half-typed one
+  const message = (draft.trim() || `${PREFIX}${occasion}.`).slice(0, 500);
+
+  const launch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!info?.enabled) {
+      navigate('/book/membership');
+      return;
+    }
+    if (onPhone && info.number) {
+      window.location.href = `sms:${info.number}?&body=${encodeURIComponent(message)}`;
+      return;
+    }
+    setStep('number');
+  };
+
+  const submitNumber = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+    setError('');
+    try {
+      const res = await fetch('/.netlify/functions/onboarding-start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, name, consent, message }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      setStep('sent');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const field =
+    'w-full h-12 px-5 rounded-full border border-stone-200 bg-white text-base text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500';
+
+  if (step === 'sent') {
+    return (
+      <div className="flex items-start gap-3 rounded-3xl bg-white border border-stone-200 p-5 shadow-sm" role="status">
+        <Check className="text-sage-600 flex-shrink-0 mt-0.5" size={22} />
+        <div>
+          <p className="font-medium text-stone-900">Check your phone.</p>
+          <p className="text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 'number') {
+    return (
+      <form onSubmit={submitNumber} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-sm space-y-3" noValidate>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-medium text-stone-900">Where should Roz text you?</p>
+            <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
+          </div>
+          <button type="button" onClick={() => setStep('compose')} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
+            Edit
+          </button>
+        </div>
+        <div className="grid sm:grid-cols-[0.7fr_1fr] gap-3">
+          <input aria-label="First name" className={field} placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" />
+          <input aria-label="Mobile number" className={field} type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} required autoFocus />
+        </div>
+        <label className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-500 cursor-pointer">
+          <input type="checkbox" className="mt-0.5 cursor-pointer accent-[#5c7c5c]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <span>
+            Text me about my request. Style Forage uses an AI assistant, and Roz reviews its replies. Message and data rates may
+            apply. Reply STOP to opt out anytime.
+          </span>
+        </label>
+        {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+        <button
+          type="submit"
+          disabled={sending || !phone.trim() || !consent}
+          className="w-full h-14 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-stone-700 transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          {sending ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} />}
+          Text me
+        </button>
+      </form>
+    );
+  }
+
   return (
     <div className="space-y-4">
-      <TextStartForm info={info} dark hero />
-      <AvailabilityNote info={info} dark />
+      <form onSubmit={launch} className="rounded-3xl bg-white border border-stone-200 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] p-2 md:p-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+          <div className="relative flex-1 min-w-0">
+            <label htmlFor="hero-request" className="sr-only">What do you need help with?</label>
+            <textarea
+              id="hero-request"
+              rows={2}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value.slice(0, 500))}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  (e.currentTarget.form as HTMLFormElement).requestSubmit();
+                }
+              }}
+              className="block w-full resize-none bg-transparent px-4 py-3 text-base md:text-lg text-stone-900 leading-snug focus:outline-none cursor-text"
+            />
+            {!typing && (
+              <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
+                {PREFIX}
+                <span className="font-semibold text-stone-900">{typed}</span>
+                <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-sage-600 animate-pulse motion-reduce:animate-none" />
+              </div>
+            )}
+          </div>
+          <button
+            type="submit"
+            className="h-14 sm:h-12 px-6 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
+          >
+            <MessageCircle size={18} />
+            Text Roz
+          </button>
+        </div>
+      </form>
+      {info?.enabled ? <AvailabilityNote info={info} /> : null}
     </div>
   );
 };
