@@ -1,8 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 
 // ─── Copy (easy to modify) ─────────────────────────────────────────────────
-const LINE1 = 'Book now and';
-const LINE2 = 'step into your best self.';
+const LINE1 = 'Let me handle';
+const LINE2 = 'the year ahead.';
 const LINE1_CHARS = LINE1.split('');
 const LINE2_CHARS = LINE2.split('');
 const TOTAL_LETTERS = LINE1_CHARS.length + LINE2_CHARS.length;

@@ -95,6 +95,28 @@ export const SERVICES: Service[] = [
     image: '/images/services/corproate-workshop.webp',
   },
   {
+    id: 'membership',
+    title: 'Membership',
+    unlisted: true,
+    description:
+      'Your wardrobe, handled all year. Starts with your Wardrobe Plan session.',
+    longDescription:
+      'Membership begins with your Wardrobe Plan: a closet edit and a map of your next 12 months, from talks and trips to seasons and life changes. From there I prepare you for every event on the plan, send a curated selection each season, and I am a text away. Pick a time for your Wardrobe Plan session and we will confirm quarterly ($900) or annual ($3,000) billing together.',
+    features: [
+      'Wardrobe Plan: closet edit + your next 12 months',
+      'Prep for every event on your plan',
+      'A curated selection each season',
+      'Text me anytime, replies within one business day',
+      'Quarterly check-ins',
+    ],
+    price: 300,
+    priceLabel: '/ month',
+    durationMin: 180,
+    notesLabel: 'Your year ahead',
+    notesPlaceholder: "What's coming up in the next 12 months? Talks, travel, a new role, a change in routine. Anything you'd like to get ahead of.",
+    image: '/images/closet overhaul.avif',
+  },
+  {
     id: 'event-edit',
     title: 'The Event Edit',
     unlisted: true,

@@ -14,7 +14,7 @@ type NavItem = NavItemAnchor | NavItemButton;
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', description: 'Meet your stylist' },
-  { id: 'services', label: 'Services', description: 'What we offer' },
+  { id: 'services', label: 'Membership', description: 'Ways to work together' },
   { id: 'testimonials', label: 'Testimonials', description: 'What clients say' },
   { id: 'contact', label: 'Contact', description: 'Get in touch', path: '/contact' },
 ];

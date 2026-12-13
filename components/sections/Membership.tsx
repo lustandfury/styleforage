@@ -1,0 +1,156 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Check } from 'lucide-react';
+import { FadeInOnScroll } from '../FadeInOnScroll';
+import { EditorialSectionHeader } from '../EditorialSectionHeader';
+
+interface Tier {
+  id: string;
+  name: string;
+  tagline: string;
+  price: React.ReactNode;
+  priceNote: string;
+  includes: string[];
+  note?: string;
+  cta: { label: string; to: string };
+  featured?: boolean;
+}
+
+const TIERS: Tier[] = [
+  {
+    id: 'event-edit',
+    name: 'The Event Edit',
+    tagline: 'One occasion, handled. A good way to start.',
+    price: <>$95</>,
+    priceNote: 'one time',
+    includes: [
+      'One or two complete outfits',
+      'Built mostly from what you already own',
+      'A few pieces to fill gaps, with the size to order',
+      'Delivered to your private lookbook in 3 business days',
+    ],
+    note: 'Credited in full toward membership if you join within 30 days.',
+    cta: { label: 'Book an Event Edit', to: '/book/event-edit' },
+  },
+  {
+    id: 'membership',
+    name: 'Membership',
+    tagline: 'Your wardrobe, handled all year, so you are ready for every room that matters.',
+    price: <>$300</>,
+    priceNote: 'per month, billed quarterly ($900) or $3,000 a year: two months free',
+    includes: [
+      'Starts with your Wardrobe Plan: a closet edit and a map of your next 12 months',
+      'Prep for every event on your plan: talks, trips, interviews, galas',
+      'A curated selection each season, ready to order',
+      'Text me anytime. Replies within one business day',
+      'A quarterly check-in as life and your calendar change',
+    ],
+    cta: { label: 'Start your membership', to: '/book/membership' },
+    featured: true,
+  },
+  {
+    id: 'concierge',
+    name: 'Concierge',
+    tagline: 'For leaders whose work puts them on stage, on camera, or on the road.',
+    price: <>By conversation</>,
+    priceNote: 'tailored to your calendar',
+    includes: [
+      'Everything in Membership',
+      'In-person wardrobe visits and fittings',
+      'Accompanied shopping when it matters',
+      'Travel packing and on-the-road support',
+      'Priority, same-week turnaround',
+    ],
+    cta: { label: "Let's talk", to: '/contact' },
+  },
+];
+
+const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
+  const dark = !!tier.featured;
+  return (
+    <article
+      id={`tier-${tier.id}`}
+      className={`relative flex flex-col h-full p-6 md:p-8 rounded-sm border ${
+        dark
+          ? 'bg-[#122318] leather-texture border-sage-700 text-white md:-my-4 md:py-12 shadow-xl'
+          : 'bg-white border-stone-100'
+      }`}
+    >
+      {dark && (
+        <span className="absolute top-0 left-6 md:left-8 -translate-y-1/2 inline-flex items-center px-2.5 py-1 text-xs font-sans uppercase tracking-[0.15em] bg-[#FDD245] text-stone-900">
+          Recommended
+        </span>
+      )}
+      <h3
+        className={`font-serif font-bold text-2xl md:text-3xl mb-2 ${dark ? 'text-white' : 'text-stone-900'}`}
+        style={{ fontWeight: 700 }}
+      >
+        {tier.name}
+      </h3>
+      <p className={`text-sm md:text-base leading-relaxed mb-6 ${dark ? 'text-sage-300' : 'text-stone-500'}`}>{tier.tagline}</p>
+
+      <div className={`pb-6 mb-6 border-b ${dark ? 'border-sage-700' : 'border-stone-100'}`}>
+        <div className={`font-serif font-bold text-3xl md:text-4xl ${dark ? 'text-white' : 'text-stone-900'}`}>{tier.price}</div>
+        <p className={`mt-1 text-xs tracking-wide ${dark ? 'text-sage-300' : 'text-stone-400'}`}>{tier.priceNote}</p>
+      </div>
+
+      <ul className="space-y-2.5 mb-6">
+        {tier.includes.map((item) => (
+          <li key={item} className={`flex items-start text-sm ${dark ? 'text-sage-100' : 'text-stone-600'}`}>
+            <Check size={14} className={`mr-2 flex-shrink-0 mt-1 ${dark ? 'text-[#FDD245]' : 'text-sage-500'}`} aria-hidden />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {tier.note && <p className={`text-xs italic mb-6 ${dark ? 'text-sage-300' : 'text-stone-400'}`}>{tier.note}</p>}
+
+      <Link
+        to={tier.cta.to}
+        className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[44px] text-sm font-medium transition-colors cursor-pointer ${
+          dark
+            ? 'bg-white text-stone-900 hover:bg-[#FDD245]'
+            : 'border border-stone-300 text-stone-900 hover:border-stone-900'
+        }`}
+      >
+        {tier.cta.label}
+        <span aria-hidden>→</span>
+      </Link>
+    </article>
+  );
+};
+
+/**
+ * Membership: the primary offer. Three tiers, with membership featured, plus
+ * how Roz is paid (no markup on clothes) as the trust line.
+ */
+export const Membership: React.FC = () => (
+  <section id="services" className="bg-sand-50 pt-20 md:pt-32 pb-12 md:pb-16 scroll-mt-20 border-t border-stone-100">
+    <FadeInOnScroll>
+      <div className="container mx-auto px-4">
+        <EditorialSectionHeader
+          number="04"
+          label="Membership"
+          heading="A wardrobe partner, not a shopping trip"
+          description="Most people don't need a stylist. If your calendar is full and your work keeps you visible, membership keeps you ready all year: planned ahead, sourced for you, a text away."
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">
+          {TIERS.map((tier) => (
+            <TierCard key={tier.id} tier={tier} />
+          ))}
+        </div>
+
+        {/* How Roz is paid: the counter-position */}
+        <div className="mt-12 md:mt-16 grid md:grid-cols-[auto_1fr] gap-4 md:gap-10 items-start max-w-4xl">
+          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] md:pt-1">How I'm paid</span>
+          <p className="text-stone-700 text-base md:text-lg leading-relaxed font-light">
+            Your membership is my fee. I don't mark up clothes or earn more when you buy more. You order directly from
+            the store, and some retailers pay me a small referral fee that never changes your price. Sometimes the best
+            advice is to wear what you already own.
+          </p>
+        </div>
+      </div>
+    </FadeInOnScroll>
+  </section>
+);

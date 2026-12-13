@@ -181,7 +181,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                 ) : service.priceVariants ? (
                   <span className="font-serif font-bold text-stone-900 text-sm sm:text-base">From ${service.price}</span>
                 ) : (
-                  <span className="font-serif font-bold text-stone-900 text-sm sm:text-base">${service.price}</span>
+                  <span className="font-serif font-bold text-stone-900 text-sm sm:text-base">${service.price}{service.priceLabel === '/ month' ? '/mo' : ''}</span>
                 )}
               </div>
             </button>
@@ -232,7 +232,9 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                               <span className="text-red-500">${discountedPrice}</span>
                             </>
                           ) : (
-                            effectivePrice != null ? `$${effectivePrice}` : ''
+                            effectivePrice != null
+                              ? `$${effectivePrice}${state.selectedService?.priceLabel === '/ month' ? '/mo' : ''}`
+                              : ''
                           )}
                         </span>
                       </div>
@@ -267,7 +269,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                           })}
                         </div>
                       )}
-                      {saleActive && (
+                      {saleActive && !state.selectedService?.unlisted && (
                         <p className="mb-4" aria-live="polite">
                           <span className="inline-flex flex-col gap-1.5 rounded-md bg-sage-100 px-3 py-1.5 font-medium text-sage-900 ring-1 ring-sage-500/40 text-[10px]">
                             <span>{SALE_OFFER_LABEL}</span>
@@ -615,7 +617,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
 
   const effectivePrice = getEffectivePrice(state.selectedService, state.selectedVariant);
   const discountedPrice =
-    effectivePrice != null && saleActive
+    // The first-booking offer applies to one-time projects, not membership or the Event Edit
+    effectivePrice != null && saleActive && !state.selectedService?.unlisted
       ? Math.round(effectivePrice * 0.8)
       : null;
 

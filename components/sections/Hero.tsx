@@ -1,14 +1,14 @@
 import React, { useRef, useEffect, useState } from 'react';
 
-const HEADING_LINE1 = 'Effortless style for';
-const HEADING_LINE2 = 'work & play';
+const HEADING_LINE1 = 'Ready for every';
+const HEADING_LINE2 = 'room that matters';
 const LINE1_WORDS = HEADING_LINE1.split(' ');
 const WORD_REVEAL_DURATION = 0.6;
 const WORD_STAGGER = 0.08;
 const REVEAL_START_DELAY = 0.35;
 const SCROLL_DEAD_ZONE = 5;
 const SCROLL_BLUR_RANGE = 200;
-const HERO_SUBHEADING = "The boardroom, the weekend, the trip you haven't packed for yet. Consider it handled.";
+const HERO_SUBHEADING = "A year-round wardrobe partner for full calendars. I plan for the talks, trips and changes ahead, and do the sourcing, so you never scramble. Consider it handled.";
 const HERO_SUBHEADING_WORDS = HERO_SUBHEADING.split(' ');
 const SUBHEADING_WORD_STAGGER = 0.022; // Match About section word cadence
 const SUBHEADING_START_DELAY = 0.25;
@@ -167,7 +167,7 @@ export const Hero: React.FC = () => {
           >
             <div className="flex items-center gap-4">
               <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] shrink-0">
-                Personal Styling &amp; Wardrobe
+                Wardrobe Partnership
               </span>
               <div className="h-px w-8 bg-stone-400 shrink-0 hidden sm:inline" />
               <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.3em] shrink-0 hidden sm:inline">
@@ -227,7 +227,7 @@ export const Hero: React.FC = () => {
                 onClick={scrollToServices}
                 className="group inline-flex items-center gap-2 pt-8 text-stone-900 font-sans text-xs uppercase tracking-[0.2em] border-b border-stone-400 pb-0.5 hover:border-sage-500 hover:text-sage-600 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>View Services</span>
+                <span>See Membership</span>
                 <span className="transition-transform duration-300 group-hover:translate-y-1" aria-hidden>↓</span>
               </button>
           </div>
