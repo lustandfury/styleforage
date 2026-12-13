@@ -186,6 +186,7 @@ const OCCASIONS = [
   'ten days in Milan',
   'my first board meeting',
   'a wedding in June',
+  "my partner's birthday",
   'a TV interview next week',
   'a wardrobe that fits again',
 ];

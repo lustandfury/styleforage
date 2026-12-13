@@ -5,15 +5,15 @@ import { ChatPreview } from './ChatPreview';
 const STEPS = [
   {
     title: "Text us what's coming up",
-    body: 'The date, the place, and what it asks of you. A couple of quick questions fill in the rest: your size, what you already love.',
+    body: "The date, the place, and what it asks of you. I'll ask a couple of quick things to fill in the rest: your size, what you already love.",
   },
   {
     title: 'Get your first look',
-    body: 'Roz sends a link to pieces hand-picked for you, built around what you own and in your size.',
+    body: "I'll send you a link to pieces I've hand-picked, built around what you own and in your size.",
   },
   {
     title: 'Keep what you love',
-    body: "Order straight from the link, or just reply with what's working. Then Roz plans what's next.",
+    body: "Order straight from the link, or just reply with what's working. Then I'll plan what's next.",
   },
 ];
 

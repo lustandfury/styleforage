@@ -43,7 +43,7 @@ export const Hero: React.FC = () => {
           </h1>
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl text-pretty">
-            A keynote, a new role, ten days in Milan. Text Style Forage what's coming up, and Roz and her team will have you ready, all year.
+            A keynote, a new role, ten days in Milan. Text Style Forage what's coming up, and my team and I will have you ready, all year.
           </p>
 
           <div className="max-w-xl">

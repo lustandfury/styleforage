@@ -15,7 +15,7 @@ const TEAM: Member[] = [
     name: 'Roz',
     role: 'Lead stylist',
     description:
-      'Your taste, your fit, your occasions. Roz plans your year, chooses every piece and signs off on everything you see.',
+      'Your taste, your fit, your occasions. I plan your year, choose every piece and sign off on everything you see.',
     status: { label: 'Reviewing your first look', state: 'live' },
     lead: true,
   },
@@ -60,8 +60,8 @@ export const Team: React.FC = () => (
               Your own style team
             </h2>
             <p className="mt-4 text-sage-200 text-base leading-relaxed md:text-sage-300 md:font-light max-w-lg">
-              The kind of team people in the spotlight have: a lead stylist with the taste, and a crew that never misses a detail.
-              Roz leads and signs off on everything. Her AI-powered crew does the legwork, around the clock.
+              The kind of team people in the spotlight have: a stylist with the taste, and a crew that never misses a detail.
+              I lead and sign off on everything. My AI-powered crew does the legwork, around the clock.
             </p>
           </div>
           <img

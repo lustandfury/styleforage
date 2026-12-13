@@ -45,6 +45,7 @@ const TIERS: Tier[] = [
       'A curated selection each season, ready to order',
       'Text me anytime. Replies within one business day',
       'A quarterly check-in as life and your calendar change',
+      'Gifts for the people you love, too',
     ],
     note: "The 30-day promise: if your first month isn't right, I'll make it right, or refund every dollar.",
     cta: { label: 'Start your membership', to: '/book/membership' },
@@ -134,7 +135,7 @@ export const Membership: React.FC = () => (
           number="05"
           label="Membership"
           heading="A wardrobe partner, not a shopping trip"
-          description="Most people don't need a stylist. If your calendar is full and your work keeps you visible, membership keeps you ready all year: planned ahead, sourced for you, a text away."
+          description="Most people don't need a stylist. Honestly. But if your calendar is full and your work keeps you visible, I'll keep you ready all year: planned ahead, sourced for you, a text away."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">
