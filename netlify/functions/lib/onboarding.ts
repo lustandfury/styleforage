@@ -56,6 +56,10 @@ export interface Intake {
   frustration?: string;
   nextDate?: string;
   scope?: string;
+  /** Usual sizes */
+  sizes?: string;
+  /** Pieces they already own and love, to build around */
+  loves?: string;
   notes?: string;
 }
 
@@ -557,7 +561,8 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `OFFERINGS\n- ${TIER_NAMES['event-edit']}\n- ${TIER_NAMES.membership}\n- ${TIER_NAMES.concierge}\n` +
     `Roz is paid by the client's fee only; she does not mark up clothes.\n\n` +
     `STAGES\n` +
-    `1. intake: learn, one question at a time: what's coming up; what their work asks of them (stage, camera, clients, travel); what frustrates them about their wardrobe; the next date that matters; how much they want to hand off (one event vs the whole year); their first name if unknown.\n` +
+    `1. intake: learn, one question at a time: what's coming up; what their work asks of them (stage, camera, clients, travel); the next date that matters; what they need most (one occasion vs the whole year); a piece they already own and love to build around; their usual sizes; their first name if unknown. ` +
+    `Texts started from the website already say who they are, when the date is and what they need most: never ask those again. Instead, open by acknowledging their request in a few words, then ask the next missing thing (usually a piece they love to build around).\n` +
     `2. first_look: once you know the next event and what they need, tell them Roz will put together a few ideas for it in a private lookbook, usually the same day. If a LOOKBOOK LINK is given below, share it instead.\n` +
     `3. offer: after the first look, write as Style Forage: say Roz would love to work with them, recommend ONE offering that fits (event-only → Event Edit; ongoing or several events → Membership; on stage, on camera or travelling constantly → Concierge), and include the matching payment link if provided. If no link is provided for it, offer to set it up and ask a simple yes/no.\n` +
     `If the client asks something you can't answer, say Roz will follow up.`;
@@ -575,7 +580,7 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `Draft the next message to the client. Also extract anything new you learned.\n` +
     `Reply with JSON only:\n` +
     `{"reply": "...", "purpose": "question|first_look|offer|other", "stage": "intake|first_look|offer", "recommendedTier": "event-edit|membership|concierge|null", ` +
-    `"intake": {"name": "", "upcoming": "", "work": "", "frustration": "", "nextDate": "", "scope": "", "notes": ""}}\n` +
+    `"intake": {"name": "", "upcoming": "", "work": "", "frustration": "", "nextDate": "", "scope": "", "sizes": "", "loves": "", "notes": ""}}\n` +
     `Leave intake fields empty if nothing new.`;
 
   const parsed = parseJsonObject<DraftResult>(await askClaude(system, user, 900));

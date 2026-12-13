@@ -1,14 +1,25 @@
 import React from 'react';
+import { composeMessage } from './GetReadySheet';
 
 type Bubble =
   | { from: 'client' | 'assistant' | 'roz'; text: string }
   | { from: 'roz'; link: true };
 
+/**
+ * Mirrors what really happens: the client's first text is exactly what the site's three questions
+ * compose, the welcome is the service's fixed welcome, and the next question skips what they already said.
+ */
+const FIRST_TEXT = composeMessage('Help me get ready for a keynote in March.', { who: 'stage', when: 'month', need: 'occasion' });
+
 const CONVERSATION: Bubble[] = [
-  { from: 'client', text: "Hi! Help me get ready for a keynote in March. I'm on stage, then client dinners after." },
-  { from: 'assistant', text: 'Happy to. What size do you usually wear, and is there anything you love and want to wear again?' },
-  { from: 'client', text: 'Usually a 6. I love my black boots.' },
-  { from: 'roz', text: 'Perfect. Your first look is ready: built around your black boots, everything in your size.' },
+  { from: 'client', text: FIRST_TEXT },
+  {
+    from: 'assistant',
+    text: "Thanks for reaching out to Style Forage! I'm Forager, Roz's assistant, and I'm an AI. Roz is in today and personally reviews every reply I send.",
+  },
+  { from: 'assistant', text: 'A keynote next month: love it. Is there a piece you already own and love that we should build around?' },
+  { from: 'client', text: 'My black boots. Usually a size 6.' },
+  { from: 'roz', text: "Hi, it's Roz! Your first look is ready: built around your black boots, everything in your size." },
   { from: 'roz', link: true },
 ];
 
