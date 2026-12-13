@@ -1,6 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MessageCircle, Loader2, Check } from 'lucide-react';
+import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
+
+/**
+ * Roz's number for the message boxes until the texting service is set up. Once it is, the number
+ * comes from the server instead (and computers get the "where should Roz text you?" step).
+ */
+const ROZ_NUMBER = '+16462924851';
+const ROZ_NUMBER_LABEL = '(646) 292-4851';
 
 const PREFILLED_TEXT = "Hi Roz! I'd love help getting ready for what's coming up.";
 
@@ -248,7 +255,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const navigate = useNavigate();
   const [draft, setDraft] = useState('');
   const [focused, setFocused] = useState(false);
-  const [step, setStep] = useState<'compose' | 'number' | 'sent'>('compose');
+  const [step, setStep] = useState<'compose' | 'number' | 'sent' | 'direct'>('compose');
+  const [copied, setCopied] = useState(false);
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
   const [consent, setConsent] = useState(false);
@@ -272,15 +280,30 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       onExpand?.();
       return;
     }
-    if (!info?.enabled) {
+    const live = !!info?.enabled;
+    const number = live ? info?.number : ROZ_NUMBER;
+    if (!number) {
       navigate('/book/membership');
       return;
     }
-    if (onPhone && info.number) {
-      window.location.href = `sms:${info.number}?&body=${encodeURIComponent(message)}`;
+    if (onPhone || !live) {
+      // Open a text to Roz with their request filled in (Messages on phones and Macs)
+      window.location.href = `sms:${number}?&body=${encodeURIComponent(message)}`;
+      // On a computer nothing may open, so also show the number and the message to copy
+      if (!onPhone) setStep('direct');
       return;
     }
     setStep('number');
+  };
+
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard blocked: the message is on screen to copy by hand */
+    }
   };
 
   const submitNumber = async (e: React.FormEvent) => {
@@ -313,6 +336,40 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         <div>
           <p className="font-medium text-stone-900">Check your phone.</p>
           <p className="text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 'direct') {
+    return (
+      <div {...marker} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-medium text-stone-900">Text Roz at {ROZ_NUMBER_LABEL}</p>
+            <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
+          </div>
+          <button type="button" onClick={() => setStep('compose')} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
+            Edit
+          </button>
+        </div>
+        <p className="rounded-2xl bg-stone-50 px-4 py-3 text-stone-800">“{message}”</p>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <a
+            href={`sms:${ROZ_NUMBER}?&body=${encodeURIComponent(message)}`}
+            className="h-12 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <MessageCircle size={18} />
+            Open Messages
+          </a>
+          <button
+            type="button"
+            onClick={copyMessage}
+            className="h-12 rounded-full border border-stone-300 text-stone-900 text-base font-medium hover:border-stone-900 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            {copied ? <Check size={18} /> : <Copy size={18} />}
+            {copied ? 'Copied' : 'Copy message'}
+          </button>
         </div>
       </div>
     );
