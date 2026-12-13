@@ -94,6 +94,12 @@ Lookbook view credentials (`X-View-Passcode`) may be the 4-digit code or the loo
 - **Admin cards**: Content left + action buttons right. Edit = sage hover, Delete = red hover.
 - **All interactive elements** must use `cursor-pointer`. Disabled elements use `cursor-not-allowed`.
 
+### Looks (visitor-chosen themes)
+
+- First visit to the main site shows a welcome in Roz's voice (`components/look/LookWelcome.tsx`): pick one of three looks (Classic with a twist, The living room, The editorial), then a statement colour (cobalt, copper, emerald, red). Saved in `localStorage` (`sf-look`), so it shows once; add `?welcome` to the address to see it again. Skipped for the prerender bot.
+- `utils/look.ts` holds the looks, colours and Roz's quips. The choice is applied as `data-look` / `data-accent` on `<html>` (also set by an inline script in `index.html` before first paint), and `index.css` re-dresses the site from them: the accent replaces the whole `sage-*` scale (via `color-mix`), the look sets `sand-*` and `--font-serif`. So keep using `sage-*`, `sand-*` and `font-serif` classes in components and they'll follow the visitor's look. Admin, lookbooks and checkout keep the house style.
+- "Your look" in the header (desktop popover, mobile menu) changes it any time; each change, and the first pick, triggers a message from Roz (`LookToast.tsx`) above the "Get my first look" button.
+
 ### Tailwind v4
 
 Custom theme tokens are in `index.css` `@theme` blocks, not a config file:

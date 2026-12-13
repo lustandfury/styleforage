@@ -3,6 +3,9 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
+import { LookToast } from './components/look/LookToast';
+import { applyLook, getSavedLook } from './utils/look';
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home').then(module => ({ default: module.Home })));
@@ -50,6 +53,18 @@ const AppLayout = () => {
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
   // Home page has hero that extends behind the header, so no padding needed
   const isHomePage = location.pathname === '/';
+
+  // The visitor's look dresses the main site only; admin, lookbooks and checkout keep the house style
+  const [welcoming, setWelcoming] = React.useState(false);
+  React.useEffect(() => {
+    if (isStandalonePage) {
+      applyLook(null);
+      return;
+    }
+    const saved = getSavedLook();
+    if (saved && document.documentElement.dataset.look !== saved.look) applyLook(saved);
+    if (shouldWelcome()) setWelcoming(true);
+  }, [isStandalonePage]);
   
   return (
     <div className="min-h-screen flex flex-col font-sans text-stone-900">
@@ -78,6 +93,8 @@ const AppLayout = () => {
         </ErrorBoundary>
       </main>
       {!isStandalonePage && <Footer />}
+      {!isStandalonePage && <LookToast />}
+      {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
       {SHOW_AI_CHAT && !isStandalonePage && (
         <Suspense fallback={null}>
           <AiStylist />

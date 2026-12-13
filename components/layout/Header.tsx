@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { Button } from '../ui/Button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { LookMenuButton, LookMenuPanel } from '../look/LookMenu';
 
 type NavItemBase = {
   id: string;
@@ -340,6 +341,10 @@ export const Header: React.FC = () => {
           </div>
 
           <div className="flex justify-self-end shrink-0 items-center gap-2">
+            {/* Desktop: change your look */}
+            <div className="hidden md:block">
+              <LookMenuButton onDark={isNavDark} />
+            </div>
             {/* Mobile: menu button (top right) */}
             <button
               type="button"
@@ -387,7 +392,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu: full-screen overlay */}
       <div
-        className={`fixed inset-0 z-50 md:hidden flex flex-col mobile-menu-leather transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 md:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-opacity duration-300 ${
           isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         role="dialog"
@@ -445,6 +450,16 @@ export const Header: React.FC = () => {
             );
           })}
         </nav>
+
+        {/* Change your look (the menu closes so they see the site re-dress) */}
+        <div
+          className={`px-6 pt-6 shrink-0 transition-[opacity,transform] duration-500 ${
+            isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+          style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 20}ms` : '0ms' }}
+        >
+          <LookMenuPanel onChosen={closeMobileMenu} />
+        </div>
 
         {/* Text us — animates in last */}
         <div

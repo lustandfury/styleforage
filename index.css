@@ -435,3 +435,61 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .ig-sheen { animation: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Looks: the visitor's chosen look re-dresses the site (utils/look.ts).
+   data-look sets the base colours and headline font; data-accent is the
+   statement colour, which replaces sage everywhere it's used.
+--------------------------------------------------------------------------- */
+html[data-accent='cobalt'] { --accent: #1F5FD6; }
+html[data-accent='copper'] { --accent: #B4531F; }
+html[data-accent='emerald'] { --accent: #1F6B4A; }
+html[data-accent='red'] { --accent: #C8202B; }
+html[data-accent] {
+  --color-sage-50: color-mix(in oklab, var(--accent) 8%, white);
+  --color-sage-100: color-mix(in oklab, var(--accent) 16%, white);
+  --color-sage-200: color-mix(in oklab, var(--accent) 32%, white);
+  --color-sage-300: color-mix(in oklab, var(--accent) 52%, white);
+  --color-sage-400: color-mix(in oklab, var(--accent) 76%, white);
+  --color-sage-500: var(--accent);
+  --color-sage-600: color-mix(in oklab, var(--accent) 86%, black);
+  --color-sage-700: color-mix(in oklab, var(--accent) 72%, black);
+  --color-sage-800: color-mix(in oklab, var(--accent) 56%, black);
+  --color-sage-900: color-mix(in oklab, var(--accent) 42%, black);
+}
+html[data-look='classic'] {
+  --font-serif: 'Libre Baskerville', serif;
+  --color-sand-50: #FBF7EF;
+  --color-sand-100: #F4EEE3;
+  --color-sand-200: #ECE3D3;
+}
+html[data-look='living'] {
+  --font-serif: 'Fraunces', serif;
+  --color-sand-50: #FCF4EF;
+  --color-sand-100: #F6CFC2;
+  --color-sand-200: #EFB9A8;
+}
+html[data-look='editorial'] {
+  --font-serif: 'DM Serif Display', serif;
+  --color-sand-50: #FFFFFF;
+  --color-sand-100: #F6F4F1;
+  --color-sand-200: #ECE8E2;
+  /* DM Serif Display has one weight: don't fake bold */
+  font-synthesis-weight: none;
+}
+/* A short, gentle fade when the look changes */
+html.look-transition,
+html.look-transition *,
+html.look-transition *::before,
+html.look-transition *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
+}
+
+/* Welcome screen and Roz's little messages */
+@keyframes sf-screen-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.sf-screen-in { animation: sf-screen-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes sf-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+.sf-toast-in { animation: sf-toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom right; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-screen-in, .sf-toast-in { animation: none; }
+}
