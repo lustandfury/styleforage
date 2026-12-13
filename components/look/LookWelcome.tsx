@@ -89,9 +89,9 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     const y = e && e.clientY ? e.clientY : window.innerHeight / 2;
     setChosen(id);
     // The picker drops away and their choice goes out as a blue bubble…
-    later(() => setSent(label), reduced ? 0 : 280);
+    later(() => setSent(label), reduced ? 0 : 150);
     // …then the look's colour floods out from where they tapped…
-    if (!reduced) later(() => setFlood({ x, y, color: next.preview.bg }), 900);
+    if (!reduced) later(() => setFlood({ x, y, color: next.preview.bg }), 480);
     // …and the welcome wipes away as the dressed site rises in beneath it
     later(
       () => {
@@ -100,11 +100,11 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         html.classList.remove('sf-welcoming');
         html.classList.add('sf-reveal');
         setLeaving(true);
-        const out = reduced ? 220 : 880;
+        const out = reduced ? 220 : 660;
         later(onDone, out);
         later(() => html.classList.remove('sf-reveal'), out + 300);
       },
-      reduced ? 0 : 1460
+      reduced ? 0 : 880
     );
   };
 
