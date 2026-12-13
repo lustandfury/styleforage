@@ -487,7 +487,7 @@ html.look-transition *::after {
 
 /* Welcome screen and Roz's little messages */
 /* While the welcome is up, the site waits underneath, unseen (set before first paint in index.html) */
-html.sf-welcoming body { background-color: #FBF7EF; }
+html.sf-welcoming body { background-color: #FFFFFF; }
 html.sf-welcoming [data-site] { visibility: hidden; }
 
 /* Entrance: each piece rises into place, one after another (delay set inline) */
@@ -520,4 +520,26 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @media (prefers-reduced-motion: reduce) {
   .sf-rise, .sf-line, .sf-bubble, .sf-flood, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
+}
+
+/* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */
+@keyframes sf-im-pop { 0% { opacity: 0; transform: translateY(10px) scale(0.55); } 60% { opacity: 1; transform: translateY(0) scale(1.03); } 100% { opacity: 1; transform: none; } }
+.sf-im-pop { animation: sf-im-pop 0.42s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 0 100%; }
+.sf-im-pop-out { animation: sf-im-pop 0.42s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 100% 100%; }
+@keyframes sf-im-dot { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 0.9; transform: translateY(-2px); } }
+.sf-im-dot { animation: sf-im-dot 1.1s ease-in-out infinite; }
+@keyframes sf-tray-up { from { transform: translateY(105%); } to { transform: none; } }
+.sf-tray-up { animation: sf-tray-up 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.sf-tray-down { transform: translateY(105%); transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1); }
+/* Bubble tails, like Messages: only on the last bubble of a run */
+.sf-im { position: relative; }
+.sf-im.sf-tail-in::before, .sf-im.sf-tail-out::before { content: ""; position: absolute; bottom: 0; height: 20px; width: 20px; }
+.sf-im.sf-tail-in::after, .sf-im.sf-tail-out::after { content: ""; position: absolute; bottom: 0; height: 20px; width: 10px; background: #fff; }
+.sf-im.sf-tail-in::before { left: -7px; background: #e9e9eb; border-bottom-right-radius: 15px; }
+.sf-im.sf-tail-in::after { left: -10px; border-bottom-right-radius: 10px; }
+.sf-im.sf-tail-out::before { right: -7px; background: #0b84fe; border-bottom-left-radius: 15px; }
+.sf-im.sf-tail-out::after { right: -10px; border-bottom-left-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-im-pop, .sf-im-pop-out, .sf-im-dot, .sf-tray-up { animation: none; }
+  .sf-tray-down { transition: none; }
 }
