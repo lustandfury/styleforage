@@ -14,10 +14,10 @@ const BIO = [
  * they're all in, each is handed to a role and shows what's been done. The roles are her process, not extra staff.
  */
 const REQUESTS = [
-  { client: 'Priya', ask: 'Milan + Lisbon, 9 days. Help me pack light?', role: 'Planner', done: 'Packing plan started: 6 pieces, 12 outfits.', dot: 'bg-orange-700', pos: 'left-0 top-[6%]' },
-  { client: 'Dana', ask: 'Keynote on the 12th. Sharp, not stiff.', role: 'Forager', done: 'Found 14 options, 3 in her size.', dot: 'bg-emerald-700', pos: '-right-6 top-[30%]' },
-  { client: 'Marc', ask: "Gift for my wife's 40th. She loves green.", role: 'Concierge', done: 'Shortlist of 5. Wrapped and shipped by Friday.', dot: 'bg-blue-700', pos: 'left-0 top-[55%]' },
-  { client: 'Jen', ask: 'New role Jan 6. My closet feels dated.', role: 'Roz', done: 'Approved. Sending her first look now.', dot: 'bg-stone-900', pos: '-right-6 bottom-0' },
+  { client: 'Priya', ask: 'Milan + Lisbon, 9 days. Help me pack light?', role: 'Planner', done: '12 outfits from 6 pieces. Only 2 to buy, both from one shop.', dot: 'bg-orange-700', pos: 'left-0 top-[6%]' },
+  { client: 'Dana', ask: 'Keynote on the 12th. Sharp, not stiff.', role: 'Forager', done: 'The blazer she needs, in stock 5 minutes from her office.', dot: 'bg-emerald-700', pos: '-right-6 top-[30%]' },
+  { client: 'Marc', ask: "Gift for my wife's 40th. She loves green.", role: 'Concierge', done: 'The green silk scarf she saved last spring. Wrapped, arriving Friday.', dot: 'bg-blue-700', pos: 'left-0 top-[55%]' },
+  { client: 'Jen', ask: 'New role Jan 6. My closet feels dated.', role: 'Roz', done: 'Approved. Her first look is on its way.', dot: 'bg-stone-900', pos: '-right-6 bottom-0' },
 ];
 
 /** Plays once when the photo is well into view: requests arrive one by one, then get handled one by one */
