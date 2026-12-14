@@ -23,7 +23,7 @@ export const EditorialSectionHeader: React.FC<Props> = ({
   level = 'h2',
 }) => {
   const headingColor = dark ? 'text-white' : 'text-stone-900';
-  const descColor = dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-600 md:text-stone-500';
+  const descColor = dark ? 'text-sage-300' : 'text-stone-500';
   const HeadingTag = level;
 
   return (
@@ -31,13 +31,13 @@ export const EditorialSectionHeader: React.FC<Props> = ({
       <EditorialSectionLabel number={number} label={label} dark={dark} className="mb-8 md:mb-12" />
       <div className="md:flex md:items-end gap-4 mb-10 md:mb-16">
         <HeadingTag
-          className={`font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight max-w-sm ${headingColor}`}
+          className={`font-serif font-bold text-3xl md:text-5xl max-w-sm ${headingColor}`}
           style={{ fontWeight: 700 }}
         >
           {heading}
         </HeadingTag>
         {description && (
-          <p className={`max-w-sm leading-relaxed text-base mt-4 md:mt-0 ${descColor}`}>
+          <p className={`max-w-sm leading-relaxed text-sm md:text-base mt-4 md:mt-0 ${descColor}`}>
             {description}
           </p>
         )}

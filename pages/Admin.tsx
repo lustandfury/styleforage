@@ -17,9 +17,8 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Lock, Upload, Trash2, Edit3, Save, X, LogOut, Image as ImageIcon, ArrowLeft, Plus, Users, Copy, Check, FolderOpen, Eye, Camera, ShoppingBag, DollarSign, Square, CheckSquare, Lightbulb, Sparkles, MessageCircle, ChevronUp, ChevronDown, Share2, GripVertical } from 'lucide-react';
+import { Lock, Upload, Trash2, Edit3, Save, X, LogOut, Image as ImageIcon, ArrowLeft, Plus, Users, Copy, Check, FolderOpen, Eye, Camera, ShoppingBag, DollarSign, Square, CheckSquare, Lightbulb, ChevronUp, ChevronDown, Share2, GripVertical } from 'lucide-react';
 import { Button } from '../components/ui/Button';
-import { ForageTab } from '../components/admin/ForageTab';
 import { normalizePastedText } from '../utils/normalizeText';
 
 type Season = 'spring' | 'summer' | 'fall' | 'winter';
@@ -140,8 +139,6 @@ interface Lookbook {
   title?: string;
   description?: string;
   passcode: string;
-  accessToken?: string;
-  accessTokenExpiresAt?: string;
   season?: Season;
   createdAt: string;
 }
@@ -176,8 +173,6 @@ interface ShoppingItem {
   linkPreview?: LinkPreview;
   links?: { url: string; description?: string; linkPreview?: LinkPreview }[];
   category: ShoppingCategory;
-  size?: string;
-  reason?: string;
   checked: boolean;
   order: number;
   createdAt: string;
@@ -203,48 +198,24 @@ interface Tip {
 
 const PASSCODE_KEY = 'admin_passcode';
 
-/** Message template for sharing a lookbook's private link with a client (paste into a text or email). */
-function getShareMessage(clientName: string, url: string): string {
-  return `Hi${clientName ? ` ${clientName}` : ''}! Here's your lookbook:\n\n${url}`;
-}
-
-/** Older message template: lookbook URL plus 4-digit code. */
-function getCodeShareMessage(clientName: string, url: string, code: string): string {
+/** Message template for sharing lookbook with client (paste into email/text). */
+function getShareMessage(clientName: string, url: string, code: string): string {
   return `Hi${clientName ? ` ${clientName}` : ''}! Here's your lookbook:\n\n${url}\n\nUse this code to view it: ${code}`;
 }
 
-/** Fields the share window needs from a lookbook. */
-interface ShareableLookbook {
-  slug: string;
+interface ShareLookbookModalProps {
   clientName: string;
   passcode: string;
-  accessToken?: string;
-  accessTokenExpiresAt?: string;
-}
-
-interface ShareLookbookModalProps {
-  lookbook: ShareableLookbook;
-  /** Called with the saved lookbook after the link is replaced or its expiry changes. */
-  onUpdated: (updated: ShareableLookbook) => void;
+  slug: string;
   onClose: () => void;
 }
 
-type CopyKey = 'message' | 'link' | 'code-message' | 'code-url' | 'code';
+function ShareLookbookModal({ clientName, passcode, slug, onClose }: ShareLookbookModalProps): React.ReactElement {
+  const url = typeof window !== 'undefined' ? `${window.location.origin}/lookbook/${slug}` : '';
+  const message = getShareMessage(clientName, url, passcode);
+  const [copied, setCopied] = useState<'message' | 'url' | 'code' | null>(null);
 
-function ShareLookbookModal({ lookbook, onUpdated, onClose }: ShareLookbookModalProps): React.ReactElement {
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const privateUrl = lookbook.accessToken ? `${origin}/p/${lookbook.accessToken}` : '';
-  const codeUrl = `${origin}/lookbook/${lookbook.slug}`;
-  const isExpired =
-    !!lookbook.accessTokenExpiresAt && new Date(lookbook.accessTokenExpiresAt).getTime() <= Date.now();
-
-  const [copied, setCopied] = useState<CopyKey | null>(null);
-  const [confirmReplace, setConfirmReplace] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveError, setSaveError] = useState('');
-  const [showCodeAccess, setShowCodeAccess] = useState(false);
-
-  const copy = async (text: string, key: CopyKey) => {
+  const copy = async (text: string, key: 'message' | 'url' | 'code') => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(key);
@@ -254,203 +225,92 @@ function ShareLookbookModal({ lookbook, onUpdated, onClose }: ShareLookbookModal
     }
   };
 
-  const save = async (changes: { regenerateLink?: boolean; linkExpiresAt?: string | null }) => {
-    setIsSaving(true);
-    setSaveError('');
-    try {
-      const res = await fetch('/.netlify/functions/cms-lookbooks', {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Admin-Passcode': sessionStorage.getItem(PASSCODE_KEY) || '',
-        },
-        body: JSON.stringify({ slug: lookbook.slug, ...changes }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setSaveError(data.error || 'Could not save. Please try again.');
-        return;
-      }
-      onUpdated(data);
-      setConfirmReplace(false);
-    } catch {
-      setSaveError('Could not save. Please try again.');
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  // Expiry is picked as a date; it ends at the close of that day (local time)
-  const expiryDateValue = lookbook.accessTokenExpiresAt
-    ? new Date(lookbook.accessTokenExpiresAt).toLocaleDateString('en-CA')
-    : '';
-  const handleExpiryChange = (value: string) => {
-    if (!value) {
-      save({ linkExpiresAt: null });
-      return;
-    }
-    const endOfDay = new Date(`${value}T23:59:59`);
-    save({ linkExpiresAt: endOfDay.toISOString() });
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
       <div
-        className="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 border border-stone-100 max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 border border-stone-100"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-serif text-lg text-stone-900">Share with your client</h3>
-          <Button type="button" onClick={onClose} variant="ghost" size="icon" aria-label="Close">
+          <Button
+            type="button"
+            onClick={onClose}
+            variant="ghost"
+            size="icon"
+            aria-label="Close"
+          >
             <X size={20} />
           </Button>
         </div>
         <p className="text-sm text-stone-500 mb-4">
-          Text this private link to {lookbook.clientName || 'your client'}. It opens their lookbook directly, with no code to type.
-          Anyone with the link can view it, so only send it to them.
+          Send your client the link and code below so they can view their lookbook.
         </p>
-
-        {privateUrl ? (
-          <div className="space-y-4 mb-4">
-            <div>
-              <label className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-1">Private link</label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  readOnly
-                  value={privateUrl}
-                  className={`flex-1 min-w-0 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-sm font-mono ${isExpired ? 'text-stone-400 line-through' : 'text-stone-800'}`}
-                />
-                <Button
-                  type="button"
-                  onClick={() => copy(privateUrl, 'link')}
-                  variant="secondary"
-                  size="sm"
-                  className="flex-shrink-0 gap-1.5"
-                  disabled={isExpired}
-                >
-                  {copied === 'link' ? <Check size={16} /> : <Copy size={16} />}
-                  {copied === 'link' ? 'Copied' : 'Copy'}
-                </Button>
-              </div>
-              {isExpired && (
-                <p className="mt-1.5 text-xs text-red-600">This link has expired. Change the date below or replace the link.</p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="link-expiry" className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-1">
-                Link expires
-              </label>
-              <div className="flex gap-2 items-center">
-                <input
-                  id="link-expiry"
-                  type="date"
-                  value={expiryDateValue}
-                  onChange={(e) => handleExpiryChange(e.target.value)}
-                  disabled={isSaving}
-                  className="flex-1 px-3 py-2 rounded-xl border border-stone-200 bg-white text-stone-800 text-sm cursor-pointer"
-                />
-                {expiryDateValue && (
-                  <Button type="button" onClick={() => handleExpiryChange('')} variant="ghost" size="sm" disabled={isSaving}>
-                    No expiry
-                  </Button>
-                )}
-              </div>
-              {!expiryDateValue && <p className="mt-1 text-xs text-stone-400">Never expires. Set a date to end access after a season.</p>}
-            </div>
-
-            <div>
-              {confirmReplace ? (
-                <div className="p-3 rounded-xl bg-sand-50 border border-stone-200">
-                  <p className="text-sm text-stone-700 mb-3">
-                    The current link will stop working right away. You'll need to send the new one.
-                  </p>
-                  <div className="flex gap-2">
-                    <Button type="button" onClick={() => save({ regenerateLink: true })} variant="primary" size="sm" disabled={isSaving}>
-                      {isSaving ? 'Replacing…' : 'Replace link'}
-                    </Button>
-                    <Button type="button" onClick={() => setConfirmReplace(false)} variant="ghost" size="sm" disabled={isSaving}>
-                      Cancel
-                    </Button>
-                  </div>
-                </div>
-              ) : (
-                <Button
-                  type="button"
-                  onClick={() => setConfirmReplace(true)}
-                  variant="ghost"
-                  size="sm"
-                  className="text-stone-500 hover:text-red-600 text-xs"
-                >
-                  Replace link (turns off the old one)
-                </Button>
-              )}
-            </div>
-          </div>
-        ) : (
-          <p className="text-sm text-stone-500 mb-4">Generating a private link… reopen this window in a moment.</p>
-        )}
-
-        {saveError && (
-          <p className="mb-3 text-sm text-red-600" role="alert">{saveError}</p>
-        )}
-
-        <div className="flex flex-col gap-2">
-          {privateUrl && !isExpired && (
-            <Button
-              type="button"
-              onClick={() => copy(getShareMessage(lookbook.clientName, privateUrl), 'message')}
-              variant="primary"
-              size="lg"
-              fullWidth
-              className="gap-2"
-            >
-              {copied === 'message' ? <Check size={18} /> : <Share2 size={18} />}
-              {copied === 'message' ? 'Copied!' : 'Copy message with link'}
-            </Button>
-          )}
-          <Button type="button" onClick={onClose} variant="outline" size="md" fullWidth>
-            Done
-          </Button>
-        </div>
-
-        {/* Older access: lookbook URL + 4-digit code, for clients already using it */}
-        <div className="mt-4 pt-4 border-t border-stone-100">
-          <Button
-            type="button"
-            onClick={() => setShowCodeAccess((v) => !v)}
-            variant="ghost"
-            size="sm"
-            className="text-xs text-stone-500"
-          >
-            {showCodeAccess ? 'Hide code access' : 'Code access (older way)'}
-          </Button>
-          {showCodeAccess && (
-            <div className="space-y-2 mt-2">
-              <div className="flex gap-2">
-                <input type="text" readOnly value={codeUrl} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-800 text-sm" />
-                <Button type="button" onClick={() => copy(codeUrl, 'code-url')} variant="secondary" size="sm" className="flex-shrink-0 gap-1.5">
-                  {copied === 'code-url' ? <Check size={16} /> : <Copy size={16} />}
-                </Button>
-              </div>
-              <div className="flex gap-2">
-                <input type="text" readOnly value={lookbook.passcode} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-800 text-sm font-mono" />
-                <Button type="button" onClick={() => copy(lookbook.passcode, 'code')} variant="secondary" size="sm" className="flex-shrink-0 gap-1.5">
-                  {copied === 'code' ? <Check size={16} /> : <Copy size={16} />}
-                </Button>
-              </div>
+        <div className="space-y-3 mb-4">
+          <div>
+            <label className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-1">Link</label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                readOnly
+                value={url}
+                className="flex-1 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-800 text-sm"
+              />
               <Button
                 type="button"
-                onClick={() => copy(getCodeShareMessage(lookbook.clientName, codeUrl, lookbook.passcode), 'code-message')}
-                variant="outline"
+                onClick={() => copy(url, 'url')}
+                variant="secondary"
                 size="sm"
-                fullWidth
+                className="flex-shrink-0 gap-1.5"
               >
-                {copied === 'code-message' ? 'Copied!' : 'Copy message (link + code)'}
+                {copied === 'url' ? <Check size={16} /> : <Copy size={16} />}
+                {copied === 'url' ? 'Copied' : 'Copy'}
               </Button>
             </div>
-          )}
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-1">Password</label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                readOnly
+                value={passcode}
+                className="flex-1 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-stone-800 text-sm font-mono"
+              />
+              <Button
+                type="button"
+                onClick={() => copy(passcode, 'code')}
+                variant="secondary"
+                size="sm"
+                className="flex-shrink-0 gap-1.5"
+              >
+                {copied === 'code' ? <Check size={16} /> : <Copy size={16} />}
+                {copied === 'code' ? 'Copied' : 'Copy'}
+              </Button>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-2">
+          <Button
+            type="button"
+            onClick={() => copy(message, 'message')}
+            variant="primary"
+            size="lg"
+            fullWidth
+            className="gap-2"
+          >
+            {copied === 'message' ? <Check size={18} /> : <Share2 size={18} />}
+            {copied === 'message' ? 'Copied!' : 'Copy message (link + password)'}
+          </Button>
+          <Button
+            type="button"
+            onClick={onClose}
+            variant="outline"
+            size="md"
+            fullWidth
+          >
+            Done
+          </Button>
         </div>
       </div>
     </div>
@@ -690,14 +550,6 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
             </Link>
             <h1 className="font-serif text-lg md:text-xl text-stone-900">Lookbook Admin</h1>
           </div>
-          <div className="flex items-center gap-1">
-          <Link
-            to="/admin/inbox"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm text-stone-700 hover:text-sage-700 hover:bg-sage-50 transition-colors cursor-pointer"
-          >
-            <MessageCircle size={16} />
-            Inbox
-          </Link>
           <Button
             onClick={onLogout}
             variant="ghost"
@@ -707,7 +559,6 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
             <LogOut size={16} />
             <span className="hidden sm:inline">Log out</span>
           </Button>
-          </div>
         </div>
       </header>
 
@@ -792,17 +643,6 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
           <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm" role="alert">
             {error}
           </div>
-        )}
-
-        {shareLookbook && (
-          <ShareLookbookModal
-            lookbook={shareLookbook}
-            onUpdated={(updated) => {
-              setShareLookbook((prev) => (prev ? { ...prev, ...updated } : prev));
-              setLookbooks((prev) => prev.map((l) => (l.slug === updated.slug ? { ...l, ...updated } : l)));
-            }}
-            onClose={() => setShareLookbook(null)}
-          />
         )}
 
         {/* Lookbooks List */}
@@ -899,7 +739,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
 };
 
 // Lookbook Editor Component
-type TabId = 'looks' | 'shopping' | 'tips' | 'ai';
+type TabId = 'looks' | 'shopping' | 'tips';
 
 interface LookbookEditorProps {
   slug: string;
@@ -909,14 +749,14 @@ interface LookbookEditorProps {
 const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => {
   const navigate = useNavigate();
 
-  const VALID_TABS: TabId[] = ['looks', 'shopping', 'tips', 'ai'];
+  const VALID_TABS: TabId[] = ['looks', 'shopping', 'tips'];
   const activeTab: TabId = VALID_TABS.includes(initialTab as TabId) ? (initialTab as TabId) : 'looks';
   
   // CMS state
   const [entries, setEntries] = useState<EditorialEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-  const [lookbookInfo, setLookbookInfo] = useState<ShareableLookbook | null>(null);
+  const [lookbookInfo, setLookbookInfo] = useState<{ clientName: string; passcode: string } | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
   const [isResettingPasscode, setIsResettingPasscode] = useState(false);
   const [copiedPasscode, setCopiedPasscode] = useState(false);
@@ -952,8 +792,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
   const [showAddItem, setShowAddItem] = useState(false);
   const [newItemName, setNewItemName] = useState('');
   const [newItemDescription, setNewItemDescription] = useState('');
-  const [newItemSize, setNewItemSize] = useState('');
-  const [newItemReason, setNewItemReason] = useState('');
   const [newItemLinks, setNewItemLinks] = useState<{ url: string; description: string; linkPreview: LinkPreview | null }[]>([{ url: '', description: '', linkPreview: null }]);
   const [newItemCategory, setNewItemCategory] = useState<ShoppingCategory>('uncategorized');
   const [isFetchingPreviewIndex, setIsFetchingPreviewIndex] = useState<number | null>(null);
@@ -961,8 +799,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [editItemName, setEditItemName] = useState('');
   const [editItemDescription, setEditItemDescription] = useState('');
-  const [editItemSize, setEditItemSize] = useState('');
-  const [editItemReason, setEditItemReason] = useState('');
   const [editItemLinks, setEditItemLinks] = useState<{ url: string; description: string; linkPreview: LinkPreview | null }[]>([{ url: '', description: '', linkPreview: null }]);
   const [editItemCategory, setEditItemCategory] = useState<ShoppingCategory>('uncategorized');
   const [isFetchingEditPreview, setIsFetchingEditPreview] = useState(false);
@@ -1012,13 +848,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
         const lookbooks: Lookbook[] = await res.json();
         const lookbook = lookbooks.find(l => l.slug === slug);
         if (lookbook) {
-          setLookbookInfo({
-            slug: lookbook.slug,
-            clientName: lookbook.clientName,
-            passcode: lookbook.passcode,
-            accessToken: lookbook.accessToken,
-            accessTokenExpiresAt: lookbook.accessTokenExpiresAt,
-          });
+          setLookbookInfo({ clientName: lookbook.clientName, passcode: lookbook.passcode });
         }
       }
     } catch {
@@ -1461,8 +1291,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
           slug,
           name: newItemName,
           description: newItemDescription,
-          size: newItemSize,
-          reason: newItemReason,
           links: newItemLinks.filter((l) => l.url.trim()).map((l) => ({ url: l.url.trim(), description: l.description.trim(), linkPreview: l.linkPreview || undefined })),
           category: newItemCategory,
         }),
@@ -1486,8 +1314,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
   const resetAddItemForm = () => {
     setNewItemName('');
     setNewItemDescription('');
-    setNewItemSize('');
-    setNewItemReason('');
     setNewItemLinks([{ url: '', description: '', linkPreview: null }]);
     setNewItemCategory('uncategorized');
     setShowAddItem(false);
@@ -1568,8 +1394,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
           id,
           name: editItemName,
           description: editItemDescription,
-          size: editItemSize,
-          reason: editItemReason,
           links: editItemLinks.filter((l) => l.url.trim()).map((l) => ({ url: l.url.trim(), description: l.description.trim(), linkPreview: l.linkPreview || undefined })),
           category: editItemCategory,
         }),
@@ -1611,8 +1435,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
     setEditingItemId(item.id);
     setEditItemName(item.name);
     setEditItemDescription(item.description || '');
-    setEditItemSize(item.size || '');
-    setEditItemReason(item.reason || '');
     setEditItemLinks(item.links && item.links.length > 0 
       ? item.links.map(l => ({ url: l.url, description: l.description || '', linkPreview: l.linkPreview || null }))
       : [{ url: item.link || '', description: '', linkPreview: item.linkPreview || null }]
@@ -2110,15 +1932,16 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
 
       {showShareModal && lookbookInfo && (
         <ShareLookbookModal
-          lookbook={lookbookInfo}
-          onUpdated={(updated) => setLookbookInfo((prev) => (prev ? { ...prev, ...updated } : prev))}
+          clientName={lookbookInfo.clientName}
+          passcode={lookbookInfo.passcode}
+          slug={slug}
           onClose={() => setShowShareModal(false)}
         />
       )}
 
       {/* Tabs */}
       <div className="bg-white border-b border-stone-100">
-        <div className="px-4 max-w-4xl mx-auto flex gap-1 overflow-x-auto">
+        <div className="px-4 max-w-4xl mx-auto flex gap-1">
           <Link
             to={`/admin/${slug}/looks`}
             replace
@@ -2168,20 +1991,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
               {tips.length > 0 && (
                 <span className="px-1.5 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-400">{tips.length}</span>
               )}
-            </span>
-          </Link>
-          <Link
-            to={`/admin/${slug}/ai`}
-            replace
-            className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'ai'
-                ? 'border-sage-500 text-sage-600'
-                : 'border-transparent text-stone-500 hover:text-stone-700'
-            }`}
-          >
-            <span className="flex items-center gap-2">
-              <Sparkles size={16} />
-              AI Picks
             </span>
           </Link>
         </div>
@@ -2411,10 +2220,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                     <ShoppingItemForm
                       name={newItemName}
                       description={newItemDescription}
-                      size={newItemSize}
-                      reason={newItemReason}
-                      onSizeChange={setNewItemSize}
-                      onReasonChange={setNewItemReason}
                       links={newItemLinks}
                       category={newItemCategory}
                       isFetchingPreviewIndex={isFetchingPreviewIndex}
@@ -2474,10 +2279,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                                 isEditing={editingItemId === item.id}
                                 editName={editItemName}
                                 editDescription={editItemDescription}
-                                editSize={editItemSize}
-                                editReason={editItemReason}
-                                onEditSizeChange={setEditItemSize}
-                                onEditReasonChange={setEditItemReason}
                                 editLinks={editItemLinks}
                                 editCategory={editItemCategory}
                                 onEditNameChange={setEditItemName}
@@ -2506,15 +2307,6 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
               </div>
             </section>
           </>
-        )}
-
-        {/* AI PICKS TAB */}
-        {activeTab === 'ai' && (
-          <ForageTab
-            slug={slug}
-            adminPasscode={() => sessionStorage.getItem(PASSCODE_KEY) || ''}
-            onApproved={(item) => setShoppingItems((prev) => [...prev, item as ShoppingItem])}
-          />
         )}
 
         {/* TIPS TAB */}
@@ -3190,12 +2982,6 @@ type ShoppingItemLinkRow = { url: string; description: string; linkPreview: Link
 interface ShoppingItemFormProps {
   name: string;
   description: string;
-  /** Size the client should order */
-  size?: string;
-  /** One line on why this piece works for the client */
-  reason?: string;
-  onSizeChange?: (value: string) => void;
-  onReasonChange?: (value: string) => void;
   links: ShoppingItemLinkRow[];
   category: ShoppingCategory;
   isFetchingPreviewIndex: number | null;
@@ -3216,10 +3002,6 @@ interface ShoppingItemFormProps {
 const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
   name,
   description,
-  size = '',
-  reason = '',
-  onSizeChange,
-  onReasonChange,
   links,
   category,
   isFetchingPreviewIndex,
@@ -3291,43 +3073,9 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}
             className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
-            placeholder="Color, fabric, styling notes…"
+            placeholder="Size, color, styling notes…"
           />
         </div>
-
-        {/* Size to order + why it works (shown to the client) */}
-        {onSizeChange && onReasonChange && (
-          <div className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-3">
-            <div>
-              <label htmlFor="item-size" className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-2">
-                Size to order
-              </label>
-              <input
-                id="item-size"
-                type="text"
-                value={size}
-                onChange={(e) => onSizeChange(e.target.value)}
-                maxLength={40}
-                className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
-                placeholder="e.g., 8"
-              />
-            </div>
-            <div>
-              <label htmlFor="item-reason" className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-2">
-                Why it works <span className="font-normal text-stone-400">(one line)</span>
-              </label>
-              <input
-                id="item-reason"
-                type="text"
-                value={reason}
-                onChange={(e) => onReasonChange(e.target.value)}
-                maxLength={300}
-                className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
-                placeholder="e.g., Pairs with your grey trousers for the keynote"
-              />
-            </div>
-          </div>
-        )}
 
         {/* Toggle for optional fields */}
         {!showOptional && !hasAnyLink && (
@@ -3437,10 +3185,6 @@ interface ShoppingItemCardProps {
   isEditing: boolean;
   editName: string;
   editDescription: string;
-  editSize?: string;
-  editReason?: string;
-  onEditSizeChange?: (value: string) => void;
-  onEditReasonChange?: (value: string) => void;
   editLinks: { url: string; description: string; linkPreview: LinkPreview | null }[];
   editCategory: ShoppingCategory;
   onEditNameChange: (value: string) => void;
@@ -3469,10 +3213,6 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
   isEditing,
   editName,
   editDescription,
-  editSize,
-  editReason,
-  onEditSizeChange,
-  onEditReasonChange,
   editLinks,
   editCategory,
   onEditNameChange,
@@ -3500,10 +3240,6 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
         <ShoppingItemForm
           name={editName}
           description={editDescription}
-          size={editSize}
-          reason={editReason}
-          onSizeChange={onEditSizeChange}
-          onReasonChange={onEditReasonChange}
           links={editLinks}
           category={editCategory}
           isFetchingPreviewIndex={isFetchingEditPreviewIndex}
@@ -3542,15 +3278,7 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
           <div className="flex-1 min-w-0">
             <div className="flex items-start gap-2">
               <h3 className="font-medium text-stone-900 text-base">{item.name}</h3>
-              {item.size && (
-                <span className="flex-shrink-0 text-xs font-medium text-stone-600 bg-stone-100 rounded-full px-2 py-0.5">
-                  Size {item.size}
-                </span>
-              )}
             </div>
-            {item.reason && (
-              <p className="text-stone-700 text-sm mt-1 italic">{item.reason}</p>
-            )}
             {item.description && (
               <p className="text-stone-500 text-sm mt-1 line-clamp-2">{item.description}</p>
             )}

@@ -53,26 +53,26 @@ export const Footer: React.FC = () => {
               Style Forage
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-sage-300">
-              Roz and her team. Text us what's coming up, and we'll take it from there.
+              Style Forage is Roslyn Costanzo. I help elevate your everyday style with intention and grace.
+              Book your consultation today and step into your best self.
             </p>
           </div>
 
           {/* Nav links */}
           <nav aria-label="Footer navigation">
             <h4 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Links</h4>
-            <ul className="space-y-3 md:space-y-2 text-[15px] md:text-sm">
+            <ul className="space-y-2 text-sm">
               {[
                 { to: '/',             label: 'Home' },
                 { to: '/#about',       label: 'About' },
-                { to: '/#services',    label: 'Membership' },
-                { to: '/#faq',         label: 'FAQ' },
+                { to: '/#services',    label: 'Services' },
                 { to: '/#testimonials',label: 'Testimonials' },
                 { to: '/contact',      label: 'Contact' },
               ].map(({ to, label }) => (
                 <li key={to}>
                   <Link
                     to={to}
-                    className="text-sage-300 hover:text-white transition-colors focus:text-white focus:outline-none"
+                    className="text-sage-400 hover:text-sage-200 transition-colors focus:text-sage-200 focus:outline-none"
                   >
                     {label}
                   </Link>
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
             <a
               href="https://instagram.com/styleforage"
               aria-label="Follow @styleforage on Instagram"
-              className="group inline-flex items-center gap-2 text-sm text-sage-300 hover:text-white mb-5 transition-colors focus:outline-none"
+              className="group inline-flex items-center gap-2 text-sm text-sage-400 hover:text-sage-200 mb-5 transition-colors focus:outline-none"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -179,10 +179,10 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 md:pt-8 border-t border-sage-800 text-sage-400 text-xs grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-0 items-center">
+        <div className="pt-6 md:pt-8 border-t border-sage-800 text-sage-600 text-xs grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 items-center">
           <span className="text-left">© {new Date().getFullYear()} Style Forage. All rights reserved.</span>
-          <a href="/sitemap.xml" className="hover:text-sage-200 transition-colors md:text-center order-last md:order-none">Sitemap</a>
-          <a href="https://thefaintsignal.com/" target="_blank" rel="noopener noreferrer" className="hover:text-sage-200 transition-colors md:text-right">Made with ❤️ & 🤖 by The Faint Signal</a>
+          <a href="/sitemap.xml" className="hover:text-sage-400 transition-colors text-center order-last md:order-none">Sitemap</a>
+          <a href="https://thefaintsignal.com/" target="_blank" rel="noopener noreferrer" className="hover:text-sage-400 transition-colors text-right">Made with ❤️ & 🤖 by The Faint Signal</a>
         </div>
       </div>
     </footer>

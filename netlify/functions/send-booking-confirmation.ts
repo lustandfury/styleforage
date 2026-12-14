@@ -103,7 +103,7 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
         If you have questions, reply to this email or reach out anytime.
       </p>
       <p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #78716c;">
-        — Roz<br>
+        — Roslyn<br>
         <span style="color: #8cae8c; font-weight: 600;">Style Forage</span>
       </p>
     </div>
@@ -133,7 +133,7 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
       };
     }
 
-    // Send onboarding details to Roz
+    // Send onboarding details to Roslyn
     const roslynHtml = `
 <!DOCTYPE html>
 <html>

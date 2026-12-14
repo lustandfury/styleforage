@@ -7,7 +7,7 @@
     "dev": "vite",
     "prebuild": "tsx scripts/generate-sitemap.mjs",
     "build": "vite build",
-    "postbuild": "puppeteer browsers install chrome && tsx scripts/prerender.mjs",
+    "postbuild": "tsx scripts/prerender.mjs",
     "preview": "vite preview",
     "optimize:images": "tsx scripts/optimize-images.mjs"
   },

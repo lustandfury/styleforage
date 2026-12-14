@@ -1,9 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { ClosingComposer } from './TextRoz';
 
 // ─── Copy (easy to modify) ─────────────────────────────────────────────────
-const LINE1 = 'Let me handle';
-const LINE2 = 'the year ahead.';
+const LINE1 = 'Book now and';
+const LINE2 = 'step into your best self.';
 const LINE1_CHARS = LINE1.split('');
 const LINE2_CHARS = LINE2.split('');
 const TOTAL_LETTERS = LINE1_CHARS.length + LINE2_CHARS.length;
@@ -61,12 +60,12 @@ export const FooterRevealSection: React.FC = () => {
   return (
     <section
       id="footer-reveal"
-      className="relative z-20 md:min-h-[80vh] flex flex-col items-start justify-center px-4 md:px-12 lg:px-20 pt-16 pb-24 md:py-12 bg-stone-50"
-      aria-label="Text Style Forage"
+      className="relative z-20 min-h-[80vh] flex flex-col items-start justify-center px-6 md:px-12 lg:px-20 py-12 bg-stone-50"
+      aria-label="Book your consultation"
     >
       <h2
         ref={headingRef}
-        className="relative font-serif text-[2.6rem] sm:text-5xl md:text-6xl lg:text-7xl font-medium text-stone-900 tracking-tight leading-[1.2] whitespace-pre-wrap pb-3 pr-8 md:pr-16 text-left max-w-5xl overflow-visible"
+        className="relative font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-medium text-stone-900 tracking-tight leading-[1.2] whitespace-pre-wrap pb-3 pr-8 md:pr-16 text-left max-w-5xl overflow-visible"
         aria-hidden="true"
       >
         <span className="hero-reveal-line bottom-reveal-line block">
@@ -92,10 +91,6 @@ export const FooterRevealSection: React.FC = () => {
           ))}
         </span>
       </h2>
-      {/* The floating button hands over to this message box as it comes into view */}
-      <div className="mt-8 md:mt-10 w-full max-w-5xl">
-        <ClosingComposer />
-      </div>
     </section>
   );
 };

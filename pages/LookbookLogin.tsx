@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, ArrowRight, Loader2 } from 'lucide-react';
-import { saveSessionCredential } from '../utils/lookbookAccess';
 
 /**
  * LookbookLogin - Entry page for clients to access their lookbook
@@ -47,8 +46,7 @@ export const LookbookLogin: React.FC = () => {
         return;
       }
 
-      // Keep the code for this visit so the lookbook doesn't ask for it again
-      saveSessionCredential(data.slug, trimmedCode);
+      // Redirect to the lookbook page
       navigate(`/lookbook/${data.slug}`);
     } catch (err) {
       setError('Unable to connect. Please try again.');

@@ -8,38 +8,37 @@ const ITEMS = 3;
 const ELEMENTS_MARGIN = 10;
 const EL_TRANS_TOP = ELEMENTS_MARGIN * (ITEMS - 1); // 20px – front card offset in Top mode
 
-// Ordered and labelled by the moment each client was in (not the old service names), so visitors see themselves
 const originalTestimonials = [
-  {
-    id: 2,
-    name: "Ellen Bayley",
-    role: "Confident again",
-    text: "I loved working with Roz because she knows fashion and she knew the right fashion for me. She thrives on helping people look and feel good. Her sweet personality and non-judgemental approach made the wardrobe consultation and in-store shop a delightful experience! My family says I've never looked so beautiful and confident.",
-  },
   {
     id: 1,
     name: "Christine Kwok",
-    role: "Dressing for life as a mom",
+    role: "Wardrobe Edit",
     text: "Working with Roslyn was lovely. Online, she knew exactly what I wanted and sent me a few suggestions. In person, it was like chatting with a girlfriend and she was able to find me pieces that go together nicely as well as work with my existing wardrobe. As a mom herself, Roslyn understands the types of clothes moms need to be in, but she's able to find pieces that are stylish.",
+  },
+  {
+    id: 2,
+    name: "Ellen Bayley",
+    role: "Full Consultation",
+    text: "I loved working with Roz because she knows fashion and she knew the right fashion for me. She thrives on helping people look and feel good. Her sweet personality and non-judgemental approach made the wardrobe consultation and in-store shop a delightful experience! My family says I've never looked so beautiful and confident.",
   },
   {
     id: 3,
     name: "Kirsten Almon",
-    role: "The best buys first",
+    role: "Virtual Styling",
     text: "Just had a chance to look at everything and you've totally nailed it! Thank you for all of the info and suggestions – I love that you also noted what would be best buys to begin with. I want it all!!",
   },
   {
     id: 4,
     name: "Lisa Ketchmark",
-    role: "A wardrobe within budget",
+    role: "Personal Shopping",
     text: "I had a great experience shopping with Roz. She was very organized with outfits picked out in multiple stores. She helped me expand my wardrobe, within my budget, and made the experience fun. It was so worth the investment and my closet thanks her.",
   },
   {
     id: 5,
     name: "Amanda Magee",
-    role: "Her team's professional image",
+    role: "Corporate Style Talk",
     text: "Roslyn came and talked to my team about their professional image and they were very receptive. I have noticed that they have uplevelled their style in the days since her visit. Roslyn is professional, engaging, and truly knows how to connect with a brand's vision.",
-  },
+  }
 ];
 
 const N = originalTestimonials.length;
@@ -205,7 +204,7 @@ export const Testimonials: React.FC = () => {
       <FadeInOnScroll>
         <div className="container mx-auto px-4 relative z-10">
           <EditorialSectionHeader
-            number="07"
+            number="04"
             label="Testimonials"
             heading="Client Love"
             description="Real stories from real wardrobes."
@@ -273,13 +272,13 @@ export const Testimonials: React.FC = () => {
                         />
                         <Quote className="absolute top-6 left-6 md:top-8 md:left-8 text-sage-500/10" size={48} aria-hidden />
                         <div className="relative z-10 flex-grow pt-4 md:pt-6 flex flex-col">
-                          <p className="font-sans text-stone-700 leading-relaxed mb-6 md:mb-8 md:font-light italic text-lg md:text-xl text-center flex-grow">
+                          <p className="font-sans text-stone-700 leading-relaxed mb-6 md:mb-8 font-light italic text-lg md:text-xl text-center flex-grow">
                             "{t.text}"
                           </p>
                         </div>
                         <div className="flex flex-col items-center pt-6 md:pt-8 border-t border-stone-200 mt-auto">
                           <h4 className="font-serif font-bold text-xl text-stone-900 leading-tight">{t.name}</h4>
-                          <span className="text-xs text-stone-500 uppercase tracking-[0.2em] font-semibold mt-1 block">{t.role}</span>
+                          <span className="text-xs text-stone-400 uppercase tracking-[0.2em] font-semibold mt-1 block">{t.role}</span>
                         </div>
                       </div>
                     </div>

@@ -29,10 +29,6 @@ export interface ShoppingItem {
   /** Multiple product links (e.g. same item at different retailers). When set, link/linkPreview are derived from the first. */
   links?: ShoppingItemLink[];
   category: ShoppingCategory;
-  /** Size the client should order (e.g. "8", "M", "32x30") */
-  size?: string;
-  /** One line from Roz on why this piece works for the client */
-  reason?: string;
   checked: boolean;
   order: number;
   createdAt: string;
@@ -141,11 +137,8 @@ const handler: Handler = async (event: HandlerEvent) => {
       }
 
       // Admin: build the desired state for this item from current values
-      const { name, description, link, price, linkPreview, category, order, links: linksBody, size, reason } = body;
+      const { name, description, link, price, linkPreview, category, order, links: linksBody } = body;
       const updatedItem: ShoppingItem = { ...items[itemIndex] };
-
-      if (size !== undefined) updatedItem.size = typeof size === 'string' && size.trim() ? size.trim().slice(0, 40) : undefined;
-      if (reason !== undefined) updatedItem.reason = typeof reason === 'string' && reason.trim() ? reason.trim().slice(0, 300) : undefined;
 
       if (name !== undefined) updatedItem.name = name.trim();
       if (description !== undefined) updatedItem.description = description?.trim() || undefined;
@@ -196,7 +189,7 @@ const handler: Handler = async (event: HandlerEvent) => {
     // POST - Create new item
     if (event.httpMethod === 'POST') {
       const body = JSON.parse(event.body || '{}');
-      const { name, description, link, price, linkPreview, category, links: linksBody, size, reason } = body;
+      const { name, description, link, price, linkPreview, category, links: linksBody } = body;
 
       if (!name || typeof name !== 'string' || name.trim().length === 0) {
         return {
@@ -233,8 +226,6 @@ const handler: Handler = async (event: HandlerEvent) => {
         linkPreview: firstLink?.linkPreview,
         ...(linksArray.length > 0 && { links: linksArray }),
         category: itemCategory,
-        ...(typeof size === 'string' && size.trim() && { size: size.trim().slice(0, 40) }),
-        ...(typeof reason === 'string' && reason.trim() && { reason: reason.trim().slice(0, 300) }),
         checked: false,
         order: items.length,
         createdAt: new Date().toISOString(),

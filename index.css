@@ -6,9 +6,6 @@ html, body {
 }
 
 @theme {
-  /* Brand action colour: Roz's cobalt (primary buttons), the same on every look */
-  --color-brand: #1F5FD6;
-  --color-brand-dark: #174AAE;
   /* Sage (brand green) – full scale interpolated between anchors */
   --color-sage-50: #e8efe8;
   --color-sage-100: #d1ddd1;
@@ -46,7 +43,7 @@ html, body {
 .mobile-menu-leather {
   background-color: var(--color-sage-900);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.2 0 0 0 0.08 0.2 0 0 0 0.08 0.2 0 0 0 0.08 0 0 0 0.32 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.17 0 0 0 0.09 0.21 0 0 0 0.12 0.17 0 0 0 0.09 0 0 0 0.6 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.038' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='0.05'/%3E%3C/svg%3E");
   background-size: 400px 400px, 800px 800px;
   background-repeat: repeat, repeat;
@@ -55,7 +52,7 @@ html, body {
 /* Leather texture overlay only — apply over a custom background-color */
 .leather-texture {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.2 0 0 0 0.08 0.2 0 0 0 0.08 0.2 0 0 0 0.08 0 0 0 0.32 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.17 0 0 0 0.09 0.21 0 0 0 0.12 0.17 0 0 0 0.09 0 0 0 0.6 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.038' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='0.05'/%3E%3C/svg%3E");
   background-size: 400px 400px, 800px 800px;
   background-repeat: repeat, repeat;
@@ -405,160 +402,3 @@ html, body {
 .safe-top {
   padding-top: max(12px, env(safe-area-inset-top));
 }
-
-/* Example conversation in the hero: bubbles pop in one by one */
-@keyframes chat-pop-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-.chat-pop {
-  opacity: 0;
-  animation: chat-pop-in 0.45s cubic-bezier(0.2, 0, 0.2, 1) forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .chat-pop { opacity: 1; animation: none; }
-}
-
-/* Light hero: faint paper grain over the cream background */
-.hero-paper {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
-  background-size: 300px 300px;
-}
-
-/* Instagram link: the gradient drifts slowly left to right, drawing the eye along the call to action */
-.ig-sheen {
-  background-image: linear-gradient(to right, #FFDC80, #F77737, #E1306C, #C13584, #833AB4, #C13584, #E1306C, #F77737, #FFDC80);
-  background-size: 200% 100%;
-  animation: ig-sheen 7s linear infinite;
-}
-@keyframes ig-sheen {
-  from { background-position: 0% 0; }
-  to { background-position: -200% 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ig-sheen { animation: none; }
-}
-
-/* ---------------------------------------------------------------------------
-   Looks: the visitor's chosen look re-dresses the site (utils/look.ts).
-   data-look sets the base colours and headline font; data-accent is the
-   statement colour, which replaces sage everywhere it's used.
---------------------------------------------------------------------------- */
-html[data-accent='cobalt'] { --accent: #1F5FD6; }
-html[data-accent='copper'] { --accent: #B4531F; }
-html[data-accent='emerald'] { --accent: #1F6B4A; }
-html[data-accent='red'] { --accent: #C8202B; }
-html[data-accent] {
-  --color-sage-50: color-mix(in oklab, var(--accent) 8%, white);
-  --color-sage-100: color-mix(in oklab, var(--accent) 16%, white);
-  --color-sage-200: color-mix(in oklab, var(--accent) 32%, white);
-  --color-sage-300: color-mix(in oklab, var(--accent) 52%, white);
-  --color-sage-400: color-mix(in oklab, var(--accent) 76%, white);
-  --color-sage-500: var(--accent);
-  --color-sage-600: color-mix(in oklab, var(--accent) 86%, black);
-  --color-sage-700: color-mix(in oklab, var(--accent) 72%, black);
-  --color-sage-800: color-mix(in oklab, var(--accent) 56%, black);
-  --color-sage-900: color-mix(in oklab, var(--accent) 42%, black);
-}
-html[data-look='classic'] {
-  --font-serif: 'Libre Baskerville', serif;
-  --color-sand-50: #FBF7EF;
-  --color-sand-100: #F4EEE3;
-  --color-sand-200: #ECE3D3;
-}
-html[data-look='living'] {
-  --font-serif: 'Fraunces', serif;
-  --color-sand-50: #FCF4EF;
-  --color-sand-100: #F6CFC2;
-  --color-sand-200: #EFB9A8;
-}
-html[data-look='editorial'] {
-  --font-serif: 'DM Serif Display', serif;
-  --color-sand-50: #FFFFFF;
-  --color-sand-100: #F6F4F1;
-  --color-sand-200: #ECE8E2;
-  /* DM Serif Display has one weight: don't fake bold */
-  font-synthesis-weight: none;
-}
-/* A short, gentle fade when the look changes */
-html.look-transition,
-html.look-transition *,
-html.look-transition *::before,
-html.look-transition *::after {
-  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
-}
-
-/* Welcome screen and Roz's little messages */
-/* While the welcome is up, the site waits underneath, unseen (set before first paint in index.html) */
-html.sf-welcoming body { background-color: #FFFFFF; }
-html.sf-welcoming [data-site] { visibility: hidden; }
-
-/* Entrance: each piece rises into place, one after another (delay set inline) */
-@keyframes sf-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.sf-rise { animation: sf-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-/* Headline lines slide up from behind a mask */
-@keyframes sf-line-up { from { transform: translateY(105%); } to { transform: none; } }
-.sf-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.sf-line { display: block; animation: sf-line-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-
-/* Roz's messages pop in like a text arriving */
-@keyframes sf-bubble { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
-.sf-bubble { animation: sf-bubble 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 0 100%; }
-
-/* Picking a look: its colour floods out from where you tapped */
-@keyframes sf-flood { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
-.sf-flood { animation: sf-flood 0.65s cubic-bezier(0.65, 0, 0.25, 1) forwards; }
-
-/* Done: the welcome wipes up and away, and the site rises in beneath it */
-@keyframes sf-wipe-up { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
-.sf-wipe-up { animation: sf-wipe-up 0.65s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
-@keyframes sf-site-in { from { opacity: 0.4; transform: translateY(40px) scale(0.985); } to { opacity: 1; transform: none; } }
-html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 0; }
-
-@keyframes sf-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
-.sf-toast-in { animation: sf-toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom right; }
-@keyframes sf-toast-down { from { opacity: 0; transform: translateY(-12px) scale(0.96); } to { opacity: 1; transform: none; } }
-.sf-toast-down { animation: sf-toast-down 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
-
-@media (prefers-reduced-motion: reduce) {
-  .sf-rise, .sf-line, .sf-bubble, .sf-flood, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
-  .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
-}
-
-/* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */
-@keyframes sf-im-pop { 0% { opacity: 0; transform: translateY(10px) scale(0.55); } 60% { opacity: 1; transform: translateY(0) scale(1.03); } 100% { opacity: 1; transform: none; } }
-.sf-im-pop { animation: sf-im-pop 0.42s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 0 100%; }
-.sf-im-pop-out { animation: sf-im-pop 0.42s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 100% 100%; }
-@keyframes sf-im-dot { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 0.9; transform: translateY(-2px); } }
-.sf-im-dot { animation: sf-im-dot 1.1s ease-in-out infinite; }
-@keyframes sf-tray-up { from { transform: translateY(105%); } to { transform: none; } }
-.sf-tray-up { animation: sf-tray-up 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
-.sf-tray-down { transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1); }
-/* Bubble tails, like Messages: only on the last bubble of a run */
-.sf-im { position: relative; }
-.sf-im.sf-tail-in::before, .sf-im.sf-tail-out::before { content: ""; position: absolute; bottom: 0; height: 20px; width: 20px; }
-.sf-im.sf-tail-in::after, .sf-im.sf-tail-out::after { content: ""; position: absolute; bottom: 0; height: 20px; width: 10px; background: #fff; }
-.sf-im.sf-tail-in::before { left: -7px; background: #e9e9eb; border-bottom-right-radius: 15px; }
-.sf-im.sf-tail-in::after { left: -10px; border-bottom-right-radius: 10px; }
-.sf-im.sf-tail-out::before { right: -7px; background: #0b84fe; border-bottom-left-radius: 15px; }
-.sf-im.sf-tail-out::after { right: -10px; border-bottom-left-radius: 10px; }
-@media (prefers-reduced-motion: reduce) {
-  .sf-im-pop, .sf-im-pop-out, .sf-im-dot, .sf-tray-up { animation: none; }
-  .sf-tray-down { transition: none; }
-}
-
-/* Roz's look message leaves like an old text scrolling up a long thread */
-@keyframes sf-thread-out { 0% { transform: none; opacity: 1; } 65% { opacity: 1; } 100% { transform: translateY(calc(-100% - 7rem)); opacity: 0; } }
-.sf-thread-out { animation: sf-thread-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both; }
-@media (prefers-reduced-motion: reduce) { .sf-thread-out { animation: none; opacity: 0; } }
-
-/* Hero illustration: the hand rises in from the bottom edge */
-@keyframes hero-hand-in { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
-.hero-hand-in { animation: hero-hand-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
-@media (prefers-reduced-motion: reduce) { .hero-hand-in { animation: none; } }
-
-/* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per look.
-   Rules: never black; the whole hand (fingers included) is one colour; the gaps between hand and fruit stay unfilled. */
-:root, html[data-look='classic'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
-html[data-look='living'] { --ill-hand: #1F6B4A; --ill-fruit: #D7262E; --ill-leaf: #E3B23C; }
-html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }

@@ -7,6 +7,3 @@ Sitemap: https://styleforage.com/sitemap.xml
 
 # Disallow API endpoints
 Disallow: /api/
-Disallow: /admin
-Disallow: /lookbook
-Disallow: /p/

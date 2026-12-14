@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { Button } from '../ui/Button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { LookMenuButton, LookMenuPanel } from '../look/LookMenu';
 
 type NavItemBase = {
   id: string;
@@ -15,8 +14,7 @@ type NavItem = NavItemAnchor | NavItemButton;
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', description: 'Meet your stylist' },
-  { id: 'services', label: 'Membership', description: 'Ways to work together' },
-  { id: 'faq', label: 'FAQ', description: 'Good questions' },
+  { id: 'services', label: 'Services', description: 'What we offer' },
   { id: 'testimonials', label: 'Testimonials', description: 'What clients say' },
   { id: 'contact', label: 'Contact', description: 'Get in touch', path: '/contact' },
 ];
@@ -24,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
 const SCROLL_THRESHOLD = 100;
 /** Scroll distance (px) over which mobile pill backgrounds fade from transparent to full opacity */
 const PILL_FADE_SCROLL = 120;
-/** Scroll distance (px) over which original wordmark/Text us fade up and pill versions fade down */
+/** Scroll distance (px) over which original wordmark/Book Now fade up and pill versions fade down */
 const HEADER_FADE_SCROLL = 120;
 
 export const Header: React.FC = () => {
@@ -115,12 +113,6 @@ export const Header: React.FC = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
-
-  // Pages load lazily, so re-check the background under the nav once the new page has rendered
-  useEffect(() => {
-    const timers = [100, 500, 1200].map((t) => window.setTimeout(() => window.dispatchEvent(new Event('scroll')), t));
-    return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [location.pathname]);
 
   const updatePillPosition = () => {
     const container = navItemsContainerRef.current;
@@ -223,9 +215,9 @@ export const Header: React.FC = () => {
             </span>
           </div>
 
-          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Text us inside pill */}
-          <div className="min-w-0 w-0 overflow-hidden lg:w-auto lg:overflow-visible lg:flex justify-self-center">
-            <nav className="hidden lg:flex justify-self-center min-w-0" aria-label="Main navigation">
+          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Book Now inside pill */}
+          <div className="min-w-0 w-0 overflow-hidden md:w-auto md:overflow-visible md:flex justify-self-center">
+            <nav className="hidden md:flex justify-self-center min-w-0" aria-label="Main navigation">
               <div
                 className={`nav-pill relative inline-flex items-center w-full max-w-3xl gap-0 px-3 py-1.5 rounded-full flex-nowrap transition-all duration-300 ease-out ${
                   isScrolledDown ? 'nav-pill-glass' : 'nav-pill-flat'
@@ -315,7 +307,7 @@ export const Header: React.FC = () => {
                   );
                 })}
               </div>
-              {/* Text us: fade down on scroll; fixed space, aligned end */}
+              {/* Book Now: fade down on scroll; fixed space, aligned end */}
               <span
                 className="min-w-[6.5rem] overflow-hidden shrink-0 flex justify-end ml-6"
                 style={{
@@ -327,14 +319,14 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  onClick={() => scrollToAnchor('start')}
+                  onClick={() => scrollToAnchor('services')}
                   className={`nav-link-item relative px-5 py-2 text-sm font-medium rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 focus:ring-offset-transparent transition-colors duration-300 whitespace-nowrap inline-block ${
                     isNavDark
                       ? 'bg-white text-stone-900 hover:bg-sage-100'
                       : 'bg-stone-900 text-white hover:bg-sage-500 hover:text-white'
                   }`}
                 >
-                  Text us
+                  Book Now
                 </button>
               </span>
               </div>
@@ -342,14 +334,10 @@ export const Header: React.FC = () => {
           </div>
 
           <div className="flex justify-self-end shrink-0 items-center gap-2">
-            {/* Desktop: change your look */}
-            <div className="hidden lg:block">
-              <LookMenuButton onDark={isNavDark} />
-            </div>
             {/* Mobile: menu button (top right) */}
             <button
               type="button"
-              className={`lg:hidden px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
+              className={`md:hidden px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
                 isNavDark && !showPillBg
                   ? 'text-white hover:bg-white/10'
                   : 'text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
@@ -365,9 +353,9 @@ export const Header: React.FC = () => {
             >
               {isMobileMenuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
             </button>
-            {/* Desktop: Text us – fades up on scroll */}
+            {/* Desktop: Book Now – fades up on scroll */}
             <div
-              className="hidden lg:block lg:transition-none"
+              className="hidden md:block md:transition-none"
               style={
                 !isMobile
                   ? {
@@ -381,10 +369,10 @@ export const Header: React.FC = () => {
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => scrollToAnchor('start')}
-                className={`px-6 rounded-full ${isNavDark ? '!bg-white !text-stone-900 hover:!bg-[#FDD245]' : ''}`}
+                onClick={() => scrollToAnchor('services')}
+                className="px-6 rounded-full"
               >
-                Text us
+                Book Now
               </Button>
             </div>
           </div>
@@ -393,7 +381,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu: full-screen overlay */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 md:hidden flex flex-col mobile-menu-leather transition-opacity duration-300 ${
           isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         role="dialog"
@@ -452,17 +440,7 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Change your look (the menu closes so they see the site re-dress) */}
-        <div
-          className={`px-6 pt-6 shrink-0 transition-[opacity,transform] duration-500 ${
-            isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-          style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 20}ms` : '0ms' }}
-        >
-          <LookMenuPanel onChosen={closeMobileMenu} />
-        </div>
-
-        {/* Text us — animates in last */}
+        {/* Book Now — animates in last */}
         <div
           className={`px-6 pb-12 pt-8 shrink-0 transition-[opacity,transform] duration-500 ${
             isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -474,10 +452,10 @@ export const Header: React.FC = () => {
             className="w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-sage-900 transition-colors cursor-pointer"
             onClick={() => {
               closeMobileMenu();
-              scrollToAnchor('start');
+              scrollToAnchor('services');
             }}
           >
-            Text us
+            Book Now
           </button>
         </div>
       </div>

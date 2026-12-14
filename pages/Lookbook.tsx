@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Lock, Image as ImageIcon, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, ShoppingBag, ExternalLink, Check, Square, CheckSquare, SlidersHorizontal, Lightbulb, Share, Plus, MoreVertical, Smartphone, Download } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { normalizePastedText } from '../utils/normalizeText';
-import { getStoredCredential, saveSessionCredential, clearStoredCredentials } from '../utils/lookbookAccess';
 
 type Season = 'spring' | 'summer' | 'fall' | 'winter';
 
@@ -180,8 +179,6 @@ interface ShoppingItem {
   linkPreview?: LinkPreview;
   links?: { url: string; description?: string; linkPreview?: LinkPreview }[];
   category: ShoppingCategory;
-  size?: string;
-  reason?: string;
   checked: boolean;
   order: number;
   createdAt: string;
@@ -353,10 +350,10 @@ export const Lookbook: React.FC = () => {
     }
   }, [slug]);
 
-  // Check for a stored code or saved private link on mount
+  // Check for stored passcode on mount
   useEffect(() => {
     if (!slug) return;
-    const stored = getStoredCredential(slug);
+    const stored = sessionStorage.getItem(passcodeKey);
     if (stored) {
       verifyPasscode(stored, true);
     }
@@ -388,7 +385,7 @@ export const Lookbook: React.FC = () => {
 
       if (res.ok) {
         const data = await res.json();
-        saveSessionCredential(slug, code);
+        sessionStorage.setItem(passcodeKey, code);
         setPasscode(code);
         setIsAuthenticated(true);
         if (data.lookbook?.clientName) {
@@ -406,10 +403,7 @@ export const Lookbook: React.FC = () => {
         if (data.relatedLookbooks) {
           setRelatedLookbooks(data.relatedLookbooks);
         }
-      } else if (silent) {
-        // Saved link was replaced or expired: forget it and show the code screen
-        clearStoredCredentials(slug);
-      } else {
+      } else if (!silent) {
         const data = await res.json();
         if (res.status === 404) {
           setAuthError('Lookbook not found');
@@ -1619,21 +1613,6 @@ const ShoppingListView: React.FC<ShoppingListViewProps> = ({ items, clientName, 
             <h3 className={`font-medium text-lg ${item.checked ? 'text-stone-400 line-through' : 'text-stone-900'}`}>
               {item.name}
             </h3>
-
-            {/* Size to order */}
-            {item.size && (
-              <p className="mt-1 text-sm text-stone-700">
-                <span className="text-xs font-bold text-stone-500 uppercase tracking-widest mr-1.5">Order size</span>
-                {item.size}
-              </p>
-            )}
-
-            {/* Why Roz picked it */}
-            {item.reason && (
-              <p className={`text-sm mt-2 italic ${item.checked ? 'text-stone-400' : 'text-stone-700'}`}>
-                {item.reason}
-              </p>
-            )}
 
             {/* Description or link preview description */}
             {(item.description || item.linkPreview?.description) && (
