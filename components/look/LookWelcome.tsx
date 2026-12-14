@@ -110,8 +110,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   const trayUp = step >= 4 && !chosen;
   const time = useRef(new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })).current;
-  /** The sidebar's preview of the latest message, as Messages shows it */
-  const preview = sent ?? (step >= 3 ? MESSAGES[1] : step >= 1 ? MESSAGES[0] : '');
   const label = 'font-mono text-[10.5px] uppercase tracking-[0.14em]';
   const glass = 'bg-[#FBF9F5]/80 backdrop-blur-xl ring-1 ring-black/[0.06] shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)]';
   const bubble = 'sf-im max-w-[80%] md:max-w-[min(60%,28rem)] rounded-[20px] px-4 py-2.5 text-[16px] leading-[22px] tracking-[-0.005em]';
@@ -131,34 +129,11 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         />
       )}
       <div className="h-full flex">
-      {/* Desktop: a clean conversation list, Messages-like without the Mac chrome */}
-      <aside className="hidden lg:flex w-[19rem] shrink-0 flex-col border-r border-black/[0.06] bg-[#FBF9F5]/60" aria-hidden>
-        <div className="px-6 pt-7 pb-6">
-          <p className="text-[15px] font-bold uppercase tracking-[0.14em]" style={{ fontFamily: "'Libre Baskerville', serif" }}>
-            Style Forage
-          </p>
-          <p className={`mt-2 ${label} text-stone-400`}>Messages · 01</p>
-        </div>
-        <div className="px-3">
-          <div className="flex items-center gap-3 rounded-2xl bg-white px-3 py-3 ring-1 ring-black/[0.06] shadow-[0_12px_32px_-22px_rgb(0_0_0/0.4)]">
-            <img src="/images/roz-avatar.jpg" alt="" width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
-            <span className="flex-1 min-w-0">
-              <span className="flex items-baseline justify-between gap-2">
-                <span className="text-[15px] font-semibold truncate">Roz</span>
-                <span className="text-[12px] text-stone-400 shrink-0">{time}</span>
-              </span>
-              <span className="block text-[13px] leading-[18px] text-stone-500 truncate">{preview || 'Style Forage'}</span>
-            </span>
-            <span className={`w-2 h-2 rounded-full bg-stone-900 shrink-0 transition-opacity ${preview && !sent ? 'opacity-100' : 'opacity-0'}`} />
-          </div>
-        </div>
-        <p className={`mt-auto px-6 pb-6 ${label} text-stone-400`}>Your style team, one text away</p>
-      </aside>
 
       <div className="sf-grid relative flex-1 min-w-0 h-full flex flex-col overflow-hidden">
         {/* Conversation header: a floating glass pill, like the site's nav */}
         <div className="absolute inset-x-0 top-0 z-10 px-3 md:px-8 pt-[calc(0.75rem+env(safe-area-inset-top))] md:pt-5 pointer-events-none">
-        <header className={`relative pointer-events-auto mx-auto md:max-w-3xl flex items-center gap-3 rounded-full py-2 pl-2 pr-4 md:pr-5 ${glass}`}>
+        <header className={`relative pointer-events-auto mx-auto md:max-w-2xl flex items-center gap-3 rounded-full py-2 pl-2 pr-4 md:pr-5 ${glass}`}>
           <span className="relative shrink-0">
             <img src="/images/roz-avatar.jpg" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
             <span className="absolute -right-0.5 -bottom-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[#FBF9F5]" aria-hidden />
@@ -168,11 +143,8 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             <span className={`block ${label} text-stone-500 leading-4 truncate`}>Lead stylist</span>
           </span>
           <span className="ml-auto flex items-center gap-1.5 text-stone-900" aria-hidden>
-            <span className="lg:hidden text-[11px] font-bold uppercase tracking-[0.16em]" style={{ fontFamily: "'Libre Baskerville', serif" }}>
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ fontFamily: "'Libre Baskerville', serif" }}>
               Style Forage
-            </span>
-            <span className={`hidden lg:flex items-center gap-1.5 ${label} text-stone-500`}>
-              <span className="sf-live w-1.5 h-1.5 rounded-full bg-emerald-500" /> Online
             </span>
           </span>
         </header>
@@ -180,7 +152,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
         {/* The conversation */}
         <div className="flex-1 overflow-y-auto" aria-live="polite">
-        <div className="min-h-full px-4 md:px-8 pt-[calc(5.5rem+env(safe-area-inset-top))] md:pt-28 pb-6 flex flex-col gap-1 md:max-w-3xl md:mx-auto">
+        <div className="min-h-full px-4 md:px-8 pt-[calc(5.5rem+env(safe-area-inset-top))] md:pt-28 pb-6 flex flex-col gap-1 md:max-w-2xl md:mx-auto">
           <p className={`text-center ${label} text-stone-400 mb-4`}>
             Today · {time}
           </p>
@@ -211,7 +183,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             }`}
             aria-hidden={!trayUp}
           >
-            <div className={`md:max-w-3xl md:mx-auto rounded-[28px] p-2.5 md:p-3 ${glass}`}>
+            <div className={`md:max-w-2xl md:mx-auto rounded-[28px] p-2.5 md:p-3 ${glass}`}>
             <p className={`flex items-center justify-between px-2 pt-1 pb-2.5 ${label} text-stone-500`}>
               <span>Pick your style</span>
               <span className="text-stone-400">{LOOKS.length} looks</span>
