@@ -112,8 +112,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const time = useRef(new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })).current;
   /** The sidebar's preview of the latest message, as Messages shows it */
   const preview = sent ?? (step >= 3 ? MESSAGES[1] : step >= 1 ? MESSAGES[0] : '');
-  /** How far along the conversation is, shown as the nav's progress line */
-  const progress = sent ? 1 : step >= 4 ? 0.75 : step >= 3 ? 0.5 : step >= 1 ? 0.25 : 0.06;
   const label = 'font-mono text-[10.5px] uppercase tracking-[0.14em]';
   const glass = 'bg-[#FBF9F5]/80 backdrop-blur-xl ring-1 ring-black/[0.06] shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)]';
   const bubble = 'sf-im max-w-[80%] md:max-w-[min(60%,28rem)] rounded-[20px] px-4 py-2.5 text-[16px] leading-[22px] tracking-[-0.005em]';
@@ -158,7 +156,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       </aside>
 
       <div className="sf-grid relative flex-1 min-w-0 h-full flex flex-col overflow-hidden">
-        {/* Conversation header: a floating glass pill, like the site's nav, with the same progress line */}
+        {/* Conversation header: a floating glass pill, like the site's nav */}
         <div className="absolute inset-x-0 top-0 z-10 px-3 md:px-8 pt-[calc(0.75rem+env(safe-area-inset-top))] md:pt-5 pointer-events-none">
         <header className={`relative pointer-events-auto mx-auto md:max-w-3xl flex items-center gap-3 rounded-full py-2 pl-2 pr-4 md:pr-5 ${glass}`}>
           <span className="relative shrink-0">
@@ -176,9 +174,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             <span className={`hidden lg:flex items-center gap-1.5 ${label} text-stone-500`}>
               <span className="sf-live w-1.5 h-1.5 rounded-full bg-emerald-500" /> Online
             </span>
-          </span>
-          <span className="pointer-events-none absolute inset-x-7 bottom-[2px] h-[2px] overflow-hidden rounded-full" aria-hidden>
-            <span className="absolute inset-y-0 left-0 rounded-full bg-brand transition-[width] duration-500 ease-out" style={{ width: `${progress * 100}%` }} />
           </span>
         </header>
         </div>
