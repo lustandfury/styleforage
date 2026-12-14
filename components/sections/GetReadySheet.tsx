@@ -77,9 +77,11 @@ interface Props {
   onDone: (message: string, answers: Answers) => void;
   /** Is the AI assistant answering texts yet? (Changes the expectation line.) */
   assistant?: boolean;
+  /** Answers already known (e.g. "what do you need most" from the membership card): those questions are skipped */
+  preset?: Answers;
 }
 
-export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, assistant = false }) => {
+export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, assistant = false, preset }) => {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [shown, setShown] = useState(false);
@@ -89,7 +91,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
   useEffect(() => {
     if (!open) return;
     setStep(0);
-    setAnswers({});
+    setAnswers(preset ?? {});
     const id = requestAnimationFrame(() => setShown(true));
     const scrollY = window.scrollY;
     const body = document.body.style;
@@ -123,8 +125,9 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
 
   if (!open) return null;
 
-  const total = QUESTIONS.length;
-  const question = QUESTIONS[step];
+  const remaining = QUESTIONS.filter((q) => !preset?.[q.id]);
+  const total = remaining.length;
+  const question = remaining[step];
   const message = composeMessage(request, answers);
 
   const choose = (q: Question, optionId: string) => {

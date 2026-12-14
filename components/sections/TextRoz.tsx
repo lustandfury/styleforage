@@ -254,6 +254,20 @@ interface ComposerProps {
   showNote?: boolean;
   /** An occasion to type first (the hero passes the next dress-up date of the year) */
   leadOccasion?: string;
+  /** Handles "start a chat" requests from elsewhere on the page (the membership cards). Only one box should. */
+  handlesStart?: boolean;
+}
+
+/** Ask the page to start a chat (the three quick questions, then the text), e.g. from a membership card */
+export const START_CHAT_EVENT = 'sf-start-chat';
+export interface StartChat {
+  /** Their first line, e.g. "Help me get ready for the year ahead." */
+  request: string;
+  /** Answers already known, so those questions are skipped */
+  answers?: Answers;
+}
+export function startChat(detail: StartChat) {
+  window.dispatchEvent(new CustomEvent<StartChat>(START_CHAT_EVENT, { detail }));
 }
 
 export const HeroComposer: React.FC<ComposerProps> = ({
@@ -264,6 +278,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   primary = true,
   showNote = true,
   leadOccasion,
+  handlesStart = false,
 }) => {
   const info = useTextStart();
   const navigate = useNavigate();
@@ -280,6 +295,26 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [onPhone] = useState(isPhone);
+
+  const [preset, setPreset] = useState<Answers | undefined>();
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  // Started from elsewhere (a membership card): take their request, skip what we already know, and bring this
+  // box into view so anything that follows on a computer (the number to text) is right there
+  useEffect(() => {
+    if (!handlesStart) return;
+    const onStart = (e: Event) => {
+      const { request: req, answers } = (e as CustomEvent<StartChat>).detail;
+      setDraft(req);
+      setPreset(answers);
+      setOutgoing('');
+      setStep('compose');
+      boxRef.current?.scrollIntoView({ block: 'center' });
+      setSheetOpen(true);
+    };
+    window.addEventListener(START_CHAT_EVENT, onStart);
+    return () => window.removeEventListener(START_CHAT_EVENT, onStart);
+  }, [handlesStart]);
 
   const typing = focused || draft.length > 0;
   const occasions = React.useMemo(
@@ -312,6 +347,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     const text = withRef(composed, ref).slice(0, 700);
     setOutgoing(text);
     setSheetOpen(false);
+    setPreset(undefined);
     const live = !!info?.enabled;
     const number = live ? info?.number : ROZ_NUMBER;
     if (!number) {
@@ -444,7 +480,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   }
 
   return (
-    <div {...marker} className={collapsed ? '' : 'space-y-4'}>
+    <div {...marker} ref={boxRef} className={collapsed ? '' : 'space-y-4'}>
       <form
         onSubmit={launch}
         className={`rounded-3xl border transition-[background-color,border-color,box-shadow,padding] duration-300 motion-reduce:transition-none ${
@@ -505,7 +541,11 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         open={sheetOpen}
         request={request}
         assistant={!!info?.enabled}
-        onClose={() => setSheetOpen(false)}
+        preset={preset}
+        onClose={() => {
+          setSheetOpen(false);
+          setPreset(undefined);
+        }}
         onDone={(text, answers) => send(text, answers)}
       />
     </div>
@@ -617,7 +657,7 @@ export const ClosingComposer: React.FC = () => {
         shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
       }`}
     >
-      <HeroComposer inputId="closing-request" />
+      <HeroComposer inputId="closing-request" handlesStart />
     </div>
   );
 };

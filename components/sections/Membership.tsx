@@ -1,9 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
-import { TextRoz } from './TextRoz';
+import { TextRoz, startChat, type StartChat } from './TextRoz';
 
 interface Tier {
   id: string;
@@ -13,7 +12,8 @@ interface Tier {
   priceNote: string;
   includes: string[];
   note?: string;
-  cta: { label: string; to: string };
+  /** Starts the text chat, with this offer as their first line and what they need already answered */
+  cta: { label: string; chat: StartChat };
   featured?: boolean;
 }
 
@@ -31,7 +31,7 @@ const TIERS: Tier[] = [
       'Delivered to your private lookbook in 3 business days',
     ],
     note: 'Credited in full toward membership if you join within 30 days.',
-    cta: { label: 'Book an Event Edit', to: '/book/event-edit' },
+    cta: { label: 'Start my Event Edit', chat: { request: "I'd like an Event Edit for something coming up.", answers: { need: 'occasion' } } },
   },
   {
     id: 'membership',
@@ -48,7 +48,7 @@ const TIERS: Tier[] = [
       'Gifts for the people you love, too',
     ],
     note: "The 30-day promise: if your first month isn't right, I'll make it right, or refund every dollar.",
-    cta: { label: 'Start your membership', to: '/book/membership' },
+    cta: { label: 'Start your membership', chat: { request: "I'd like to start a membership.", answers: { need: 'year' } } },
     featured: true,
   },
   {
@@ -64,7 +64,7 @@ const TIERS: Tier[] = [
       'Travel packing and on-the-road support',
       'Priority, same-week turnaround',
     ],
-    cta: { label: "Let's talk", to: '/contact' },
+    cta: { label: "Let's talk", chat: { request: "I'd like to talk about Concierge.", answers: { need: 'year' } } },
   },
 ];
 
@@ -108,17 +108,18 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
 
       {tier.note && <p className={`text-[13px] md:text-xs italic mb-6 ${dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-500'}`}>{tier.note}</p>}
 
-      <Link
-        to={tier.cta.to}
+      <button
+        type="button"
+        onClick={() => startChat(tier.cta.chat)}
         className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[44px] text-sm font-medium transition-colors cursor-pointer ${
           dark
             ? 'bg-white text-stone-900 hover:bg-[#FDD245]'
             : 'border border-stone-300 text-stone-900 hover:border-stone-900'
         }`}
       >
+        <MessageCircle size={16} aria-hidden />
         {tier.cta.label}
-        <span aria-hidden>→</span>
-      </Link>
+      </button>
     </article>
   );
 };
