@@ -3,20 +3,17 @@ import { ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
 
-// ─── Bio copy ───────────────────────────────────────────────────────────────
-const P1_TEXT = "I've spent my career developing an eye for what works. As an editorial stylist at national magazines, a fashion writer for luxury publications, and a PR strategist for leading lifestyle brands, I learned to move through the industry with precision, identifying quality, spotting potential, and knowing when something is exactly right.";
-const P2_TEXT = "With a graduate degree in art history, I bring a curator's sensibility to the personal work of building wardrobes that actually function. For real bodies, real schedules, and lives that refuse to sit still.";
-const P3_TEXT = "I founded Style Forage to offer the kind of attentive, dedicated wardrobe and lifestyle partnership that's usually reserved for those with teams of people behind them. Made personal, considered, and accessible.";
+// ─── Bio copy: why she founded Style Forage first (what clients connect with), then why she's qualified ───
+const P1_TEXT = "I founded Style Forage to give you the kind of wardrobe partner that's usually reserved for people with a team behind them.";
+const P2_TEXT = "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.";
 
 const P1_WORDS = P1_TEXT.split(' ');
 const P2_WORDS = P2_TEXT.split(' ');
-const P3_WORDS = P3_TEXT.split(' ');
 
 const WORD_STAGGER = 0.022; // seconds per word
 const START_DELAY  = 0.25;
 const P2_START     = START_DELAY + P1_WORDS.length * WORD_STAGGER + 0.1;
-const P3_START     = P2_START + P2_WORDS.length * WORD_STAGGER + 0.1;
-const LINK_DELAY   = P3_START + P3_WORDS.length * WORD_STAGGER - 0.15;
+const LINK_DELAY   = P2_START + P2_WORDS.length * WORD_STAGGER - 0.15;
 
 function wordStyle(inView: boolean, globalIndex: number, startDelay: number = START_DELAY) {
   const delay = startDelay + globalIndex * WORD_STAGGER;
@@ -65,15 +62,26 @@ export const About: React.FC = () => {
       <FadeInOnScroll>
         <div className="container mx-auto px-4">
           <div className="max-w-xl">
-            <EditorialSectionLabel number="01" label="Editor-in-Chief" className="mb-6 md:mb-8" />
-            <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-tight mb-6 md:mb-8" style={{ fontWeight: 700 }}>
-              Roslyn Costanzo
-            </h2>
+            <EditorialSectionLabel number="03" label="Editor-in-Chief" className="mb-6 md:mb-8" />
+            {/* Her name with her photo, the same avatar she texts from */}
+            <div className="flex items-center gap-4 md:gap-5 mb-6 md:mb-8">
+              <img
+                src="/images/roz-avatar.jpg"
+                alt="Roz"
+                width={80}
+                height={80}
+                loading="lazy"
+                className="w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+              />
+              <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight" style={{ fontWeight: 700 }}>
+                Roz
+              </h2>
+            </div>
             <div ref={bioRef} className="pl-4 md:pl-6 relative">
               {/* Left editorial rule */}
               <div className="absolute left-0 top-0 bottom-0 w-px bg-stone-200" />
 
-              <div className="space-y-4 md:space-y-5 text-stone-600 text-sm md:text-base leading-relaxed font-light">
+              <div className="space-y-4 md:space-y-5 text-stone-700 text-base leading-relaxed md:text-stone-600 md:font-light">
 
                 {/* Para 1 */}
                 <p>
@@ -92,15 +100,6 @@ export const About: React.FC = () => {
                     </span>
                   ))}
                 </p>
-
-                {/* Para 3 */}
-                <p>
-                  {P3_WORDS.map((word, i) => (
-                    <span key={i} className="inline-block" style={wordStyle(inView, i, P3_START)}>
-                      {word}{i < P3_WORDS.length - 1 ? '\u00A0' : ''}
-                    </span>
-                  ))}
-                </p>
               </div>
 
               {/* Instagram link */}
@@ -116,11 +115,8 @@ export const About: React.FC = () => {
                       Follow @styleforage on Instagram
                     </span>
                     <span
-                      className="absolute inset-0 bg-clip-text text-transparent whitespace-nowrap"
-                      style={{
-                        backgroundImage: 'linear-gradient(to right, #FFDC80, #F77737, #E1306C, #C13584, #833AB4)',
-                        ...linkShowStyle,
-                      }}
+                      className="absolute inset-0 bg-clip-text text-transparent whitespace-nowrap ig-sheen"
+                      style={linkShowStyle}
                     >
                       Follow @styleforage on Instagram
                     </span>
@@ -150,20 +146,6 @@ export const About: React.FC = () => {
                     </svg>
                   </span>
                 </a>
-              </div>
-            </div>
-
-            {/* Who are you? */}
-            <div id="who-are-you" className="mt-16 md:mt-20">
-              <EditorialSectionLabel number="02" label="Who are you?" className="mb-6 md:mb-8" />
-              <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-tight mb-6 md:mb-8" style={{ fontWeight: 700 }}>Your life is full by design.</h2>
-              <div className="pl-4 md:pl-6 relative">
-                <div className="absolute left-0 top-0 bottom-0 w-px bg-stone-200" />
-                <div className="space-y-4 text-stone-600 text-sm md:text-base leading-relaxed font-light">
-                  <p><span className="text-stone-900 font-medium">Catch up.</span> Somewhere between the promotion, the move, the kids, the new chapter, your wardrobe fell behind. Half of it belongs to a version of you that no longer exists. You know it. You just haven't had a free Saturday to deal with it.</p>
-                  <p><span className="text-stone-900 font-medium">Keep up.</span> Even when you find something that works, life moves again. A new season, a body change, a different kind of event on the calendar. What worked in March doesn't work in September. Staying current takes more attention than you have to give.</p>
-                  <p><span className="text-stone-900 font-medium">Dress for the moment.</span> Then come the moments that matter. The presentation. The gala. The family photo. The trip. And instead of feeling ready, you're scrambling, settling, or showing up in something that's fine but not right.</p>
-                </div>
               </div>
             </div>
           </div>

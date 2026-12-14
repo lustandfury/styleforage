@@ -22,7 +22,7 @@
       font-src 'self' https://fonts.gstatic.com;
       img-src 'self' data: blob: https:;
       connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.stripe.com https://*.stripe.com;
-      frame-src https://js.stripe.com https://*.stripe.com;
+      frame-src https://js.stripe.com https://*.stripe.com https://app.netlify.com;
       object-src 'none';
       base-uri 'self';
       form-action 'self';
@@ -122,10 +122,25 @@
     <meta name="theme-color" content="#1c1917" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     
+    <!-- The visitor's saved look (utils/look.ts), applied before first paint -->
+    <script>
+      try {
+        var sfLook = JSON.parse(localStorage.getItem('sf-look') || 'null');
+        if (sfLook && sfLook.look && sfLook.accent) {
+          document.documentElement.dataset.look = sfLook.look;
+          document.documentElement.dataset.accent = sfLook.accent;
+        }
+        var sfPath = location.pathname;
+        var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
+        if (sfMainSite && (/[?&]welcome\b/.test(location.search) || (!sfLook && !navigator.webdriver))) {
+          document.documentElement.classList.add('sf-welcoming');
+        }
+      } catch (e) {}
+    </script>
     <!-- Preconnect for fonts (performance optimization) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Libre+Baskerville:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
 
     <!-- Preload the Hero's likely LCP image (desktop only, matches Hero.tsx's `hidden md:block`) -->
     <link rel="preload" as="image" href="/images/styleforage-black-winter1.webp" media="(min-width: 768px)" />
