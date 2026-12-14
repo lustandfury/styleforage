@@ -90,8 +90,6 @@ export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; sty
   React.useLayoutEffect(() => {
     const h1 = ref.current;
     if (!h1 || reducedMotion()) return;
-    // Phones: the tile's space is simply reserved and it pops in; no words gliding apart on a narrow screen
-    if (window.matchMedia?.('(max-width: 767px)').matches) return;
     const words = [...h1.querySelectorAll<HTMLElement>('[data-word]')];
     const slots = [...h1.querySelectorAll<HTMLElement>('.wardrobe-slot')];
     const css = getComputedStyle(h1);
