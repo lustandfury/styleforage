@@ -54,7 +54,7 @@ export const WardrobeSlot: React.FC<{
   }, []);
 
   return (
-    <span className={`wardrobe-slot ${className}`} aria-hidden>
+    <span className={`wardrobe-slot ${className}`} data-open-delay={openDelay} aria-hidden>
       <button type="button" tabIndex={-1} onClick={next} className="wardrobe-tile" style={{ animationDelay: `${openDelay}ms` }}>
         {prev !== null && <img key={`p${prev}-${i}`} src={WARDROBE[prev]} alt="" draggable={false} className="wardrobe-img wardrobe-out" />}
         <img key={`c${i}`} src={WARDROBE[i]} alt="" draggable={false} className={`wardrobe-img ${prev !== null ? 'wardrobe-in' : ''}`} />
@@ -71,4 +71,74 @@ export const usePreloadWardrobe = () => {
       img.src = src;
     });
   }, []);
+};
+
+/**
+ * The headline with its wardrobe slots, and Mobbin's "gap opening" without any reflow.
+ *
+ * The slots' full width is part of the layout from the first paint, so line breaks are fixed. To still show the
+ * gap opening, the words on each slot's line start nudged together over the gap (measured before the first paint:
+ * half the gap from each side when the text is centred, all of it from the right when it's left-aligned), then
+ * glide apart as the tile pops in. Only transforms move, so nothing else on the page shifts.
+ */
+type Part = string | { slot: number; openDelay: number; phase?: number } | 'br';
+
+export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; style?: React.CSSProperties }> = ({ parts, className, style }) => {
+  const ref = React.useRef<HTMLHeadingElement>(null);
+
+  React.useLayoutEffect(() => {
+    const h1 = ref.current;
+    if (!h1 || reducedMotion()) return;
+    const words = [...h1.querySelectorAll<HTMLElement>('[data-word]')];
+    const slots = [...h1.querySelectorAll<HTMLElement>('.wardrobe-slot')];
+    const css = getComputedStyle(h1);
+    const centred = css.textAlign === 'center';
+    const closed = parseFloat(css.fontSize) * 0.2;
+    const lineHeight = parseFloat(css.lineHeight) || parseFloat(css.fontSize);
+    const shifts = new Map<HTMLElement, { x: number; delay: number }>();
+    slots.forEach((slot) => {
+      const s = slot.getBoundingClientRect();
+      const gap = s.width - closed;
+      const delay = Number(slot.dataset.openDelay || 0);
+      words.forEach((w) => {
+        const r = w.getBoundingClientRect();
+        if (Math.abs(r.top - s.top) > lineHeight / 2) return; // a different line
+        const x = r.left < s.left ? (centred ? gap / 2 : 0) : centred ? -gap / 2 : -gap;
+        const cur = shifts.get(w) ?? { x: 0, delay };
+        shifts.set(w, { x: cur.x + x, delay });
+      });
+    });
+    const timers: number[] = [];
+    shifts.forEach(({ x, delay }, w) => {
+      if (!x) return;
+      w.style.transform = `translateX(${x}px)`;
+      timers.push(
+        window.setTimeout(() => {
+          w.style.transition = 'transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)';
+          w.style.transform = '';
+        }, delay),
+      );
+    });
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  return (
+    <h1 ref={ref} className={className} style={style}>
+      {parts.map((p, i) =>
+        p === 'br' ? (
+          <br key={i} className="hidden md:block" />
+        ) : typeof p === 'string' ? (
+          <React.Fragment key={i}>
+            <span data-word className="inline-block">
+              {p}
+            </span>{' '}
+          </React.Fragment>
+        ) : (
+          <React.Fragment key={i}>
+            <WardrobeSlot start={p.slot} openDelay={p.openDelay} phase={p.phase} />{' '}
+          </React.Fragment>
+        ),
+      )}
+    </h1>
+  );
 };

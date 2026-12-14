@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { HeroPhone } from './HeroPhone';
-import { WardrobeSlot, usePreloadWardrobe } from './HeadlineWardrobe';
+import { WardrobeHeadline, usePreloadWardrobe } from './HeadlineWardrobe';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
 
@@ -32,15 +32,13 @@ export const Hero: React.FC = () => {
             <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
           </div>
 
-          {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly */}
-          <h1
+          {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly.
+              Clothes slot in between the words (like Mobbin's app icons); the text reads the same without them. */}
+          <WardrobeHeadline
             className="hero-heading-in font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)]"
             style={{ fontWeight: 900 }}
-          >
-            {/* Clothes slot in between the words (like Mobbin's app icons); the text reads the same without them */}
-            Never <WardrobeSlot start={0} openDelay={700} /> wonder
-            <br className="hidden md:block" /> what <WardrobeSlot start={4} openDelay={850} phase={0.5} /> to wear again.
-          </h1>
+            parts={['Never', { slot: 0, openDelay: 700 }, 'wonder', 'br', 'what', { slot: 4, openDelay: 850, phase: 0.5 }, 'to', 'wear', 'again.']}
+          />
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
             A keynote, a new role, clothes that don't fit anymore. Text Style Forage what's coming up, and my team and I will have you ready, all year. We pick the freshest styles, ready to order and sent to your door.
