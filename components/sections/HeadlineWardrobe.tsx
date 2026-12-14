@@ -81,7 +81,8 @@ export const usePreloadWardrobe = () => {
  * half the gap from each side when the text is centred, all of it from the right when it's left-aligned), then
  * glide apart as the tile pops in. Only transforms move, so nothing else on the page shifts.
  */
-type Part = string | { slot: number; openDelay: number; phase?: number } | 'br';
+/** 'br' breaks on tablet and up, 'brm' on phones only */
+type Part = string | { slot: number; openDelay: number; phase?: number } | 'br' | 'brm';
 
 export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; style?: React.CSSProperties }> = ({ parts, className, style }) => {
   const ref = React.useRef<HTMLHeadingElement>(null);
@@ -89,6 +90,8 @@ export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; sty
   React.useLayoutEffect(() => {
     const h1 = ref.current;
     if (!h1 || reducedMotion()) return;
+    // Phones: the tile's space is simply reserved and it pops in; no words gliding apart on a narrow screen
+    if (window.matchMedia?.('(max-width: 767px)').matches) return;
     const words = [...h1.querySelectorAll<HTMLElement>('[data-word]')];
     const slots = [...h1.querySelectorAll<HTMLElement>('.wardrobe-slot')];
     const css = getComputedStyle(h1);
@@ -128,6 +131,8 @@ export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; sty
       {parts.map((p, i) =>
         p === 'br' ? (
           <br key={i} className="hidden md:block" />
+        ) : p === 'brm' ? (
+          <br key={i} className="md:hidden" />
         ) : typeof p === 'string' ? (
           <React.Fragment key={i}>
             <span data-word className="inline-block">

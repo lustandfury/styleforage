@@ -604,8 +604,9 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 /* Headline wardrobe slots (components/sections/HeadlineWardrobe.tsx): the space is reserved from the first paint so
    the headline never reflows; a tile pops into it, then garments swap with a soft blur and scale */
 .wardrobe-slot { display: inline-flex; vertical-align: -0.08em; width: 1.15em; height: 0.82em; justify-content: center; align-items: center; }
-/* Phones: the headline wraps to three short lines, where a tile only breaks it up, so it reads as plain text there */
-@media (max-width: 767px) { .wardrobe-slot { display: none; } }
+/* Phones: fixed breaks ("Never wonder / what [tile] to / wear again.") and a slot no taller than the text,
+   so the tile sits inside its line without pushing lines apart; the words don't slide (see HeadlineWardrobe) */
+@media (max-width: 767px) { .wardrobe-slot { width: 1.05em; height: 0.72em; vertical-align: -0.04em; } .wardrobe-slot .wardrobe-tile { width: 0.8em; height: 0.8em; } }
 .wardrobe-tile { position: relative; flex: none; width: 0.86em; height: 0.86em; border-radius: 28%; background: #fff; cursor: pointer;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.05), 0 10px 24px -12px rgb(0 0 0 / 0.3);
   animation: wardrobe-pop 0.5s cubic-bezier(0.25, 1.4, 0.4, 1) both; }
