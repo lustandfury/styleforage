@@ -89,11 +89,8 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
 
   return (
     <div className="max-w-xl font-sans text-xs uppercase tracking-[0.18em] md:tracking-[0.22em]">
-      {/* The brand is already in the header, so the line is just the promise */}
-      <p className="text-stone-500">Your style team, one text away</p>
-
       {/* Tick bar: fills from the last occasion to the next */}
-      <div className="relative mt-3 h-3" aria-hidden>
+      <div className="relative h-3" aria-hidden>
         <div className="absolute inset-x-0 bottom-0 h-px bg-stone-300" />
         <div className="absolute inset-0 flex justify-between">
           {Array.from({ length: TICKS + 1 }, (_, i) => (
