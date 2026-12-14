@@ -9,8 +9,16 @@ const BIO = [
   "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.",
 ];
 
+/** Roz's crew, shown as the updates a member sees: the roles are her process, not extra staff */
+const CREW = [
+  { role: 'Forager', when: 'just now', text: 'Found 14 options for the Milan dinners. 3 in your size.', dot: 'bg-emerald-700', pos: 'left-0 top-[8%]' },
+  { role: 'Planner', text: 'Milan in 3 weeks. Packing plan started.', dot: 'bg-orange-700', pos: '-right-6 top-[34%]' },
+  { role: 'Concierge', text: 'Blazer back from tailoring Thursday.', dot: 'bg-blue-700', pos: 'left-0 top-[60%]' },
+  { role: 'Roz', text: 'Approved. Sending your look now.', dot: 'bg-stone-900', pos: '-right-6 bottom-0' },
+];
+
 /**
- * Editor-in-Chief: Roz. Text on the left; on wider screens, a full-length photo of her on the right so the
+ * Editor-in-Chief: Roz. Text on the left; on wider screens, a photo of her at work with her crew's updates around it, on the right so the
  * section isn't a narrow column beside empty space. Paragraphs rise in one after another with the section
  * (a word-by-word reveal used to hold the bio back for over a second).
  */
@@ -60,15 +68,33 @@ export const About: React.FC = () => (
             </div>
           </div>
 
-          {/* Full-length photo, wider screens only */}
-          <img
-            src="/images/roz-transparent.webp"
-            alt="Roz, lead stylist at Style Forage"
-            width={627}
-            height={1309}
-            loading="lazy"
-            className="hidden md:block h-[460px] lg:h-[560px] w-auto object-contain -mb-16 md:-mb-24 drop-shadow-[0_24px_30px_rgba(28,25,23,0.12)]"
-          />
+          {/* Roz at work, with the crew as quiet status cards around her (wider screens only) */}
+          <div className="hidden md:block relative w-[400px] lg:w-[520px] pb-6">
+            <img
+              src="/images/Roz-closet.avif"
+              alt="Roz choosing pieces from a client's closet"
+              width={1458}
+              height={1964}
+              loading="lazy"
+              className="ml-auto w-[300px] lg:w-[380px] aspect-[1458/1964] object-cover rounded-[28px] shadow-[0_24px_40px_-24px_rgba(28,25,23,0.35)]"
+            />
+            {CREW.map((c, i) => (
+              <div
+                key={c.role}
+                data-reveal-item
+                style={{ '--i': i + 2 } as React.CSSProperties}
+                className={`absolute ${c.pos} flex gap-2.5 items-start max-w-[250px] rounded-2xl bg-white/95 backdrop-blur px-3.5 py-3 text-[13px] leading-snug text-stone-800 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_40px_-18px_rgba(0,0,0,0.35)]`}
+              >
+                <span className={`grid h-[26px] w-[26px] shrink-0 place-items-center rounded-lg text-white text-xs font-semibold ${c.dot}`}>
+                  {c.role[0]}
+                </span>
+                <span>
+                  <span className="block text-[11px] tracking-wide text-stone-500 uppercase">{c.role}{c.when ? ` · ${c.when}` : ''}</span>
+                  {c.text}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </FadeInOnScroll>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HeroPhone } from './HeroPhone';
+import { HeroOccasions } from './HeroOccasions';
 import { WardrobeHeadline, usePreloadWardrobe } from './HeadlineWardrobe';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
@@ -7,8 +7,8 @@ import { OccasionCountdown } from './OccasionCountdown';
 /**
  * Hero: light, text-first and mobile-first, and about the outcome (how it works, including the AI,
  * is explained further down in Team). The call to action is a message box: an example request
- * types itself out, and "Get my first look" opens a text conversation. Below it, a phone with an example
- * member thread peeks up from the bottom of the first screen.
+ * types itself out, and "Get my first look" opens a text conversation. Below it, a slideshow of occasions,
+ * each with the shortlist the team is building for it.
  */
 export const Hero: React.FC = () => {
   const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
@@ -41,7 +41,7 @@ export const Hero: React.FC = () => {
           />
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
-            A keynote, a new role, clothes that don't fit anymore. Text Style Forage what's coming up, and my team and I will have you ready, all year. We pick the freshest styles, ready to order and sent to your door.
+            A keynote, a trip, a new role, a gift list. Text Style Forage what's coming up, and my team and I will have you ready, all year. We pick the freshest styles, ready to order and sent to your door.
           </p>
 
           <div className="max-w-xl md:mx-auto md:text-left">
@@ -49,9 +49,9 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* A phone with a member's thread, peeking up from the bottom of the first screen (like Alta's hero) */}
-        <div className="mt-14 md:mt-20">
-          <HeroPhone />
+        {/* One slide per occasion: a photo and the shortlist the team is building for it */}
+        <div className="mt-12 md:mt-16">
+          <HeroOccasions />
         </div>
       </div>
     </section>

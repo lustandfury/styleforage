@@ -608,3 +608,10 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
   .wardrobe-tile, .wardrobe-in, .wardrobe-out { animation: none; }
   .wardrobe-out { display: none; }
 }
+
+/* Hero occasions slideshow: shortlist rows arrive one by one; the active tab fills while it plays */
+@keyframes occ-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.occ-row { animation: occ-row-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes occ-tab-fill { from { width: 0; } to { width: 100%; } }
+.occ-tab-progress { animation: occ-tab-fill linear both; }
+@media (prefers-reduced-motion: reduce) { .occ-row { animation: none; } }
