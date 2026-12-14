@@ -31,7 +31,7 @@ const WHO: { lead: string; rest: string; image: string; chat: StartChat }[] = [
   },
   {
     lead: 'Nothing fits right now.',
-    rest: "And you don't want to buy it all twice.",
+    rest: "Your body's changing, and you want to look good now, not someday.",
     image: '/images/who-are-you/03-nothing-fits.webp',
     chat: { request: 'Help me get ready for a wardrobe that fits again.', answers: { who: 'changed', need: 'fit' } },
   },
