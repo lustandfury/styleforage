@@ -12,8 +12,9 @@ import { startChat, type StartChat } from './TextRoz';
  */
 /*
  * Photos: free under the Unsplash License, cropped to 800x600 in public/images/who-are-you/.
- * 01 Ufoma Ojo, 02 Jonathan Borba, 03 Alyssa Strohmann, 04 Eminent Luggage, 05 Vladimir Yelizarov.
- * "Nothing fits" uses clothes, not a body, on purpose (no judgement, no weight talk).
+ * 01 Khaled Ghareeb, 02 Olga Zhuravleva, 03 Laura Chouette, 04 Andrijana Bozic, 05 Vladimir Yelizarov.
+ * Clean, plain backgrounds to match the editorial shots elsewhere. "Nothing fits" shows trying on,
+ * not a body (no judgement, no weight talk).
  */
 const WHO: { lead: string; rest: string; image: string; chat: StartChat }[] = [
   {
