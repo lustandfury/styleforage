@@ -94,13 +94,15 @@ export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; sty
     const slots = [...h1.querySelectorAll<HTMLElement>('.wardrobe-slot')];
     const css = getComputedStyle(h1);
     const centred = css.textAlign === 'center';
-    const closed = parseFloat(css.fontSize) * 0.2;
     const lineHeight = parseFloat(css.lineHeight) || parseFloat(css.fontSize);
     const shifts = new Map<HTMLElement, { x: number; delay: number }>();
     slots.forEach((slot) => {
       const s = slot.getBoundingClientRect();
       if (!s.width) return; // hidden on phones: no gap to open, words stay put
-      const gap = s.width - closed;
+      // Closed = one ordinary space between the words: the slot's width plus the space beside it
+      const before = slot.previousElementSibling?.getBoundingClientRect();
+      const space = before && Math.abs(before.top - s.top) < lineHeight ? Math.max(0, s.left - before.right) : 0;
+      const gap = s.width + space;
       const delay = Number(slot.dataset.openDelay || 0);
       words.forEach((w) => {
         const r = w.getBoundingClientRect();

@@ -38,7 +38,7 @@ export const Hero: React.FC = () => {
           <WardrobeHeadline
             className="hero-heading-in md:-mx-40 lg:mx-0 font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)] lg:text-[clamp(3.6rem,5vw,5.4rem)]"
             style={{ fontWeight: 900 }}
-            parts={['Never', 'wonder', 'br', 'brm', 'what', { slot: 4, openDelay: 850 }, 'to', 'brm', 'wear', 'again.']}
+            parts={['Never', 'wonder', 'br', 'brm', 'what', { slot: 4, openDelay: 1850 }, 'to', 'brm', 'wear', 'again.']}
           />
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto lg:mx-0 text-pretty">
