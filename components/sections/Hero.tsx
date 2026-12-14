@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { HeroPhone } from './HeroPhone';
+import { WardrobeSlot, usePreloadWardrobe } from './HeadlineWardrobe';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
-
-const HEADING_LINE1 = 'Never wonder';
-const HEADING_LINE2 = 'what to wear again.';
 
 /**
  * Hero: light, text-first and mobile-first, and about the outcome (how it works, including the AI,
@@ -14,6 +12,7 @@ const HEADING_LINE2 = 'what to wear again.';
  */
 export const Hero: React.FC = () => {
   const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
+  usePreloadWardrobe();
 
 
   return (
@@ -38,8 +37,9 @@ export const Hero: React.FC = () => {
             className="hero-heading-in font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)]"
             style={{ fontWeight: 900 }}
           >
-            {HEADING_LINE1}
-            <br className="hidden md:block" /> {HEADING_LINE2}
+            {/* Clothes slot in between the words (like Mobbin's app icons); the text reads the same without them */}
+            Never <WardrobeSlot start={0} openDelay={700} /> wonder
+            <br className="hidden md:block" /> what <WardrobeSlot start={4} openDelay={850} /> to wear again.
           </h1>
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
