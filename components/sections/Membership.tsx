@@ -75,7 +75,7 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
       id={`tier-${tier.id}`}
       className={`relative flex flex-col h-full p-6 md:p-8 rounded-sm border ${
         dark
-          ? 'bg-[#122318] leather-texture border-sage-700 text-white md:-my-4 md:py-12 shadow-xl'
+          ? 'bg-sage-900 leather-texture border-sage-700 text-white md:-my-4 md:py-12 shadow-xl'
           : 'bg-white border-stone-100'
       }`}
     >
@@ -113,7 +113,7 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
         onClick={() => startChat(tier.cta.chat)}
         className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[44px] text-sm font-medium transition-colors cursor-pointer ${
           dark
-            ? 'bg-white text-stone-900 hover:bg-[#FDD245]'
+            ? 'bg-white text-stone-900 hover:bg-sage-100'
             : 'border border-stone-300 text-stone-900 hover:border-stone-900'
         }`}
       >

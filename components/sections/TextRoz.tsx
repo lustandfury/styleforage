@@ -112,7 +112,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
 
   const text = dark ? 'text-white' : 'text-stone-900';
   const muted = dark ? 'text-sage-300' : 'text-stone-500';
-  const primary = dark ? 'bg-white text-stone-900 hover:bg-[#FDD245]' : 'bg-brand text-white hover:bg-brand-dark';
+  const primary = dark ? 'bg-white text-stone-900 hover:bg-sage-100' : 'bg-brand text-white hover:bg-brand-dark';
   const secondary = dark ? 'border border-sage-600 text-white hover:border-white' : 'border border-stone-300 text-stone-900 hover:border-stone-900';
   const field = `w-full h-12 px-5 rounded-full border text-base focus:outline-none focus:ring-2 focus:ring-[#FDD245] ${
     dark ? 'bg-white/10 border-sage-700 text-white placeholder-sage-300' : 'bg-white border-stone-200 text-stone-900 placeholder-stone-400'
@@ -672,7 +672,7 @@ export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   const text = dark ? 'text-white' : 'text-stone-900';
   const muted = dark ? 'text-sage-300' : 'text-stone-500';
   return (
-    <div id="text-roz" data-text-start className={`rounded-sm p-6 md:p-10 border ${dark ? 'bg-[#122318] leather-texture border-sage-700' : 'bg-white border-stone-100'}`}>
+    <div id="text-roz" data-text-start className={`rounded-sm p-6 md:p-10 border ${dark ? 'bg-sage-900 leather-texture border-sage-700' : 'bg-white border-stone-100'}`}>
       <div className="md:grid md:grid-cols-[1fr_1.1fr] md:gap-12 md:items-center">
         <div className="mb-6 md:mb-0 space-y-3">
           <span className={`font-sans text-xs uppercase tracking-[0.3em] ${muted}`}>The easiest way to start</span>

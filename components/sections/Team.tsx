@@ -80,7 +80,7 @@ export const Team: React.FC = () => (
               <li
                 key={m.name}
                 className={`flex flex-col p-5 md:p-6 rounded-sm border leather-texture ${
-                  m.lead ? 'bg-[#1a3322] border-[#FDD245]/40' : 'bg-[#122318] border-sage-700'
+                  m.lead ? 'bg-white/[0.07] border-white/25' : 'bg-black/20 border-white/10'
                 }`}
               >
                 <div className="flex items-center gap-3 mb-1">
@@ -92,14 +92,14 @@ export const Team: React.FC = () => (
                       width={40}
                       height={40}
                       loading="lazy"
-                      className="w-10 h-10 rounded-full object-cover ring-1 ring-[#FDD245]/50"
+                      className="w-10 h-10 rounded-full object-cover ring-1 ring-white/40"
                     />
                   )}
                   <h3 className="font-serif font-bold text-xl md:text-2xl text-white" style={{ fontWeight: 700 }}>{m.name}</h3>
                 </div>
                 <p className="text-xs uppercase tracking-[0.15em] text-sage-400 mb-4">{m.role}</p>
                 <p className="text-[15px] md:text-sm text-sage-200 leading-relaxed mb-6">{m.description}</p>
-                <div className="mt-auto rounded-md border border-sage-800 bg-black/20 px-3 py-2.5 font-mono text-[11px] leading-snug">
+                <div className="mt-auto rounded-md border border-white/10 bg-black/25 px-3 py-2.5 font-mono text-[11px] leading-snug">
                   <span className={`inline-flex items-center gap-1.5 uppercase tracking-wider ${state.text}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${state.dot}`} aria-hidden />
                     {state.label}
