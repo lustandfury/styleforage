@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Hero } from '../components/sections/Hero';
+import { WhoAreYou } from '../components/sections/WhoAreYou';
 import { WhatToExpect } from '../components/sections/WhatToExpect';
 import { About } from '../components/sections/About';
 import { Team } from '../components/sections/Team';
 import { Membership } from '../components/sections/Membership';
 import { Testimonials } from '../components/sections/Testimonials';
+import { FAQ } from '../components/sections/FAQ';
 import { FooterRevealSection } from '../components/sections/FooterRevealSection';
 import { FloatingComposer } from '../components/sections/TextRoz';
 
@@ -32,12 +34,14 @@ export const Home: React.FC = () => {
       </Helmet>
 
       <Hero />
+      <WhoAreYou />
       <WhatToExpect />
 
       <div className="relative">
         <About />
         <Team />
         <Membership />
+        <FAQ />
         <section className="bg-sand-50 pb-12 md:pb-32">
           <Testimonials />
         </section>

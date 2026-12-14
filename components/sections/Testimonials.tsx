@@ -8,37 +8,38 @@ const ITEMS = 3;
 const ELEMENTS_MARGIN = 10;
 const EL_TRANS_TOP = ELEMENTS_MARGIN * (ITEMS - 1); // 20px – front card offset in Top mode
 
+// Ordered and labelled by the moment each client was in (not the old service names), so visitors see themselves
 const originalTestimonials = [
-  {
-    id: 1,
-    name: "Christine Kwok",
-    role: "Wardrobe Edit",
-    text: "Working with Roslyn was lovely. Online, she knew exactly what I wanted and sent me a few suggestions. In person, it was like chatting with a girlfriend and she was able to find me pieces that go together nicely as well as work with my existing wardrobe. As a mom herself, Roslyn understands the types of clothes moms need to be in, but she's able to find pieces that are stylish.",
-  },
   {
     id: 2,
     name: "Ellen Bayley",
-    role: "Full Consultation",
+    role: "Confident again",
     text: "I loved working with Roz because she knows fashion and she knew the right fashion for me. She thrives on helping people look and feel good. Her sweet personality and non-judgemental approach made the wardrobe consultation and in-store shop a delightful experience! My family says I've never looked so beautiful and confident.",
+  },
+  {
+    id: 1,
+    name: "Christine Kwok",
+    role: "Dressing for life as a mom",
+    text: "Working with Roslyn was lovely. Online, she knew exactly what I wanted and sent me a few suggestions. In person, it was like chatting with a girlfriend and she was able to find me pieces that go together nicely as well as work with my existing wardrobe. As a mom herself, Roslyn understands the types of clothes moms need to be in, but she's able to find pieces that are stylish.",
   },
   {
     id: 3,
     name: "Kirsten Almon",
-    role: "Virtual Styling",
+    role: "The best buys first",
     text: "Just had a chance to look at everything and you've totally nailed it! Thank you for all of the info and suggestions – I love that you also noted what would be best buys to begin with. I want it all!!",
   },
   {
     id: 4,
     name: "Lisa Ketchmark",
-    role: "Personal Shopping",
+    role: "A wardrobe within budget",
     text: "I had a great experience shopping with Roz. She was very organized with outfits picked out in multiple stores. She helped me expand my wardrobe, within my budget, and made the experience fun. It was so worth the investment and my closet thanks her.",
   },
   {
     id: 5,
     name: "Amanda Magee",
-    role: "Corporate Style Talk",
+    role: "Her team's professional image",
     text: "Roslyn came and talked to my team about their professional image and they were very receptive. I have noticed that they have uplevelled their style in the days since her visit. Roslyn is professional, engaging, and truly knows how to connect with a brand's vision.",
-  }
+  },
 ];
 
 const N = originalTestimonials.length;
@@ -204,7 +205,7 @@ export const Testimonials: React.FC = () => {
       <FadeInOnScroll>
         <div className="container mx-auto px-4 relative z-10">
           <EditorialSectionHeader
-            number="06"
+            number="07"
             label="Testimonials"
             heading="Client Love"
             description="Real stories from real wardrobes."

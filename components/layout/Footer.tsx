@@ -53,8 +53,7 @@ export const Footer: React.FC = () => {
               Style Forage
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-sage-300">
-              Style Forage is Roz. I help elevate your everyday style with intention and grace.
-              Always in season. Text us to start.
+              Roz and her team. Text us what's coming up, and we'll take it from there.
             </p>
           </div>
 
@@ -66,6 +65,7 @@ export const Footer: React.FC = () => {
                 { to: '/',             label: 'Home' },
                 { to: '/#about',       label: 'About' },
                 { to: '/#services',    label: 'Membership' },
+                { to: '/#faq',         label: 'FAQ' },
                 { to: '/#testimonials',label: 'Testimonials' },
                 { to: '/contact',      label: 'Contact' },
               ].map(({ to, label }) => (

@@ -50,7 +50,7 @@ export const Hero: React.FC = () => {
           </h1>
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
-            A keynote, a new role, ten days in Milan. Text Style Forage what's coming up, and my team and I will have you ready, all year. I do the picking; you keep what you love.
+            A keynote, a new role, clothes that don't fit anymore. Text Style Forage what's coming up, and my team and I will have you ready, all year. I do the picking; you keep what you love.
           </p>
 
           <div className="max-w-xl md:mx-auto md:text-left">

@@ -30,6 +30,7 @@ export const QUESTIONS: Question[] = [
       { id: 'new-role', label: "I'm starting a new role", phrase: "I'm starting a new role" },
       { id: 'travel', label: 'I travel a lot for work', phrase: 'I travel a lot for work' },
       { id: 'changed', label: 'My body or life has changed', phrase: 'my body and life have changed lately' },
+      { id: 'handled', label: "I'd rather not think about it", phrase: "I'd rather someone else just handled it" },
       { id: 'other', label: 'Something else', phrase: '' },
     ],
   },

@@ -25,12 +25,13 @@ const TIERS: Tier[] = [
     name: 'The Event Edit',
     tagline: 'One occasion, handled. A good way to start.',
     price: <>$95</>,
-    priceNote: 'one time',
+    priceNote: 'one time · ready in 3 business days',
     includes: [
       'One or two complete outfits',
       'Built mostly from what you already own',
       'A few pieces to fill gaps, with the size to order',
-      'Delivered to your private lookbook cart within 3 business days, ready to purchase',
+      'Delivered to your private lookbook cart, ready to purchase',
+      'Need it sooner? Rush in 48 hours for $140',
     ],
     note: 'Credited in full toward membership if you join within 30 days.',
     cta: { label: 'Start my Event Edit', chat: { request: "I'd like an Event Edit for something coming up.", answers: { need: 'occasion' } } },
@@ -44,7 +45,9 @@ const TIERS: Tier[] = [
     includes: [
       'Starts with your Wardrobe Plan: a closet edit and a map of your next 12 months',
       'Prep for every event on your plan: talks, trips, interviews, galas',
+      'Sizes changing? We go in stages, so you never buy it all twice',
       'A curated selection each season, ready to order',
+      'Every pick comes with the why, so you learn what works on you',
       'Text me anytime. Replies within one business day',
       'A quarterly check-in as life and your calendar change',
       'Gifts for the people you love, too',
@@ -112,7 +115,8 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
 
       {tier.promise && (
         <div
-          className={`flex items-start gap-3 rounded-xl border p-4 mb-6 ${
+          id="promise"
+          className={`scroll-mt-28 flex items-start gap-3 rounded-xl border p-4 mb-6 ${
             dark ? 'bg-white/10 border-white/20' : 'bg-sand-50 border-stone-200'
           }`}
         >
@@ -157,7 +161,7 @@ export const Membership: React.FC = () => (
           number="05"
           label="Membership"
           heading="A wardrobe partner, not a shopping trip"
-          description="Most people don't need a stylist. Honestly. But if your calendar is full and your work keeps you visible, I'll keep you ready all year: planned ahead, sourced for you, a text away."
+          description="Most people don't need a stylist. Honestly. But if your life keeps changing (a new role, a changing body, a calendar full of moments that matter), I'll keep you ready all year: planned ahead, sourced for you, a text away."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">
@@ -171,15 +175,9 @@ export const Membership: React.FC = () => (
           <TextRoz />
         </div>
 
-        {/* Trust lines: the 30-day promise, and how Roz is paid (the counter-position) */}
+        {/* Trust line: how Roz is paid (the counter-position). The 30-day promise lives on the membership card only, so it's stated once. */}
         <div className="mt-12 md:mt-16 grid md:grid-cols-[9rem_1fr] gap-x-10 gap-y-4 md:gap-y-10 items-start max-w-4xl">
-          <span id="promise" className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1 scroll-mt-28">My promise</span>
-          <p className="text-stone-700 text-base md:text-lg leading-relaxed md:font-light">
-            If your first month isn't right, tell me. I'll make it right, and if I can't, you get every dollar of your
-            membership back. Paying quarterly or for the year, the promise covers it all, as long as you've done your
-            Wardrobe Plan with me and told me what isn't working within 30 days.
-          </p>
-          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1 mt-4 md:mt-0">How I'm paid</span>
+          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1">How I'm paid</span>
           <p className="text-stone-700 text-base md:text-lg leading-relaxed md:font-light">
             Your membership is my fee. I don't mark up clothes or earn more when you buy more. You order directly from
             the store, and some retailers pay me a small referral fee that never changes your price. Sometimes the best

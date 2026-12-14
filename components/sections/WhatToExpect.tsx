@@ -43,7 +43,7 @@ export const WhatToExpect: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div>
-            <EditorialSectionLabel number="01" label="What to expect" className="mb-6 md:mb-8" />
+            <EditorialSectionLabel number="02" label="What to expect" className="mb-6 md:mb-8" />
             <h2
               id="what-to-expect-title"
               className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight text-stone-900 max-w-md"
