@@ -104,13 +104,15 @@ export const LookMenuButton: React.FC<{ onDark?: boolean }> = ({ onDark = false 
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-2 h-10 px-3.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
+        aria-label="Your look"
+        className={`inline-flex items-center gap-2 h-10 px-3 lg:px-3.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
           onDark ? 'text-white hover:bg-white/10' : 'text-stone-700 hover:bg-stone-200/70'
         }`}
         title={`Your look: ${lookById(choice.look).name}`}
       >
         <Palette size={16} aria-hidden />
-        Your look
+        {/* The label only where there's room; tablets get the icon and the colour dot */}
+        <span className="hidden lg:inline whitespace-nowrap">Your look</span>
         <span className="w-3 h-3 rounded-full" style={{ background: accent }} aria-hidden />
       </button>
       {open && (

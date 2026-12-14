@@ -223,8 +223,8 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Text us inside pill */}
-          <div className="min-w-0 w-0 overflow-hidden md:w-auto md:overflow-visible md:flex justify-self-center">
-            <nav className="hidden md:flex justify-self-center min-w-0" aria-label="Main navigation">
+          <div className="min-w-0 w-0 overflow-hidden lg:w-auto lg:overflow-visible lg:flex justify-self-center">
+            <nav className="hidden lg:flex justify-self-center min-w-0" aria-label="Main navigation">
               <div
                 className={`nav-pill relative inline-flex items-center w-full max-w-3xl gap-0 px-3 py-1.5 rounded-full flex-nowrap transition-all duration-300 ease-out ${
                   isScrolledDown ? 'nav-pill-glass' : 'nav-pill-flat'
@@ -342,13 +342,13 @@ export const Header: React.FC = () => {
 
           <div className="flex justify-self-end shrink-0 items-center gap-2">
             {/* Desktop: change your look */}
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <LookMenuButton onDark={isNavDark} />
             </div>
             {/* Mobile: menu button (top right) */}
             <button
               type="button"
-              className={`md:hidden px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
+              className={`lg:hidden px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
                 isNavDark && !showPillBg
                   ? 'text-white hover:bg-white/10'
                   : 'text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
@@ -366,7 +366,7 @@ export const Header: React.FC = () => {
             </button>
             {/* Desktop: Text us – fades up on scroll */}
             <div
-              className="hidden md:block md:transition-none"
+              className="hidden lg:block lg:transition-none"
               style={
                 !isMobile
                   ? {
@@ -392,7 +392,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu: full-screen overlay */}
       <div
-        className={`fixed inset-0 z-50 md:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 lg:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-opacity duration-300 ${
           isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         role="dialog"

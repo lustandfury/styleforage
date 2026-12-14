@@ -22,7 +22,7 @@ const TEAM: Member[] = [
   {
     name: 'Forager',
     role: 'Sourcing · AI',
-    description: 'Searches stores across Canada for what fits your plan, your sizes and your budget, and brings Roz a shortlist.',
+    description: 'Searches hundreds of sites and brands for the best deals and hidden gems that fit your plan, your sizes and your budget, then brings Roz a shortlist.',
     status: { label: 'Sourcing 12 options for March 12', state: 'live' },
   },
   {

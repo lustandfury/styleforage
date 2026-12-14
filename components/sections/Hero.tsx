@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { PickTheApple } from '../illustrations/PickTheApple';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
 
@@ -29,26 +30,15 @@ export const Hero: React.FC = () => {
       <div aria-hidden className="absolute inset-0 opacity-[0.35] mix-blend-multiply pointer-events-none hero-paper" />
 
       {/* The brand illustration: a hand reaching up to pick the ripe apple (foraging), rising in from the bottom edge.
-          Drawn as a mask so it takes the text colour and reads on every look. Wide screens only, where the right side is free. */}
-      <div
-        aria-hidden
-        className="hero-hand-in hidden lg:block absolute bottom-0 right-[6%] xl:right-[10%] h-[78%] max-h-[640px] aspect-[329/693] bg-stone-900 pointer-events-none"
-        style={{
-          WebkitMaskImage: 'url(/images/illustrations/pick-the-ripe-apple.svg)',
-          maskImage: 'url(/images/illustrations/pick-the-ripe-apple.svg)',
-          WebkitMaskSize: 'contain',
-          maskSize: 'contain',
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          WebkitMaskPosition: 'bottom center',
-          maskPosition: 'bottom center',
-        }}
-      />
+          Bold colour fills from the visitor's look, under an ink outline. Wide screens only, where the side is free of the centred text. */}
+      <PickTheApple className="hero-hand-in hidden xl:block absolute bottom-0 right-[2%] 2xl:right-[6%] h-[52%] 2xl:h-[62%] max-h-[560px]" />
 
       <div className="relative container mx-auto px-4">
-        <div className="space-y-6 md:space-y-8 max-w-3xl">
+        <div className="space-y-6 md:space-y-8 max-w-3xl md:mx-auto md:text-center">
           {/* Countdown to the next dress-up moment of the year; that occasion is also the first one the box types */}
-          <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
+          <div className="md:flex md:justify-center">
+            <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
+          </div>
 
           {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly */}
           <h1
@@ -59,11 +49,11 @@ export const Hero: React.FC = () => {
             <br className="hidden md:block" /> {HEADING_LINE2}
           </h1>
 
-          <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl text-pretty">
-            A keynote, a new role, ten days in Milan. Text Style Forage what's coming up, and my team and I will have you ready, all year.
+          <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
+            A keynote, a new role, ten days in Milan. Text Style Forage what's coming up, and my team and I will have you ready, all year. I do the picking; you keep what you love.
           </p>
 
-          <div className="max-w-xl">
+          <div className="max-w-xl md:mx-auto md:text-left">
             <HeroComposer leadOccasion={leadOccasion} />
           </div>
         </div>
