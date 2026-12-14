@@ -87,30 +87,61 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
   const dateLabel = state?.next.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
   const left = !state ? '' : state.daysLeft === 0 ? 'Today' : state.daysLeft === 1 ? '1 day left' : `${state.daysLeft} days left`;
 
-  return (
-    <div className="max-w-xl font-sans text-xs uppercase tracking-[0.18em] md:tracking-[0.22em]">
-      {/* Tick bar: fills from the last occasion to the next */}
-      <div className="relative h-3" aria-hidden>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-stone-300" />
-        <div className="absolute inset-0 flex justify-between">
-          {Array.from({ length: TICKS + 1 }, (_, i) => (
-            <span key={i} className={`w-px ${i === TICKS ? 'h-3 w-[3px] bg-stone-900' : 'h-2 mt-1 bg-stone-300'}`} />
-          ))}
-        </div>
-        <div
-          className="absolute left-0 bottom-0 h-[3px] bg-sage-500 transition-[width] duration-1000 ease-out motion-reduce:transition-none"
-          style={{ width: state ? `${state.progress * 100}%` : '0%' }}
-        />
-      </div>
+  // Ticks up to today are filled; the rest wait. Drawn in the text colour (not greys), so it reads on every look.
+  const filled = state ? Math.round(state.progress * TICKS) : -1;
 
+  return (
+    <div className="max-w-xl font-sans text-stone-900" aria-live="polite">
       {/* Reserve the line's height before the date is known, so nothing jumps */}
-      <p className="mt-3 text-stone-500 min-h-[1.25em]">
+      <p className="flex items-baseline justify-between gap-4 text-xs uppercase tracking-[0.18em] md:tracking-[0.2em] min-h-[1.25em]">
         {state && (
           <>
-            {state.next.label} · {dateLabel} · <span className="font-semibold text-stone-900">{left}</span>
+            <span className="truncate">
+              <span className="font-semibold">{state.next.label}</span>
+              <span className="opacity-70"> · {dateLabel}</span>
+            </span>
+            <span className="shrink-0 font-semibold">
+              {state.daysLeft > 1 ? (
+                <>
+                  <span className="text-sm md:text-base tabular-nums tracking-normal">{state.daysLeft}</span> days left
+                </>
+              ) : (
+                left
+              )}
+            </span>
           </>
         )}
       </p>
+
+      {/* The meter: ticks since the last occasion with a bar filling up to today, and the date marked in the accent */}
+      <div className="relative mt-3 h-5" aria-hidden>
+        <div className="absolute inset-x-0 top-0 h-3 flex justify-between">
+          {Array.from({ length: TICKS + 1 }, (_, i) =>
+            i === TICKS ? (
+              <span key={i} className="block w-[3px] h-5 -mt-1 rounded-full bg-sage-500" />
+            ) : (
+              <span
+                key={i}
+                className={`block w-px h-2 mt-1 bg-current transition-opacity duration-300 motion-reduce:transition-none ${i <= filled ? 'opacity-60' : 'opacity-20'}`}
+                style={{ transitionDelay: state ? `${i * 25}ms` : undefined }}
+              />
+            )
+          )}
+        </div>
+        {/* Track and fill */}
+        <div className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-current opacity-15" />
+        <div
+          className="absolute left-0 bottom-0 h-[3px] rounded-full bg-current transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+          style={{ width: state ? `${state.progress * 100}%` : '0%' }}
+        />
+        {/* Today */}
+        {state && state.progress < 1 && (
+          <span
+            className="absolute bottom-[-3.5px] w-2.5 h-2.5 rounded-full bg-sage-500 -translate-x-1/2 ring-2 ring-sand-100 transition-[left] duration-1000 ease-out motion-reduce:transition-none"
+            style={{ left: `${state.progress * 100}%` }}
+          />
+        )}
+      </div>
     </div>
   );
 };
