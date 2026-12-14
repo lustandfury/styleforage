@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PickTheApple } from '../illustrations/PickTheApple';
+import { HeroPhone } from './HeroPhone';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
 
@@ -9,7 +9,8 @@ const HEADING_LINE2 = 'what to wear again.';
 /**
  * Hero: light, text-first and mobile-first, and about the outcome (how it works, including the AI,
  * is explained further down in Team). The call to action is a message box: an example request
- * types itself out, and "Get my first look" opens a text conversation.
+ * types itself out, and "Get my first look" opens a text conversation. Below it, a phone with an example
+ * member thread peeks up from the bottom of the first screen.
  */
 export const Hero: React.FC = () => {
   const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
@@ -18,15 +19,12 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="start"
-      className="relative overflow-hidden bg-sand-100 md:min-h-[100svh] flex items-center pt-28 pb-16 md:pt-28 md:pb-20"
+      className="relative overflow-hidden bg-sand-100 pt-28 pb-16 md:pt-32 md:pb-24"
       aria-label="Start"
     >
       {/* Soft paper grain so the cream isn't flat */}
       <div aria-hidden className="absolute inset-0 opacity-[0.35] mix-blend-multiply pointer-events-none hero-paper" />
 
-      {/* The brand illustration: a hand reaching up to pick the ripe apple (foraging), rising in from the bottom edge.
-          Bold colour fills from the visitor's look, under an ink outline. Wide screens only, where the side is free of the centred text. */}
-      <PickTheApple className="hero-hand-in hidden xl:block absolute bottom-0 right-[2%] 2xl:right-[6%] h-[52%] 2xl:h-[62%] max-h-[560px]" />
 
       <div className="relative container mx-auto px-4">
         <div className="space-y-6 md:space-y-8 max-w-3xl md:mx-auto md:text-center">
@@ -51,6 +49,11 @@ export const Hero: React.FC = () => {
           <div className="max-w-xl md:mx-auto md:text-left">
             <HeroComposer leadOccasion={leadOccasion} />
           </div>
+        </div>
+
+        {/* A phone with a member's thread, peeking up from the bottom of the first screen (like Alta's hero) */}
+        <div className="mt-14 md:mt-20">
+          <HeroPhone />
         </div>
       </div>
     </section>
