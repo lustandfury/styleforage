@@ -12,7 +12,7 @@ import { startChat, type StartChat } from './TextRoz';
  */
 /*
  * Photos: free under the Unsplash License, cropped to 800x600 in public/images/who-are-you/.
- * 01 Khaled Ghareeb, 02 Olga Zhuravleva, 03 Laura Chouette, 04 Andrijana Bozic, 05 Vladimir Yelizarov.
+ * 01 Khaled Ghareeb, 02 Olga Zhuravleva, 03 Laura Chouette, 04 Andrijana Bozic, 05 Sammyayot254.
  * Clean, plain backgrounds to match the editorial shots elsewhere. "Nothing fits" shows trying on,
  * not a body (no judgement, no weight talk).
  */
