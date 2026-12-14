@@ -23,7 +23,7 @@ const TIERS: Tier[] = [
   {
     id: 'event-edit',
     name: 'The Event Edit',
-    tagline: 'One occasion, handled. A good way to start.',
+    tagline: 'One occasion or trip, handled. A good way to start.',
     price: <>$95</>,
     priceNote: 'one time · ready in 3 business days',
     includes: [

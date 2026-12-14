@@ -5,7 +5,7 @@ import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 
 /**
- * Homepage FAQ: the eight questions that most often stop people from texting (from the personas doc and
+ * Homepage FAQ: the nine questions that most often stop people from texting (from the personas doc and
  * claude/faq-draft.md), in Roz's voice, ordered by what stops people: time and cost first, then "is this
  * for me", then how it works. Sits right after Membership, where objections peak. The longer list
  * (cancelling, closet photos, gifting a membership, taxes) belongs on Contact or a full FAQ page.
@@ -15,6 +15,10 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: 'How quickly can you get me ready?',
     a: "An Event Edit lands in your private lookbook within 3 business days. In a rush? I can do 48 hours for $140. Members text me anytime and hear back within one business day, and because I already know your closet, most looks come together fast.",
+  },
+  {
+    q: 'How much of my time does it take?',
+    a: "Barely any. You text me what's coming up, I send a link with a few pieces I've picked, and you keep what you love. Most members spend minutes a month. The one real sit-down is your Wardrobe Plan at the start.",
   },
   {
     q: 'How is this different from a personal shopper?',
