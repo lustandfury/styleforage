@@ -102,7 +102,9 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         setLeaving(true);
         const out = reduced ? 220 : 660;
         later(onDone, out);
-        later(() => html.classList.remove('sf-reveal'), out + 300);
+        // Not via later(): onDone unmounts the welcome, which clears its timers. Left on, the reveal's transform
+        // makes the page a containing block, and the fixed nav scrolls away with the content.
+        window.setTimeout(() => html.classList.remove('sf-reveal'), out + 300);
       },
       reduced ? 0 : 880
     );

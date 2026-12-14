@@ -111,15 +111,15 @@ export const HeroOccasions: React.FC = () => {
   return (
     <div
       ref={ref}
-      className="relative mx-auto max-w-[760px]"
+      className="relative mx-auto max-w-[760px] lg:max-w-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative md:h-[540px]">
+      <div className="relative md:h-[540px] lg:h-[620px]">
         {/* Photos, stacked and cross-faded */}
-        <div className="relative h-[340px] md:absolute md:left-0 md:top-0 md:h-[520px] md:w-[400px] overflow-hidden rounded-[28px] bg-sand-200">
+        <div className="relative h-[340px] md:absolute md:left-0 md:top-0 md:h-[520px] md:w-[400px] lg:left-auto lg:right-0 lg:h-[620px] lg:w-[74%] overflow-hidden rounded-[28px] bg-sand-200">
           {SLIDES.map((s, i) => (
             <img
               key={s.tab}
@@ -137,7 +137,7 @@ export const HeroOccasions: React.FC = () => {
           id="occasion-panel"
           role="tabpanel"
           aria-live="polite"
-          className="relative -mt-20 mx-3 md:mx-0 md:mt-0 md:absolute md:right-0 md:top-[90px] md:w-[380px] rounded-[22px] bg-white text-left shadow-[0_30px_60px_-30px_rgba(28,25,23,0.45)] ring-1 ring-black/[0.04] overflow-hidden"
+          className="relative -mt-20 mx-3 md:mx-0 md:mt-0 md:absolute md:right-0 md:top-[90px] md:w-[380px] lg:right-auto lg:left-0 lg:top-auto lg:bottom-12 lg:w-[350px] rounded-[22px] bg-white text-left shadow-[0_30px_60px_-30px_rgba(28,25,23,0.45)] ring-1 ring-black/[0.04] overflow-hidden"
         >
           <div className="flex items-baseline justify-between px-4 pt-4 pb-2.5">
             <span className="font-semibold text-stone-900 text-[15px]">{slide.title}</span>
@@ -183,7 +183,7 @@ export const HeroOccasions: React.FC = () => {
       </div>
 
       {/* Occasion tabs */}
-      <div role="tablist" aria-label="Occasions" className="mt-5 md:mt-0 flex flex-wrap justify-center md:justify-start gap-2">
+      <div role="tablist" aria-label="Occasions" className="mt-5 md:mt-0 lg:mt-5 flex flex-wrap justify-center md:justify-start lg:justify-end gap-2">
         {SLIDES.map((s, i) => (
           <button
             key={s.tab}
