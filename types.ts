@@ -25,6 +25,15 @@ export interface Service {
   footnote?: string;
   /** Short combo label shown on the card (e.g. "Closet Edit + Personal Shop"). */
   combo?: string;
+  /** Bookable by direct link (/book/:id) but not listed on the site or in the sitemap. */
+  unlisted?: boolean;
+  /** Retired from the site while membership is tested: hidden everywhere, old booking links still work. */
+  archived?: boolean;
+  /** No appointment to schedule: booking skips the calendar and goes straight to details. */
+  noAppointment?: boolean;
+  /** Custom label and placeholder for the booking notes field. */
+  notesLabel?: string;
+  notesPlaceholder?: string;
 }
 
 export interface TimeSlot {

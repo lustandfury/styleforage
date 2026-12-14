@@ -7,6 +7,7 @@ import type { Service } from '../types';
 export const SERVICES: Service[] = [
   {
     id: 'style-upgrade',
+    archived: true,
     title: 'The Complete Style Upgrade',
     badge: 'Most Popular',
     combo: 'Closet Edit + Personal Shop',
@@ -34,6 +35,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'closet-reset',
+    archived: true,
     title: 'The Closet Edit',
     description:
       'A strategic, in-home wardrobe edit designed to help you see what you already own differently — and build real outfits from it.',
@@ -54,6 +56,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'style-refresh',
+    archived: true,
     title: 'The Style Refresh',
     description:
       'For travel, events, seasonal updates, or focused wardrobe additions. No Closet Edit required.',
@@ -78,6 +81,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'corporate-workshops',
+    archived: true,
     title: 'Corporate Style Workshops',
     description:
       'Practical style talks for teams so everyone can show up with confidence and consistency. Sessions cover dress codes, building a work-ready capsule, and small tweaks that make a big impact—tailored to your company culture and goals.',
@@ -93,5 +97,51 @@ export const SERVICES: Service[] = [
     price: 625,
     durationMin: 60,
     image: '/images/services/corproate-workshop.webp',
+  },
+  {
+    id: 'membership',
+    title: 'Membership',
+    unlisted: true,
+    description:
+      'Your wardrobe, handled all year. Starts with your Wardrobe Plan session.',
+    longDescription:
+      'Membership begins with your Wardrobe Plan: a closet edit and a map of your next 12 months, from talks and trips to seasons and life changes. From there I prepare you for every event on the plan, send a curated selection each season, and I am a text away. Pick a time for your Wardrobe Plan session and we will confirm quarterly ($900) or annual ($3,000) billing together. The 30-day promise: if your first month isn\'t right, I\'ll make it right, and if I can\'t, you get every dollar of your membership back.',
+    features: [
+      'Wardrobe Plan: closet edit + your next 12 months',
+      'Prep for every event on your plan',
+      'A curated selection each season',
+      'Text me anytime, replies within one business day',
+      'Quarterly check-ins',
+      '30-day promise: made right, or every dollar back',
+    ],
+    price: 300,
+    priceLabel: '/ month',
+    durationMin: 180,
+    notesLabel: 'Your year ahead',
+    notesPlaceholder: "What's coming up in the next 12 months? Talks, travel, a new role, a change in routine. Anything you'd like to get ahead of.",
+    image: '/images/closet overhaul.avif',
+  },
+  {
+    id: 'event-edit',
+    title: 'The Event Edit',
+    unlisted: true,
+    noAppointment: true,
+    description:
+      'Ready for one occasion — a talk, an interview, a dinner — mostly from what you already own.',
+    longDescription:
+      'Tell me about the event and I\'ll put together one or two outfits, mostly from your own wardrobe, with a few pieces to fill any gaps. Delivered to your lookbook within three business days. Credited in full toward a membership if you join within 30 days.',
+    features: [
+      'One or two complete outfits',
+      'Built mostly from what you already own',
+      'A few pieces to fill gaps, with the size to order',
+      'A short note on how to wear it',
+      'Delivered within 3 business days',
+    ],
+    price: 95,
+    priceLabel: 'online',
+    durationMin: 30,
+    notesLabel: 'About your event',
+    notesPlaceholder: 'What is it, when, and where? Dress code, how you want to come across, and anything you already plan to wear.',
+    image: '/images/special-events-wardrobe.webp',
   },
 ];
