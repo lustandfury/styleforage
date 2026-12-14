@@ -604,11 +604,14 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 /* Headline wardrobe slots (components/sections/HeadlineWardrobe.tsx): the space is reserved from the first paint so
    the headline never reflows; a tile pops into it, then garments swap with a soft blur and scale */
 /* The slot is the tile's height and sits so the tile is centred on the letters (baseline to ascender top, about 0.8em in Playfair) */
-.wardrobe-slot { display: inline-flex; vertical-align: -0.03em; width: 1.15em; height: 0.86em; justify-content: center; align-items: center; }
+/* An empty inline-block's baseline is its bottom edge in every browser (Safari places an inline-flex holding a button
+   differently from Chrome), so the slot's bottom sits exactly on the baseline and the tile is centred inside it */
+.wardrobe-slot { display: inline-block; position: relative; vertical-align: -0.03em; width: 1.15em; height: 0.86em; }
+.wardrobe-slot > .wardrobe-tile { position: absolute; inset: 0; margin: auto; }
 /* Phones: fixed breaks ("Never wonder / what [tile] to / wear again."); a tile exactly as tall as the letters,
    baseline to ascender top, so it's centred on them and never pushes the lines apart */
 @media (max-width: 767px) { .wardrobe-slot { width: 1.05em; height: 0.8em; vertical-align: 0; } .wardrobe-slot .wardrobe-tile { width: 0.8em; height: 0.8em; } }
-.wardrobe-tile { position: relative; flex: none; width: 0.86em; height: 0.86em; border-radius: 28%; background: #fff; cursor: pointer;
+.wardrobe-tile { position: relative; flex: none; padding: 0; border: 0; width: 0.86em; height: 0.86em; border-radius: 28%; background: #fff; cursor: pointer;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.05), 0 10px 24px -12px rgb(0 0 0 / 0.3);
   animation: wardrobe-pop 0.5s cubic-bezier(0.25, 1.4, 0.4, 1) both; }
 @keyframes wardrobe-pop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
