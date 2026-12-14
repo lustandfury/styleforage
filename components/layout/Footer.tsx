@@ -1,38 +1,17 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Instagram, Send } from 'lucide-react';
+import React from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Instagram, MessageCircle } from 'lucide-react';
 
-const FOOTER_FORM_NAME = 'footer-contact';
-
+/** The way in is a text: the footer points to it (no email form while Style Forage is text-first) */
 export const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus('submitting');
-    try {
-      const payload = new URLSearchParams({
-        'form-name': FOOTER_FORM_NAME,
-        email,
-        message,
-      }).toString();
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: payload,
-      });
-      if (res.ok) {
-        setStatus('success');
-        setEmail('');
-        setMessage('');
-      } else {
-        setStatus('error');
-      }
-    } catch {
-      setStatus('error');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const startTexting = () => {
+    if (location.pathname !== '/') {
+      navigate('/#start');
+      return;
     }
+    document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -67,7 +46,6 @@ export const Footer: React.FC = () => {
                 { to: '/#services',    label: 'Membership' },
                 { to: '/#faq',         label: 'FAQ' },
                 { to: '/#testimonials',label: 'Testimonials' },
-                { to: '/contact',      label: 'Contact' },
               ].map(({ to, label }) => (
                 <li key={to}>
                   <Link
@@ -81,7 +59,7 @@ export const Footer: React.FC = () => {
             </ul>
           </nav>
 
-          {/* Contact + quick form */}
+          {/* Get in touch: Instagram, and a text (no email while it's text-first) */}
           <div>
             <h4 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Get in touch</h4>
             <a
@@ -119,61 +97,14 @@ export const Footer: React.FC = () => {
               </span>
             </a>
 
-            <form
-              name={FOOTER_FORM_NAME}
-              method="post"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
-              onSubmit={handleSubmit}
-              className="space-y-3"
+            <button
+              type="button"
+              onClick={startTexting}
+              className="flex items-center gap-2 rounded-full bg-white text-stone-900 px-5 h-11 text-sm font-medium hover:bg-sage-100 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/60"
             >
-              <input type="hidden" name="form-name" value={FOOTER_FORM_NAME} />
-              <p className="sr-only">
-                <label htmlFor="footer-bot">Don't fill this out</label>
-                <input id="footer-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
-              </p>
-              <div>
-                <label htmlFor="footer-email" className="sr-only">Email</label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  name="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="Your email"
-                  className="w-full px-3 py-2 text-sm rounded-sm bg-sage-800/40 border border-sage-700 text-white placeholder-sage-600 focus:outline-none focus:ring-1 focus:ring-sage-500 focus:border-sage-500 transition-colors"
-                />
-              </div>
-              <div>
-                <label htmlFor="footer-message" className="sr-only">Message</label>
-                <textarea
-                  id="footer-message"
-                  name="message"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  required
-                  placeholder="Message"
-                  rows={2}
-                  className="w-full px-3 py-2 text-sm rounded-sm bg-sage-800/40 border border-sage-700 text-white placeholder-sage-600 focus:outline-none focus:ring-1 focus:ring-sage-500 focus:border-sage-500 transition-colors resize-none"
-                />
-              </div>
-              {status === 'success' && (
-                <p className="text-xs text-sage-400" role="status">Thanks! We'll be in touch.</p>
-              )}
-              {status === 'error' && (
-                <p className="text-xs text-red-400" role="alert">
-                  Something went wrong. Try the <Link to="/contact" className="underline hover:text-sage-300 focus:outline-none">Contact page</Link>.
-                </p>
-              )}
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium rounded-sm border border-sage-600 text-sage-400 bg-transparent hover:border-sage-400 hover:text-sage-200 focus:outline-none focus:ring-1 focus:ring-sage-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
-              >
-                {status === 'submitting' ? 'Sending…' : <><Send size={14} aria-hidden />Send</>}
-              </button>
-            </form>
+              <MessageCircle size={16} aria-hidden />
+              Text Style Forage
+            </button>
           </div>
 
         </div>

@@ -18,7 +18,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'services', label: 'Membership', description: 'Ways to work together' },
   { id: 'faq', label: 'FAQ', description: 'Good questions' },
   { id: 'testimonials', label: 'Testimonials', description: 'What clients say' },
-  { id: 'contact', label: 'Contact', description: 'Get in touch', path: '/contact' },
 ];
 
 const SCROLL_THRESHOLD = 100;
@@ -40,6 +39,7 @@ export const Header: React.FC = () => {
   const [aboutSection90InView, setAboutSection90InView] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isNavDark, setIsNavDark] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [pillPosition, setPillPosition] = useState<{ left: number; width: number; top: number; height: number } | null>(null);
   const navItemsContainerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Record<string, HTMLSpanElement | null>>({});
@@ -51,6 +51,8 @@ export const Header: React.FC = () => {
   const selectedNavId =
     hoveredNavId ?? effectiveActiveNav ?? (aboutSection90InView ? 'about' : null);
   const showPillBg = isMobile && hasScrolledOnce;
+  // Desktop: white text only over a dark section while the bar is still flat (the floating pill is always light)
+  const lightText = isNavDark && !isScrolledDown;
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
@@ -71,19 +73,20 @@ export const Header: React.FC = () => {
       setIsScrolledDown(currentScrollY > SCROLL_THRESHOLD);
       setPillBgOpacity(Math.min(1, currentScrollY / PILL_FADE_SCROLL));
       setHeaderFadeProgress(Math.min(1, currentScrollY / HEADER_FADE_SCROLL));
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? Math.min(1, currentScrollY / scrollable) : 0);
 
       const viewportMid = currentScrollY + window.innerHeight * 0.35;
       const getTop = (id: string) => {
         const el = document.getElementById(id);
         return el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
       };
-      const aboutTop = getTop('about');
-      const servicesTop = getTop('services');
-      const testimonialsTop = getTop('testimonials');
-      if (viewportMid < aboutTop) setActiveNav(null);
-      else if (viewportMid < servicesTop) setActiveNav('about');
-      else if (viewportMid < testimonialsTop) setActiveNav('services');
-      else setActiveNav('testimonials');
+      // The active link is the last section (in page order) whose top has passed the reading line
+      const passed = NAV_ITEMS.filter((n) => !('path' in n))
+        .map((n) => ({ id: n.id, top: getTop(n.id) }))
+        .filter((n) => n.top !== Infinity && n.top <= viewportMid)
+        .sort((x, y) => y.top - x.top);
+      setActiveNav(passed[0]?.id ?? null);
 
       // About section "90% in view": section top is at or above 10% from viewport top
       const aboutEl = document.getElementById('about');
@@ -103,7 +106,7 @@ export const Header: React.FC = () => {
       setIsNavDark(overDark);
     };
 
-    const media = window.matchMedia('(max-width: 767px)');
+    const media = window.matchMedia('(max-width: 1023px)');
     const setMobile = () => setIsMobile(media.matches);
     setMobile();
     media.addEventListener('change', setMobile);
@@ -185,209 +188,102 @@ export const Header: React.FC = () => {
       >
         Skip to main content
       </a>
-      <header className="fixed top-0 z-40 w-full border-b border-transparent transition-all duration-300">
-        <div className="container mx-auto px-4 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          <div
-            className="justify-self-start min-w-0 md:transition-none"
-            style={
-              !isMobile
-                ? {
-                    opacity: 1 - headerFadeProgress,
-                    transform: `translateY(${-headerFadeProgress * 16}px)`,
-                    pointerEvents: headerFadeProgress >= 1 ? 'none' : undefined,
-                  }
-                : undefined
-            }
+      <header className="fixed top-0 z-40 w-full">
+        {/* Phones and tablets: wordmark and menu button, each on its own soft pill once scrolled */}
+        <div className="lg:hidden container mx-auto px-4 h-20 flex items-center justify-between gap-2">
+          <span
+            className={`inline-block min-w-0 transition-all duration-300 ${hasScrolledOnce ? 'rounded-full px-3 py-2' : ''}`}
+            style={showPillBg ? { backgroundColor: `rgba(255,255,255,${pillBgOpacity * 0.95})` } : undefined}
           >
-            <span
-              className={`inline-block transition-all duration-300 ${
-                hasScrolledOnce ? 'rounded-full px-3 py-2 md:bg-transparent md:rounded-none md:px-0 md:py-0' : ''
+            <Link
+              to="/"
+              className={`font-serif text-xl font-bold tracking-[2px] transition-colors duration-300 cursor-pointer truncate uppercase ${
+                isNavDark && !showPillBg ? 'text-white hover:text-white/80' : 'text-stone-900 hover:text-stone-700'
               }`}
-              style={
-                showPillBg
-                  ? {
-                      backgroundColor: `rgba(255,255,255,${pillBgOpacity * 0.95})`,
-                    }
-                  : undefined
-              }
+              style={{ fontWeight: 700 }}
             >
+              STYLE FORAGE
+            </Link>
+          </span>
+          <button
+            type="button"
+            className={`px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
+              isNavDark && !showPillBg ? 'text-white hover:bg-white/10' : 'text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
+            }`}
+            style={showPillBg ? { backgroundColor: `rgba(255,255,255,${pillBgOpacity * 0.95})` } : undefined}
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            aria-expanded={isMobileMenuOpen}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {isMobileMenuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+          </button>
+        </div>
+
+        {/* Desktop: one bar that, once you scroll, tightens into a single floating pill (wordmark, links, your look,
+            Text us all inside it), with a thin line showing how far down the page you are. Nothing fades in or out,
+            so nothing can overlap. */}
+        <div className="hidden lg:flex justify-center px-5 pt-3">
+          <nav
+            aria-label="Main navigation"
+            className={`relative flex w-full items-center justify-between rounded-full transition-[max-width,background-color,box-shadow,padding] duration-300 ease-out ${
+              isScrolledDown
+                ? 'max-w-[1080px] bg-[#FBF9F5]/85 backdrop-blur-xl py-2 pl-6 pr-2 shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06]'
+                : 'max-w-[1400px] bg-transparent py-3 px-6'
+            }`}
+          >
+            {/* How far down the page you are */}
+            <span
+              aria-hidden
+              className={`pointer-events-none absolute inset-x-7 bottom-[2px] h-[2px] overflow-hidden rounded-full transition-opacity duration-300 ${isScrolledDown ? 'opacity-100' : 'opacity-0'}`}
+            >
+              <span className="absolute inset-0 bg-stone-900 opacity-[0.08]" />
+              <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${scrollProgress * 100}%` }} />
+            </span>
+
+            <div className="flex items-center min-w-0">
               <Link
                 to="/"
-                className={`font-serif text-xl md:text-2xl font-bold tracking-[2px] transition-colors duration-300 cursor-pointer truncate uppercase ${
-                  isNavDark && !showPillBg ? 'text-white hover:text-white/80' : 'text-stone-900 hover:text-stone-700'
-                }`}
+                className={`shrink-0 font-serif font-bold tracking-[2px] uppercase whitespace-nowrap transition-[font-size,color] duration-300 cursor-pointer ${
+                  isScrolledDown ? 'text-lg' : 'text-2xl'
+                } ${lightText ? 'text-white hover:text-white/80' : 'text-stone-900 hover:text-stone-700'}`}
                 style={{ fontWeight: 700 }}
               >
                 STYLE FORAGE
               </Link>
-            </span>
-          </div>
-
-          {/* Pill-style nav: desktop only; when scrolled, wordmark + nav items + Text us inside pill */}
-          <div className="min-w-0 w-0 overflow-hidden lg:w-auto lg:overflow-visible lg:flex justify-self-center">
-            <nav className="hidden lg:flex justify-self-center min-w-0" aria-label="Main navigation">
-              <div
-                className={`nav-pill relative inline-flex items-center gap-0 px-2 xl:px-3 py-1.5 rounded-full flex-nowrap transition-all duration-300 ease-out ${
-                  isScrolledDown ? 'nav-pill-glass' : 'nav-pill-flat'
-                }`}
-              >
-              {/* Wordmark: fade down on scroll (desktop); baseline aligned with nav items */}
-              <span
-                className="overflow-hidden shrink-0 hidden xl:flex justify-start"
-                style={{
-                  opacity: headerFadeProgress,
-                  transform: `translateY(${(1 - headerFadeProgress) * 10}px)`,
-                  transition: 'none',
-                  pointerEvents: headerFadeProgress >= 1 ? 'auto' : 'none',
-                }}
-              >
-                <Link
-                  to="/"
-                  className={`nav-link-item relative px-5 py-2 text-sm font-bold tracking-[2px] rounded-full cursor-pointer font-serif whitespace-nowrap inline-block leading-none uppercase transition-colors duration-300 ${
-                    isNavDark ? 'text-white hover:text-white/80' : 'text-stone-900 hover:text-stone-700'
-                  }`}
-                  style={{ fontWeight: 700 }}
-                >
-                  STYLE FORAGE
-                </Link>
-              </span>
-              {/* Nav items: centered in the pill; sliding background moves to hovered/active item */}
-              <div
-                ref={navItemsContainerRef}
-                className={`flex-none flex justify-center items-baseline gap-0.5 xl:gap-1 relative ${selectedNavId ? 'has-sliding-pill' : ''}`}
-              >
-                {pillPosition && (
-                  <span
-                    className="nav-sliding-pill absolute rounded-full border border-black bg-white/95 pointer-events-none z-0 transition-[left,width,top,height] duration-200 ease-out"
-                    style={{
-                      left: pillPosition.left,
-                      width: pillPosition.width,
-                      top: pillPosition.top,
-                      height: pillPosition.height,
-                    }}
-                    aria-hidden
-                  />
-                )}
+              <ul className="ml-6 xl:ml-10 flex items-center gap-0.5">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = 'path' in item ? location.pathname === item.path : activeNav === item.id;
-                  if ('path' in item) {
-                    return (
-                      <span
-                        key={item.id}
-                        ref={(el) => { itemRefs.current[item.id] = el; }}
-                        className="relative z-10 inline-block"
-                        onMouseEnter={() => setHoveredNavId(item.id)}
-                        onMouseLeave={() => setHoveredNavId(null)}
-                      >
-                        <Link
-                          to={item.path}
-                          className={`nav-link-item relative px-3 xl:px-4 py-1.5 text-xs font-sans uppercase tracking-[0.12em] rounded-full cursor-pointer block transition-colors duration-300 ${
-                            isActive
-                              ? 'nav-link-item--active text-stone-900'
-                              : isNavDark ? 'text-white/70 hover:text-white' : 'text-stone-600 hover:text-stone-800'
-                          }`}
-                        >
-                          {item.label}
-                        </Link>
-                      </span>
-                    );
-                  }
+                  const isActive = 'path' in item ? location.pathname === item.path : effectiveActiveNav === item.id;
+                  const cls = `relative block whitespace-nowrap rounded-full px-3 xl:px-3.5 py-2 text-xs font-sans uppercase tracking-[0.12em] cursor-pointer transition-colors duration-200 ${
+                    lightText
+                      ? isActive ? 'text-white bg-white/15' : 'text-white/75 hover:text-white hover:bg-white/10'
+                      : isActive ? 'text-stone-900 bg-stone-900/[0.06]' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-900/[0.05]'
+                  }`;
                   return (
-                    <span
-                      key={item.id}
-                      ref={(el) => { itemRefs.current[item.id] = el; }}
-                      className="relative z-10 inline-block"
-                      onMouseEnter={() => setHoveredNavId(item.id)}
-                      onMouseLeave={() => setHoveredNavId(null)}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => scrollToAnchor(item.id)}
-                        className={`nav-link-item relative px-3 xl:px-4 py-1.5 text-xs font-sans uppercase tracking-[0.12em] rounded-full cursor-pointer transition-colors duration-300 ${
-                          isActive
-                            ? 'nav-link-item--active text-stone-900'
-                            : isNavDark ? 'text-white/70 hover:text-white' : 'text-stone-600 hover:text-stone-800'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    </span>
+                    <li key={item.id}>
+                      {'path' in item ? (
+                        <Link to={item.path} className={cls}>{item.label}</Link>
+                      ) : (
+                        <button type="button" onClick={() => scrollToAnchor(item.id)} className={cls}>{item.label}</button>
+                      )}
+                    </li>
                   );
                 })}
-              </div>
-              {/* Text us: fade down on scroll; fixed space, aligned end */}
-              <span
-                className="overflow-hidden shrink-0 flex justify-end ml-2 xl:ml-4"
-                style={{
-                  opacity: headerFadeProgress,
-                  transform: `translateY(${(1 - headerFadeProgress) * 10}px)`,
-                  transition: 'none',
-                  pointerEvents: headerFadeProgress >= 1 ? 'auto' : 'none',
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => scrollToAnchor('start')}
-                  className={`nav-link-item relative px-5 py-2 text-sm font-medium rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 focus:ring-offset-transparent transition-colors duration-300 whitespace-nowrap inline-block ${
-                    isNavDark
-                      ? 'bg-white text-stone-900 hover:bg-sage-100'
-                      : 'bg-stone-900 text-white hover:bg-sage-500 hover:text-white'
-                  }`}
-                >
-                  Text us
-                </button>
-              </span>
-              </div>
-            </nav>
-          </div>
-
-          <div className="flex justify-self-end shrink-0 items-center gap-2">
-            {/* Desktop: change your look */}
-            <div className="hidden lg:block">
-              <LookMenuButton onDark={isNavDark} />
+              </ul>
             </div>
-            {/* Mobile: menu button (top right) */}
-            <button
-              type="button"
-              className={`lg:hidden px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
-                isNavDark && !showPillBg
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
-              }`}
-              style={
-                showPillBg
-                  ? { backgroundColor: `rgba(255,255,255,${pillBgOpacity * 0.95})` }
-                  : undefined
-              }
-              onClick={() => setIsMobileMenuOpen((open) => !open)}
-              aria-expanded={isMobileMenuOpen}
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            >
-              {isMobileMenuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
-            </button>
-            {/* Desktop: Text us – fades up on scroll */}
-            <div
-              className="hidden lg:block lg:transition-none"
-              style={
-                !isMobile
-                  ? {
-                      opacity: 1 - headerFadeProgress,
-                      transform: `translateY(${-headerFadeProgress * 16}px)`,
-                      pointerEvents: headerFadeProgress >= 1 ? 'none' : undefined,
-                    }
-                  : undefined
-              }
-            >
-              <Button
-                variant="primary"
-                size="md"
+
+            <div className="flex items-center gap-1 shrink-0">
+              <LookMenuButton onDark={lightText} />
+              <button
+                type="button"
                 onClick={() => scrollToAnchor('start')}
-                className={`px-6 rounded-full ${isNavDark ? '!bg-white !text-stone-900 hover:!bg-[#FDD245]' : ''}`}
+                className={`ml-1 whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ${
+                  lightText ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-stone-900 text-white hover:bg-stone-700'
+                }`}
               >
                 Text us
-              </Button>
+              </button>
             </div>
-          </div>
+          </nav>
         </div>
       </header>
 
