@@ -243,7 +243,7 @@ function useTypewriter(words: string[], paused: boolean): { text: string; word: 
 interface ComposerProps {
   /** id for the text box (two composers can be on the page) */
   inputId?: string;
-  /** Shrunk to just the button (the floating button). Tapping it calls onExpand. */
+  /** Shrunk to just the button (the floating button). Tapping it opens the sheet (and calls onExpand). */
   collapsed?: boolean;
   onExpand?: () => void;
   /** True while the visitor is typing or giving their number, so the floating version stays open. */
@@ -333,11 +333,9 @@ export const HeroComposer: React.FC<ComposerProps> = ({
 
   const launch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (collapsed) {
-      onExpand?.();
-      return;
-    }
-    // Three quick taps first (who, when, what they need most), then the text opens
+    // Always straight to the three quick taps (who, when, what they need most), then the text opens.
+    // The floating pill too: it sends the occasion it was last showing.
+    onExpand?.();
     setSheetOpen(true);
   };
 
