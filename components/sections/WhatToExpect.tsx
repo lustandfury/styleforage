@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
-import { ChatPreview } from './ChatPreview';
+import { ChatPreview, EXAMPLES, type ExampleId } from './ChatPreview';
 
 const STEPS = [
   {
@@ -21,6 +21,7 @@ const STEPS = [
 export const WhatToExpect: React.FC = () => {
   const chatRef = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(false);
+  const [example, setExample] = useState<ExampleId>('keynote');
 
   useEffect(() => {
     const el = chatRef.current;
@@ -66,7 +67,23 @@ export const WhatToExpect: React.FC = () => {
             </ol>
           </div>
           <div ref={chatRef}>
-            <ChatPreview play={play} />
+            {/* Two example threads: an event (the Spotlight) and a trip (the Road Warrior). Switching replays it. */}
+            <div className="flex justify-center gap-2 mb-4" role="group" aria-label="Example conversations">
+              {(Object.keys(EXAMPLES) as ExampleId[]).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={example === id}
+                  onClick={() => setExample(id)}
+                  className={`rounded-full border-2 px-4 py-1.5 min-h-[36px] text-sm transition-colors cursor-pointer ${
+                    example === id ? 'border-stone-900 bg-white text-stone-900' : 'border-transparent bg-stone-100 text-stone-600 hover:text-stone-900'
+                  }`}
+                >
+                  {EXAMPLES[id].label}
+                </button>
+              ))}
+            </div>
+            <ChatPreview key={example} play={play} example={example} />
           </div>
         </div>
       </div>

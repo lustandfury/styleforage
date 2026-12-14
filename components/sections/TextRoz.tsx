@@ -265,6 +265,12 @@ export interface StartChat {
   request: string;
   /** Answers already known, so those questions are skipped */
   answers?: Answers;
+  /**
+   * When to bring the message box into view: 'now' (default, for starts near it, like the membership cards),
+   * or 'after' for starts far up the page (the "Who are you?" cards), so the page doesn't jump to the footer
+   * behind the sheet: it scrolls only if the visitor sends and there's a next step to show by the box.
+   */
+  scroll?: 'now' | 'after';
 }
 export function startChat(detail: StartChat) {
   window.dispatchEvent(new CustomEvent<StartChat>(START_CHAT_EVENT, { detail }));
@@ -298,23 +304,33 @@ export const HeroComposer: React.FC<ComposerProps> = ({
 
   const [preset, setPreset] = useState<Answers | undefined>();
   const boxRef = useRef<HTMLDivElement>(null);
+  const scrollAfterSend = useRef(false);
 
   // Started from elsewhere (a membership card): take their request, skip what we already know, and bring this
   // box into view so anything that follows on a computer (the number to text) is right there
   useEffect(() => {
     if (!handlesStart) return;
     const onStart = (e: Event) => {
-      const { request: req, answers } = (e as CustomEvent<StartChat>).detail;
+      const { request: req, answers, scroll = 'now' } = (e as CustomEvent<StartChat>).detail;
       setDraft(req);
       setPreset(answers);
       setOutgoing('');
       setStep('compose');
-      boxRef.current?.scrollIntoView({ block: 'center' });
+      scrollAfterSend.current = scroll === 'after';
+      if (scroll === 'now') boxRef.current?.scrollIntoView({ block: 'center' });
       setSheetOpen(true);
     };
     window.addEventListener(START_CHAT_EVENT, onStart);
     return () => window.removeEventListener(START_CHAT_EVENT, onStart);
   }, [handlesStart]);
+
+  // A start from far up the page: once they've sent and there's a next step (the number to text), show it
+  useEffect(() => {
+    if (scrollAfterSend.current && step !== 'compose') {
+      scrollAfterSend.current = false;
+      boxRef.current?.scrollIntoView({ block: 'center' });
+    }
+  }, [step]);
 
   const typing = focused || draft.length > 0;
   const occasions = React.useMemo(
@@ -543,6 +559,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         onClose={() => {
           setSheetOpen(false);
           setPreset(undefined);
+          scrollAfterSend.current = false;
         }}
         onDone={(text, answers) => send(text, answers)}
       />

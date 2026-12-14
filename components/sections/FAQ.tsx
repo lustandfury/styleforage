@@ -18,7 +18,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How much of my time does it take?',
-    a: "Barely any. You text me what's coming up, I send a link with a few pieces I've picked, and you keep what you love. Most members spend minutes a month. The one real sit-down is your Wardrobe Plan at the start.",
+    a: "Barely any. You text me what's coming up, I send a link with a few pieces I've picked, and you keep what you love. Most members spend minutes a month. The one real sit-down is your Wardrobe Plan at the start. It all happens by text, wherever you are; in-person sessions are in Toronto.",
   },
   {
     q: 'How is this different from a personal shopper?',

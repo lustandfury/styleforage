@@ -44,11 +44,11 @@ const TIERS: Tier[] = [
     priceNote: 'per month, billed quarterly ($900) or $3,000 a year: two months free',
     includes: [
       'Starts with your Wardrobe Plan: a closet edit and a map of your next 12 months',
-      'Prep for every event on your plan: talks, trips, interviews, galas',
+      'Prep for everything on your plan: talks, interviews, galas, and a packing plan for every trip',
       'Sizes changing? We go in stages, so you never buy it all twice',
       'A curated selection each season, ready to order',
       'Every pick comes with the why, so you learn what works on you',
-      'Text me anytime. Replies within one business day',
+      'Text me anytime, wherever you are. Replies within one business day',
       'A quarterly check-in as life and your calendar change',
       'Gifts for the people you love, too',
     ],

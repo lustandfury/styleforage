@@ -61,7 +61,7 @@ export const WhoAreYou: React.FC = () => (
             <li key={lead}>
               <button
                 type="button"
-                onClick={() => startChat(chat)}
+                onClick={() => startChat({ ...chat, scroll: 'after' })}
                 className="group w-full h-full text-left flex items-start justify-between gap-4 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 px-5 py-4 md:px-6 md:py-5 min-h-[44px] transition-colors cursor-pointer"
               >
                 <span className="text-base leading-relaxed text-stone-700">
