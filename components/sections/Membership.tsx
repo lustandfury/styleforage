@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, MessageCircle } from 'lucide-react';
+import { BadgeCheck, Check, MessageCircle } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 import { TextRoz, startChat, type StartChat } from './TextRoz';
@@ -12,6 +12,8 @@ interface Tier {
   priceNote: string;
   includes: string[];
   note?: string;
+  /** A guarantee, shown as a highlighted callout with an icon */
+  promise?: { title: string; body: string };
   /** Starts the text chat, with this offer as their first line and what they need already answered */
   cta: { label: string; chat: StartChat };
   featured?: boolean;
@@ -47,7 +49,7 @@ const TIERS: Tier[] = [
       'A quarterly check-in as life and your calendar change',
       'Gifts for the people you love, too',
     ],
-    note: "The 30-day promise: if your first month isn't right, I'll make it right, or refund every dollar.",
+    promise: { title: 'The 30-day promise', body: "If your first month isn't right, I'll make it right, or refund every dollar." },
     cta: { label: 'Start your membership', chat: { request: "I'd like to start a membership.", answers: { need: 'year' } } },
     featured: true,
   },
@@ -107,6 +109,25 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
       </ul>
 
       {tier.note && <p className={`text-[13px] md:text-xs italic mb-6 ${dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-500'}`}>{tier.note}</p>}
+
+      {tier.promise && (
+        <div
+          className={`flex items-start gap-3 rounded-xl border p-4 mb-6 ${
+            dark ? 'bg-white/10 border-white/20' : 'bg-sand-50 border-stone-200'
+          }`}
+        >
+          <span
+            className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center ${dark ? 'bg-white text-stone-900' : 'bg-brand text-white'}`}
+            aria-hidden
+          >
+            <BadgeCheck size={20} />
+          </span>
+          <p className="text-sm leading-snug">
+            <span className={`block font-semibold ${dark ? 'text-white' : 'text-stone-900'}`}>{tier.promise.title}</span>
+            <span className={dark ? 'text-sage-100' : 'text-stone-600'}>{tier.promise.body}</span>
+          </p>
+        </div>
+      )}
 
       <button
         type="button"
