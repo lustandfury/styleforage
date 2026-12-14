@@ -61,15 +61,30 @@ html, body {
   background-repeat: repeat, repeat;
 }
 
-/* Scroll-triggered fade up and in: only animates once when element enters viewport */
+/* Scroll-triggered reveal: a short, calm rise as a section enters the viewport (once).
+   Small distance, one easing, no delay, so content is readable as soon as it's on screen. */
 .scroll-fade-in {
   opacity: 0;
-  transform: translateY(80px);
-  transition: opacity 0.5s ease-out 0.25s, transform 0.5s ease-out 0.5s;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .scroll-fade-in.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade-in { opacity: 1; transform: none; transition: none; }
+}
+/* Children marked data-reveal-item rise one after another once their section is visible */
+.scroll-fade-in [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+.scroll-fade-in.is-visible [data-reveal-item] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade-in [data-reveal-item] { opacity: 1; transform: none; transition: none; }
 }
 
 /* Hero: staggered word reveal (CodePen-style) — words slide up from behind mask */
@@ -100,19 +115,19 @@ html, body {
 @keyframes hero-fade-up-in {
   from {
     opacity: 0;
-    transform: translateY(48px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+/* Pure CSS on load (no JS needed, so the headline can never get stuck hidden) */
 .hero-heading-in {
-  opacity: 0;
-  transform: translateY(48px);
+  animation: hero-fade-up-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
 }
-.hero-heading-in.is-visible {
-  animation: hero-fade-up-in 0.7s cubic-bezier(0.2, 0, 0.2, 1) 0.2s forwards;
+@media (prefers-reduced-motion: reduce) {
+  .hero-heading-in { animation: none; }
 }
 /* Other hero text: opacity transition when typewriter finishes (class added by Hero) */
 .hero-rest-in {
@@ -562,3 +577,12 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 :root, html[data-look='classic'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
 html[data-look='living'] { --ill-hand: #1F6B4A; --ill-fruit: #D7262E; --ill-leaf: #E3B23C; }
 html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
+
+/* Closing headline: each line slides up from behind its own mask, once, when it scrolls into view */
+.closing-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.closing-line > span { display: block; transform: translateY(105%); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.closing-in .closing-line > span { transform: none; }
+.closing-in .closing-line:nth-child(2) > span { transition-delay: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .closing-line > span { transform: none; transition: none; }
+}

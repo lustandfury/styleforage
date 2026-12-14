@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { PickTheApple } from '../illustrations/PickTheApple';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
@@ -12,13 +12,8 @@ const HEADING_LINE2 = 'what to wear again.';
  * types itself out, and "Get my first look" opens a text conversation.
  */
 export const Hero: React.FC = () => {
-  const [headingVisible, setHeadingVisible] = useState(false);
   const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setHeadingVisible(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   return (
     <section
@@ -42,7 +37,7 @@ export const Hero: React.FC = () => {
 
           {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly */}
           <h1
-            className={`hero-heading-in font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)] ${headingVisible ? 'is-visible' : ''}`}
+            className="hero-heading-in font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)]"
             style={{ fontWeight: 900 }}
           >
             {HEADING_LINE1}

@@ -71,7 +71,7 @@ export const FAQ: React.FC = () => (
         />
         <div className="max-w-3xl divide-y divide-stone-200 border-y border-stone-200">
           {FAQS.map(({ q, a }, i) => (
-            <details key={q} className="group" open={i === 0}>
+            <details key={q} className="group" open={i === 0} data-reveal-item style={{ '--i': i } as React.CSSProperties}>
               <summary className="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden min-h-[44px]">
                 <span className="font-serif font-bold text-lg md:text-xl text-stone-900" style={{ fontWeight: 700 }}>
                   {q}

@@ -186,7 +186,7 @@ export const Header: React.FC = () => {
         Skip to main content
       </a>
       <header className="fixed top-0 z-40 w-full border-b border-transparent transition-all duration-300">
-        <div className="container mx-auto px-4 h-20 grid grid-cols-3 items-center gap-2">
+        <div className="container mx-auto px-4 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <div
             className="justify-self-start min-w-0 md:transition-none"
             style={
@@ -227,13 +227,13 @@ export const Header: React.FC = () => {
           <div className="min-w-0 w-0 overflow-hidden lg:w-auto lg:overflow-visible lg:flex justify-self-center">
             <nav className="hidden lg:flex justify-self-center min-w-0" aria-label="Main navigation">
               <div
-                className={`nav-pill relative inline-flex items-center w-full max-w-3xl gap-0 px-3 py-1.5 rounded-full flex-nowrap transition-all duration-300 ease-out ${
+                className={`nav-pill relative inline-flex items-center gap-0 px-2 xl:px-3 py-1.5 rounded-full flex-nowrap transition-all duration-300 ease-out ${
                   isScrolledDown ? 'nav-pill-glass' : 'nav-pill-flat'
                 }`}
               >
               {/* Wordmark: fade down on scroll (desktop); baseline aligned with nav items */}
               <span
-                className="overflow-hidden shrink-0 flex justify-start"
+                className="overflow-hidden shrink-0 hidden xl:flex justify-start"
                 style={{
                   opacity: headerFadeProgress,
                   transform: `translateY(${(1 - headerFadeProgress) * 10}px)`,
@@ -254,7 +254,7 @@ export const Header: React.FC = () => {
               {/* Nav items: centered in the pill; sliding background moves to hovered/active item */}
               <div
                 ref={navItemsContainerRef}
-                className={`flex-1 flex justify-center items-baseline gap-1 min-w-0 shrink relative ${selectedNavId ? 'has-sliding-pill' : ''}`}
+                className={`flex-none flex justify-center items-baseline gap-0.5 xl:gap-1 relative ${selectedNavId ? 'has-sliding-pill' : ''}`}
               >
                 {pillPosition && (
                   <span
@@ -281,7 +281,7 @@ export const Header: React.FC = () => {
                       >
                         <Link
                           to={item.path}
-                          className={`nav-link-item relative px-4 py-1.5 text-xs font-sans uppercase tracking-[0.12em] rounded-full cursor-pointer block transition-colors duration-300 ${
+                          className={`nav-link-item relative px-3 xl:px-4 py-1.5 text-xs font-sans uppercase tracking-[0.12em] rounded-full cursor-pointer block transition-colors duration-300 ${
                             isActive
                               ? 'nav-link-item--active text-stone-900'
                               : isNavDark ? 'text-white/70 hover:text-white' : 'text-stone-600 hover:text-stone-800'
@@ -303,7 +303,7 @@ export const Header: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => scrollToAnchor(item.id)}
-                        className={`nav-link-item relative px-4 py-1.5 text-xs font-sans uppercase tracking-[0.12em] rounded-full cursor-pointer transition-colors duration-300 ${
+                        className={`nav-link-item relative px-3 xl:px-4 py-1.5 text-xs font-sans uppercase tracking-[0.12em] rounded-full cursor-pointer transition-colors duration-300 ${
                           isActive
                             ? 'nav-link-item--active text-stone-900'
                             : isNavDark ? 'text-white/70 hover:text-white' : 'text-stone-600 hover:text-stone-800'
@@ -317,7 +317,7 @@ export const Header: React.FC = () => {
               </div>
               {/* Text us: fade down on scroll; fixed space, aligned end */}
               <span
-                className="min-w-[6.5rem] overflow-hidden shrink-0 flex justify-end ml-6"
+                className="overflow-hidden shrink-0 flex justify-end ml-2 xl:ml-4"
                 style={{
                   opacity: headerFadeProgress,
                   transform: `translateY(${(1 - headerFadeProgress) * 10}px)`,

@@ -18,8 +18,8 @@ interface FadeInOnScrollProps {
 export const FadeInOnScroll: React.FC<FadeInOnScrollProps> = ({
   children,
   delay = 0,
-  rootMargin = '0px 0px -24px 0px',
-  threshold = 0.1,
+  rootMargin = '0px 0px -8% 0px',
+  threshold = 0,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement>(null);

@@ -57,8 +57,8 @@ export const WhoAreYou: React.FC = () => (
         </div>
 
         <ul className="mt-8 md:mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3 md:gap-4">
-          {WHO.map(({ lead, rest, chat }) => (
-            <li key={lead}>
+          {WHO.map(({ lead, rest, chat }, i) => (
+            <li key={lead} data-reveal-item style={{ '--i': i } as React.CSSProperties}>
               <button
                 type="button"
                 onClick={() => startChat({ ...chat, scroll: 'after' })}

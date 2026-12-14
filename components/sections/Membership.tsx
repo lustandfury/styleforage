@@ -167,8 +167,10 @@ export const Membership: React.FC = () => (
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">
-          {TIERS.map((tier) => (
-            <TierCard key={tier.id} tier={tier} />
+          {TIERS.map((tier, i) => (
+            <div key={tier.id} data-reveal-item style={{ '--i': i } as React.CSSProperties} className="h-full">
+              <TierCard tier={tier} />
+            </div>
           ))}
         </div>
 

@@ -1,156 +1,76 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
 
-// ─── Bio copy: why she founded Style Forage first (what clients connect with), then why she's qualified ───
-const P1_TEXT = "I founded Style Forage to give you the kind of wardrobe partner that's usually reserved for people with a team behind them.";
-const P2_TEXT = "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.";
+// Bio: why she founded Style Forage first (what clients connect with), then why she's qualified
+const BIO = [
+  "I founded Style Forage to give you the kind of wardrobe partner that's usually reserved for people with a team behind them.",
+  "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.",
+];
 
-const P1_WORDS = P1_TEXT.split(' ');
-const P2_WORDS = P2_TEXT.split(' ');
-
-const WORD_STAGGER = 0.022; // seconds per word
-const START_DELAY  = 0.25;
-const P2_START     = START_DELAY + P1_WORDS.length * WORD_STAGGER + 0.1;
-const LINK_DELAY   = P2_START + P2_WORDS.length * WORD_STAGGER - 0.15;
-
-function wordStyle(inView: boolean, globalIndex: number, startDelay: number = START_DELAY) {
-  const delay = startDelay + globalIndex * WORD_STAGGER;
-  return {
-    opacity: inView ? 1 : 0,
-    transform: inView ? 'none' : 'translateY(5px)',
-    transition: inView
-      ? `opacity 0.4s ease ${delay}s, transform 0.4s ease ${delay}s`
-      : 'none',
-  } as React.CSSProperties;
-}
-
-export const About: React.FC = () => {
-  const bioRef      = useRef<HTMLDivElement>(null);
-  const hasAnimated = useRef(false);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = bioRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const linkHideStyle: React.CSSProperties = {
-    opacity: inView ? 0 : 1,
-    transition: inView ? `opacity 0.7s ease ${LINK_DELAY}s` : 'none',
-  };
-  const linkShowStyle: React.CSSProperties = {
-    opacity: inView ? 1 : 0,
-    transition: inView ? `opacity 0.7s ease ${LINK_DELAY}s` : 'none',
-  };
-
-  return (
-    <section id="about" className="py-16 md:py-24 bg-stone-50 md:bg-transparent relative overflow-x-hidden">
-      <FadeInOnScroll>
-        <div className="container mx-auto px-4">
+/**
+ * Editor-in-Chief: Roz. Text on the left; on wider screens, a full-length photo of her on the right so the
+ * section isn't a narrow column beside empty space. Paragraphs rise in one after another with the section
+ * (a word-by-word reveal used to hold the bio back for over a second).
+ */
+export const About: React.FC = () => (
+  <section id="about" className="py-16 md:py-24 bg-stone-50 md:bg-transparent relative overflow-hidden scroll-mt-20">
+    <FadeInOnScroll>
+      <div className="container mx-auto px-4">
+        <div className="grid md:grid-cols-[1fr_auto] gap-10 lg:gap-20 items-end">
           <div className="max-w-xl">
             <EditorialSectionLabel number="03" label="Editor-in-Chief" className="mb-6 md:mb-8" />
-            {/* Her name with her photo, the same avatar she texts from */}
+            {/* Her name with her photo, the same avatar she texts from (phones; the full photo replaces it on wider screens) */}
             <div className="flex items-center gap-4 md:gap-5 mb-6 md:mb-8">
               <img
                 src="/images/roz-avatar.jpg"
-                alt="Roz"
+                alt=""
+                aria-hidden="true"
                 width={80}
                 height={80}
                 loading="lazy"
-                className="w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+                className="md:hidden w-16 h-16 shrink-0 rounded-full object-cover ring-1 ring-black/10"
               />
               <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight" style={{ fontWeight: 700 }}>
                 Roz
               </h2>
             </div>
-            <div ref={bioRef} className="pl-4 md:pl-6 relative">
+            <div className="pl-4 md:pl-6 relative">
               {/* Left editorial rule */}
               <div className="absolute left-0 top-0 bottom-0 w-px bg-stone-200" />
-
-              <div className="space-y-4 md:space-y-5 text-stone-700 text-base leading-relaxed md:text-stone-600 md:font-light">
-
-                {/* Para 1 */}
-                <p>
-                  {P1_WORDS.map((word, i) => (
-                    <span key={i} className="inline-block" style={wordStyle(inView, i)}>
-                      {word}{i < P1_WORDS.length - 1 ? '\u00A0' : ''}
-                    </span>
-                  ))}
-                </p>
-
-                {/* Para 2 */}
-                <p>
-                  {P2_WORDS.map((word, i) => (
-                    <span key={i} className="inline-block" style={wordStyle(inView, i, P2_START)}>
-                      {word}{i < P2_WORDS.length - 1 ? '\u00A0' : ''}
-                    </span>
-                  ))}
-                </p>
+              <div className="space-y-4 md:space-y-5 text-stone-700 text-base md:text-lg leading-relaxed md:text-stone-600 md:font-light">
+                {BIO.map((para, i) => (
+                  <p key={i} data-reveal-item style={{ '--i': i } as React.CSSProperties}>
+                    {para}
+                  </p>
+                ))}
               </div>
-
-              {/* Instagram link */}
-              <div className="mt-6 md:mt-8">
+              <div className="mt-6 md:mt-8" data-reveal-item style={{ '--i': BIO.length } as React.CSSProperties}>
                 <a
                   href="https://www.instagram.com/styleforage/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-start py-2 font-medium"
+                  className="group inline-flex items-center py-2 font-medium cursor-pointer"
                 >
-                  <span className="relative">
-                    <span className="text-stone-700" style={linkHideStyle}>
-                      Follow @styleforage on Instagram
-                    </span>
-                    <span
-                      className="absolute inset-0 bg-clip-text text-transparent whitespace-nowrap ig-sheen"
-                      style={linkShowStyle}
-                    >
-                      Follow @styleforage on Instagram
-                    </span>
-                  </span>
-                  <span className="relative ml-2 w-4 h-4 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1">
-                    <ArrowRight size={16} className="absolute inset-0 text-stone-700" style={linkHideStyle} />
-                    <svg
-                      className="absolute inset-0 w-4 h-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="url(#ig-grad)"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={linkShowStyle}
-                    >
-                      <defs>
-                        <linearGradient id="ig-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%"   stopColor="#FFDC80" />
-                          <stop offset="25%"  stopColor="#F77737" />
-                          <stop offset="50%"  stopColor="#E1306C" />
-                          <stop offset="75%"  stopColor="#C13584" />
-                          <stop offset="100%" stopColor="#833AB4" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </span>
+                  <span className="bg-clip-text text-transparent ig-sheen">Follow @styleforage on Instagram</span>
+                  <ArrowRight size={16} className="ml-2 text-[#C13584] transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                 </a>
               </div>
             </div>
           </div>
+
+          {/* Full-length photo, wider screens only */}
+          <img
+            src="/images/roz-transparent.webp"
+            alt="Roz, lead stylist at Style Forage"
+            width={627}
+            height={1309}
+            loading="lazy"
+            className="hidden md:block h-[460px] lg:h-[560px] w-auto object-contain -mb-16 md:-mb-24 drop-shadow-[0_24px_30px_rgba(28,25,23,0.12)]"
+          />
         </div>
-      </FadeInOnScroll>
-    </section>
-  );
-};
+      </div>
+    </FadeInOnScroll>
+  </section>
+);
