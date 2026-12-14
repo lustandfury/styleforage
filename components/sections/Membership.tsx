@@ -49,7 +49,7 @@ const TIERS: Tier[] = [
       'A quarterly check-in as life and your calendar change',
       'Gifts for the people you love, too',
     ],
-    promise: { title: 'The 30-day promise', body: "If your first month isn't right, I'll make it right, or refund every dollar." },
+    promise: { title: 'The 30-day promise', body: "If your first month isn't right, I'll make it right, or refund your membership fee in full. Clothes you buy are covered by each store's own return policy." },
     cta: { label: 'Start your membership', chat: { request: "I'd like to start a membership.", answers: { need: 'year' } } },
     featured: true,
   },

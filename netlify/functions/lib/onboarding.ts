@@ -690,7 +690,7 @@ async function answerLiveCheck(event: HandlerEvent, convo: Conversation, item: Q
 
 const TIER_NAMES: Record<Tier, string> = {
   'event-edit': 'The Event Edit ($95, one occasion, credited toward membership within 30 days)',
-  membership: "Membership ($300/month: $900 quarterly or $3,000/year; starts with a Wardrobe Plan; 30-day promise: if the first month isn't right Roz makes it right, and if she can't, the membership is refunded in full)",
+  membership: "Membership ($300/month: $900 quarterly or $3,000/year; starts with a Wardrobe Plan; 30-day promise: if the first month isn't right Roz makes it right, and if she can't, the membership fee is refunded in full; this covers the membership fee only, never clothing or other purchases, which follow each store's own return policy)",
   concierge: 'Concierge (by conversation, for public-facing leaders)',
 };
 
