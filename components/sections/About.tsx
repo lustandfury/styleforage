@@ -3,9 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
 
-// Bio: why she founded Style Forage first (what clients connect with), then why she's qualified
+// Bio: Roz is Style Forage (her plus her team), what she's best at, then why she's qualified
 const BIO = [
-  "I founded Style Forage to give you the kind of wardrobe partner that's usually reserved for people with a team behind them.",
+  "I'm Roz, and Style Forage is me plus a team I built to keep up with my clients' lives. It's the kind of wardrobe partner usually reserved for people with an entourage.",
   "What I'm best at is knowing what people want, often before they do, and exactly where to find it.",
   "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.",
 ];
@@ -56,7 +56,7 @@ const useRequestTimeline = (count: number) => {
 };
 
 /**
- * Editor-in-Chief: Roz. Text on the left; on wider screens, a photo of her at work with her crew's updates around it, on the right so the
+ * Founder: Roz, who is Style Forage (her plus her team). Text on the left; on wider screens, a photo of her at work with her crew's updates around it, on the right so the
  * section isn't a narrow column beside empty space. Paragraphs rise in one after another with the section
  * (a word-by-word reveal used to hold the bio back for over a second).
  */
@@ -68,7 +68,7 @@ export const About: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-[1fr_auto] gap-10 lg:gap-14 xl:gap-16 items-end">
           <div className="max-w-xl">
-            <EditorialSectionLabel number="03" label="Editor-in-Chief" className="mb-6 md:mb-8" />
+            <EditorialSectionLabel number="03" label="Founder · Style Forage" className="mb-6 md:mb-8" />
             {/* Her name with her photo, the same avatar she texts from */}
             <div className="flex items-center gap-4 md:gap-5 mb-6 md:mb-8">
               <img
