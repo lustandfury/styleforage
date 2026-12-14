@@ -75,7 +75,7 @@ export function upcomingOccasion(now: Date = new Date()) {
 /**
  * The hero's date meter: a pill like a phone's live update. A progress ring around Roz's photo fills from
  * the last occasion to the next, and the line reads like her nudge ("Holiday parties in 5 days · Dec 18 ·
- * Let's get you ready"). The ring is in the look's statement colour.
+ * Let's get you ready"). Kept quiet, in ink, so the button stays the one statement.
  */
 export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }> = ({ onOccasion }) => {
   // Worked out in the visitor's browser (not at build time), so the date is always theirs and current
@@ -87,38 +87,44 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const r = 17;
+  const r = 15;
   const c = 2 * Math.PI * r;
   const date = state?.next.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const when = !state ? '' : state.daysLeft === 0 ? 'today' : state.daysLeft === 1 ? 'in 1 day' : `in ${state.daysLeft} days`;
 
+  // Deliberately quiet (no chip, no shadow, ink not colour) so the blue "Get my first look" stays the one thing that pops
   return (
-    // Reserve the pill's height before the date is known, so nothing jumps
-    <div className="min-h-[3.25rem]" aria-live="polite">
+    // Reserve the line's height before the date is known, so nothing jumps
+    <div className="min-h-9" aria-live="polite">
       {state && (
-        <div className="sf-rise inline-flex items-center gap-3 rounded-full border border-black/[0.08] bg-white/75 backdrop-blur pl-1.5 pr-5 py-1.5 font-sans text-stone-900 shadow-[0_6px_20px_-12px_rgba(0,0,0,0.3)]">
-          <span className="relative w-10 h-10 shrink-0" aria-hidden>
-            <img src="/images/roz-avatar.jpg" alt="" width={32} height={32} className="absolute inset-1 w-8 h-8 rounded-full object-cover" />
-            <svg viewBox="0 0 40 40" className="relative w-10 h-10 -rotate-90">
-              <circle cx="20" cy="20" r={r} fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="3" />
+        <div className="sf-rise inline-flex items-center gap-2.5 font-sans text-stone-900">
+          <span className="relative w-9 h-9 shrink-0" aria-hidden>
+            <img src="/images/roz-avatar.jpg" alt="" width={28} height={28} className="absolute inset-1 w-7 h-7 rounded-full object-cover" />
+            <svg viewBox="0 0 36 36" className="relative w-9 h-9 -rotate-90">
+              <circle cx="18" cy="18" r={r} fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
               <circle
-                cx="20"
-                cy="20"
+                cx="18"
+                cy="18"
                 r={r}
                 fill="none"
-                className="stroke-sage-500 transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
-                strokeWidth="3"
+                stroke="currentColor"
+                className="transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray={c}
                 strokeDashoffset={c * (1 - state.progress)}
               />
             </svg>
           </span>
-          <span className="leading-tight">
-            <span className="block text-[15px] font-semibold">
+          <span className="text-[13px] md:text-sm leading-tight md:leading-snug">
+            <span className="font-semibold">
               {state.next.label} {when}
             </span>
-            <span className="block text-[13px] opacity-70">{date} · Let's get you ready</span>
+            {/* Its own line on phones (so it never wraps mid-phrase), inline on wider screens */}
+            <span className="block md:inline opacity-60">
+              <span className="hidden md:inline"> · </span>
+              {date} · Let's get you ready
+            </span>
           </span>
         </div>
       )}
