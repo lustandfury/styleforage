@@ -11,7 +11,7 @@ import { startChat, type StartChat } from './TextRoz';
  * given, so the visit records which persona they picked (the cheapest persona test we have).
  */
 /*
- * Photos: free under the Unsplash License, cropped to 800x600 in public/images/who-are-you/.
+ * Photos: free under the Unsplash License, in public/images/who-are-you/ (800x600 for md+, 240px square *-thumb for phones).
  * 01 Khaled Ghareeb, 02 Olga Zhuravleva, 03 Laura Chouette, 04 Andrijana Bozic, 05 Sammyayot254.
  * Clean, plain backgrounds to match the editorial shots elsewhere. "Nothing fits" shows trying on,
  * not a body (no judgement, no weight talk).
@@ -76,15 +76,19 @@ export const WhoAreYou: React.FC = () => (
                 className="group w-full h-full text-left flex md:flex-col items-center md:items-stretch gap-4 md:gap-0 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 p-3 md:p-0 min-h-[44px] overflow-hidden transition-colors cursor-pointer"
               >
                 <span className="shrink-0 w-20 h-20 md:w-full md:h-auto md:aspect-[4/3] rounded-xl md:rounded-none overflow-hidden bg-stone-100">
-                  <img
-                    src={image}
-                    alt=""
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
+                  {/* Phones get a tight square crop (*-thumb.webp, 240px) so the small thumbnail still reads; md+ gets the full photo. */}
+                  <picture>
+                    <source media="(min-width: 768px)" srcSet={image} width={800} height={600} />
+                    <img
+                      src={image.replace('.webp', '-thumb.webp')}
+                      alt=""
+                      width={240}
+                      height={240}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  </picture>
                 </span>
                 <span className="flex-1 flex items-start justify-between gap-4 md:px-6 md:py-5">
                   <span className="text-base leading-relaxed text-stone-700">
