@@ -39,7 +39,7 @@ export const Hero: React.FC = () => {
           >
             {/* Clothes slot in between the words (like Mobbin's app icons); the text reads the same without them */}
             Never <WardrobeSlot start={0} openDelay={700} /> wonder
-            <br className="hidden md:block" /> what <WardrobeSlot start={4} openDelay={850} /> to wear again.
+            <br className="hidden md:block" /> what <WardrobeSlot start={4} openDelay={850} phase={0.5} /> to wear again.
           </h1>
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
