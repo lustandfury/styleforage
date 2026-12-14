@@ -137,35 +137,67 @@ const BigNumber: React.FC<{ s: CountdownState; dateLabel?: string }> = ({ s, dat
   </div>
 );
 
-/** 3 · Live pill: a compact chip with a progress ring around the days left, like a phone's live activity */
-const LivePill: React.FC<{ s: CountdownState; dateLabel?: string; left: string }> = ({ s, dateLabel, left }) => {
+/**
+ * 3 · Live pill: a compact chip with a progress ring around the days left, like a phone's live activity.
+ * Three treatments to compare: ?meter=3 (glass: white chip, accent ring), ?meter=3b (ink: dark chip,
+ * white ring, a live dot), ?meter=3c (Roz: the ring goes round her photo, and the line reads like her text).
+ */
+type PillTone = 'glass' | 'ink' | 'roz';
+const LivePill: React.FC<{ s: CountdownState; dateLabel?: string; left: string; tone?: PillTone }> = ({ s, dateLabel, left, tone = 'glass' }) => {
   const r = 17;
   const c = 2 * Math.PI * r;
+  const date = dateLabel ? dateLabel.charAt(0) + dateLabel.slice(1).toLowerCase() : '';
+  const ink = tone === 'ink';
+  const chip = ink
+    ? 'bg-stone-900 text-white border-white/10 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.6)]'
+    : 'bg-white/75 backdrop-blur text-stone-900 border-black/[0.08] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.3)]';
   return (
-    <div className="inline-flex items-center gap-3 rounded-full bg-white/75 backdrop-blur border border-black/[0.08] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.3)] pl-1.5 pr-5 py-1.5 font-sans text-stone-900">
+    <div className={`inline-flex items-center gap-3 rounded-full border pl-1.5 pr-5 py-1.5 font-sans ${chip}`}>
       <span className="relative w-10 h-10 shrink-0" aria-hidden>
-        <svg viewBox="0 0 40 40" className="w-10 h-10 -rotate-90">
-          <circle cx="20" cy="20" r={r} fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="3" />
+        {tone === 'roz' && (
+          <img src="/images/roz-avatar.jpg" alt="" width={32} height={32} className="absolute inset-1 w-8 h-8 rounded-full object-cover" />
+        )}
+        <svg viewBox="0 0 40 40" className="relative w-10 h-10 -rotate-90">
+          <circle cx="20" cy="20" r={r} fill="none" stroke="currentColor" strokeOpacity={ink ? 0.2 : 0.12} strokeWidth="3" />
           <circle
             cx="20"
             cy="20"
             r={r}
             fill="none"
-            className="stroke-sage-500 transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
+            className={`${ink ? 'stroke-white' : 'stroke-sage-500'} transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none`}
             strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray={c}
             strokeDashoffset={c * (1 - s.progress)}
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-[15px] font-semibold tabular-nums">{s.daysLeft}</span>
+        {tone !== 'roz' && (
+          <span className="absolute inset-0 flex items-center justify-center text-[15px] font-semibold tabular-nums">{s.daysLeft}</span>
+        )}
       </span>
-      <span className="leading-tight">
-        <span className="block text-[15px] font-semibold">{s.next.label}</span>
-        <span className="block text-[13px] opacity-70">
-          {dateLabel ? dateLabel.charAt(0) + dateLabel.slice(1).toLowerCase() : ''} · {left}
+      {tone === 'roz' ? (
+        <span className="leading-tight">
+          <span className="block text-[15px] font-semibold">
+            {s.next.label} in {s.daysLeft === 0 ? 'today' : s.daysLeft === 1 ? '1 day' : `${s.daysLeft} days`}
+          </span>
+          <span className="block text-[13px] opacity-70">{date} · Let's get you ready</span>
         </span>
-      </span>
+      ) : (
+        <span className="leading-tight">
+          <span className="flex items-center gap-2 text-[15px] font-semibold">
+            {s.next.label}
+            {ink && (
+              <span className="relative flex w-2 h-2" aria-hidden>
+                <span className="absolute inset-0 rounded-full bg-[#34C759] opacity-60 animate-ping motion-reduce:animate-none" />
+                <span className="relative w-2 h-2 rounded-full bg-[#34C759]" />
+              </span>
+            )}
+          </span>
+          <span className="block text-[13px] opacity-70">
+            {date} · {left}
+          </span>
+        </span>
+      )}
     </div>
   );
 };
@@ -191,6 +223,8 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
   if (state && variant === '1') return <DayDots s={state} dateLabel={dateLabel} left={left} />;
   if (state && variant === '2') return <BigNumber s={state} dateLabel={dateLabel} />;
   if (state && variant === '3') return <LivePill s={state} dateLabel={dateLabel} left={left} />;
+  if (state && variant === '3b') return <LivePill s={state} dateLabel={dateLabel} left={left} tone="ink" />;
+  if (state && variant === '3c') return <LivePill s={state} dateLabel={dateLabel} left={left} tone="roz" />;
 
   return (
     <div className="max-w-xl font-sans text-stone-900" aria-live="polite">

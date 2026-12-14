@@ -6,6 +6,9 @@ html, body {
 }
 
 @theme {
+  /* Brand action colour: Roz's cobalt (primary buttons), the same on every look */
+  --color-brand: #1F5FD6;
+  --color-brand-dark: #174AAE;
   /* Sage (brand green) – full scale interpolated between anchors */
   --color-sage-50: #e8efe8;
   --color-sage-100: #d1ddd1;

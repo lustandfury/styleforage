@@ -112,7 +112,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
 
   const text = dark ? 'text-white' : 'text-stone-900';
   const muted = dark ? 'text-sage-300' : 'text-stone-500';
-  const primary = dark ? 'bg-white text-stone-900 hover:bg-[#FDD245]' : 'bg-stone-900 text-white hover:bg-stone-700';
+  const primary = dark ? 'bg-white text-stone-900 hover:bg-[#FDD245]' : 'bg-brand text-white hover:bg-brand-dark';
   const secondary = dark ? 'border border-sage-600 text-white hover:border-white' : 'border border-stone-300 text-stone-900 hover:border-stone-900';
   const field = `w-full h-12 px-5 rounded-full border text-base focus:outline-none focus:ring-2 focus:ring-[#FDD245] ${
     dark ? 'bg-white/10 border-sage-700 text-white placeholder-sage-300' : 'bg-white border-stone-200 text-stone-900 placeholder-stone-400'
@@ -389,7 +389,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         <div className="grid sm:grid-cols-2 gap-3">
           <a
             href={`sms:${ROZ_NUMBER}?&body=${encodeURIComponent(message)}`}
-            className="h-12 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="h-12 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <MessageCircle size={18} />
             Open Messages
@@ -434,7 +434,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         <button
           type="submit"
           disabled={sending || !phone.trim() || !consent}
-          className="w-full h-14 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-stone-700 transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-14 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
           {sending ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} />}
           Text me
@@ -491,8 +491,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           <button
             type="submit"
             aria-label={collapsed ? 'Get my first look: open the message box' : undefined}
-            className={`px-6 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
-              collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(28,25,23,0.45)]' : 'h-14 sm:h-12'
+            className={`px-6 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
+              collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
             }`}
           >
             <MessageCircle size={18} />

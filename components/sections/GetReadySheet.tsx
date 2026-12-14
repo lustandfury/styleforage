@@ -214,7 +214,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
               type="button"
               data-autofocus=""
               onClick={() => onDone(message, answers)}
-              className="mt-5 w-full h-14 rounded-full bg-stone-900 text-white text-base font-medium hover:bg-sage-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-5 w-full h-14 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <MessageCircle size={18} />
               Text Style Forage
