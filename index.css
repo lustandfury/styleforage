@@ -551,3 +551,8 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @keyframes sf-thread-out { 0% { transform: none; opacity: 1; } 65% { opacity: 1; } 100% { transform: translateY(calc(-100% - 7rem)); opacity: 0; } }
 .sf-thread-out { animation: sf-thread-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both; }
 @media (prefers-reduced-motion: reduce) { .sf-thread-out { animation: none; opacity: 0; } }
+
+/* Hero illustration: the hand rises in from the bottom edge */
+@keyframes hero-hand-in { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+.hero-hand-in { animation: hero-hand-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+@media (prefers-reduced-motion: reduce) { .hero-hand-in { animation: none; } }

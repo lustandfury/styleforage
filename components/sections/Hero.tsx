@@ -28,6 +28,23 @@ export const Hero: React.FC = () => {
       {/* Soft paper grain so the cream isn't flat */}
       <div aria-hidden className="absolute inset-0 opacity-[0.35] mix-blend-multiply pointer-events-none hero-paper" />
 
+      {/* The brand illustration: a hand reaching up to pick the ripe apple (foraging), rising in from the bottom edge.
+          Drawn as a mask so it takes the text colour and reads on every look. Wide screens only, where the right side is free. */}
+      <div
+        aria-hidden
+        className="hero-hand-in hidden lg:block absolute bottom-0 right-[6%] xl:right-[10%] h-[78%] max-h-[640px] aspect-[329/693] bg-stone-900 pointer-events-none"
+        style={{
+          WebkitMaskImage: 'url(/images/illustrations/pick-the-ripe-apple.svg)',
+          maskImage: 'url(/images/illustrations/pick-the-ripe-apple.svg)',
+          WebkitMaskSize: 'contain',
+          maskSize: 'contain',
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+          WebkitMaskPosition: 'bottom center',
+          maskPosition: 'bottom center',
+        }}
+      />
+
       <div className="relative container mx-auto px-4">
         <div className="space-y-6 md:space-y-8 max-w-3xl">
           {/* Countdown to the next dress-up moment of the year; that occasion is also the first one the box types */}
