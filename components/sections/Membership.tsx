@@ -70,6 +70,7 @@ const TIERS: Tier[] = [
       'Priority 48-hour turnaround, rushes included',
       'In person in Toronto; travel elsewhere at cost',
     ],
+    note: "The 30-day promise applies here too.",
     cta: { label: "Let's talk", chat: { request: "I'd like to talk about Concierge.", answers: { need: 'year' } } },
   },
 ];
