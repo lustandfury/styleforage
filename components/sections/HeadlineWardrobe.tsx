@@ -98,6 +98,7 @@ export const WardrobeHeadline: React.FC<{ parts: Part[]; className?: string; sty
     const shifts = new Map<HTMLElement, { x: number; delay: number }>();
     slots.forEach((slot) => {
       const s = slot.getBoundingClientRect();
+      if (!s.width) return; // hidden on phones: no gap to open, words stay put
       const gap = s.width - closed;
       const delay = Number(slot.dataset.openDelay || 0);
       words.forEach((w) => {
