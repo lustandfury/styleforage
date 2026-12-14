@@ -28,7 +28,7 @@ const TIERS: Tier[] = [
       'One or two complete outfits',
       'Built mostly from what you already own',
       'A few pieces to fill gaps, with the size to order',
-      'Delivered to your private lookbook in 3 business days',
+      'Delivered to your private lookbook cart within 3 business days, ready to purchase',
     ],
     note: 'Credited in full toward membership if you join within 30 days.',
     cta: { label: 'Start my Event Edit', chat: { request: "I'd like an Event Edit for something coming up.", answers: { need: 'occasion' } } },
