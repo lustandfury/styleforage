@@ -10,30 +10,40 @@ import { startChat, type StartChat } from './TextRoz';
  * it starts the chat with a request in their words and the "Which sounds most like you?" answer already
  * given, so the visit records which persona they picked (the cheapest persona test we have).
  */
-const WHO: { lead: string; rest: string; chat: StartChat }[] = [
+/*
+ * Photos: free under the Unsplash License, cropped to 800x600 in public/images/who-are-you/.
+ * 01 Ufoma Ojo, 02 Jonathan Borba, 03 Alyssa Strohmann, 04 Eminent Luggage, 05 Vladimir Yelizarov.
+ * "Nothing fits" uses clothes, not a body, on purpose (no judgement, no weight talk).
+ */
+const WHO: { lead: string; rest: string; image: string; chat: StartChat }[] = [
   {
     lead: 'A big moment is coming.',
     rest: "A keynote, a gala, a camera. You can't get this one wrong.",
+    image: '/images/who-are-you/01-big-moment.webp',
     chat: { request: 'Help me get ready for a big moment coming up.', answers: { who: 'stage', need: 'occasion' } },
   },
   {
     lead: "You've stepped up.",
     rest: "New role, new room, and your wardrobe hasn't caught up.",
+    image: '/images/who-are-you/02-stepped-up.webp',
     chat: { request: 'Help me get ready for a new role.', answers: { who: 'new-role', need: 'everyday' } },
   },
   {
     lead: 'Nothing fits right now.',
     rest: "And you don't want to buy it all twice.",
+    image: '/images/who-are-you/03-nothing-fits.webp',
     chat: { request: 'Help me get ready for a wardrobe that fits again.', answers: { who: 'changed', need: 'fit' } },
   },
   {
     lead: 'You live out of a suitcase.',
     rest: 'Always over- or under-packed.',
+    image: '/images/who-are-you/04-suitcase.webp',
     chat: { request: 'Help me get ready for my next trip.', answers: { who: 'travel', need: 'occasion' } },
   },
   {
     lead: "You'd rather not think about it.",
     rest: 'You just want it handled.',
+    image: '/images/who-are-you/05-handled.webp',
     chat: { request: 'Help me get ready for the year ahead.', answers: { who: 'handled', need: 'year' } },
   },
 ];
@@ -57,22 +67,35 @@ export const WhoAreYou: React.FC = () => (
         </div>
 
         <ul className="mt-8 md:mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3 md:gap-4">
-          {WHO.map(({ lead, rest, chat }, i) => (
+          {WHO.map(({ lead, rest, image, chat }, i) => (
             <li key={lead} data-reveal-item style={{ '--i': i } as React.CSSProperties}>
               <button
                 type="button"
                 onClick={() => startChat({ ...chat, scroll: 'after' })}
-                className="group w-full h-full text-left flex items-start justify-between gap-4 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 px-5 py-4 md:px-6 md:py-5 min-h-[44px] transition-colors cursor-pointer"
+                className="group w-full h-full text-left flex md:flex-col items-center md:items-stretch gap-4 md:gap-0 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 p-3 md:p-0 min-h-[44px] overflow-hidden transition-colors cursor-pointer"
               >
-                <span className="text-base leading-relaxed text-stone-700">
-                  <span className="block text-stone-900 font-medium">{lead}</span>
-                  {rest}
+                <span className="shrink-0 w-20 h-20 md:w-full md:h-auto md:aspect-[4/3] rounded-xl md:rounded-none overflow-hidden bg-stone-100">
+                  <img
+                    src={image}
+                    alt=""
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </span>
-                <ArrowRight
-                  size={18}
-                  className="mt-1 shrink-0 text-stone-400 group-hover:text-sage-600 transition-transform group-hover:translate-x-1"
-                  aria-hidden
-                />
+                <span className="flex-1 flex items-start justify-between gap-4 md:px-6 md:py-5">
+                  <span className="text-base leading-relaxed text-stone-700">
+                    <span className="block text-stone-900 font-medium">{lead}</span>
+                    {rest}
+                  </span>
+                  <ArrowRight
+                    size={18}
+                    className="mt-1 shrink-0 text-stone-400 group-hover:text-sage-600 transition-transform group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </span>
               </button>
             </li>
           ))}
