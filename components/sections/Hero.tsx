@@ -32,12 +32,12 @@ export const Hero: React.FC = () => {
             <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
           </div>
 
-          {/* One style throughout; on wider screens it breaks after "wonder", on phones it wraps evenly.
-              Clothes slot in between the words (like Mobbin's app icons); the text reads the same without them. */}
+          {/* One style throughout; on wider screens it breaks after "wonder" (the headline runs wider than the text below so line two fits the tile), on phones it wraps evenly.
+              One clothing tile slots in after "what" (like Mobbin's app icons); the text reads the same without them. */}
           <WardrobeHeadline
-            className="hero-heading-in font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)]"
+            className="hero-heading-in md:-mx-40 font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-balance text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[clamp(4rem,6.2vw,6rem)]"
             style={{ fontWeight: 900 }}
-            parts={['Never', { slot: 0, openDelay: 700 }, 'wonder', 'br', 'what', { slot: 4, openDelay: 850, phase: 0.5 }, 'to', 'wear', 'again.']}
+            parts={['Never', 'wonder', 'br', 'what', { slot: 4, openDelay: 850 }, 'to', 'wear', 'again.']}
           />
 
           <p className="text-stone-700 text-[17px] md:text-xl md:text-stone-600 md:font-light leading-relaxed max-w-xl md:mx-auto text-pretty">
