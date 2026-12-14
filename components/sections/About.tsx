@@ -6,6 +6,7 @@ import { EditorialSectionLabel } from '../EditorialSectionLabel';
 // Bio: why she founded Style Forage first (what clients connect with), then why she's qualified
 const BIO = [
   "I founded Style Forage to give you the kind of wardrobe partner that's usually reserved for people with a team behind them.",
+  "What I'm best at is knowing what people want, often before they do, and exactly where to find it.",
   "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.",
 ];
 
@@ -68,7 +69,7 @@ export const About: React.FC = () => {
         <div className="grid md:grid-cols-[1fr_auto] gap-10 lg:gap-14 xl:gap-16 items-end">
           <div className="max-w-xl">
             <EditorialSectionLabel number="03" label="Editor-in-Chief" className="mb-6 md:mb-8" />
-            {/* Her name with her photo, the same avatar she texts from (phones; the full photo replaces it on wider screens) */}
+            {/* Her name with her photo, the same avatar she texts from */}
             <div className="flex items-center gap-4 md:gap-5 mb-6 md:mb-8">
               <img
                 src="/images/roz-avatar.jpg"
@@ -77,7 +78,7 @@ export const About: React.FC = () => {
                 width={80}
                 height={80}
                 loading="lazy"
-                className="md:hidden w-16 h-16 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+                className="w-16 h-16 md:w-[4.5rem] md:h-[4.5rem] lg:w-20 lg:h-20 shrink-0 rounded-full object-cover ring-1 ring-black/10 shadow-[0_10px_24px_-14px_rgba(28,25,23,0.5)]"
               />
               <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight" style={{ fontWeight: 700 }}>
                 Roz
