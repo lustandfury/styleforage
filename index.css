@@ -557,7 +557,8 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 .hero-hand-in { animation: hero-hand-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
 @media (prefers-reduced-motion: reduce) { .hero-hand-in { animation: none; } }
 
-/* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per look */
+/* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per look.
+   Rules: never black; the whole hand (fingers included) is one colour; the gaps between hand and fruit stay unfilled. */
 :root, html[data-look='classic'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
 html[data-look='living'] { --ill-hand: #1F6B4A; --ill-fruit: #D7262E; --ill-leaf: #E3B23C; }
-html[data-look='editorial'] { --ill-hand: #151413; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
+html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
