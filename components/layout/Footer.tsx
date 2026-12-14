@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
               Style Forage
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-sage-300">
-              Style Forage is Roslyn Costanzo. I help elevate your everyday style with intention and grace.
+              Style Forage is Roz. I help elevate your everyday style with intention and grace.
               Always in season. Text us to start.
             </p>
           </div>
