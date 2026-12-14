@@ -11,6 +11,8 @@ export interface Occasion {
   label: string;
   /** How it reads in "Help me get ready for …" */
   phrase: string;
+  /** An emoji that evokes it (sensa emoji, MIT: public/images/occasions/LICENSE.txt) */
+  emoji: string;
   date: Date;
 }
 
@@ -43,16 +45,16 @@ function easter(y: number): Date {
 
 function occasionsFor(y: number): Occasion[] {
   return [
-    { label: "Valentine's Day", phrase: "Valentine's Day", date: day(y, 1, 14) },
-    { label: 'Spring wardrobe switch', phrase: 'spring', date: day(y, 2, 20) },
-    { label: 'Easter', phrase: 'Easter brunch', date: easter(y) },
-    { label: "Mother's Day", phrase: "Mother's Day", date: nthWeekday(y, 4, 0, 2) },
-    { label: 'Wedding season', phrase: 'wedding season', date: day(y, 5, 1) },
-    { label: 'Summer travel', phrase: 'summer travel', date: day(y, 6, 1) },
-    { label: 'Back to work', phrase: 'back-to-work season', date: nthWeekday(y, 8, 1, 1) },
-    { label: 'Fall wardrobe switch', phrase: 'fall', date: day(y, 8, 22) },
-    { label: 'Holiday parties', phrase: 'the holiday parties', date: lastFridayBeforeChristmas(y) },
-    { label: "New Year's Eve", phrase: "New Year's Eve", date: day(y, 11, 31) },
+    { label: "Valentine's Day", phrase: "Valentine's Day", emoji: '/images/occasions/valentines.svg', date: day(y, 1, 14) },
+    { label: 'Spring wardrobe switch', phrase: 'spring', emoji: '/images/occasions/spring.svg', date: day(y, 2, 20) },
+    { label: 'Easter', phrase: 'Easter brunch', emoji: '/images/occasions/easter.svg', date: easter(y) },
+    { label: "Mother's Day", phrase: "Mother's Day", emoji: '/images/occasions/mothers-day.svg', date: nthWeekday(y, 4, 0, 2) },
+    { label: 'Wedding season', phrase: 'wedding season', emoji: '/images/occasions/wedding.svg', date: day(y, 5, 1) },
+    { label: 'Summer travel', phrase: 'summer travel', emoji: '/images/occasions/travel.svg', date: day(y, 6, 1) },
+    { label: 'Back to work', phrase: 'back-to-work season', emoji: '/images/occasions/back-to-work.svg', date: nthWeekday(y, 8, 1, 1) },
+    { label: 'Fall wardrobe switch', phrase: 'fall', emoji: '/images/occasions/fall.svg', date: day(y, 8, 22) },
+    { label: 'Holiday parties', phrase: 'the holiday parties', emoji: '/images/occasions/holiday.svg', date: lastFridayBeforeChristmas(y) },
+    { label: "New Year's Eve", phrase: "New Year's Eve", emoji: '/images/occasions/new-year.svg', date: day(y, 11, 31) },
   ].sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
@@ -73,7 +75,7 @@ export function upcomingOccasion(now: Date = new Date()) {
 }
 
 /**
- * The hero's date meter: a pill like a phone's live update. A progress ring around Roz's photo fills from
+ * The hero's date meter: a pill like a phone's live update. A progress ring around an emoji for the occasion fills from
  * the last occasion to the next, and the line reads like her nudge ("Holiday parties in 5 days · Dec 18 ·
  * Let's get you ready"). Kept quiet, in ink, so the button stays the one statement.
  */
@@ -87,7 +89,7 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const r = 15;
+  const r = 20;
   const c = 2 * Math.PI * r;
   const date = state?.next.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const when = !state ? '' : state.daysLeft === 0 ? 'today' : state.daysLeft === 1 ? 'in 1 day' : `in ${state.daysLeft} days`;
@@ -95,16 +97,16 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
   // Deliberately quiet (no chip, no shadow, ink not colour) so the blue "Get my first look" stays the one thing that pops
   return (
     // Reserve the line's height before the date is known, so nothing jumps
-    <div className="min-h-9" aria-live="polite">
+    <div className="min-h-11" aria-live="polite">
       {state && (
         <div className="sf-rise inline-flex items-center gap-2.5 font-sans text-stone-900">
-          <span className="relative w-9 h-9 shrink-0" aria-hidden>
-            <img src="/images/roz-avatar.jpg" alt="" width={28} height={28} className="absolute inset-1 w-7 h-7 rounded-full object-cover" />
-            <svg viewBox="0 0 36 36" className="relative w-9 h-9 -rotate-90">
-              <circle cx="18" cy="18" r={r} fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
+          <span className="relative w-11 h-11 shrink-0" aria-hidden>
+            <img src={state.next.emoji} alt="" width={26} height={26} className="absolute top-[9px] left-[9px] w-[26px] h-[26px]" />
+            <svg viewBox="0 0 44 44" className="relative w-11 h-11 -rotate-90">
+              <circle cx="22" cy="22" r={r} fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
               <circle
-                cx="18"
-                cy="18"
+                cx="22"
+                cy="22"
                 r={r}
                 fill="none"
                 stroke="currentColor"
