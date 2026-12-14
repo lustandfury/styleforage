@@ -77,7 +77,7 @@ export function upcomingOccasion(now: Date = new Date()) {
 /**
  * The hero's date meter: a pill like a phone's live update. A progress ring around an emoji for the occasion fills from
  * the last occasion to the next, and the line reads like her nudge ("Holiday parties in 5 days · Dec 18 ·
- * Let's get you ready"). Kept quiet, in ink, so the button stays the one statement.
+ * Let's get you ready"). The fill is brand cobalt, matching the button it leads into.
  */
 export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }> = ({ onOccasion }) => {
   // Worked out in the visitor's browser (not at build time), so the date is always theirs and current
@@ -101,7 +101,9 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
       {state && (
         <div className="sf-rise inline-flex items-center gap-2.5 font-sans text-stone-900">
           <span className="relative w-11 h-11 shrink-0" aria-hidden>
-            <img src={state.next.emoji} alt="" width={26} height={26} className="absolute top-[9px] left-[9px] w-[26px] h-[26px]" />
+            {/* A light disc behind the emoji, inside the ring */}
+            <span className="absolute inset-[4px] rounded-full bg-white/85" />
+            <img src={state.next.emoji} alt="" width={24} height={24} className="absolute top-[10px] left-[10px] w-6 h-6" />
             <svg viewBox="0 0 44 44" className="relative w-11 h-11 -rotate-90">
               <circle cx="22" cy="22" r={r} fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
               <circle
@@ -109,8 +111,7 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
                 cy="22"
                 r={r}
                 fill="none"
-                stroke="currentColor"
-                className="transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
+                className="stroke-brand transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray={c}
