@@ -29,6 +29,15 @@ function wordStyle(inView: boolean, globalIndex: number, startDelay: number = ST
   } as React.CSSProperties;
 }
 
+/** "Who are you?": one line per client moment (Spotlight, Step-Up, In-Between, Road Warrior, Delegator) */
+const WHO: [string, string][] = [
+  ['A big moment is coming.', "A keynote, a gala, a camera. You can't get this one wrong."],
+  ["You've stepped up.", "New role, new room, and your wardrobe hasn't caught up."],
+  ['Nothing fits right now.', "And you don't want to buy it all twice."],
+  ['You live out of a suitcase.', 'Always over- or under-packed.'],
+  ["You'd rather not think about it.", 'You just want it handled.'],
+];
+
 export const About: React.FC = () => {
   const bioRef      = useRef<HTMLDivElement>(null);
   const hasAnimated = useRef(false);
@@ -167,11 +176,15 @@ export const About: React.FC = () => {
               <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight mb-6 md:mb-8" style={{ fontWeight: 700 }}>Your life is full by design.</h2>
               <div className="pl-4 md:pl-6 relative">
                 <div className="absolute left-0 top-0 bottom-0 w-px bg-stone-200" />
-                <div className="space-y-4 text-stone-700 text-base leading-relaxed md:text-stone-600 md:font-light">
-                  <p><span className="text-stone-900 font-medium">Catch up.</span> Somewhere between the promotion, the move, the kids, the new chapter, your wardrobe fell behind. Half of it belongs to a version of you that no longer exists. You know it. You just haven't had a free Saturday to deal with it.</p>
-                  <p><span className="text-stone-900 font-medium">Keep up.</span> Even when you find something that works, life moves again. A new season, a body change, a different kind of event on the calendar. What worked in March doesn't work in September. Staying current takes more attention than you have to give.</p>
-                  <p><span className="text-stone-900 font-medium">Dress for the moment.</span> Then come the moments that matter. The presentation. The gala. The family photo. The trip. And instead of feeling ready, you're scrambling, settling, or showing up in something that's fine but not right.</p>
-                </div>
+                {/* One line per client moment (from the personas doc), in their words; the visitor finds themselves */}
+                <ul className="space-y-3 text-stone-700 text-base leading-relaxed md:text-stone-600 md:font-light">
+                  {WHO.map(([lead, rest]) => (
+                    <li key={lead}>
+                      <span className="text-stone-900 font-medium">{lead}</span> {rest}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-stone-900 text-base md:text-lg">Whichever it is this year, one text and I'll take it from there.</p>
               </div>
             </div>
           </div>
