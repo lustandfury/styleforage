@@ -54,7 +54,7 @@ export const WhoAreYou: React.FC = () => (
     <FadeInOnScroll>
       <div className="container mx-auto px-4">
         <div className="max-w-3xl">
-          <EditorialSectionLabel number="01" label="Who are you?" className="mb-6 md:mb-8" />
+          <EditorialSectionLabel number="02" label="Who are you?" className="mb-6 md:mb-8" />
           <h2
             id="who-are-you-title"
             className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight text-stone-900"

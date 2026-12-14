@@ -34,8 +34,8 @@ export const Home: React.FC = () => {
       </Helmet>
 
       <Hero />
-      <WhoAreYou />
       <WhatToExpect />
+      <WhoAreYou />
 
       <div className="relative">
         <About />

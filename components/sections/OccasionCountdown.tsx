@@ -59,6 +59,8 @@ function occasionsFor(y: number): Occasion[] {
 }
 
 const DAY_MS = 86_400_000;
+/** How long the ring takes to draw in */
+const RING_MS = 1300;
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
 /** The next occasion (today counts), the one before it, and how far along we are between them. */
@@ -82,28 +84,63 @@ export function upcomingOccasion(now: Date = new Date()) {
 export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }> = ({ onOccasion }) => {
   // Worked out in the visitor's browser (not at build time), so the date is always theirs and current
   const [state, setState] = useState<ReturnType<typeof upcomingOccasion> | null>(null);
+  /** The entrance, like a fitness app loading its rings: 0 waiting, 1 ring drawing and days counting, 2 emoji in */
+  const [phase, setPhase] = useState(0);
+  const [shownDays, setShownDays] = useState<number | null>(null);
   useEffect(() => {
     const s = upcomingOccasion();
     setState(s);
     onOccasion?.(s.next);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setShownDays(s.daysLeft);
+      setPhase(2);
+      return;
+    }
+    const timers: number[] = [];
+    let raf = 0;
+    timers.push(
+      window.setTimeout(() => {
+        setPhase(1);
+        // Count the days down as the ring fills, from the whole stretch since the last occasion
+        const from = Math.round((s.next.date.getTime() - s.previous.date.getTime()) / DAY_MS);
+        const start = performance.now();
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - start) / RING_MS);
+          setShownDays(Math.round(from - (from - s.daysLeft) * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }, 350),
+    );
+    timers.push(window.setTimeout(() => setPhase(2), 350 + RING_MS - 250));
+    return () => {
+      timers.forEach(clearTimeout);
+      cancelAnimationFrame(raf);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const r = 20;
   const c = 2 * Math.PI * r;
   const date = state?.next.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const when = !state ? '' : state.daysLeft === 0 ? 'today' : state.daysLeft === 1 ? 'in 1 day' : `in ${state.daysLeft} days`;
+  const when = !state ? '' : state.daysLeft === 0 ? 'today' : state.daysLeft === 1 ? 'in 1 day' : null;
 
-  // Deliberately quiet (no chip, no shadow, ink not colour) so the blue "Get my first look" stays the one thing that pops
+  // Quiet on purpose (a see-through white pill, ink not colour) so the blue "Get my first look" stays the one thing that pops
   return (
     // Reserve the line's height before the date is known, so nothing jumps
     <div className="min-h-11" aria-live="polite">
       {state && (
-        <div className="sf-rise inline-flex items-center gap-2.5 font-sans text-stone-900">
+        <div className="sf-rise inline-flex items-center gap-2.5 rounded-full bg-white/50 backdrop-blur-sm ring-1 ring-black/[0.05] py-1 pl-1 pr-4 md:pr-5 font-sans text-stone-900">
           <span className="relative w-11 h-11 shrink-0" aria-hidden>
             {/* A light disc behind the emoji, inside the ring */}
             <span className="absolute inset-[4px] rounded-full bg-white/85" />
-            <img src={state.next.emoji} alt="" width={24} height={24} className="absolute top-[10px] left-[10px] w-6 h-6" />
+            <img
+              src={state.next.emoji}
+              alt=""
+              width={24}
+              height={24}
+              className={`absolute top-[10px] left-[10px] w-6 h-6 ${phase >= 2 ? 'sf-count-pop' : 'opacity-0 scale-50'}`}
+            />
             <svg viewBox="0 0 44 44" className="relative w-11 h-11 -rotate-90">
               <circle cx="22" cy="22" r={r} fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
               <circle
@@ -111,17 +148,22 @@ export const OccasionCountdown: React.FC<{ onOccasion?: (o: Occasion) => void }>
                 cy="22"
                 r={r}
                 fill="none"
-                className="stroke-brand transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
+                className="stroke-brand transition-[stroke-dashoffset] ease-[cubic-bezier(0.33,1,0.68,1)] motion-reduce:transition-none"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray={c}
-                strokeDashoffset={c * (1 - state.progress)}
+                strokeDashoffset={c * (1 - (phase >= 1 ? state.progress : 0))}
+                style={{ transitionDuration: `${RING_MS}ms` }}
               />
             </svg>
           </span>
           <span className="text-[13px] md:text-sm leading-tight md:leading-snug">
             <span className="font-semibold">
-              {state.next.label} {when}
+              {state.next.label} {when ?? (
+                <>
+                  in <span className="tabular-nums">{shownDays ?? state.daysLeft}</span> days
+                </>
+              )}
             </span>
             {/* Its own line on phones (so it never wraps mid-phrase), inline on wider screens */}
             <span className="block md:inline opacity-60">

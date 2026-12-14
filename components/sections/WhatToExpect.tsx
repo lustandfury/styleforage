@@ -1,7 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
-import { ChatPreview, EXAMPLES, type ExampleId } from './ChatPreview';
-
 const STEPS = [
   {
     title: 'Start with a quick chat',
@@ -17,76 +15,37 @@ const STEPS = [
   },
 ];
 
-/** "What to expect": three steps beside an example conversation with a member that plays once it scrolls into view. */
-export const WhatToExpect: React.FC = () => {
-  const chatRef = useRef<HTMLDivElement>(null);
-  const [play, setPlay] = useState(false);
-  const [example, setExample] = useState<ExampleId>('keynote');
-
-  useEffect(() => {
-    const el = chatRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setPlay(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <section id="what-to-expect" className="bg-sand-50 py-16 md:py-28 scroll-mt-24" aria-labelledby="what-to-expect-title">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div>
-            <EditorialSectionLabel number="02" label="What to expect" className="mb-6 md:mb-8" />
-            <h2
-              id="what-to-expect-title"
-              className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight text-stone-900 max-w-md"
-              style={{ fontWeight: 700 }}
-            >
-              One text, and it's handled.
-            </h2>
-            <ol className="mt-8 md:mt-10 space-y-6 md:space-y-8 max-w-md">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="flex gap-4">
-                  <span className="font-serif text-sage-600 text-xl leading-none pt-1 w-6 flex-shrink-0" aria-hidden>
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-medium text-stone-900 text-lg leading-snug">{s.title}</h3>
-                    <p className="mt-1 text-stone-700 text-base leading-relaxed md:text-stone-600">{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div ref={chatRef}>
-            {/* Two example threads: an event (the Spotlight) and a trip (the Road Warrior). Switching replays it. */}
-            <div className="flex justify-center gap-2 mb-4" role="group" aria-label="Example conversations">
-              {(Object.keys(EXAMPLES) as ExampleId[]).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={example === id}
-                  onClick={() => setExample(id)}
-                  className={`rounded-full border-2 px-4 py-1.5 min-h-[36px] text-sm transition-colors cursor-pointer ${
-                    example === id ? 'border-stone-900 bg-white text-stone-900' : 'border-transparent bg-stone-100 text-stone-600 hover:text-stone-900'
-                  }`}
-                >
-                  {EXAMPLES[id].label}
-                </button>
-              ))}
+/** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab. */
+export const WhatToExpect: React.FC = () => (
+  <section id="what-to-expect" className="bg-sand-50 py-16 md:py-24 scroll-mt-24" aria-labelledby="what-to-expect-title">
+    <div className="container mx-auto px-4">
+      <EditorialSectionLabel number="01" label="What to expect" className="mb-6 md:mb-8" />
+      <h2
+        id="what-to-expect-title"
+        className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight text-stone-900 max-w-xl"
+        style={{ fontWeight: 700 }}
+      >
+        One text, and it's handled.
+      </h2>
+      <ol className="mt-10 md:mt-14 grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-6">
+        {STEPS.map((s, i) => (
+          <li key={s.title} className="flex flex-col">
+            {/* A folder tab carrying the step number, joined to its card with a soft inward curve */}
+            <span className="relative self-start rounded-t-2xl bg-white/70 pl-5 pr-5 pt-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-500">
+              Step <span className="font-serif text-sage-600 text-base normal-case tracking-normal align-[-1px]">{i + 1}</span>
+              <span
+                aria-hidden
+                className="absolute bottom-0 -right-4 w-4 h-4"
+                style={{ background: 'radial-gradient(circle at 100% 0, transparent 15.5px, rgb(255 255 255 / 0.7) 16px)' }}
+              />
+            </span>
+            <div className="flex-1 rounded-3xl rounded-tl-none bg-white/70 p-6 md:p-7 shadow-[0_18px_40px_-32px_rgba(28,25,23,0.35)]">
+              <h3 className="font-medium text-stone-900 text-lg leading-snug">{s.title}</h3>
+              <p className="mt-2 text-stone-700 text-base leading-relaxed md:text-stone-600">{s.body}</p>
             </div>
-            <ChatPreview key={example} play={play} example={example} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);

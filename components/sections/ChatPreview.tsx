@@ -109,14 +109,15 @@ const CollectionLink: React.FC<{ link: Example['link'] }> = ({ link }) => (
  * shows from the start, faded, as history.
  * Reduced motion shows it all at once.
  */
-export const ChatPreview: React.FC<{ play?: boolean; example?: ExampleId }> = ({ play = true, example = 'keynote' }) => {
+export const ChatPreview: React.FC<{ play?: boolean; example?: ExampleId; bare?: boolean }> = ({ play = true, example = 'keynote', bare = false }) => {
   const { conversation: CONVERSATION, link, caption } = EXAMPLES[example];
   return (
     <figure
-      className="relative w-full max-w-sm mx-auto rounded-[2rem] border border-stone-200 bg-white p-4 md:p-5 shadow-[0_24px_60px_-24px_rgba(28,25,23,0.25)]"
+      className={bare ? 'relative w-full' : 'relative w-full max-w-sm mx-auto rounded-[2rem] border border-stone-200 bg-white p-4 md:p-5 shadow-[0_24px_60px_-24px_rgba(28,25,23,0.25)]'}
       aria-label="Example conversation with Style Forage"
     >
-      <div className="flex items-center gap-3 pb-3 mb-3 border-b border-stone-100">
+      {/* Inside the phone frame the phone draws its own header */}
+      <div className={bare ? 'hidden' : 'flex items-center gap-3 pb-3 mb-3 border-b border-stone-100'}>
         <img
           src="/images/roz-avatar.jpg"
           alt=""
@@ -174,7 +175,7 @@ export const ChatPreview: React.FC<{ play?: boolean; example?: ExampleId }> = ({
           );
         })}
       </ol>
-      <figcaption className="mt-3 text-center text-[11px] text-stone-500">{caption}</figcaption>
+      <figcaption className={bare ? 'sr-only' : 'mt-3 text-center text-[11px] text-stone-500'}>{caption}</figcaption>
     </figure>
   );
 };

@@ -551,11 +551,15 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 .sf-tray-down { transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1); }
 /* Bubble tails, like Messages: only on the last bubble of a run */
 .sf-im { position: relative; }
+/* Welcome chat colours: warm grey for Roz, ink for the visitor (Messages shapes, house colours) */
+.sf-chat { --sf-bg: #F6F4EF; --sf-in: #FFFFFF; --sf-out: #1C1917; }
+/* Norme-style canvas: warm off-white with a faint dot grid */
+.sf-grid { background-color: var(--sf-bg); background-image: radial-gradient(rgb(28 25 23 / 0.07) 1px, transparent 1.3px); background-size: 22px 22px; background-position: 11px 11px; }
 .sf-im.sf-tail-in::before, .sf-im.sf-tail-out::before { content: ""; position: absolute; bottom: 0; height: 20px; width: 20px; }
-.sf-im.sf-tail-in::after, .sf-im.sf-tail-out::after { content: ""; position: absolute; bottom: 0; height: 20px; width: 10px; background: #fff; }
-.sf-im.sf-tail-in::before { left: -7px; background: #e9e9eb; border-bottom-right-radius: 15px; }
+.sf-im.sf-tail-in::after, .sf-im.sf-tail-out::after { content: ""; position: absolute; bottom: 0; height: 20px; width: 10px; background: var(--sf-bg); }
+.sf-im.sf-tail-in::before { left: -7px; background: var(--sf-in); border-bottom-right-radius: 15px; }
 .sf-im.sf-tail-in::after { left: -10px; border-bottom-right-radius: 10px; }
-.sf-im.sf-tail-out::before { right: -7px; background: #0b84fe; border-bottom-left-radius: 15px; }
+.sf-im.sf-tail-out::before { right: -7px; background: var(--sf-out); border-bottom-left-radius: 15px; }
 .sf-im.sf-tail-out::after { right: -10px; border-bottom-left-radius: 10px; }
 @media (prefers-reduced-motion: reduce) {
   .sf-im-pop, .sf-im-pop-out, .sf-im-dot, .sf-tray-up { animation: none; }
@@ -586,3 +590,52 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 @media (prefers-reduced-motion: reduce) {
   .closing-line > span { transform: none; transition: none; }
 }
+
+/* Hero phone: rises in under the message box */
+@keyframes hero-phone-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.hero-phone-in { animation: hero-phone-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both; }
+@media (prefers-reduced-motion: reduce) { .hero-phone-in { animation: none; } }
+
+/* Hero countdown: the emoji pops into the ring once it has drawn in */
+@keyframes sf-count-pop { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.18); } 100% { opacity: 1; transform: scale(1); } }
+.sf-count-pop { animation: sf-count-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@media (prefers-reduced-motion: reduce) { .sf-count-pop { animation: none; } }
+
+/* Headline wardrobe slots (components/sections/HeadlineWardrobe.tsx): the space is reserved from the first paint so
+   the headline never reflows; a tile pops into it, then garments swap with a soft blur and scale */
+/* The tile is centred a little above the middle of the lowercase letters (0.3em up from the baseline), which reads as centred
+   on the words; centring on the ascenders (h, t) looked high */
+/* An empty inline-block's baseline is its bottom edge in every browser (Safari places an inline-flex holding a button
+   differently from Chrome), so the slot's bottom sits exactly on the baseline and the tile is centred inside it */
+.wardrobe-slot { display: inline-block; position: relative; vertical-align: -0.13em; width: 1.15em; height: 0.86em; }
+.wardrobe-slot > .wardrobe-tile { position: absolute; inset: 0; margin: auto; }
+/* Phones: fixed breaks ("Never wonder / what [tile] to / wear again."); a tile no taller than the letters,
+   centred like on desktop, so it never pushes the lines apart */
+@media (max-width: 767px) { .wardrobe-slot { width: 1.05em; height: 0.8em; vertical-align: -0.1em; } .wardrobe-slot .wardrobe-tile { width: 0.8em; height: 0.8em; } }
+.wardrobe-tile { position: relative; flex: none; padding: 0; border: 0; width: 0.86em; height: 0.86em; border-radius: 28%; background: #fff; cursor: pointer;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.05), 0 10px 24px -12px rgb(0 0 0 / 0.3);
+  animation: wardrobe-pop 0.5s cubic-bezier(0.25, 1.4, 0.4, 1) both; }
+@keyframes wardrobe-pop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.wardrobe-img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; user-select: none; pointer-events: none; }
+.wardrobe-in { animation: wardrobe-in 0.45s ease-out both; }
+.wardrobe-out { animation: wardrobe-out 0.45s ease-in both; }
+@keyframes wardrobe-in { from { opacity: 0; filter: blur(7px); transform: scale(0.78); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes wardrobe-out { from { opacity: 1; } to { opacity: 0; filter: blur(7px); transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe-tile, .wardrobe-in, .wardrobe-out { animation: none; }
+  .wardrobe-out { display: none; }
+}
+
+/* Hero occasions slideshow: shortlist rows arrive one by one; the active tab fills while it plays */
+@keyframes occ-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.occ-row { animation: occ-row-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes occ-tab-fill { from { width: 0; } to { width: 100%; } }
+.occ-tab-progress { animation: occ-tab-fill linear both; }
+/* Hero card tabs: the highlight glides between tabs; the card's screen slides in from the side you switched towards */
+.occ-pill { transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.45s cubic-bezier(0.3, 1.25, 0.4, 1); }
+@keyframes occ-screen-next { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes occ-screen-prev { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+.occ-screen-next { display: block; animation: occ-screen-next 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.occ-screen-prev { display: block; animation: occ-screen-prev 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#occasion-panel { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .occ-row, .occ-screen-next, .occ-screen-prev { animation: none; } .occ-pill { transition: none; } }

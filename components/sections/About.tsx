@@ -1,27 +1,75 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
 
-// Bio: why she founded Style Forage first (what clients connect with), then why she's qualified
+// Bio: Roz is Style Forage (her plus her team), what she's best at, then why she's qualified
 const BIO = [
-  "I founded Style Forage to give you the kind of wardrobe partner that's usually reserved for people with a team behind them.",
+  "I'm Roz, and Style Forage is me plus a team I built to keep up with my clients' lives. It's the kind of wardrobe partner usually reserved for people with an entourage.",
+  "What I'm best at is knowing what people want, often before they do, and exactly where to find it.",
   "Before this, I styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. An art history degree gave me a curator's eye, which I now use on wardrobes that actually work: for real bodies, real schedules and lives that refuse to sit still.",
 ];
 
 /**
- * Editor-in-Chief: Roz. Text on the left; on wider screens, a full-length photo of her on the right so the
+ * Requests coming in from clients, then picked up by Roz's team: each card arrives like a notification, and once
+ * they're all in, each is handed to a role and shows what's been done. The roles are her process, not extra staff.
+ */
+const REQUESTS = [
+  { client: 'Priya', ask: 'Milan + Lisbon, 9 days. Help me pack light?', role: 'Planner', done: '12 outfits from 6 pieces. Only 2 to buy, both from one shop.', dot: 'bg-orange-700', pos: 'left-0 top-[6%]' },
+  { client: 'Dana', ask: 'Keynote on the 12th. Sharp, not stiff.', role: 'Forager', done: 'The blazer she needs, in stock 5 minutes from her office.', dot: 'bg-emerald-700', pos: '-right-6 top-[30%]' },
+  { client: 'Marc', ask: "Gift for my wife's 40th. She loves green.", role: 'Concierge', done: 'The green silk scarf she saved last spring. Wrapped, arriving Friday.', dot: 'bg-blue-700', pos: 'left-0 top-[55%]' },
+  { client: 'Jen', ask: 'New role Jan 6. My closet feels dated.', role: 'Roz', done: 'Approved. Her first look is on its way.', dot: 'bg-stone-900', pos: '-right-6 bottom-0' },
+];
+
+/** Plays once when the photo is well into view: requests arrive one by one, then get handled one by one */
+const useRequestTimeline = (count: number) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [arrived, setArrived] = useState(0);
+  const [handled, setHandled] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setArrived(count);
+      setHandled(count);
+      return;
+    }
+    const timers: number[] = [];
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        for (let i = 0; i < count; i++) {
+          timers.push(window.setTimeout(() => setArrived(i + 1), 250 + i * 650));
+          timers.push(window.setTimeout(() => setHandled(i + 1), 250 + count * 650 + 600 + i * 900));
+        }
+      },
+      { threshold: 0.45 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, [count]);
+  return { ref, arrived, handled };
+};
+
+/**
+ * Founder: Roz, who is Style Forage (her plus her team). Text on the left; on wider screens, a photo of her at work with her crew's updates around it, on the right so the
  * section isn't a narrow column beside empty space. Paragraphs rise in one after another with the section
  * (a word-by-word reveal used to hold the bio back for over a second).
  */
-export const About: React.FC = () => (
+export const About: React.FC = () => {
+  const requests = useRequestTimeline(REQUESTS.length);
+  return (
   <section id="about" className="py-16 md:py-24 bg-stone-50 md:bg-transparent relative overflow-hidden scroll-mt-20">
     <FadeInOnScroll>
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-[1fr_auto] gap-10 lg:gap-20 items-end">
+        <div className="grid md:grid-cols-[1fr_auto] gap-10 lg:gap-14 xl:gap-16 items-end">
           <div className="max-w-xl">
-            <EditorialSectionLabel number="03" label="Editor-in-Chief" className="mb-6 md:mb-8" />
-            {/* Her name with her photo, the same avatar she texts from (phones; the full photo replaces it on wider screens) */}
+            <EditorialSectionLabel number="03" label="Founder · Style Forage" className="mb-6 md:mb-8" />
+            {/* Her name with her photo, the same avatar she texts from */}
             <div className="flex items-center gap-4 md:gap-5 mb-6 md:mb-8">
               <img
                 src="/images/roz-avatar.jpg"
@@ -30,7 +78,7 @@ export const About: React.FC = () => (
                 width={80}
                 height={80}
                 loading="lazy"
-                className="md:hidden w-16 h-16 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+                className="w-16 h-16 md:w-[4.5rem] md:h-[4.5rem] lg:w-20 lg:h-20 shrink-0 rounded-full object-cover ring-1 ring-black/10 shadow-[0_10px_24px_-14px_rgba(28,25,23,0.5)]"
               />
               <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight" style={{ fontWeight: 700 }}>
                 Roz
@@ -60,17 +108,58 @@ export const About: React.FC = () => (
             </div>
           </div>
 
-          {/* Full-length photo, wider screens only */}
-          <img
-            src="/images/roz-transparent.webp"
-            alt="Roz, lead stylist at Style Forage"
-            width={627}
-            height={1309}
-            loading="lazy"
-            className="hidden md:block h-[460px] lg:h-[560px] w-auto object-contain -mb-16 md:-mb-24 drop-shadow-[0_24px_30px_rgba(28,25,23,0.12)]"
-          />
+          {/* Roz at work: client requests arrive around her, then her team picks each one up (wider screens only) */}
+          <div ref={requests.ref} className="hidden md:block relative w-[400px] lg:w-[560px] xl:w-[640px] pb-6">
+            <img
+              src="/images/Roz-closet.avif"
+              alt="Roz choosing pieces from a client's closet"
+              width={1458}
+              height={1964}
+              loading="lazy"
+              className="ml-auto w-[300px] lg:w-[440px] xl:w-[520px] aspect-[1458/1964] object-cover rounded-[28px] shadow-[0_24px_40px_-24px_rgba(28,25,23,0.35)]"
+            />
+            {REQUESTS.map((r, i) => {
+              const isIn = i < requests.arrived;
+              const isDone = i < requests.handled;
+              return (
+                <div
+                  key={r.client}
+                  className={`absolute ${r.pos} w-[260px] rounded-2xl bg-white/95 backdrop-blur px-3.5 py-3 text-[13px] leading-snug text-stone-800 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_40px_-18px_rgba(0,0,0,0.35)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1.2)] ${
+                    isIn ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-3 scale-95'
+                  }`}
+                >
+                  <div className="flex gap-2.5 items-start">
+                    <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-stone-100 ring-1 ring-stone-200 text-stone-700 text-xs font-semibold">
+                      {r.client[0]}
+                    </span>
+                    <span>
+                      <span className="block text-[11px] tracking-wide text-stone-500 uppercase">
+                        {r.client} · {isDone ? 'Handled' : 'New request'}
+                      </span>
+                      {r.ask}
+                    </span>
+                  </div>
+                  {/* Handed to the team: opens beneath the request */}
+                  <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${isDone ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                    <div className="overflow-hidden">
+                      <div className="mt-2.5 pt-2.5 border-t border-stone-100 flex gap-2.5 items-start">
+                        <span className={`grid h-[26px] w-[26px] shrink-0 place-items-center rounded-lg text-white text-xs font-semibold ${r.dot}`}>
+                          {r.role[0]}
+                        </span>
+                        <span className="text-stone-900">
+                          <span className="block text-[11px] tracking-wide text-stone-500 uppercase">{r.role}</span>
+                          {r.done}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </FadeInOnScroll>
   </section>
 );
+};
