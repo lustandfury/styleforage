@@ -627,4 +627,11 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 .occ-row { animation: occ-row-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes occ-tab-fill { from { width: 0; } to { width: 100%; } }
 .occ-tab-progress { animation: occ-tab-fill linear both; }
-@media (prefers-reduced-motion: reduce) { .occ-row { animation: none; } }
+/* Hero card tabs: the highlight glides between tabs; the card's screen slides in from the side you switched towards */
+.occ-pill { transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.45s cubic-bezier(0.3, 1.25, 0.4, 1); }
+@keyframes occ-screen-next { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes occ-screen-prev { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+.occ-screen-next { display: block; animation: occ-screen-next 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.occ-screen-prev { display: block; animation: occ-screen-prev 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#occasion-panel { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .occ-row, .occ-screen-next, .occ-screen-prev { animation: none; } .occ-pill { transition: none; } }

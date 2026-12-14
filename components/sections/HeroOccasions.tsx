@@ -5,7 +5,7 @@ import { Check, RefreshCw } from 'lucide-react';
  * Hero visual: one slide per occasion (trip, keynote, gifts, new role). Each pairs a photo with the
  * shortlist the team is building for it: what we found, what the member already owns, and a swap Roz made,
  * so her taste stays in the story. Slides advance on their own (paused on hover, focus, off-screen and for
- * reduced motion) and the tabs underneath switch them.
+ * reduced motion) and the tabs at the top of the card switch them, like switching screens in an app.
  *
  * Photos are stand-ins until Roz shoots one per occasion (a suitcase being packed, a fitting, gifts being
  * wrapped, a closet edit).
@@ -83,7 +83,28 @@ const SLIDES: Slide[] = [
 const EVERY = 5200;
 
 export const HeroOccasions: React.FC = () => {
-  const [index, setIndex] = useState(0);
+  const [index, setIndexRaw] = useState(0);
+  /** Which way the card's screen slides: 1 = towards the next tab, -1 = back */
+  const [dir, setDir] = useState<1 | -1>(1);
+  const setIndex = (next: number | ((i: number) => number), auto = false) =>
+    setIndexRaw((cur) => {
+      const n = typeof next === 'function' ? next(cur) : next;
+      if (n !== cur) setDir(auto || n > cur ? 1 : -1);
+      return n;
+    });
+  // The white highlight slides under the active tab, like an app's segmented control
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      const btn = tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[index];
+      if (btn) setPill({ x: btn.offsetLeft, w: btn.offsetWidth });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [index]);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -102,7 +123,7 @@ export const HeroOccasions: React.FC = () => {
   const running = visible && !paused && !reduced;
   useEffect(() => {
     if (!running) return;
-    const t = window.setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), EVERY);
+    const t = window.setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length, true), EVERY);
     return () => window.clearTimeout(t);
   }, [running, index]);
 
@@ -130,30 +151,6 @@ export const HeroOccasions: React.FC = () => {
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
-
-          {/* Occasion tabs: a frosted pill on the photo's top edge, like story controls; the active one fills as its slide plays */}
-          <div className="absolute inset-x-0 top-3 md:top-4 flex justify-center px-3">
-            <div role="tablist" aria-label="Occasions" className="flex gap-0.5 rounded-full bg-stone-900/30 p-1 backdrop-blur-md ring-1 ring-white/15">
-              {SLIDES.map((s, i) => (
-                <button
-                  key={s.tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-controls="occasion-panel"
-                  onClick={() => setIndex(i)}
-                  className={`relative overflow-hidden whitespace-nowrap rounded-full px-3 md:px-3.5 py-1.5 text-[13px] font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                    i === index ? 'bg-white text-stone-900 shadow-sm' : 'text-white/85 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  {s.tab}
-                  {i === index && running && (
-                    <span key={index} aria-hidden className="occ-tab-progress absolute bottom-0 left-0 h-[2px] bg-stone-900/25" style={{ animationDuration: `${EVERY}ms` }} />
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* The shortlist the team is building for this occasion */}
@@ -163,14 +160,46 @@ export const HeroOccasions: React.FC = () => {
           aria-live="polite"
           className="relative -mt-20 mx-3 md:mx-0 md:mt-0 md:absolute md:right-0 md:top-[90px] md:w-[380px] lg:right-auto lg:left-0 lg:top-auto lg:bottom-12 lg:w-[350px] rounded-[22px] bg-white text-left shadow-[0_30px_60px_-30px_rgba(28,25,23,0.45)] ring-1 ring-black/[0.04] overflow-hidden"
         >
-          <div className="flex items-baseline justify-between px-4 pt-4 pb-2.5">
-            <span className="font-semibold text-stone-900 text-[15px]">{slide.title}</span>
+          {/* Occasion tabs, inside the card like an app's segmented control: the highlight slides to the tab you pick,
+              the screen below slides in from that side, and the active tab fills as its slide plays */}
+          <div className="px-3 pt-3">
+            <div ref={tabsRef} role="tablist" aria-label="Occasions" className="relative flex rounded-full bg-stone-100 p-1">
+              {pill && (
+                <span
+                  aria-hidden
+                  className="occ-pill absolute top-1 bottom-1 left-0 overflow-hidden rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]"
+                  style={{ transform: `translateX(${pill.x}px)`, width: pill.w }}
+                >
+                  {running && (
+                    <span key={index} className="occ-tab-progress absolute bottom-0 left-0 h-[2px] bg-sage-600/40" style={{ animationDuration: `${EVERY}ms` }} />
+                  )}
+                </span>
+              )}
+              {SLIDES.map((s, i) => (
+                <button
+                  key={s.tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-controls="occasion-panel"
+                  onClick={() => setIndex(i)}
+                  className={`relative z-[1] flex-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-600 ${
+                    i === index ? 'text-stone-900' : 'text-stone-500 hover:text-stone-800'
+                  }`}
+                >
+                  {s.tab}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-baseline justify-between px-4 pt-3.5 pb-2.5 overflow-hidden">
+            <span key={index} className={`font-semibold text-stone-900 text-[15px] ${dir > 0 ? 'occ-screen-next' : 'occ-screen-prev'}`}>{slide.title}</span>
             <span className="text-xs text-stone-500">building…</span>
           </div>
           <div className="mx-4 mb-1.5 h-[3px] rounded bg-stone-100">
             <div className="h-full rounded bg-sage-600 transition-[width] duration-700 ease-out" style={{ width: `${slide.progress}%` }} />
           </div>
-          <ul key={index}>
+          <ul key={index} className={dir > 0 ? 'occ-screen-next' : 'occ-screen-prev'}>
             {slide.rows.map((r, i) => (
               <li
                 key={r.name}
