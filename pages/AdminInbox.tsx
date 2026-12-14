@@ -409,7 +409,7 @@ export const AdminInbox: React.FC = () => {
         <section className="bg-white rounded-2xl border border-stone-100 p-4 md:p-5 space-y-3" aria-label="Look up a reference">
           <form onSubmit={lookUpRef} className="flex flex-wrap items-center gap-2">
             <label htmlFor="ref-lookup" className="text-sm text-stone-600">
-              Texts from the site end with <span className="font-mono">(ref K7Q2)</span>. Look one up:
+              Older texts from the site end with <span className="font-mono">(ref K7Q2)</span>; new ones don&apos;t. Look one up:
             </label>
             <input
               id="ref-lookup"

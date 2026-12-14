@@ -27,13 +27,13 @@ const WHO: { lead: string; rest: string; image: string; chat: StartChat }[] = [
     lead: "You've stepped up.",
     rest: "New role, new room, and your wardrobe hasn't caught up.",
     image: '/images/who-are-you/02-stepped-up.webp',
-    chat: { request: 'Help me get ready for a new role.', answers: { who: 'new-role', need: 'everyday' } },
+    chat: { request: 'Help me look the part.', answers: { who: 'new-role', need: 'everyday' } },
   },
   {
     lead: 'Nothing fits right now.',
     rest: "Your body's changing, and you want to look good now, not someday.",
     image: '/images/who-are-you/03-nothing-fits.webp',
-    chat: { request: 'Help me get ready for a wardrobe that fits again.', answers: { who: 'changed', need: 'fit' } },
+    chat: { request: 'Help me look good right now.', answers: { who: 'changed', need: 'fit' } },
   },
   {
     lead: 'You live out of a suitcase.',

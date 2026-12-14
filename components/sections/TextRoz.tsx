@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
 import { GetReadySheet, type Answers } from './GetReadySheet';
-import { recordVisit, withRef } from '../../utils/visit';
+import { recordVisit } from '../../utils/visit';
 
 /**
  * Roz's number for the message boxes until the texting service is set up. Once it is, the number
@@ -11,7 +11,7 @@ import { recordVisit, withRef } from '../../utils/visit';
 const ROZ_NUMBER = '+16462924851';
 const ROZ_NUMBER_LABEL = '(646) 292-4851';
 
-const PREFILLED_TEXT = "Hi! I'd love help getting ready for what's coming up.";
+const PREFILLED_TEXT = "Hi Roz! I'd love help getting ready for what's coming up.";
 
 export interface TextStartInfo {
   enabled: boolean;
@@ -195,7 +195,7 @@ const PREFIX = 'Help me get ready for ';
 
 /**
  * Types each occasion out, holds, deletes, moves on. Stops while the visitor is typing.
- * Returns what's on screen and the full occasion being shown (used if they send it untouched).
+ * Returns what's on screen and the full occasion being shown.
  */
 function useTypewriter(words: string[], paused: boolean): { text: string; word: string } {
   const [index, setIndex] = useState(0);
@@ -337,28 +337,30 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     () => (leadOccasion ? [leadOccasion, ...OCCASIONS.filter((o) => o !== leadOccasion)] : OCCASIONS),
     [leadOccasion],
   );
-  const { text: typed, word: occasion } = useTypewriter(occasions, typing || collapsed || sheetOpen || step !== 'compose');
+  const { text: typed } = useTypewriter(occasions, typing || collapsed || sheetOpen || step !== 'compose');
   const active = typing || sheetOpen || step !== 'compose';
   useEffect(() => {
     onActiveChange?.(active);
   }, [active, onActiveChange]);
   const marker = primary ? { 'data-text-start': '' } : {};
-  // Untouched, they're sending the example on screen: always the whole occasion, never a half-typed one
-  const request = (draft.trim() || `${PREFIX}${occasion}.`).slice(0, 500);
+  // Untouched, the cycling occasion was only an example: send what we know (that they want help), never
+  // an occasion they didn't pick, like "my first board meeting"
+  const request = (draft.trim() || `${PREFIX}what's coming up.`).slice(0, 500);
   const message = (outgoing || request).slice(0, 700);
 
   const launch = (e: React.FormEvent) => {
     e.preventDefault();
     // Always straight to the three quick taps (who, when, what they need most), then the text opens.
-    // The floating pill too: it sends the occasion it was last showing.
+    // The floating pill too.
     onExpand?.();
     setSheetOpen(true);
   };
 
   const send = (composed: string, answers: Answers = {}) => {
-    // Note what this visit did and tag the text with its reference, so the conversation can be traced back to it
-    const ref = recordVisit({ request, answers, device: onPhone ? 'phone' : 'computer' });
-    const text = withRef(composed, ref).slice(0, 700);
+    // Note what this visit did (request, answers, look, source). The text itself carries no reference code:
+    // it read as odd in a personal hello (decided Dec 14), so visits are no longer linked to texts automatically
+    recordVisit({ request, answers, device: onPhone ? 'phone' : 'computer' });
+    const text = composed.slice(0, 700);
     setOutgoing(text);
     setSheetOpen(false);
     setPreset(undefined);

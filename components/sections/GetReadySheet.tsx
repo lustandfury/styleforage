@@ -58,16 +58,29 @@ export const QUESTIONS: Question[] = [
 
 export type Answers = Partial<Record<Question['id'], string>>;
 
-/** The text they'll send: their request, then the answers as one natural sentence. */
+/**
+ * Their request in their own voice, as a first-person ask: "Help me get ready for …" (how the box and the
+ * cards phrase it) becomes "I need help getting ready for …". Anything they typed another way is left alone.
+ */
+function asAsk(request: string): string {
+  const r = request.trim().replace(/[.!?]*$/, '.');
+  if (/^help me get ready for /i.test(r)) return r.replace(/^help me get ready for /i, 'I need help getting ready for ');
+  if (/^help me look /i.test(r)) return r.replace(/^help me look /i, 'I need help looking ');
+  // Typed straight after the box's "Help me get ready for …" placeholder: "my sister's wedding in May"
+  if (/^[a-z]/.test(r) && !/^i\b/.test(r)) return `I need help getting ready for ${r}`;
+  return r.charAt(0).toUpperCase() + r.slice(1);
+}
+
+/** The text they'll send: a hello to Roz, their request, then the answers as one natural sentence. */
 export function composeMessage(request: string, answers: Answers): string {
   const phrases = QUESTIONS.map((q) => q.options.find((o) => o.id === answers[q.id])?.phrase).filter(Boolean) as string[];
-  const first = request.trim().replace(/[.!?]*$/, '.');
-  if (!phrases.length) return `Hi! ${first}`;
+  const first = asAsk(request);
+  if (!phrases.length) return `Hi Roz! ${first}`;
   const joined =
     phrases.length === 1
       ? phrases[0]
       : `${phrases.slice(0, -1).join(', ')}${phrases.length > 2 ? ',' : ''} and ${phrases[phrases.length - 1]}`;
-  return `Hi! ${first} ${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
+  return `Hi Roz! ${first} ${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
 }
 
 interface Props {

@@ -74,7 +74,7 @@ CMS functions follow a pattern: single function per entity type handling GET/POS
 - `onboarding-morning.ts` — Scheduled every 15 min: once business hours start, texts Roz the drafts that waited overnight (once per day)
 - `onboarding-start.ts` — Public: start a conversation from the site (number + consent), rate limited
 - `inbox.ts` — Admin API for the inbox and funnel
-- `visit.ts` — Website visits (`lib/visit.ts`): the site records what a visitor did (request, three answers, look, source) under a short reference and adds "(ref K7Q2)" to the pre-filled text (`utils/visit.ts`); incoming texts with a reference are linked to their visit. GET `?ref=` is admin only (the Inbox has a lookup)
+- `visit.ts` — Website visits (`lib/visit.ts`): the site records what a visitor did (request, three answers, look, source) under a short reference (`utils/visit.ts`). Since Dec 14 the pre-filled text no longer carries "(ref K7Q2)" (it read oddly in a hello to Roz), so new texts aren't linked to visits automatically; older texts with a reference still are. GET `?ref=` is admin only (the Inbox has a lookup)
 
 Onboarding rule: the AI assistant is Roz's front desk and always says it's an AI. In business hours a new client gets "let me see if Roz is free to chat" and Roz gets a text: 1 = chat now (her hello is drafted for her), 0 = busy, or her own hello. Busy or no answer in 5 minutes → the client is told she's with a client and the assistant starts on details. After the first fixed message, nothing is sent without Roz's approval except intake questions from the assistant while she's away (after hours, or busy; Inbox setting, on by default). First looks, prices and offers always wait for Roz. Business hours live in the Inbox settings (default weekdays 9–6, Toronto).
 
