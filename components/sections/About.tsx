@@ -66,9 +66,20 @@ export const About: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-xl">
             <EditorialSectionLabel number="02" label="Editor-in-Chief" className="mb-6 md:mb-8" />
-            <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight mb-6 md:mb-8" style={{ fontWeight: 700 }}>
-              Roslyn Costanzo
-            </h2>
+            {/* Her name with her photo, the same avatar she texts from */}
+            <div className="flex items-center gap-4 md:gap-5 mb-6 md:mb-8">
+              <img
+                src="/images/roz-avatar.jpg"
+                alt="Roz (Roslyn Costanzo)"
+                width={80}
+                height={80}
+                loading="lazy"
+                className="w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+              />
+              <h2 className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-[1.1] md:leading-tight" style={{ fontWeight: 700 }}>
+                Roslyn Costanzo
+              </h2>
+            </div>
             <div ref={bioRef} className="pl-4 md:pl-6 relative">
               {/* Left editorial rule */}
               <div className="absolute left-0 top-0 bottom-0 w-px bg-stone-200" />
