@@ -130,6 +130,30 @@ export const HeroOccasions: React.FC = () => {
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
+
+          {/* Occasion tabs: a frosted pill on the photo's top edge, like story controls; the active one fills as its slide plays */}
+          <div className="absolute inset-x-0 top-3 md:top-4 flex justify-center px-3">
+            <div role="tablist" aria-label="Occasions" className="flex gap-0.5 rounded-full bg-stone-900/30 p-1 backdrop-blur-md ring-1 ring-white/15">
+              {SLIDES.map((s, i) => (
+                <button
+                  key={s.tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-controls="occasion-panel"
+                  onClick={() => setIndex(i)}
+                  className={`relative overflow-hidden whitespace-nowrap rounded-full px-3 md:px-3.5 py-1.5 text-[13px] font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                    i === index ? 'bg-white text-stone-900 shadow-sm' : 'text-white/85 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {s.tab}
+                  {i === index && running && (
+                    <span key={index} aria-hidden className="occ-tab-progress absolute bottom-0 left-0 h-[2px] bg-stone-900/25" style={{ animationDuration: `${EVERY}ms` }} />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* The shortlist the team is building for this occasion */}
@@ -182,27 +206,6 @@ export const HeroOccasions: React.FC = () => {
         </div>
       </div>
 
-      {/* Occasion tabs */}
-      <div role="tablist" aria-label="Occasions" className="mt-5 md:mt-0 lg:mt-5 flex flex-wrap justify-center md:justify-start lg:justify-end gap-2">
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.tab}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            aria-controls="occasion-panel"
-            onClick={() => setIndex(i)}
-            className={`relative overflow-hidden rounded-full px-4 py-2 text-sm cursor-pointer transition-colors ${
-              i === index ? 'bg-stone-900 text-white' : 'bg-sand-200/70 text-stone-600 hover:bg-sand-200'
-            }`}
-          >
-            {s.tab}
-            {i === index && running && (
-              <span key={index} aria-hidden className="occ-tab-progress absolute bottom-0 left-0 h-[2px] bg-white/60" style={{ animationDuration: `${EVERY}ms` }} />
-            )}
-          </button>
-        ))}
-      </div>
     </div>
   );
 };
