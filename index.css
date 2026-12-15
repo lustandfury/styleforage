@@ -542,8 +542,7 @@ html[data-look='living'] [data-site] .wardrobe-tile { border: 2px solid var(--in
 /* Section labels in mustard, the yellow badge in bubblegum */
 html[data-look='living'] [data-site] .bg-\[\#FDD245\] { background-color: var(--bubblegum) !important; }
 html[data-look='living'] [data-site] .text-\[\#FDD245\] { color: var(--mustard) !important; }
-/* More stickers: the step cards, the "who are you" cards, the plan cards (kept straight: tilts read as too playful, Dec 14) */
-html[data-look='living'] [data-site] .rounded-3xl.bg-white\/70,
+/* More stickers: the "who are you" cards and the plan cards (step cards stay as in the other looks, Dec 14) (kept straight: tilts read as too playful, Dec 14) */
 html[data-look='living'] [data-site] #who-are-you li > button,
 html[data-look='living'] [data-site] #services article {
   border: 2px solid var(--ink) !important;
@@ -551,10 +550,7 @@ html[data-look='living'] [data-site] #services article {
   border-radius: 22px;
   background-color: var(--color-white);
 }
-html[data-look='living'] [data-site] .rounded-3xl.rounded-tl-none.bg-white\/70 { border-top-left-radius: 0; }
 html[data-look='living'] [data-site] #services article.bg-sage-900 { background-color: var(--ink); box-shadow: 6px 6px 0 var(--mustard) !important; }
-html[data-look='living'] [data-site] #what-to-expect li .rounded-t-2xl { border: 2px solid var(--ink); border-bottom: 0; background-color: var(--mustard); color: var(--ink); }
-html[data-look='living'] [data-site] #what-to-expect li .rounded-t-2xl + svg { display: none; }
 html[data-look='living'] [data-site] #who-are-you li > button:hover { background-color: var(--bubblegum); }
 /* Section labels: the number in a mustard disc (no squiggles, decided Dec 14) */
 html[data-look='living'] [data-site] .section-label > span:first-child {
@@ -784,3 +780,7 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 .occ-screen-prev { display: block; animation: occ-screen-prev 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 #occasion-panel { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .occ-row, .occ-screen-next, .occ-screen-prev { animation: none; } .occ-pill { transition: none; } }
+
+/* The step cards' folder tab joins its card with an inward curve, in the card's own (look-aware) colour */
+.step-tab-curve { --tab: color-mix(in oklab, var(--color-white) 70%, transparent); background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--tab) 16px); }
+html[data-look='editorial'] [data-site] .step-tab-curve { --tab: color-mix(in oklab, var(--surface) 75%, transparent); }

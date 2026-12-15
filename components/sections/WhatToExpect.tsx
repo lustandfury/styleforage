@@ -35,8 +35,7 @@ export const WhatToExpect: React.FC = () => (
               Step <span className="font-serif text-sage-600 text-base normal-case tracking-normal align-[-1px]">{i + 1}</span>
               <span
                 aria-hidden
-                className="absolute bottom-0 -right-4 w-4 h-4"
-                style={{ background: 'radial-gradient(circle at 100% 0, transparent 15.5px, rgb(255 255 255 / 0.7) 16px)' }}
+                className="step-tab-curve absolute bottom-0 -right-4 w-4 h-4"
               />
             </span>
             <div className="flex-1 rounded-3xl rounded-tl-none bg-white/70 p-6 md:p-7 shadow-[0_18px_40px_-32px_rgba(28,25,23,0.35)]">

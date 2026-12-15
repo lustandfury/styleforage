@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
+import { RozNote } from './RozNote';
 import { startChat, type StartChat } from './TextRoz';
 
 /**
@@ -104,8 +105,11 @@ export const WhoAreYou: React.FC = () => (
               </button>
             </li>
           ))}
+          {/* The grid's empty slot (row 3 on tablets, row 2 on desktop): a text from Roz. Last in the list on phones. */}
+          <li className="flex items-center md:items-end md:p-6 pt-3">
+            <RozNote text="Whichever it is, one text and I'll take it from there." />
+          </li>
         </ul>
-        <p className="mt-6 text-stone-900 text-base md:text-lg">Whichever it is, one text and I'll take it from there.</p>
       </div>
     </FadeInOnScroll>
   </section>
