@@ -21,7 +21,7 @@ const REQUESTS = [
   { client: 'Jen', ask: 'New role Jan 6. My closet feels dated.', role: 'Roz', done: 'Approved. Her first look is on its way.', dot: 'bg-stone-900', pos: '-right-6 bottom-0' },
 ];
 
-/** Plays once when the photo is well into view: requests arrive one by one, then get handled one by one */
+/** Plays once when the photo is well into view: each request arrives, is handled, then files into the stack (about 4.5s in all) */
 const useRequestTimeline = (count: number) => {
   const ref = useRef<HTMLDivElement>(null);
   const [arrived, setArrived] = useState(0);
@@ -40,14 +40,13 @@ const useRequestTimeline = (count: number) => {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
+        // Each card runs its own short life: arrives, gets handled, then files into the stack. Cards overlap.
+        const STAGGER = 700, HANDLE_AFTER = 700, FILE_AFTER = 1100;
         for (let i = 0; i < count; i++) {
-          timers.push(window.setTimeout(() => setArrived(i + 1), 250 + i * 650));
-          timers.push(window.setTimeout(() => setHandled(i + 1), 250 + count * 650 + 600 + i * 900));
-        }
-        // Once all are handled, they file away into an ordered stack, first to last
-        const allHandled = 250 + count * 650 + 600 + (count - 1) * 900 + 500;
-        for (let i = 0; i < count; i++) {
-          timers.push(window.setTimeout(() => setFiled(i + 1), allHandled + 2200 + i * 550));
+          const t = 250 + i * STAGGER;
+          timers.push(window.setTimeout(() => setArrived(i + 1), t));
+          timers.push(window.setTimeout(() => setHandled(i + 1), t + HANDLE_AFTER));
+          timers.push(window.setTimeout(() => setFiled(i + 1), t + HANDLE_AFTER + FILE_AFTER));
         }
       },
       { threshold: 0.45 }
