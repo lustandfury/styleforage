@@ -539,7 +539,7 @@ html[data-look='living'] [data-site] .wardrobe-tile { border: 2px solid var(--in
 /* Section labels in mustard, the yellow badge in bubblegum */
 html[data-look='living'] [data-site] .bg-\[\#FDD245\] { background-color: var(--bubblegum) !important; }
 html[data-look='living'] [data-site] .text-\[\#FDD245\] { color: var(--mustard) !important; }
-/* More stickers: the step cards, the "who are you" cards, the plan cards; each sits at a slight, jaunty tilt */
+/* More stickers: the step cards, the "who are you" cards, the plan cards (kept straight: tilts read as too playful, Dec 14) */
 html[data-look='living'] [data-site] .rounded-3xl.bg-white\/70,
 html[data-look='living'] [data-site] #who-are-you li > button,
 html[data-look='living'] [data-site] #services article {
@@ -552,12 +552,6 @@ html[data-look='living'] [data-site] .rounded-3xl.rounded-tl-none.bg-white\/70 {
 html[data-look='living'] [data-site] #services article.bg-sage-900 { background-color: var(--ink); box-shadow: 6px 6px 0 var(--mustard) !important; }
 html[data-look='living'] [data-site] #what-to-expect li .rounded-t-2xl { border: 2px solid var(--ink); border-bottom: 0; background-color: var(--mustard); color: var(--ink); }
 html[data-look='living'] [data-site] #what-to-expect li .rounded-t-2xl + svg { display: none; }
-@media (min-width: 768px) {
-  html[data-look='living'] [data-site] :is(#what-to-expect li, #who-are-you li, #testimonials li):nth-child(odd) { transform: rotate(-1.2deg); }
-  html[data-look='living'] [data-site] :is(#what-to-expect li, #who-are-you li, #testimonials li):nth-child(even) { transform: rotate(1deg); }
-  html[data-look='living'] [data-site] #services article:not(.bg-sage-900):first-child { transform: rotate(-1deg); }
-  html[data-look='living'] [data-site] #services article:not(.bg-sage-900):last-child { transform: rotate(1deg); }
-}
 html[data-look='living'] [data-site] #who-are-you li > button:hover { background-color: var(--bubblegum); }
 /* Section labels: the number in a mustard disc, a squiggle for the rule */
 html[data-look='living'] [data-site] .section-label > span:first-child {
