@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, RefreshCw } from 'lucide-react';
+import { CalendarDays, Check, Clock, Gift, Luggage, RefreshCw, Scissors, type LucideIcon } from 'lucide-react';
 
 /**
  * Hero visual: one slide per occasion (trip, keynote, gifts, new role). Each pairs a photo with the
@@ -17,6 +17,8 @@ type Row = {
   /** Thumbnail; wardrobe illustrations sit on a tinted tile, photos fill it */
   img?: string;
   illustration?: boolean;
+  /** For task rows (no product photo): an icon on a tinted tile, so the row reads as a step the team is on */
+  icon?: LucideIcon;
   /** done = picked, swap = Roz changed it, pending = still in progress */
   state: 'done' | 'swap' | 'pending';
 };
@@ -36,7 +38,7 @@ const SLIDES: Slide[] = [
       { name: 'Navy blazer', note: 'Already yours · goes with 6 pieces', img: '/images/first-look/blazer.jpg', state: 'done' },
       { name: 'Silk blouse', note: 'In your size at 2 stores', img: '/images/first-look/blouse.jpg', state: 'done' },
       { name: 'Ankle boots', note: 'Roz: swap for flats (Lisbon hills)', img: '/images/first-look/boots.jpg', state: 'swap' },
-      { name: 'Packing list on its way', state: 'pending' },
+      { name: 'Packing list on its way', icon: Luggage, state: 'pending' },
     ],
   },
   {
@@ -49,7 +51,7 @@ const SLIDES: Slide[] = [
       { name: 'Black sheath dress', note: 'Reads well on camera · in your size', img: `${W}/little-black-dress.webp`, illustration: true, state: 'done' },
       { name: 'Camel coat', note: 'For the walk in · already yours', img: `${W}/camel-coat.webp`, illustration: true, state: 'done' },
       { name: 'Block heels', note: 'Roz: two hours on stage, go lower', img: '/images/first-look/boots.jpg', state: 'swap' },
-      { name: 'Tailor booked for Thursday', state: 'done' },
+      { name: 'Tailor booked for Thursday', icon: Scissors, state: 'done' },
     ],
   },
   {
@@ -62,7 +64,7 @@ const SLIDES: Slide[] = [
       { name: 'Straw hat for Dana', note: 'Right on her style · $140', img: `${W}/sun-hat.webp`, illustration: true, state: 'done' },
       { name: 'Cashmere knit for your sister', note: 'Her size from last year · $210', img: `${W}/blue-top.webp`, illustration: true, state: 'done' },
       { name: 'For your assistant', note: "Roz: something she'll actually wear", img: `${W}/mustard-skirt.webp`, illustration: true, state: 'swap' },
-      { name: 'Ready to order by Dec 18', state: 'pending' },
+      { name: 'Ready to order by Dec 18', icon: Gift, state: 'pending' },
     ],
   },
   {
@@ -75,7 +77,7 @@ const SLIDES: Slide[] = [
       { name: 'Wrap dress', note: 'Board days · works with 4 pieces', img: `${W}/wrap-dress.webp`, illustration: true, state: 'done' },
       { name: 'Navy blazer', note: 'Already yours · re-tailored', img: '/images/first-look/blazer.jpg', state: 'done' },
       { name: 'Green midi', note: 'Roz: save it for the offsite', img: `${W}/green-dress.webp`, illustration: true, state: 'swap' },
-      { name: 'Closet edit Saturday, 10am', state: 'pending' },
+      { name: 'Closet edit Saturday, 10am', icon: CalendarDays, state: 'pending' },
     ],
   },
 ];
@@ -212,8 +214,12 @@ export const HeroOccasions: React.FC = () => {
                     alt=""
                     className={`h-12 w-12 shrink-0 rounded-[10px] bg-sand-100 ${r.illustration ? 'object-contain p-1' : 'object-cover'}`}
                   />
+                ) : r.icon ? (
+                  <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-[10px] bg-sage-50 text-sage-700">
+                    <r.icon size={20} strokeWidth={1.75} />
+                  </span>
                 ) : (
-                  <span className="h-12 w-12 shrink-0 rounded-[10px] bg-stone-50" />
+                  <span aria-hidden className="h-12 w-12 shrink-0 rounded-[10px] bg-stone-50" />
                 )}
                 <span className="min-w-0 flex-1 leading-snug">
                   <span className="block text-[15px] text-stone-900 font-medium">{r.name}</span>
@@ -227,6 +233,11 @@ export const HeroOccasions: React.FC = () => {
                 {r.state === 'swap' && (
                   <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-stone-100 text-stone-500" aria-label="Swapped by Roz">
                     <RefreshCw size={12} strokeWidth={2.5} />
+                  </span>
+                )}
+                {r.state === 'pending' && (
+                  <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full border border-dashed border-stone-300 text-stone-400" aria-label="In progress">
+                    <Clock size={12} strokeWidth={2.5} />
                   </span>
                 )}
               </li>
