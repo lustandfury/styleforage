@@ -2,7 +2,7 @@ import React from 'react';
 import { Check, Link2 } from 'lucide-react';
 
 /**
- * Under each "What to expect" step: a small piece of the real experience at that step.
+ * Inside each "What to expect" card, under the step text: a small piece of the real experience at that step.
  * 1 the first chat, 2 a text when something comes up, 3 the lookbook link. Colours come from the
  * stone / white / sage scales so they follow the visitor's look (bg-white/85 and bg-stone-100/70, not bg-white or bg-stone-50,
  * keep the living room's sticker outline off them).

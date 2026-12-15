@@ -17,7 +17,7 @@ const STEPS = [
   },
 ];
 
-/** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab, and under each a piece of the experience (StepTouchpoints). */
+/** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab, with a piece of the experience (StepTouchpoints) inside the card under the text. */
 export const WhatToExpect: React.FC = () => (
   <section id="what-to-expect" className="bg-sand-50 py-16 md:py-24 scroll-mt-24" aria-labelledby="what-to-expect-title">
     <div className="container mx-auto px-4">
@@ -41,19 +41,22 @@ export const WhatToExpect: React.FC = () => (
                 className="step-tab-curve absolute bottom-0 -right-4 w-4 h-4"
               />
             </span>
-            <div className="flex-1 rounded-3xl rounded-tl-none bg-white/70 p-6 md:p-7 shadow-[0_18px_40px_-32px_rgba(28,25,23,0.35)]">
-              <h3 className="font-medium text-stone-900 text-lg leading-snug">{s.title}</h3>
-              <p className="mt-2 text-stone-700 text-base leading-relaxed md:text-stone-600">{s.body}</p>
+            {/* The card holds the step text and, below it, a piece of the real experience at this step.
+                Nested subgrid: text and example rows line up across the three cards. */}
+            <div className="flex-1 flex flex-col md:row-span-2 md:grid md:grid-rows-subgrid md:gap-0 rounded-3xl rounded-tl-none bg-white/70 p-6 md:p-7 shadow-[0_18px_40px_-32px_rgba(28,25,23,0.35)]">
+              <div>
+                <h3 className="font-medium text-stone-900 text-lg leading-snug">{s.title}</h3>
+                <p className="mt-2 text-stone-700 text-base leading-relaxed md:text-stone-600">{s.body}</p>
+              </div>
+              {(() => {
+                const Touchpoint = STEP_TOUCHPOINTS[i];
+                return (
+                  <FadeInOnScroll delay={i * 120} className="mt-6 self-start w-full">
+                    <Touchpoint />
+                  </FadeInOnScroll>
+                );
+              })()}
             </div>
-            {/* A piece of the real experience at this step */}
-            {(() => {
-              const Touchpoint = STEP_TOUCHPOINTS[i];
-              return (
-                <FadeInOnScroll delay={i * 120} className="mt-4 self-start">
-                  <Touchpoint />
-                </FadeInOnScroll>
-              );
-            })()}
           </li>
         ))}
       </ol>
