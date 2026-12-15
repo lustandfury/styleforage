@@ -4,13 +4,15 @@ import React, { useEffect, useRef, useState } from 'react';
  * Texts from Roz that pop in when they scroll into view: typing dots, then her bubble, one message at a time.
  * Used in the empty slot at the end of the "Who are you?" grid and for "How I'm paid" in Membership.
  * Pass one string or several (several read like a real run of texts). Colours come from stone-* so it follows the look.
+ * `ask`: a client's question that arrives first, on the right in iMessage blue (client texts are always blue), so Roz's texts read as her answer.
  */
-export const RozNote: React.FC<{ text: string | string[]; className?: string }> = ({ text, className = '' }) => {
+export const RozNote: React.FC<{ text: string | string[]; ask?: string; className?: string }> = ({ text, ask, className = '' }) => {
   const messages = Array.isArray(text) ? text : [text];
   const ref = useRef<HTMLDivElement>(null);
   // How many messages are sent so far, and whether Roz is "typing" the next one
   const [sent, setSent] = useState(0);
   const [typing, setTyping] = useState(false);
+  const [asked, setAsked] = useState(false);
   const started = typing || sent > 0;
 
   useEffect(() => {
@@ -22,8 +24,15 @@ export const RozNote: React.FC<{ text: string | string[]; className?: string }> 
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
-        if (reduced) return setSent(messages.length);
+        if (reduced) {
+          setAsked(true);
+          return setSent(messages.length);
+        }
         let t = 0;
+        if (ask) {
+          setAsked(true);
+          t = 700;
+        }
         messages.forEach((m, i) => {
           timers.push(setTimeout(() => setTyping(true), t));
           // First message after a short pause; later ones take a little longer the longer they are
@@ -45,7 +54,20 @@ export const RozNote: React.FC<{ text: string | string[]; className?: string }> 
   const bubble = 'relative rounded-[20px] px-4 py-2.5 text-base md:text-[17px] leading-snug text-stone-900 bg-stone-100';
 
   return (
-    <div ref={ref} className={`flex items-end gap-2.5 ${className}`}>
+    <div ref={ref} className={`flex flex-col gap-3 ${className}`}>
+      {ask && (
+        <p
+          className={
+            asked
+              ? 'sf-im-pop relative self-end max-w-[85%] rounded-[20px] rounded-br-[6px] bg-[#0A84FF] px-4 py-2.5 text-base md:text-[17px] leading-snug text-[#FFFFFF]'
+              : 'sr-only'
+          }
+        >
+          {ask}
+          {asked && <Tail side="right" />}
+        </p>
+      )}
+    <div className="flex items-end gap-2.5">
       <img
         src="/images/roz-avatar.jpg"
         alt=""
@@ -79,12 +101,18 @@ export const RozNote: React.FC<{ text: string | string[]; className?: string }> 
         )}
       </div>
     </div>
+    </div>
   );
 };
 
-/** iMessage-style tail on the bubble's bottom left, in the bubble's colour */
-const Tail: React.FC = () => (
-  <svg aria-hidden viewBox="0 0 12 16" className="absolute -left-[5px] bottom-0 w-3 h-4 text-stone-100" fill="currentColor">
+/** iMessage-style tail on the bubble's bottom corner, in the bubble's colour (left for Roz, right for the client) */
+const Tail: React.FC<{ side?: 'left' | 'right' }> = ({ side = 'left' }) => (
+  <svg
+    aria-hidden
+    viewBox="0 0 12 16"
+    className={`absolute bottom-0 w-3 h-4 ${side === 'left' ? '-left-[5px] text-stone-100' : '-right-[5px] -scale-x-100 text-[#0A84FF]'}`}
+    fill="currentColor"
+  >
     <path d="M0 16 Q6 15 7 5 L12 5 L12 16 Z" />
   </svg>
 );

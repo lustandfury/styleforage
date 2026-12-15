@@ -186,6 +186,7 @@ export const Membership: React.FC = () => (
           <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1">How I'm paid</span>
           <RozNote
             className="max-w-xl"
+            ask="So how do you get paid?"
             text={[
               "Your membership is my fee. I don't mark up clothes or earn more when you buy more.",
               "You order straight from the store. Some retailers pay me a small referral fee, and it never changes your price.",
