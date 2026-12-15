@@ -163,7 +163,7 @@ export const Membership: React.FC = () => (
           number="05"
           label="Membership"
           heading="A wardrobe partner, not a shopping trip"
-          description="Most people don't need a stylist. Honestly. But if your life keeps changing (a new role, a changing body, a calendar full of moments that matter), I'll keep you ready all year: planned ahead, sourced for you, a text away."
+          description="Most people don't need a stylist. But most people aren't you. When your life keeps changing (a new role, a changing body, a calendar full of moments that matter), the real question is what staying ready should cost you in time and money. Less than you'd think: I'll keep you ready all year, planned ahead, sourced for you, a text away."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">
