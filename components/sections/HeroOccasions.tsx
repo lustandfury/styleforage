@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CalendarDays, Check, Clock, Gift, Luggage, RefreshCw, Scissors, type LucideIcon } from 'lucide-react';
 
 /**
- * Hero visual: one slide per occasion (trip, keynote, gifts, new role). Each pairs a photo with the
+ * Hero visual: one slide per occasion (trip, keynote, new role, gifts). Each pairs a photo with the
  * shortlist the team is building for it: what we found, what the member already owns, and a swap Roz made,
  * so her taste stays in the story. Slides advance on their own (paused on hover, focus, off-screen and for
  * reduced motion) and the tabs at the top of the card switch them, like switching screens in an app.
@@ -69,29 +69,32 @@ const SLIDES: Slide[] = [
     ],
   },
   {
-    tab: 'Gifts',
-    title: 'Holiday gifts · 5 people',
-    photo: '/images/hero-image.webp',
-    alt: 'A rail of soft neutral clothes',
-    progress: 54,
-    rows: [
-      { name: 'Straw hat for Dana', note: 'Right on her style · $140', img: `${P}/straw-hat.webp`, state: 'done' },
-      { name: 'Cashmere knit for your sister', note: 'Her size from last year · $210', img: `${P}/cashmere-knit.webp`, state: 'done' },
-      { name: 'Silk scarf for your assistant', note: "Roz: something she'll actually wear", img: `${P}/silk-scarf.webp`, state: 'swap' },
-      { name: 'Ready to order by Dec 18', icon: Gift, state: 'pending' },
-    ],
-  },
-  {
     tab: 'New role',
     title: 'New role · starts Jan 6',
-    photo: '/images/closet overhaul.avif',
-    alt: 'Hands going through a rail of shirts',
+    photo: '/images/new-role-laptop.webp',
+    alt: 'A woman in a taupe suit and silk neck scarf, laptop under her arm',
+    focus: '47% 30%',
+    desktopZoom: { scale: 1.5, origin: '0% 30%' },
     progress: 40,
     rows: [
       { name: 'Wrap dress', note: 'Board days · works with 4 pieces', img: `${P}/wrap-dress.webp`, state: 'done' },
       { name: 'Navy blazer', note: 'Already yours · re-tailored', img: `${P}/navy-blazer.webp`, state: 'done' },
       { name: 'Green midi', note: 'Roz: save it for the offsite', img: `${P}/green-midi.webp`, state: 'swap' },
       { name: 'Closet edit Saturday, 10am', icon: CalendarDays, state: 'pending' },
+    ],
+  },
+  {
+    tab: 'Gifts',
+    title: 'Holiday gifts · 5 people',
+    photo: '/images/gifts-holiday.webp',
+    alt: 'A boy kisses his mother on the cheek as she holds a wrapped gift',
+    focus: '30% 40%',
+    progress: 54,
+    rows: [
+      { name: 'Straw hat for Dana', note: 'Right on her style · $140', img: `${P}/straw-hat.webp`, state: 'done' },
+      { name: 'Cashmere knit for your sister', note: 'Her size from last year · $210', img: `${P}/cashmere-knit.webp`, state: 'done' },
+      { name: 'Silk scarf for your assistant', note: "Roz: something she'll actually wear", img: `${P}/silk-scarf.webp`, state: 'swap' },
+      { name: 'Ready to order by Dec 18', icon: Gift, state: 'pending' },
     ],
   },
 ];

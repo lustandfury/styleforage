@@ -18,3 +18,7 @@ green-midi.webp  https://unsplash.com/photos/person-wearing-green-dress-with-bel
 Slide photo (hero card, Keynote tab):
 keynote-speaker.webp  https://www.pexels.com/photo/man-in-brown-suit-jacket-talking-in-the-microphone-8349232/
   Pexels License: free commercial use, no attribution required (https://www.pexels.com/license/). 1600px wide, WebP.
+
+Slide photos (hero card, New role and Gifts tabs), Pexels License as above:
+new-role-laptop.webp  https://www.pexels.com/photo/a-woman-carrying-a-laptop-8067897/
+gifts-holiday.webp    https://www.pexels.com/photo/a-boy-in-plaid-shirt-kissing-a-woman-in-white-top-holding-a-gift-box-6210191/
