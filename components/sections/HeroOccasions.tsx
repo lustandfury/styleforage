@@ -43,8 +43,10 @@ const SLIDES: Slide[] = [
   {
     tab: 'Trip',
     title: 'Milan + Lisbon · 9 days',
-    photo: '/images/vacation-wardrobe.jpg',
-    alt: 'Clothes laid out for a trip',
+    photo: '/images/trip-resort.webp',
+    alt: 'Three friends in sunglasses and summer dresses under palm trees',
+    focus: '50% 38%',
+    desktopZoom: { scale: 1.25, origin: '0% 38%' },
     progress: 68,
     rows: [
       { name: 'Navy blazer', note: 'Already yours · goes with 6 pieces', img: `${P}/navy-blazer.webp`, state: 'done' },
