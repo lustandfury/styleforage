@@ -23,3 +23,8 @@ Slide photos (hero card, New role and Gifts tabs), Pexels License as above:
 new-role-laptop.webp  https://www.pexels.com/photo/a-woman-carrying-a-laptop-8067897/
 gifts-holiday.webp    https://www.pexels.com/photo/a-boy-in-plaid-shirt-kissing-a-woman-in-white-top-holding-a-gift-box-6210191/
 trip-resort.webp      https://www.pexels.com/photo/models-posing-in-sunglasses-and-dresses-12723174/  (Trip tab, 1000px wide: it loads first, so kept light)
+
+Menswear (headline tiles), Unsplash License as above:
+oxford-shoes.webp  https://unsplash.com/photos/brown-leather-wingtip-oxford-shoes-on-wooden-surface-2jQ6YwDbiGI
+suit-jacket.webp   https://unsplash.com/photos/a-suit-on-a-swinger-LkR6zTayf-o
+(ankle-boots.webp cropped locally, centred on the boot, from the 800px original)

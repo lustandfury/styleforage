@@ -4,12 +4,12 @@ import React, { useEffect, useState } from 'react';
  * Clothes tucked into the headline (modelled on Mobbin's hero, which slots app icons between words).
  * Each slot's space is there from the start (so the headline never reflows); a tile pops into it a beat after
  * the page loads, then cycles through garments with a soft blur-and-scale swap, slots taking turns. Tap a slot to see the next piece. Decorative only: the headline still reads as text.
- * Pieces are the same product photos as the hero card's shortlist (public/images/hero-items, Unsplash), filling the tile.
+ * Pieces are product photos from public/images/hero-items (Unsplash): most from the hero card's shortlist, plus menswear (oxfords, a suit jacket) so men see themselves too.
  */
 const WARDROBE = [
   'camel-coat',
-  'silk-scarf',
-  'black-sheath-dress',
+  'oxford-shoes',
+  'suit-jacket',
   'straw-hat',
   'navy-blazer',
   'ankle-boots',
