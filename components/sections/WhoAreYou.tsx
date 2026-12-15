@@ -74,9 +74,10 @@ export const WhoAreYou: React.FC = () => (
               <button
                 type="button"
                 onClick={() => startChat({ ...chat, scroll: 'after' })}
-                className="group w-full h-full text-left flex md:flex-col items-center md:items-stretch gap-4 md:gap-0 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 p-3 md:p-0 min-h-[44px] overflow-hidden transition-colors cursor-pointer"
+                className="group w-full h-full text-left flex items-center gap-4 md:gap-5 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 p-3 min-h-[44px] overflow-hidden transition-colors cursor-pointer"
               >
-                <span className="shrink-0 w-20 h-20 md:w-full md:h-auto md:aspect-[4/3] rounded-xl md:rounded-none overflow-hidden bg-stone-100">
+                {/* Compact row card at every size (Dec 14): square photo beside the text, so the five moments scan in one glance on desktop. */}
+                <span className="shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-xl overflow-hidden bg-stone-100">
                   {/* Phones get a tight square crop (*-thumb.webp, 240px) so the small thumbnail still reads; md+ gets the full photo. */}
                   <picture>
                     <source media="(min-width: 768px)" srcSet={image} width={800} height={600} />
@@ -91,7 +92,7 @@ export const WhoAreYou: React.FC = () => (
                     />
                   </picture>
                 </span>
-                <span className="flex-1 flex items-start justify-between gap-4 md:px-6 md:py-5">
+                <span className="flex-1 flex items-start justify-between gap-3 md:pr-2">
                   <span className="text-base leading-relaxed text-stone-700">
                     <span className="block text-stone-900 font-medium">{lead}</span>
                     {rest}
@@ -106,7 +107,7 @@ export const WhoAreYou: React.FC = () => (
             </li>
           ))}
           {/* The grid's empty slot (row 3 on tablets, row 2 on desktop): a text from Roz. Last in the list on phones. */}
-          <li className="flex items-center md:items-end md:p-6 pt-3">
+          <li className="flex items-center md:px-4 pt-3 md:pt-0">
             <RozNote text="Whichever it is, one text and I'll take it from there." />
           </li>
         </ul>
