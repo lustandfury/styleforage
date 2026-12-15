@@ -533,6 +533,9 @@ html[data-look='living'] [data-site] :is(.bg-brand, .bg-stone-900):is(button, a)
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 html[data-look='living'] [data-site] :is(.bg-brand, .bg-stone-900):is(button, a):hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+/* Ink buttons: an ink shadow would just merge into the button, so theirs is mustard (like the dark plan card) */
+html[data-look='living'] [data-site] .bg-stone-900:is(button, a) { box-shadow: 3px 3px 0 var(--mustard); }
+html[data-look='living'] [data-site] .bg-stone-900:is(button, a):hover { box-shadow: 1px 1px 0 var(--mustard); }
 /* Photos get a 70s arch */
 html[data-look='living'] [data-site] .rounded-\[28px\] { border-radius: 999px 999px 28px 28px; }
 html[data-look='living'] [data-site] .wardrobe-tile { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 40%; }
