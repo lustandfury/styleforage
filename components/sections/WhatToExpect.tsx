@@ -1,5 +1,7 @@
 import React from 'react';
 import { EditorialSectionLabel } from '../EditorialSectionLabel';
+import { FadeInOnScroll } from '../FadeInOnScroll';
+import { STEP_TOUCHPOINTS } from './StepTouchpoints';
 const STEPS = [
   {
     title: 'Start with a quick chat',
@@ -15,7 +17,7 @@ const STEPS = [
   },
 ];
 
-/** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab. */
+/** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab, and under each a piece of the experience (StepTouchpoints). */
 export const WhatToExpect: React.FC = () => (
   <section id="what-to-expect" className="bg-sand-50 py-16 md:py-24 scroll-mt-24" aria-labelledby="what-to-expect-title">
     <div className="container mx-auto px-4">
@@ -42,6 +44,15 @@ export const WhatToExpect: React.FC = () => (
               <h3 className="font-medium text-stone-900 text-lg leading-snug">{s.title}</h3>
               <p className="mt-2 text-stone-700 text-base leading-relaxed md:text-stone-600">{s.body}</p>
             </div>
+            {/* A piece of the real experience at this step */}
+            {(() => {
+              const Touchpoint = STEP_TOUCHPOINTS[i];
+              return (
+                <FadeInOnScroll delay={i * 120} className="mt-4">
+                  <Touchpoint />
+                </FadeInOnScroll>
+              );
+            })()}
           </li>
         ))}
       </ol>
