@@ -4,8 +4,8 @@ import { Check, Link2 } from 'lucide-react';
 /**
  * Under each "What to expect" step: a small piece of the real experience at that step.
  * 1 the first chat, 2 a text when something comes up, 3 the lookbook link. Colours come from the
- * stone / white / sage scales so they follow the visitor's look (bg-white/85, not bg-white, keeps the
- * living room's sticker outline off them).
+ * stone / white / sage scales so they follow the visitor's look (bg-white/85 and bg-stone-100/70, not bg-white or bg-stone-50,
+ * keep the living room's sticker outline off them).
  */
 const surface = 'rounded-2xl bg-white/85 ring-1 ring-black/[0.05] shadow-[0_14px_32px_-24px_rgba(28,25,23,0.4)]';
 const label = 'mb-2 pl-1 text-[10.5px] font-medium uppercase tracking-[0.16em] text-stone-400';
@@ -40,14 +40,14 @@ const OneText: React.FC = () => (
   <div>
     <p className={label}>When something comes up</p>
     <div className={`${surface} p-3 flex flex-col gap-2`}>
-      <div className="rounded-xl bg-stone-50 px-3 py-2 text-[13px] leading-snug">
+      <div className="rounded-xl bg-stone-100/70 px-3 py-2 text-[13px] leading-snug">
         <span className="flex items-center justify-between text-[11px] text-stone-400">
           <span className="uppercase tracking-wide">You</span>
           <span>9:41 AM</span>
         </span>
         <span className="text-stone-800">Keynote on the 12th. Sharp, not stiff.</span>
       </div>
-      <div className="flex items-start gap-2 rounded-xl bg-stone-50 px-3 py-2 text-[13px] leading-snug">
+      <div className="flex items-start gap-2 rounded-xl bg-stone-100/70 px-3 py-2 text-[13px] leading-snug">
         <Avatar />
         <span className="flex-1">
           <span className="flex items-center justify-between text-[11px] text-stone-400">

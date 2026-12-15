@@ -29,9 +29,10 @@ export const WhatToExpect: React.FC = () => (
       >
         One text, and it's handled.
       </h2>
-      <ol className="mt-10 md:mt-14 grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-6">
+      <ol className="mt-10 md:mt-14 grid gap-6 md:grid-cols-3 md:gap-x-5 md:gap-y-0 lg:gap-x-6">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="flex flex-col">
+          <li key={s.title} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-3">
+            {/* Subgrid: tabs, cards and touchpoints line up across the three steps */}
             {/* A folder tab carrying the step number, joined to its card with a soft inward curve */}
             <span className="relative self-start rounded-t-2xl bg-white/70 pl-5 pr-5 pt-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-500">
               Step <span className="font-serif text-sage-600 text-base normal-case tracking-normal align-[-1px]">{i + 1}</span>
@@ -48,7 +49,7 @@ export const WhatToExpect: React.FC = () => (
             {(() => {
               const Touchpoint = STEP_TOUCHPOINTS[i];
               return (
-                <FadeInOnScroll delay={i * 120} className="mt-4">
+                <FadeInOnScroll delay={i * 120} className="mt-4 self-start">
                   <Touchpoint />
                 </FadeInOnScroll>
               );
