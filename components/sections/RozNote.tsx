@@ -1,34 +1,48 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * A text from Roz that pops in when it scrolls into view: typing dots first, then her bubble.
- * Used in the empty slot at the end of the "Who are you?" grid. Colours come from stone-* so it follows the look.
+ * Texts from Roz that pop in when they scroll into view: typing dots, then her bubble, one message at a time.
+ * Used in the empty slot at the end of the "Who are you?" grid and for "How I'm paid" in Membership.
+ * Pass one string or several (several read like a real run of texts). Colours come from stone-* so it follows the look.
  */
-export const RozNote: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => {
+export const RozNote: React.FC<{ text: string | string[]; className?: string }> = ({ text, className = '' }) => {
+  const messages = Array.isArray(text) ? text : [text];
   const ref = useRef<HTMLDivElement>(null);
-  const [stage, setStage] = useState<'idle' | 'typing' | 'sent'>('idle');
+  // How many messages are sent so far, and whether Roz is "typing" the next one
+  const [sent, setSent] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const started = typing || sent > 0;
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timers: ReturnType<typeof setTimeout>[] = [];
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
-        if (reduced) return setStage('sent');
-        setStage('typing');
-        timer = setTimeout(() => setStage('sent'), 1100);
+        if (reduced) return setSent(messages.length);
+        let t = 0;
+        messages.forEach((m, i) => {
+          timers.push(setTimeout(() => setTyping(true), t));
+          // First message after a short pause; later ones take a little longer the longer they are
+          t += i === 0 ? 1100 : Math.min(1800, 600 + m.length * 12);
+          timers.push(setTimeout(() => { setTyping(false); setSent(i + 1); }, t));
+          t += 350;
+        });
       },
       { rootMargin: '0px 0px -15% 0px' }
     );
     observer.observe(el);
     return () => {
       observer.disconnect();
-      if (timer) clearTimeout(timer);
+      timers.forEach(clearTimeout);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const bubble = 'relative rounded-[20px] px-4 py-2.5 text-base md:text-[17px] leading-snug text-stone-900 bg-stone-100';
 
   return (
     <div ref={ref} className={`flex items-end gap-2.5 ${className}`}>
@@ -37,31 +51,32 @@ export const RozNote: React.FC<{ text: string; className?: string }> = ({ text, 
         alt=""
         width={36}
         height={36}
-        className={`w-9 h-9 shrink-0 rounded-full object-cover transition-opacity duration-300 ${stage === 'idle' ? 'opacity-0' : 'opacity-100'}`}
+        className={`w-9 h-9 shrink-0 rounded-full object-cover transition-opacity duration-300 ${started ? 'opacity-100' : 'opacity-0'}`}
       />
-      <div className="min-w-0">
-        <p className={`mb-1 ml-3 text-xs font-medium text-stone-500 transition-opacity duration-300 ${stage === 'idle' ? 'opacity-0' : 'opacity-100'}`}>
+      <div className="min-w-0 flex flex-col items-start gap-1">
+        <p className={`ml-3 text-xs font-medium text-stone-500 transition-opacity duration-300 ${started ? 'opacity-100' : 'opacity-0'}`}>
           Roz
         </p>
-        <div className="relative">
-          {stage === 'typing' && (
-            <div className="sf-im-pop relative inline-flex gap-1 rounded-[20px] rounded-bl-[6px] bg-stone-100 px-4 py-3" aria-hidden>
-              {[0, 0.15, 0.3].map((d) => (
-                <span key={d} className="sf-im-dot w-2 h-2 rounded-full bg-stone-400" style={{ animationDelay: `${d}s` }} />
-              ))}
-              <Tail />
-            </div>
-          )}
-          {/* Always in the DOM for screen readers and the prerender; shown once "sent" */}
-          <p
-            className={`relative rounded-[20px] rounded-bl-[6px] bg-stone-100 px-4 py-2.5 text-base md:text-[17px] leading-snug text-stone-900 ${
-              stage === 'sent' ? 'sf-im-pop' : 'sr-only'
-            }`}
-          >
-            {text}
-            {stage === 'sent' && <Tail />}
-          </p>
-        </div>
+        {/* Every message is always in the DOM for screen readers and the prerender; each shows once "sent" */}
+        {messages.map((m, i) => {
+          const shown = i < sent;
+          // Like iMessage: only the last visible bubble in the run gets the tail and the tight corner
+          const last = shown && i === sent - 1 && !typing;
+          return (
+            <p key={i} className={shown ? `${bubble} sf-im-pop ${last ? 'rounded-bl-[6px]' : ''}` : 'sr-only'}>
+              {m}
+              {last && <Tail />}
+            </p>
+          );
+        })}
+        {typing && (
+          <div className="sf-im-pop relative inline-flex gap-1 rounded-[20px] rounded-bl-[6px] bg-stone-100 px-4 py-3" aria-hidden>
+            {[0, 0.15, 0.3].map((d) => (
+              <span key={d} className="sf-im-dot w-2 h-2 rounded-full bg-stone-400" style={{ animationDelay: `${d}s` }} />
+            ))}
+            <Tail />
+          </div>
+        )}
       </div>
     </div>
   );

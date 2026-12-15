@@ -3,6 +3,7 @@ import { BadgeCheck, Check, MessageCircle } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 import { TextRoz, startChat, type StartChat } from './TextRoz';
+import { RozNote } from './RozNote';
 
 interface Tier {
   id: string;
@@ -179,14 +180,18 @@ export const Membership: React.FC = () => (
           <TextRoz />
         </div>
 
-        {/* Trust line: how Roz is paid (the counter-position). The 30-day promise lives on the membership card only, so it's stated once. */}
+        {/* Trust line: how Roz is paid (the counter-position), as a run of texts from Roz like the "Who are you?" note.
+            The 30-day promise lives on the membership card only, so it's stated once. */}
         <div className="mt-12 md:mt-16 grid md:grid-cols-[9rem_1fr] gap-x-10 gap-y-4 md:gap-y-10 items-start max-w-4xl">
           <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1">How I'm paid</span>
-          <p className="text-stone-700 text-base md:text-lg leading-relaxed md:font-light">
-            Your membership is my fee. I don't mark up clothes or earn more when you buy more. You order directly from
-            the store, and some retailers pay me a small referral fee that never changes your price. Sometimes the best
-            advice is to wear what you already own.
-          </p>
+          <RozNote
+            className="max-w-xl"
+            text={[
+              "Your membership is my fee. I don't mark up clothes or earn more when you buy more.",
+              "You order straight from the store. Some retailers pay me a small referral fee, and it never changes your price.",
+              "And sometimes the best advice is to wear what you already own.",
+            ]}
+          />
         </div>
       </div>
     </FadeInOnScroll>
