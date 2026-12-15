@@ -8,8 +8,8 @@ import { recordVisit } from '../../utils/visit';
  * Roz's number for the message boxes until the texting service is set up. Once it is, the number
  * comes from the server instead (and computers get the "where should Roz text you?" step).
  */
-const ROZ_NUMBER = '+16462924851';
-const ROZ_NUMBER_LABEL = '(646) 292-4851';
+const ROZ_NUMBER = '+16472924851';
+const ROZ_NUMBER_LABEL = '(647) 292-4851';
 
 const PREFILLED_TEXT = "Hi Roz! I'd love help getting ready for what's coming up.";
 

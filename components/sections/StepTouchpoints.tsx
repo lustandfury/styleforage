@@ -12,7 +12,7 @@ const ios: React.CSSProperties = {
   fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif',
   colorScheme: 'light',
 };
-const surface = 'rounded-[18px] bg-[#FFFFFF] text-[#000000] ring-1 ring-black/[0.07] shadow-[0_14px_32px_-24px_rgba(28,25,23,0.4)]';
+const surface = 'rounded-[18px] bg-[#FFFFFF] text-[#000000] ring-1 ring-black/[0.07]';
 const label = 'mb-2 pl-1 text-[10.5px] font-medium uppercase tracking-[0.16em] text-stone-400';
 const inBubble = 'self-start max-w-[82%] rounded-[18px] rounded-bl-[6px] bg-[#E9E9EA] px-3 py-1.5 text-[#000000]';
 const outBubble = 'self-end max-w-[82%] rounded-[18px] rounded-br-[6px] bg-[#0A84FF] px-3 py-1.5 text-[#FFFFFF]';
