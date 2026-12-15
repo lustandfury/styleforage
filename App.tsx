@@ -61,10 +61,15 @@ const AppLayout = () => {
       applyLook(null);
       return;
     }
+    // The welcome is always shown in the house style, even with a saved look (?welcome); picking applies the look
+    if (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome()) {
+      applyLook(null, false);
+      setWelcoming(true);
+      return;
+    }
+    document.documentElement.classList.remove('sf-welcoming');
     const saved = getSavedLook();
     if (saved && document.documentElement.dataset.look !== saved.look) applyLook(saved);
-    if (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome()) setWelcoming(true);
-    else document.documentElement.classList.remove('sf-welcoming');
   }, [isStandalonePage]);
   
   return (

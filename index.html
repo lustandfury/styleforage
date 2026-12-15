@@ -128,14 +128,15 @@
         var sfLook = JSON.parse(localStorage.getItem('sf-look') || 'null');
         // The statement colour comes with the look (utils/look.ts LOOKS)
         var sfAccents = { classic: 'cobalt', living: 'tangerine', editorial: 'copper' };
-        if (sfLook && sfAccents[sfLook.look]) {
-          document.documentElement.dataset.look = sfLook.look;
-          document.documentElement.dataset.accent = sfAccents[sfLook.look];
-        }
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        if (sfMainSite && (/[?&]welcome\b/.test(location.search) || (!sfLook && !navigator.webdriver))) {
+        var sfWelcoming = sfMainSite && (/[?&]welcome\b/.test(location.search) || (!sfLook && !navigator.webdriver));
+        if (sfWelcoming) {
+          // The welcome is always in the house style; picking a look dresses the site
           document.documentElement.classList.add('sf-welcoming');
+        } else if (sfLook && sfAccents[sfLook.look]) {
+          document.documentElement.dataset.look = sfLook.look;
+          document.documentElement.dataset.accent = sfAccents[sfLook.look];
         }
       } catch (e) {}
     </script>
