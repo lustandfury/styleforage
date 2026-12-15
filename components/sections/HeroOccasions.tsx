@@ -83,7 +83,8 @@ const SLIDES: Slide[] = [
   },
 ];
 
-const EVERY = 5200;
+/** How long each occasion shows before the card moves on */
+const EVERY = 4200;
 
 export const HeroOccasions: React.FC = () => {
   const [index, setIndexRaw] = useState(0);
@@ -97,11 +98,11 @@ export const HeroOccasions: React.FC = () => {
     });
   // The white highlight slides under the active tab, like an app's segmented control
   const tabsRef = useRef<HTMLDivElement>(null);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const [pill, setPill] = useState<{ x: number; w: number; h: number } | null>(null);
   React.useLayoutEffect(() => {
     const measure = () => {
       const btn = tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[index];
-      if (btn) setPill({ x: btn.offsetLeft, w: btn.offsetWidth });
+      if (btn) setPill({ x: btn.offsetLeft, w: btn.offsetWidth, h: btn.offsetHeight });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -170,11 +171,27 @@ export const HeroOccasions: React.FC = () => {
               {pill && (
                 <span
                   aria-hidden
-                  className="occ-pill absolute top-1 bottom-1 left-0 overflow-hidden rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]"
+                  className="occ-pill absolute top-1 bottom-1 left-0 overflow-hidden rounded-full bg-white text-sage-600 shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]"
                   style={{ transform: `translateX(${pill.x}px)`, width: pill.w }}
                 >
+                  {/* The timer traces the pill's outline, clockwise from the top left */}
                   {running && (
-                    <span key={index} className="occ-tab-progress absolute bottom-0 left-0 h-[2px] bg-sage-600/40" style={{ animationDuration: `${EVERY}ms` }} />
+                    <svg key={index} className="absolute inset-0 h-full w-full" viewBox={`0 0 ${pill.w} ${pill.h}`} aria-hidden>
+                      <rect
+                        className="occ-tab-progress"
+                        x={1}
+                        y={1}
+                        width={Math.max(pill.w - 2, 0)}
+                        height={Math.max(pill.h - 2, 0)}
+                        rx={(pill.h - 2) / 2}
+                        pathLength={100}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                        strokeLinecap="round"
+                        style={{ animationDuration: `${EVERY}ms` }}
+                      />
+                    </svg>
                   )}
                 </span>
               )}
@@ -207,7 +224,7 @@ export const HeroOccasions: React.FC = () => {
               <li
                 key={r.name}
                 className={`occ-row flex items-center gap-3 border-t border-stone-100 px-4 py-2.5 ${r.state === 'pending' ? 'text-stone-400' : ''}`}
-                style={{ animationDelay: `${i * 140}ms` }}
+                style={{ animationDelay: `${i * 100}ms` }}
               >
                 {r.img ? (
                   <img

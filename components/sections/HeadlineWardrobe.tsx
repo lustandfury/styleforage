@@ -4,19 +4,21 @@ import React, { useEffect, useState } from 'react';
  * Clothes tucked into the headline (modelled on Mobbin's hero, which slots app icons between words).
  * Each slot's space is there from the start (so the headline never reflows); a tile pops into it a beat after
  * the page loads, then cycles through garments with a soft blur-and-scale swap, slots taking turns. Tap a slot to see the next piece. Decorative only: the headline still reads as text.
- * Garments are cut from the "paper doll clothes set" illustration (public/images/wardrobe).
+ * Pieces are the same product photos as the hero card's shortlist (public/images/hero-items, Unsplash), filling the tile.
  */
 const WARDROBE = [
-  'floral-dress',
   'camel-coat',
-  'little-black-dress',
-  'sun-hat',
+  'silk-scarf',
+  'black-sheath-dress',
+  'straw-hat',
+  'navy-blazer',
+  'ankle-boots',
+  'green-midi',
+  'cashmere-knit',
   'wrap-dress',
-  'mustard-skirt',
-  'green-dress',
-  'blue-top',
-  'sundress',
-].map((n) => `/images/wardrobe/${n}.webp`);
+  'block-heels',
+  'silk-blouse',
+].map((n) => `/images/hero-items/${n}.webp`);
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
