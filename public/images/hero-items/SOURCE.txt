@@ -1,7 +1,7 @@
 Hero card product thumbnails (components/sections/HeroOccasions.tsx).
 All from Unsplash, free tier only (no Unsplash+), under the Unsplash License: free commercial use, no attribution required.
 https://unsplash.com/license
-Downloaded Dec 14, 2026 at 160x160 (square crop), WebP.
+Downloaded Dec 14, 2026 at 160x160, WebP. Blazer, blouse, sheath dress, coat and wrap dress are cropped in on the garment (Unsplash focal-point crop).
 
 navy-blazer.webp  https://unsplash.com/photos/elegant-woman-posing-in-a-navy-pinstripe-suit-L9DZdvIr-10
 silk-blouse.webp  https://unsplash.com/photos/a-woman-in-a-dark-teal-blouse-and-black-pants-KQ8DbpsQfOo
