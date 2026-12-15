@@ -14,3 +14,7 @@ cashmere-knit.webp  https://unsplash.com/photos/a-stack-of-sweaters-sitting-on-t
 silk-scarf.webp  https://unsplash.com/photos/a-white-bust-with-a-colorful-scarf-draped-around-it-XJJRjzkYTiY
 wrap-dress.webp  https://unsplash.com/photos/a-woman-in-a-blue-dress-posing-for-a-picture-aQvjIk1bR-4
 green-midi.webp  https://unsplash.com/photos/person-wearing-green-dress-with-belt-iIN_YplJMuE
+
+Slide photo (hero card, Keynote tab):
+keynote-speaker.webp  https://www.pexels.com/photo/man-in-brown-suit-jacket-talking-in-the-microphone-8349232/
+  Pexels License: free commercial use, no attribution required (https://www.pexels.com/license/). 1600px wide, WebP.

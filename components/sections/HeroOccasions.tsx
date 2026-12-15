@@ -23,7 +23,18 @@ type Row = {
   state: 'done' | 'swap' | 'pending';
 };
 
-type Slide = { tab: string; title: string; photo: string; alt: string; progress: number; rows: Row[] };
+type Slide = {
+  tab: string;
+  title: string;
+  photo: string;
+  alt: string;
+  /** CSS object-position for the photo, when the subject isn't centred (default: centre) */
+  focus?: string;
+  /** Desktop only: zoom the photo around a point, to move its subject clear of the card (which sits over the photo's left side) */
+  desktopZoom?: { scale: number; origin: string };
+  progress: number;
+  rows: Row[];
+};
 
 /** Product thumbnails, one per item (Unsplash; see public/images/hero-items/SOURCE.txt) */
 const P = '/images/hero-items';
@@ -45,8 +56,10 @@ const SLIDES: Slide[] = [
   {
     tab: 'Keynote',
     title: 'Keynote · March 12',
-    photo: '/images/special-events-wardrobe.webp',
-    alt: 'An outfit chosen for a big event',
+    photo: '/images/keynote-speaker.webp',
+    alt: 'A speaker in a camel blazer talking into a microphone',
+    focus: '45% 30%',
+    desktopZoom: { scale: 1.5, origin: '0% 30%' },
     progress: 82,
     rows: [
       { name: 'Black sheath dress', note: 'Reads well on camera · in your size', img: `${P}/black-sheath-dress.webp`, state: 'done' },
@@ -152,7 +165,14 @@ export const HeroOccasions: React.FC = () => {
               alt={i === index ? s.alt : ''}
               aria-hidden={i !== index}
               loading={i === 0 ? 'eager' : 'lazy'}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
+              style={
+                {
+                  objectPosition: s.focus,
+                  '--z': s.desktopZoom?.scale ?? 1,
+                  '--zo': s.desktopZoom?.origin ?? 'center',
+                } as React.CSSProperties
+              }
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 lg:[transform:scale(var(--z))] lg:[transform-origin:var(--zo)] ${i === index ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
         </div>
