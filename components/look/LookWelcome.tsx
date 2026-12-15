@@ -95,7 +95,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     // …and the welcome wipes away as the dressed site rises in beneath it
     later(
       () => {
-        chooseLook({ look: id, accent: next.accent }, 'welcome');
+        chooseLook(id, 'welcome');
         const html = document.documentElement;
         html.classList.remove('sf-welcoming');
         html.classList.add('sf-reveal');
