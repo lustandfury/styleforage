@@ -25,7 +25,8 @@ type Row = {
 
 type Slide = { tab: string; title: string; photo: string; alt: string; progress: number; rows: Row[] };
 
-const W = '/images/wardrobe';
+/** Product thumbnails, one per item (Unsplash; see public/images/hero-items/SOURCE.txt) */
+const P = '/images/hero-items';
 
 const SLIDES: Slide[] = [
   {
@@ -35,9 +36,9 @@ const SLIDES: Slide[] = [
     alt: 'Clothes laid out for a trip',
     progress: 68,
     rows: [
-      { name: 'Navy blazer', note: 'Already yours · goes with 6 pieces', img: '/images/first-look/blazer.jpg', state: 'done' },
-      { name: 'Silk blouse', note: 'In your size at 2 stores', img: '/images/first-look/blouse.jpg', state: 'done' },
-      { name: 'Ankle boots', note: 'Roz: swap for flats (Lisbon hills)', img: '/images/first-look/boots.jpg', state: 'swap' },
+      { name: 'Navy blazer', note: 'Already yours · goes with 6 pieces', img: `${P}/navy-blazer.webp`, state: 'done' },
+      { name: 'Silk blouse', note: 'In your size at 2 stores', img: `${P}/silk-blouse.webp`, state: 'done' },
+      { name: 'Ankle boots', note: 'Roz: swap for flats (Lisbon hills)', img: `${P}/ankle-boots.webp`, state: 'swap' },
       { name: 'Packing list on its way', icon: Luggage, state: 'pending' },
     ],
   },
@@ -48,9 +49,9 @@ const SLIDES: Slide[] = [
     alt: 'An outfit chosen for a big event',
     progress: 82,
     rows: [
-      { name: 'Black sheath dress', note: 'Reads well on camera · in your size', img: `${W}/little-black-dress.webp`, illustration: true, state: 'done' },
-      { name: 'Camel coat', note: 'For the walk in · already yours', img: `${W}/camel-coat.webp`, illustration: true, state: 'done' },
-      { name: 'Block heels', note: 'Roz: two hours on stage, go lower', img: '/images/first-look/boots.jpg', state: 'swap' },
+      { name: 'Black sheath dress', note: 'Reads well on camera · in your size', img: `${P}/black-sheath-dress.webp`, state: 'done' },
+      { name: 'Camel coat', note: 'For the walk in · already yours', img: `${P}/camel-coat.webp`, state: 'done' },
+      { name: 'Block heels', note: 'Roz: two hours on stage, go lower', img: `${P}/block-heels.webp`, state: 'swap' },
       { name: 'Tailor booked for Thursday', icon: Scissors, state: 'done' },
     ],
   },
@@ -61,9 +62,9 @@ const SLIDES: Slide[] = [
     alt: 'A rail of soft neutral clothes',
     progress: 54,
     rows: [
-      { name: 'Straw hat for Dana', note: 'Right on her style · $140', img: `${W}/sun-hat.webp`, illustration: true, state: 'done' },
-      { name: 'Cashmere knit for your sister', note: 'Her size from last year · $210', img: `${W}/blue-top.webp`, illustration: true, state: 'done' },
-      { name: 'For your assistant', note: "Roz: something she'll actually wear", img: `${W}/mustard-skirt.webp`, illustration: true, state: 'swap' },
+      { name: 'Straw hat for Dana', note: 'Right on her style · $140', img: `${P}/straw-hat.webp`, state: 'done' },
+      { name: 'Cashmere knit for your sister', note: 'Her size from last year · $210', img: `${P}/cashmere-knit.webp`, state: 'done' },
+      { name: 'Silk scarf for your assistant', note: "Roz: something she'll actually wear", img: `${P}/silk-scarf.webp`, state: 'swap' },
       { name: 'Ready to order by Dec 18', icon: Gift, state: 'pending' },
     ],
   },
@@ -74,9 +75,9 @@ const SLIDES: Slide[] = [
     alt: 'Hands going through a rail of shirts',
     progress: 40,
     rows: [
-      { name: 'Wrap dress', note: 'Board days · works with 4 pieces', img: `${W}/wrap-dress.webp`, illustration: true, state: 'done' },
-      { name: 'Navy blazer', note: 'Already yours · re-tailored', img: '/images/first-look/blazer.jpg', state: 'done' },
-      { name: 'Green midi', note: 'Roz: save it for the offsite', img: `${W}/green-dress.webp`, illustration: true, state: 'swap' },
+      { name: 'Wrap dress', note: 'Board days · works with 4 pieces', img: `${P}/wrap-dress.webp`, state: 'done' },
+      { name: 'Navy blazer', note: 'Already yours · re-tailored', img: `${P}/navy-blazer.webp`, state: 'done' },
+      { name: 'Green midi', note: 'Roz: save it for the offsite', img: `${P}/green-midi.webp`, state: 'swap' },
       { name: 'Closet edit Saturday, 10am', icon: CalendarDays, state: 'pending' },
     ],
   },

@@ -1,0 +1,16 @@
+Hero card product thumbnails (components/sections/HeroOccasions.tsx).
+All from Unsplash, free tier only (no Unsplash+), under the Unsplash License: free commercial use, no attribution required.
+https://unsplash.com/license
+Downloaded Dec 14, 2026 at 160x160 (square crop), WebP.
+
+navy-blazer.webp  https://unsplash.com/photos/elegant-woman-posing-in-a-navy-pinstripe-suit-L9DZdvIr-10
+silk-blouse.webp  https://unsplash.com/photos/a-woman-in-a-dark-teal-blouse-and-black-pants-KQ8DbpsQfOo
+ankle-boots.webp  https://unsplash.com/photos/black-leather-boot-on-white-table-KKsB-eOAjVo
+black-sheath-dress.webp  https://unsplash.com/photos/young-woman-in-black-dress-posing-with-a-stool-t8mL4zHwSJw
+camel-coat.webp  https://unsplash.com/photos/woman-wearing-brown-single-breasted-coat-standing-in-front-of-gray-brick-wall-zkHv9pvrE9U
+block-heels.webp  https://unsplash.com/photos/black-high-heel-with-geometric-pattern-Hgt-pfNS49k
+straw-hat.webp  https://unsplash.com/photos/a-straw-hat-sitting-on-top-of-a-bed-6Tiy9BBCRKM
+cashmere-knit.webp  https://unsplash.com/photos/a-stack-of-sweaters-sitting-on-top-of-each-other-9cxiJMMUJZ4
+silk-scarf.webp  https://unsplash.com/photos/a-white-bust-with-a-colorful-scarf-draped-around-it-XJJRjzkYTiY
+wrap-dress.webp  https://unsplash.com/photos/a-woman-in-a-blue-dress-posing-for-a-picture-aQvjIk1bR-4
+green-midi.webp  https://unsplash.com/photos/person-wearing-green-dress-with-belt-iIN_YplJMuE
