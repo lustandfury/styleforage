@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { LOOK_EVENT, nextQuip } from '../../utils/look';
 
 const SHOW_MS = 4500;
+/** Right after the welcome the message sits over the hero copy, so it leaves sooner (Dec 14) */
+const SHOW_AFTER_WELCOME_MS = 2200;
 /** How long the exit (scrolling up and away, like an old message in a thread) takes */
 const OUT_MS = 420;
 
@@ -43,24 +45,27 @@ export const LookToast: React.FC = () => {
       setLeaving(false);
     }, OUT_MS);
   };
-  const schedule = () => {
+  const lastMs = useRef(SHOW_MS);
+  const schedule = (ms = lastMs.current) => {
+    lastMs.current = ms;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       if (!paused.current) hide();
-    }, SHOW_MS);
+    }, ms);
   };
 
   useEffect(() => {
     const onChange = (e: Event) => {
+      const fromWelcome = (e as CustomEvent<{ source?: string }>).detail?.source === 'welcome';
       const show = () => {
         setQuip(nextQuip());
         setKey((k) => k + 1);
         setLeaving(false);
         setVisible(true);
-        schedule();
+        schedule(fromWelcome ? SHOW_AFTER_WELCOME_MS : SHOW_MS);
       };
       // After the welcome, let the site finish revealing before the message arrives
-      if ((e as CustomEvent<{ source?: string }>).detail?.source === 'welcome') window.setTimeout(show, 450);
+      if (fromWelcome) window.setTimeout(show, 450);
       else show();
     };
     window.addEventListener(LOOK_EVENT, onChange);
