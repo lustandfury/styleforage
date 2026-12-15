@@ -78,7 +78,7 @@ export const WhoAreYou: React.FC = () => (
               >
                 {/* Compact row card at every size (Dec 14): a round, avatar-like photo beside the text, so each card reads like a chat and the five moments scan in one glance on desktop. */}
                 <span className="shrink-0 w-[72px] h-[72px] md:w-24 md:h-24 rounded-full overflow-hidden bg-stone-100">
-                  {/* Phones get a tight square crop (*-thumb.webp, 240px) so the small thumbnail still reads; md+ gets the full photo. */}
+                  {/* Phones get *-thumb.webp (240px); md+ the larger file. 01 and 04 are recropped to head and shoulders (Dec 14) to match the others in the round photo. */}
                   <picture>
                     <source media="(min-width: 768px)" srcSet={image} width={800} height={600} />
                     <img
