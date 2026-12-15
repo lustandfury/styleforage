@@ -74,7 +74,7 @@ export const WhoAreYou: React.FC = () => (
               <button
                 type="button"
                 onClick={() => startChat({ ...chat, scroll: 'after' })}
-                className="group w-full h-full text-left flex items-center gap-4 md:gap-5 rounded-2xl border border-stone-200 bg-sand-50 hover:bg-white hover:border-stone-900 p-3 min-h-[44px] overflow-hidden transition-colors cursor-pointer"
+                className="group w-full h-full text-left flex items-center gap-4 md:gap-5 rounded-2xl border border-stone-200 bg-white hover:border-stone-900 p-3 min-h-[44px] overflow-hidden transition-colors cursor-pointer"
               >
                 {/* Compact row card at every size (Dec 14): a round, avatar-like photo beside the text, so each card reads like a chat and the five moments scan in one glance on desktop. */}
                 <span className="shrink-0 w-[72px] h-[72px] md:w-24 md:h-24 rounded-full overflow-hidden bg-stone-100">

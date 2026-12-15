@@ -551,7 +551,11 @@ html[data-look='living'] [data-site] #services article {
   background-color: var(--color-white);
 }
 html[data-look='living'] [data-site] #services article.bg-sage-900 { background-color: var(--ink); box-shadow: 6px 6px 0 var(--mustard) !important; }
-html[data-look='living'] [data-site] #who-are-you li > button:hover { background-color: var(--bubblegum); }
+/* Who are you cards and the step cards: always plain white, no polka dots, no hover tint (Dec 14) */
+html[data-look='living'] [data-site] #who-are-you li > button,
+html[data-look='living'] [data-site] #who-are-you li > button:hover,
+html[data-look='living'] [data-site] #what-to-expect .bg-white\/70 { background-color: #FFFFFF !important; background-image: none !important; }
+html[data-look='living'] [data-site] #what-to-expect .step-tab-curve { --tab: #FFFFFF; }
 /* Section labels: the number in a mustard disc (no squiggles, decided Dec 14) */
 html[data-look='living'] [data-site] .section-label > span:first-child {
   display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px;
