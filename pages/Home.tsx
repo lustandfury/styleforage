@@ -26,11 +26,11 @@ export const Home: React.FC = () => {
         <meta property="og:url" content="https://styleforage.com/" />
         <meta property="og:title" content="Style Forage | Your wardrobe handled" />
         <meta property="og:description" content="Your wardrobe, handled. Style Forage proactively plans, sources, and manages what you wear for the talks, trips, and milestones ahead—so you can focus on what’s next." />
-        <meta property="og:image" content="https://styleforage.com/images/wardrobe-management-social.png" />
+        <meta property="og:image" content="https://styleforage.com/images/welcome-split-social.jpg" />
         <meta property="twitter:url" content="https://styleforage.com/" />
         <meta property="twitter:title" content="Style Forage | Your wardrobe handled" />
         <meta property="twitter:description" content="Your wardrobe, handled. Style Forage proactively plans, sources, and manages what you wear for the talks, trips, and milestones ahead—so you can focus on what’s next." />
-        <meta property="twitter:image" content="https://styleforage.com/images/wardrobe-management-social.png" />
+        <meta property="twitter:image" content="https://styleforage.com/images/welcome-split-social.jpg" />
       </Helmet>
 
       <Hero />
