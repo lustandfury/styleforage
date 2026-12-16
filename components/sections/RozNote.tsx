@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * Texts from Roz that pop in when they scroll into view: typing dots, then her bubble, one message at a time.
- * Used in the empty slot at the end of the "Who are you?" grid and for "How I'm paid" in Membership.
+ * Used in the empty slot at the end of the "Who are you?" grid, for "How I'm paid" in Membership, and in Testimonials.
  * Pass one string or several (several read like a real run of texts). Colours come from stone-* so it follows the look.
  * `ask`: a client's question that arrives first, on the right in iMessage blue (client texts are always blue), so Roz's texts read as her answer.
+ * The block is sized to its finished conversation from the first frame, so the page below never moves as the texts arrive.
  */
 export const RozNote: React.FC<{ text: string | string[]; ask?: string; className?: string }> = ({ text, ask, className = '' }) => {
   const messages = Array.isArray(text) ? text : [text];
@@ -52,55 +53,61 @@ export const RozNote: React.FC<{ text: string | string[]; ask?: string; classNam
   }, []);
 
   const bubble = 'relative rounded-[20px] px-4 py-2.5 text-base md:text-[17px] leading-snug text-stone-900 bg-stone-100';
+  const askBubble = 'relative self-end max-w-[85%] rounded-[20px] rounded-br-[6px] bg-[#0A84FF] px-4 py-2.5 text-base md:text-[17px] leading-snug text-[#FFFFFF]';
 
-  return (
-    <div ref={ref} className={`flex flex-col gap-3 ${className}`}>
+  // `final` renders the conversation in its finished state. It is drawn invisibly underneath the live one,
+  // so the block already has its full height before anything appears.
+  const conversation = (final: boolean) => (
+    <>
       {ask && (
-        <p
-          className={
-            asked
-              ? 'sf-im-pop relative self-end max-w-[85%] rounded-[20px] rounded-br-[6px] bg-[#0A84FF] px-4 py-2.5 text-base md:text-[17px] leading-snug text-[#FFFFFF]'
-              : 'sr-only'
-          }
-        >
+        <p className={final ? askBubble : asked ? `sf-im-pop ${askBubble}` : 'sr-only'}>
           {ask}
-          {asked && <Tail side="right" />}
+          {(final || asked) && <Tail side="right" />}
         </p>
       )}
-    <div className="flex items-end gap-2.5">
-      <img
-        src="/images/roz-avatar.jpg"
-        alt=""
-        width={36}
-        height={36}
-        className={`w-9 h-9 shrink-0 rounded-full object-cover transition-opacity duration-300 ${started ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <div className="min-w-0 flex flex-col items-start gap-1">
-        <p className={`ml-3 text-xs font-medium text-stone-500 transition-opacity duration-300 ${started ? 'opacity-100' : 'opacity-0'}`}>
-          Roz
-        </p>
-        {/* Every message is always in the DOM for screen readers and the prerender; each shows once "sent" */}
-        {messages.map((m, i) => {
-          const shown = i < sent;
-          // Like iMessage: only the last visible bubble in the run gets the tail and the tight corner
-          const last = shown && i === sent - 1 && !typing;
-          return (
-            <p key={i} className={shown ? `${bubble} sf-im-pop ${last ? 'rounded-bl-[6px]' : ''}` : 'sr-only'}>
-              {m}
-              {last && <Tail />}
-            </p>
-          );
-        })}
-        {typing && (
-          <div className="sf-im-pop relative inline-flex gap-1 rounded-[20px] rounded-bl-[6px] bg-stone-100 px-4 py-3" aria-hidden>
-            {[0, 0.15, 0.3].map((d) => (
-              <span key={d} className="sf-im-dot w-2 h-2 rounded-full bg-stone-400" style={{ animationDelay: `${d}s` }} />
-            ))}
-            <Tail />
-          </div>
-        )}
+      <div className="flex items-end gap-2.5">
+        <img
+          src="/images/roz-avatar.jpg"
+          alt=""
+          width={36}
+          height={36}
+          className={`w-9 h-9 shrink-0 rounded-full object-cover transition-opacity duration-300 ${final || started ? 'opacity-100' : 'opacity-0'}`}
+        />
+        <div className="min-w-0 flex flex-col items-start gap-1">
+          <p className={`ml-3 text-xs font-medium text-stone-500 transition-opacity duration-300 ${final || started ? 'opacity-100' : 'opacity-0'}`}>
+            Roz
+          </p>
+          {/* Every message is always in the DOM for screen readers and the prerender; each shows once "sent" */}
+          {messages.map((m, i) => {
+            const shown = final || i < sent;
+            // Like iMessage: only the last visible bubble in the run gets the tail and the tight corner
+            const last = !final && shown && i === sent - 1 && !typing;
+            return (
+              <p key={i} className={shown ? `${bubble} ${final ? '' : 'sf-im-pop'} ${last ? 'rounded-bl-[6px]' : ''}` : 'sr-only'}>
+                {m}
+                {last && <Tail />}
+              </p>
+            );
+          })}
+          {!final && typing && (
+            <div className="sf-im-pop relative inline-flex gap-1 rounded-[20px] rounded-bl-[6px] bg-stone-100 px-4 py-3" aria-hidden>
+              {[0, 0.15, 0.3].map((d) => (
+                <span key={d} className="sf-im-dot w-2 h-2 rounded-full bg-stone-400" style={{ animationDelay: `${d}s` }} />
+              ))}
+              <Tail />
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </>
+  );
+
+  return (
+    <div ref={ref} className={`grid ${className}`}>
+      <div aria-hidden className="invisible col-start-1 row-start-1 flex flex-col gap-3">
+        {conversation(true)}
+      </div>
+      <div className="col-start-1 row-start-1 flex flex-col gap-3">{conversation(false)}</div>
     </div>
   );
 };
