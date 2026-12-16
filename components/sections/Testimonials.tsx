@@ -272,18 +272,10 @@ const rozMessages = [
   "Text me when life changes and we'll sort it out.",
 ];
 
-// Same texting animation as "How I'm paid": each note types in, then the next one replaces it
+// One note, picked at random on each page load (no rotation). Same texting animation as "How I'm paid".
 const RozNoteRotor: React.FC = () => {
-  const [i, setI] = useState(0);
-  const reduced = useMedia('(prefers-reduced-motion: reduce)');
-
-  useEffect(() => {
-    if (reduced) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % rozMessages.length), 9000);
-    return () => window.clearInterval(id);
-  }, [reduced]);
-
-  return <RozNote key={i} text={rozMessages[i]} className="max-w-none" />;
+  const [text] = useState(() => rozMessages[Math.floor(Math.random() * rozMessages.length)]);
+  return <RozNote text={text} className="max-w-none" />;
 };
 
 export const Testimonials: React.FC = () => {
