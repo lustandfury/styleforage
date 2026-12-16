@@ -479,9 +479,9 @@ html[data-accent] {
 }
 html[data-look='classic'] {
   --font-serif: 'Libre Baskerville', serif;
-  --color-sand-50: #FBF7EF;
-  --color-sand-100: #F4EEE3;
-  --color-sand-200: #ECE3D3;
+  --color-sand-50: #FFFFFF;
+  --color-sand-100: #FFFFFF;
+  --color-sand-200: #F5F5F4;
 }
 
 /* ---- The living room: warm and funky. Aubergine ink, peach and cream, tangerine with mustard and pink,

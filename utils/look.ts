@@ -30,7 +30,7 @@ export const LOOKS: Look[] = [
     line: 'A calm base, one bold piece. My favourite trick.',
     take: 'You like a calm base, and so do I. My edit: keep it, and let one piece carry real colour.',
     accent: 'cobalt',
-    preview: { bg: '#FBF7EF', ink: '#151413', font: "'Libre Baskerville', serif", dots: ['#151413', '#1F5FD6'] },
+    preview: { bg: '#FFFFFF', ink: '#151413', font: "'Libre Baskerville', serif", dots: ['#151413', '#1F5FD6'] },
   },
   {
     id: 'living',
