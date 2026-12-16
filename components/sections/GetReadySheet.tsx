@@ -1,5 +1,3 @@
-import { tripPieces, dinnerPieces } from '../../data/occasionPieces';
-import { KeynotePieces } from './KeynotePieces';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ArrowLeft } from 'lucide-react';
@@ -54,34 +52,35 @@ export const QUESTIONS: Question[] = [
 
 export type Answers = Partial<Record<Question['id'] | 'priority' | 'piece', string>>;
 
-const prompts = {
+const preferences = {
+  gift: {
+    question: 'What matters most in the gift?',
+    choices: ['Something they’ll use often', 'A personal surprise'],
+  },
+  newJob: {
+    question: 'What matters most on your first day?',
+    choices: ['Feel polished and like myself', 'Stay comfortable all day'],
+  },
   travel: {
-    question: 'What should your travel wardrobe do best?',
-    choices: [
-      ['Fit in a carry-on', 'Wear the navy trousers and red wool-cashmere knit on the flight. Pack your flat leather loafers for both client dinners and walking days.'],
-      ['Go from day to dinner', 'Half-tuck the cherry-red crewneck into navy wide-leg trousers for dinner. Push the sleeves back and let the gold buckle on the loafers catch the light.'],
-    ],
+    question: 'What matters most for this look?',
+    choices: ['Easy to pack', 'From day to dinner'],
   },
   stage: {
-    question: 'What matters most on stage?',
-    choices: [
-      ['Standing out on camera', 'Try an ivory double-breasted blazer over a chocolate cowl-neck top. Worn open, the pale lapels frame your face while the brown top and trousers read as one column on camera.'],
-      ['Moving comfortably', 'Pleated chocolate trousers give you room to stride. Tuck in a draped top, leave the ivory blazer open and try the hem with your stage shoes. It should just clear the floor.'],
-    ],
+    question: 'What matters most for this look?',
+    choices: ['Confident on camera', 'Comfortable to move in'],
   },
   other: {
-    question: 'What would make the outfit work for you?',
-    choices: [
-      ['Comfort through a long day', 'Start with the shoes you can wear for hours. Try the whole outfit sitting down, then add a layer you can take off without losing the shape.'],
-      ['Feeling a little more dressed up', 'Keep a familiar silhouette and change one finish. A polished shoe or a textured jacket can dress up pieces you already reach for.'],
-    ],
+    question: 'What matters most for this look?',
+    choices: ['Comfort all day', 'A little more polished'],
   },
 };
 
-function promptFor(occasion: string) {
-  if (/\b(trip|travel|flight|vacation|packing|carry-on)\b/i.test(occasion)) return prompts.travel;
-  if (/\b(keynote|stage|camera|speech|presentation|panel)\b/i.test(occasion)) return prompts.stage;
-  return prompts.other;
+function preferencesFor(occasion: string) {
+  if (/\b(gift|present)\b/i.test(occasion)) return preferences.gift;
+  if (/\b(new job|new role|first day)\b/i.test(occasion)) return preferences.newJob;
+  if (/\b(trip|travel|flight|vacation|packing|carry-on)\b/i.test(occasion)) return preferences.travel;
+  if (/\b(keynote|stage|camera|speech|presentation|panel)\b/i.test(occasion)) return preferences.stage;
+  return preferences.other;
 }
 
 interface Props {
@@ -99,7 +98,8 @@ interface Props {
 export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, assistant = false, preset }) => {
   const [occasion, setOccasion] = useState('');
   const [priority, setPriority] = useState('');
-  const [piece, setPiece] = useState('');
+  const [customPriority, setCustomPriority] = useState('');
+  const [messageDraft, setMessageDraft] = useState('');
   const [step, setStep] = useState(0);
   const [shown, setShown] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -108,8 +108,9 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
   useEffect(() => {
     if (!open) return;
     setOccasion(request);
-    setPiece('');
+    setCustomPriority('');
     setPriority('');
+    setMessageDraft('');
     setStep(request.trim() ? 1 : 0);
     const id = requestAnimationFrame(() => setShown(true));
     const scrollY = window.scrollY;
@@ -134,7 +135,11 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
 
   // Move focus into the sheet on each step, for keyboard and screen reader users
   useEffect(() => {
-    if (open) panelRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    if (!open) return;
+    const target = step === 2
+      ? panelRef.current?.querySelector<HTMLTextAreaElement>('textarea[aria-label="Message to Roz"]')
+      : panelRef.current?.querySelector<HTMLElement>('[data-autofocus]');
+    target?.focus();
   }, [open, step, shown]);
 
   const close = () => {
@@ -144,10 +149,15 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
 
   if (!open) return null;
 
-  const prompt = promptFor(occasion);
-  const direction = prompt.choices.find(([label]) => label === priority)?.[1];
-  const message = [`Hi Roz! Could you help me with this? ${occasion.trim()}`, `My priority is: ${priority}.`, piece.trim() && `I'd like to wear: ${piece.trim()}.`].filter(Boolean).join(' ');
-  const title = ['What are you getting dressed for?', prompt.question, 'Your styling direction'][step];
+  const preference = preferencesFor(occasion);
+  const messageOccasion = /^a\b/i.test(occasion.trim())
+    ? occasion.trim().replace(/^a/i, 'a')
+    : occasion.trim();
+  const isGift = /\b(gift|present)\b/i.test(occasion);
+  const composeMessage = (selectedPriority: string) => isGift
+    ? `Hi Style Forage! I’m looking for a gift for someone. I’m hoping for ${selectedPriority.toLowerCase()}.`
+    : `Hi Style Forage! I’m getting dressed for ${messageOccasion}. I’d like the look to feel ${selectedPriority.toLowerCase()}.`;
+  const title = ['What are you getting dressed for?', preference.question, 'Your note for Style Forage'][step];
   const button = 'w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-left font-medium text-stone-900 hover:border-stone-700 cursor-pointer';
   const primary = 'w-full rounded-full bg-brand px-4 py-3 font-semibold text-white cursor-pointer disabled:opacity-40';
   return createPortal(
@@ -175,24 +185,46 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         </div>
         <h2 id="get-ready-title" tabIndex={-1} data-autofocus="" className="font-serif text-3xl text-stone-900 mb-5">{title}</h2>
         {step === 0 && <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (occasion.trim()) setStep(1); }}>
-          <textarea aria-label="Your occasion" value={occasion} maxLength={500} onChange={e => setOccasion(e.target.value)} className={button} placeholder="My first keynote, a trip to Milan…" />
-          {['A keynote', 'A work trip', 'A dinner out'].map(item => <button type="button" key={item} className={button} onClick={() => { setOccasion(item); setStep(1); }}>{item}</button>)}
+          {['A public speaking event', 'A trip abroad', 'A gift for someone', 'A new job'].map(item => <button type="button" key={item} className={button} onClick={() => { setOccasion(item); setStep(1); }}>{item}</button>)}
+          <label className="block text-sm font-medium text-stone-800">
+            Other
+            <input
+              aria-label="Other occasion"
+              value={occasion}
+              maxLength={500}
+              onChange={event => setOccasion(event.target.value)}
+              placeholder="Tell us what you’re getting dressed for"
+              className={button + ' mt-2'}
+            />
+          </label>
           <button className={primary} disabled={!occasion.trim()}>Continue</button>
         </form>}
         {step === 1 && <div className="space-y-4">
           <p className="text-stone-600 break-words">{occasion}</p>
-          <label className="block text-sm">Anything you want to wear again? (optional)
-            <input value={piece} onChange={e => setPiece(e.target.value)} maxLength={60} placeholder="My navy blazer" className={button + ' mt-2'} />
+          {preference.choices.map(label => <button className={button} key={label} onClick={() => { setPriority(label); setMessageDraft(composeMessage(label)); setStep(2); }}>{label}</button>)}
+          <label className="block text-sm font-medium text-stone-800">
+            Other
+            <input value={customPriority} maxLength={120} onChange={event => setCustomPriority(event.target.value)} placeholder="Tell us what matters most" className={button + ' mt-2'} />
           </label>
-          {prompt.choices.map(([label]) => <button className={button} key={label} onClick={() => { setPriority(label); setStep(2); }}>{label}</button>)}
+          <button type="button" className={primary} disabled={!customPriority.trim()} onClick={() => { setPriority(customPriority.trim()); setMessageDraft(composeMessage(customPriority.trim())); setStep(2); }}>Continue with my answer</button>
         </div>}
         {step === 2 && <div className="space-y-4">
-          <p className="rounded-2xl bg-white p-4 text-lg text-stone-900">{piece.trim() && <>Build around {piece.trim()}. </>}{direction}</p>
-          {prompt === prompts.travel ? <KeynotePieces pieces={tripPieces} /> : prompt === prompts.stage ? <KeynotePieces /> : /dinner/i.test(occasion) && <KeynotePieces pieces={dinnerPieces} />}
-          <p className="text-sm text-stone-700">{assistant ? 'Roz’s AI assistant answers the first text and gathers any missing details.' : 'Your text goes to Roz and her team.'} Roz reviews your first look, with pieces for your occasion and a note on why they work together.</p>
-          <p className="text-sm text-stone-700">Your first look is free. You pay only if you choose the $95 Event Edit or join the membership.</p>
-          <details className="text-sm"><summary className="cursor-pointer">Preview your message</summary><p className="mt-2 break-words">{message}</p></details>
-          <button className={primary} onClick={() => onDone(message, { ...preset, priority, piece: piece.trim() }, occasion.trim())}>Ask Roz to finish this look</button>
+          <div className="rounded-2xl bg-white p-4 text-stone-800 space-y-2">
+            <p><span className="font-semibold">{isGift ? 'Gift request' : 'Occasion'}</span> · {occasion}</p>
+            <p><span className="font-semibold">Your priority</span> · {priority}</p>
+          </div>
+          <p className="text-sm text-stone-700">I’ll pass this along so Style Forage has a little context when you text. {isGift ? 'Roz will help you find a thoughtful gift.' : 'Roz will help shape your first styling idea with you.'} The first text is free. You pay only if you choose the $95 Event Edit or a membership.</p>
+          <label className="block text-sm font-medium text-stone-800">
+            Edit your message to Style Forage
+            <textarea
+              aria-label="Message to Style Forage"
+              value={messageDraft}
+              maxLength={700}
+              onChange={event => setMessageDraft(event.target.value)}
+              className="mt-2 min-h-28 w-full rounded-2xl border border-stone-300 bg-white p-4 text-base font-normal leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-sage-500"
+            />
+          </label>
+          <button className={primary} disabled={!messageDraft.trim()} onClick={() => onDone(messageDraft.trim(), { ...preset, priority }, occasion.trim())}>Text Style Forage with my preferences</button>
         </div>}
       </div>
     </div>, document.body

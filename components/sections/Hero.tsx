@@ -31,7 +31,10 @@ export const Hero: React.FC = () => {
 
           <div className="mt-5 w-full text-xl md:text-2xl leading-snug text-stone-800">
             <p className="font-normal">
-              A keynote, a trip, a new role, a gift list. Text Style Forage what's coming up, and my team and I will have you ready, all year.
+              A keynote, a trip, a new role, a gift list, we’ve got you covered.
+            </p>
+            <p className="mt-2 font-normal">
+              Text Style Forage what’s coming up, and my team and I will have you ready, all year.
             </p>
             <p className="mt-5 font-medium">
               Text Style Forage and get your first styling idea free!
