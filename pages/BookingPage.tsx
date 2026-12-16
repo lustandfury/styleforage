@@ -14,7 +14,7 @@ export const BookingPage: React.FC = () => {
   const pageTitle = `${serviceTitle} | Book Now | Style Forage`;
   const pageDescription = service?.description || `Book your ${serviceTitle} session with Style Forage. Personal styling services in Toronto.`;
   const pageUrl = service ? `https://styleforage.com/book/${service.id}` : 'https://styleforage.com/';
-  const pageImage = service?.image ? `https://styleforage.com${service.image}` : 'https://styleforage.com/images/meta-image.webp';
+  const pageImage = service?.image ? `https://styleforage.com${service.image}` : 'https://styleforage.com/images/wardrobe-management-social.png';
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">

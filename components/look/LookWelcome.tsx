@@ -56,31 +56,30 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   return (
     <div className="fixed inset-0 z-[80]" style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <div className="absolute inset-x-0 top-0 z-10 flex flex-col items-start px-5 py-5 md:px-10 md:py-8">
-        <span className="text-sm font-bold uppercase tracking-[0.1em] md:text-base" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</span>
+      <div className="absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8">
+        <span className="text-xl font-bold uppercase tracking-[2px] lg:text-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</span>
         <span className="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]">Personal wardrobe management</span>
       </div>
-      <main className="relative grid h-full grid-cols-2 overflow-hidden" aria-labelledby="welcome-title">
+      <main className="relative grid h-full grid-cols-2 grid-rows-1 overflow-hidden" aria-labelledby="welcome-title">
         <h1 id="welcome-title" className="sr-only">Who are we dressing?</h1>
         {([
-          { id: 'women' as const, label: 'Woman', image: '/images/keynote/outfit.webp', alt: 'Woman presenting on stage in a tailored ivory blazer', position: '50% 0%' },
-          { id: 'men' as const, label: 'Men', image: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer', position: '50% 50%' },
+          { id: 'women' as const, label: 'Women', image: '/images/keynote/outfit.webp', alt: 'Woman presenting on stage in a tailored ivory blazer' },
+          { id: 'men' as const, label: 'Men', image: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer' },
         ]).map((option) => (
           <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked}
-            className={`group relative min-w-0 cursor-pointer overflow-hidden text-left transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
-            <img src={option.image} alt={option.alt} style={{ objectPosition: option.position }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" />
+            className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden text-left text-white transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
+            <img src={option.image} alt={option.alt} className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out ${option.id === 'women' ? 'object-[67%_0%] origin-[55%_17%] scale-[1.15] group-hover:scale-[1.19] sm:origin-center sm:scale-100 sm:object-top sm:group-hover:scale-[1.04]' : 'object-[41%_50%] origin-[44%_100%] scale-[1.18] group-hover:scale-[1.22] sm:origin-center sm:scale-100 sm:object-center sm:group-hover:scale-[1.04]'}`} />
             <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/30 transition-colors group-hover:from-black/65" />
-            <span className="absolute inset-x-0 bottom-0 p-5 pb-[calc(2rem+env(safe-area-inset-bottom))] md:p-12 md:pb-14">
-              <span className="block text-[10px] uppercase tracking-[0.22em] text-white/75 md:text-xs">Choose your image direction</span>
-              <span className="mt-2 block font-serif text-4xl font-normal tracking-tight md:mt-3 md:text-7xl lg:text-8xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{option.label}</span>
-              <span className="mt-4 inline-flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-white/90 md:mt-6 md:text-sm">Enter <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+            <span className="absolute inset-x-0 bottom-0 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 md:p-12 md:pb-14">
+              <span className="mt-1 block font-serif text-4xl font-normal tracking-tight sm:mt-2 md:mt-3 md:text-7xl lg:text-8xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{option.label}</span>
+              <span className="mt-3 inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-white/90 sm:mt-4 sm:text-xs sm:tracking-[0.18em] md:mt-6 md:text-sm">Enter <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
             </span>
             <span className="absolute inset-y-0 right-0 w-px bg-white/35" aria-hidden />
           </button>
         ))}
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }}>
           <div className="px-6">
-            <p className="text-2xl font-bold uppercase tracking-[0.12em] sm:text-4xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</p>
+            <p className="text-xl font-bold uppercase tracking-[2px] lg:text-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</p>
             <p className={`mt-3 text-[8px] uppercase tracking-[0.24em] sm:text-[10px] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}>Personal wardrobe management</p>
           </div>
         </div>

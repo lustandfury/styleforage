@@ -8,7 +8,7 @@ import { recordVisit } from '../../utils/visit';
  * Roz's number for the message boxes until the texting service is set up. Once it is, the number
  * comes from the server instead (and computers get the "where should Roz text you?" step).
  */
-const ROZ_NUMBER = '+16472924851';
+export const ROZ_NUMBER = '+16472924851';
 const ROZ_NUMBER_LABEL = '(647) 292-4851';
 
 const PREFILLED_TEXT = "Hi Roz! I'd love help getting ready for what's coming up.";
@@ -543,13 +543,12 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           </div>
           <button
             type="submit"
-            aria-label={collapsed ? 'Get an outfit idea' : undefined}
             className={`px-6 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
               collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
             }`}
           >
             <MessageCircle size={18} />
-            Get an outfit idea
+            Tell us what’s coming up
           </button>
         </div>
       </form>
@@ -570,9 +569,9 @@ export const HeroComposer: React.FC<ComposerProps> = ({
 };
 
 /**
- * Floating "Get my first look" button.
+ * Floating message button.
  *
- * Once the hero's message box has scrolled away, the pill rises gently from the bottom of the screen.
+ * Once the entire hero has scrolled above the viewport, the pill rises gently from the bottom of the screen.
  * Tapping it opens the message box right there. It fades away whenever another message box is on screen
  * (the hero, "Just text us.", and the one under "Let me handle the year ahead."), so near the end of the
  * page it quietly hands over to the box in the closing section.
@@ -581,14 +580,26 @@ export const FloatingComposer: React.FC = () => {
   const tapScrollY = useRef(0);
   const [tapped, setTapped] = useState(false);
   const [active, setActive] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [othersVisible, setOthersVisible] = useState(true);
 
   useEffect(() => {
+    const hero = document.getElementById('start');
+    if (!hero) return;
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      for (const entry of entries) {
+        if (entry.target === hero) {
+          setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+        } else if (entry.isIntersecting) {
+          visible.add(entry.target);
+        } else {
+          visible.delete(entry.target);
+        }
+      }
       setOthersVisible(visible.size > 0);
     });
+    io.observe(hero);
     // The footer too: past the closing message box, the pill shouldn't sit over the footer
     const observe = () => document.querySelectorAll('[data-text-start], footer').forEach((el) => io.observe(el));
     observe();
@@ -612,7 +623,7 @@ export const FloatingComposer: React.FC = () => {
   }, [tapped]);
 
   const expanded = tapped || active;
-  const hidden = !active && othersVisible;
+  const hidden = !pastHero || (!active && othersVisible);
 
   // Let the page know when the floating button is showing (Roz's look messages sit just above it)
   useEffect(() => {
@@ -631,12 +642,12 @@ export const FloatingComposer: React.FC = () => {
   return (
     <div
       className={`fixed z-40 left-4 right-4 mx-auto bottom-[calc(1rem+env(safe-area-inset-bottom))] transition-[max-width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
-        expanded ? 'max-w-2xl' : 'max-w-[13.5rem]'
+        expanded ? 'max-w-2xl' : 'max-w-[17rem]'
       }`}
     >
       <div
         className={`transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
-          hidden ? 'opacity-0 translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0'
+          hidden ? 'invisible opacity-0 translate-y-3 pointer-events-none' : 'opacity-100 translate-y-0'
         }`}
         aria-hidden={hidden || undefined}
       >

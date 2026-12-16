@@ -20,17 +20,17 @@ export const Home: React.FC = () => {
   return (
     <div className="animate-fade-in">
       <Helmet>
-        <title>Style Forage | Never wonder what to wear again · Your style team, one text away</title>
-        <meta name="description" content="Never wonder what to wear again. Your own style team, by text: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
+        <title>Style Forage | Your wardrobe handled</title>
+        <meta name="description" content="Your wardrobe, handled. Style Forage proactively plans, sources, and manages what you wear for the talks, trips, and milestones ahead—so you can focus on what’s next." />
         <link rel="canonical" href="https://styleforage.com/" />
         <meta property="og:url" content="https://styleforage.com/" />
-        <meta property="og:title" content="Style Forage | Never wonder what to wear again · Your style team, one text away" />
-        <meta property="og:description" content="Never wonder what to wear again. Your own style team, by text: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
-        <meta property="og:image" content="https://styleforage.com/images/meta-image.webp" />
+        <meta property="og:title" content="Style Forage | Your wardrobe handled" />
+        <meta property="og:description" content="Your wardrobe, handled. Style Forage proactively plans, sources, and manages what you wear for the talks, trips, and milestones ahead—so you can focus on what’s next." />
+        <meta property="og:image" content="https://styleforage.com/images/wardrobe-management-social.png" />
         <meta property="twitter:url" content="https://styleforage.com/" />
-        <meta property="twitter:title" content="Style Forage | Never wonder what to wear again · Your style team, one text away" />
-        <meta property="twitter:description" content="Never wonder what to wear again. Your own style team, by text: Roz and her team plan ahead for the talks, trips and changes in your year, hand-pick what you need, and keep you put together." />
-        <meta property="twitter:image" content="https://styleforage.com/images/meta-image.webp" />
+        <meta property="twitter:title" content="Style Forage | Your wardrobe handled" />
+        <meta property="twitter:description" content="Your wardrobe, handled. Style Forage proactively plans, sources, and manages what you wear for the talks, trips, and milestones ahead—so you can focus on what’s next." />
+        <meta property="twitter:image" content="https://styleforage.com/images/wardrobe-management-social.png" />
       </Helmet>
 
       <Hero />

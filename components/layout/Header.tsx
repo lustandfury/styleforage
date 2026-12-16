@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { Button } from '../ui/Button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ROZ_NUMBER, useTextStart } from '../sections/TextRoz';
 import { Menu, X } from 'lucide-react';
-import { LookMenuButton, LookMenuPanel } from '../look/LookMenu';
+import { ImagePreferenceToggle, LookMenuButton, LookMenuPanel } from '../look/LookMenu';
 
 type NavItemBase = {
   id: string;
@@ -28,6 +29,8 @@ const HEADER_FADE_SCROLL = 120;
 
 export const Header: React.FC = () => {
   const location = useLocation();
+  const texting = useTextStart();
+  const textHref = `sms:${(texting?.enabled && texting.number) || ROZ_NUMBER}`;
   const navigate = useNavigate();
   const [hasScrolledOnce, setHasScrolledOnce] = useState(false);
   const [isScrolledDown, setIsScrolledDown] = useState(false);
@@ -273,15 +276,14 @@ export const Header: React.FC = () => {
 
             <div className="flex items-center gap-1 shrink-0">
               <LookMenuButton onDark={lightText} />
-              <button
-                type="button"
-                onClick={() => scrollToAnchor('start')}
-                className={`ml-1 whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ${
+              <a
+                href={textHref}
+                className={`ml-1 inline-flex items-center whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ${
                   lightText ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-stone-900 text-white hover:bg-stone-700'
                 }`}
               >
                 Text us
-              </button>
+              </a>
             </div>
           </nav>
         </div>
@@ -319,6 +321,7 @@ export const Header: React.FC = () => {
 
         {/* Nav items — vertically centered, staggered animation */}
         <nav className="flex-1 flex flex-col justify-center px-6 md:px-10" aria-label="Main navigation">
+          <ImagePreferenceToggle dark />
           {NAV_ITEMS.map((item, i) => {
             const isActive = 'path' in item ? location.pathname === item.path : activeNav === item.id;
             return (
@@ -365,16 +368,13 @@ export const Header: React.FC = () => {
           }`}
           style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 50}ms` : '0ms' }}
         >
-          <button
-            type="button"
-            className="w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-sage-900 transition-colors cursor-pointer"
-            onClick={() => {
-              closeMobileMenu();
-              scrollToAnchor('start');
-            }}
+          <a
+            href={textHref}
+            className="block text-center w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-sage-900 transition-colors cursor-pointer"
+            onClick={closeMobileMenu}
           >
             Text us
-          </button>
+          </a>
         </div>
       </div>
     </>
