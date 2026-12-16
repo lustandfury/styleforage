@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { HeroOccasions } from './HeroOccasions';
-import { WardrobeHeadline, usePreloadWardrobe } from './HeadlineWardrobe';
+import { WardrobeHeadline } from './HeadlineWardrobe';
 import { HeroComposer } from './TextRoz';
 import { OccasionCountdown } from './OccasionCountdown';
 
 export const Hero: React.FC = () => {
   const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
-  usePreloadWardrobe();
 
 
   return (
@@ -26,18 +25,18 @@ export const Hero: React.FC = () => {
           <WardrobeHeadline
             className="hero-heading-in w-full font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[5cqw]"
             style={{ fontWeight: 900 }}
-            parts={['Never', 'wonder', 'what', { slot: 4, openDelay: 1850 }, 'to', 'wear', 'again.']}
+            parts={['Your', 'wardrobe', 'handled.']}
           />
 
-          <div className="mt-5 w-full text-xl md:text-2xl leading-snug text-stone-800">
+          <div className="mt-5 w-full md:w-3/4 text-xl md:text-2xl leading-snug text-stone-800">
             <p className="font-normal">
-              A keynote, a trip, a new role, a gift list, we’ve got you covered.
+              A keynote, a new role, a board offsite, a two-week trip.
             </p>
             <p className="mt-2 font-normal">
-              Text Style Forage what’s coming up, and my team and I will have you ready, all year.
+              As your calendar fills up, my team and I will plan ahead for you, so you’re ready for what’s coming, all year.
             </p>
             <p className="mt-5 font-medium">
-              Text Style Forage and get your first styling idea free!
+              Start with what’s next. We’ll help you plan for the rest.
             </p>
           </div>
 

@@ -24,15 +24,14 @@ const TIERS: Tier[] = [
   {
     id: 'event-edit',
     name: 'The Event Edit',
-    tagline: 'One occasion or trip, handled. A good way to start.',
+    tagline: 'Start with the moment coming up. Build from there.',
     price: <>$95</>,
     priceNote: 'one time · ready in 3 business days',
     includes: [
       'One or two complete outfits',
       'Built mostly from what you already own',
       'A few pieces to fill gaps, with the size to order',
-      'Delivered to your private lookbook cart, ready to purchase',
-      'Need it sooner? Rush in 48 hours for $140',
+      'A considered plan, built around your wardrobe and the occasion',
     ],
     note: 'Credited in full toward membership if you join within 30 days.',
     cta: { label: 'Start my Event Edit', chat: { request: "I'd like an Event Edit for something coming up.", answers: { need: 'occasion' } } },
@@ -40,17 +39,16 @@ const TIERS: Tier[] = [
   {
     id: 'membership',
     name: 'Membership',
-    tagline: 'Always put together, all year. Hand-picked for everything on your calendar.',
+    tagline: 'Your wardrobe, managed around the year ahead.',
     price: <>$300</>,
     priceNote: 'per month, billed quarterly ($900) or $3,000 a year: two months free',
     includes: [
       'Starts with your Wardrobe Plan: a closet edit and a map of your next 12 months',
       'Prep for everything on your plan: talks, interviews, galas, and a packing plan for every trip',
       'Sizes changing? We go in stages, so you never buy it all twice',
-      'A curated selection each season, ready to order',
-      'Every pick comes with the why, so you learn what works on you',
+      'Curated pieces sourced when your wardrobe or calendar calls for them',
       'Text me anytime, wherever you are. Replies within one business day',
-      'A quarterly check-in as life and your calendar change',
+      'Quarterly planning as life and your calendar change',
       'Gifts for the people you love, too',
     ],
     promise: { title: 'The 30-day promise', body: "If your first month isn't right, I'll make it right, or refund your membership fee in full. Clothes you buy are covered by each store's own return policy." },
@@ -164,7 +162,7 @@ export const Membership: React.FC = () => (
           number="05"
           label="Membership"
           heading="A wardrobe partner, not a shopping trip"
-          description="Most people don't need a stylist. But most people aren't you. When your life keeps changing (a new role, a changing body, a calendar full of moments that matter), the real question is what staying ready should cost you in time and money. Less than you'd think: I'll keep you ready all year, planned ahead, sourced for you, a text away."
+          description="You have better things to manage than your wardrobe. Membership gives you one trusted point of contact who learns what you own, understands what’s ahead, and plans the sourcing and follow-through around your life. Start with the moment that brought you here. Build toward a wardrobe that stays ready."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">

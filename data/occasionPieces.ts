@@ -43,3 +43,66 @@ export const dinnerPieces = [
   reiss('Gold-tone hoops', 'su618263', 'F27994', 'A little light near the face against deep teal.'),
   reiss('Burgundy ankle boots', 'su773055', 'W67250', 'A wine-coloured boot peeks through the slit as you walk.'),
 ];
+
+const mensImage = (name: string) => `/images/occasion-picks/mens/${name}.jpg`;
+
+export const mensKeynotePieces = [
+  {
+    name: 'Camel cashmere blazer', retailer: 'Reiss', image: mensImage('camel-blazer'),
+    href: 'https://www.reiss.com/ca/en/style/su860680/v04976',
+  },
+  {
+    name: 'Rust merino mock turtleneck', retailer: 'H&M', image: mensImage('rust-turtleneck'),
+    href: 'https://www2.hm.com/en_ca/productpage.0527396001.html',
+  },
+  {
+    name: 'Chocolate wool trousers', retailer: 'Reiss', image: mensImage('chocolate-trousers'),
+    href: 'https://www.reiss.com/ca/en/style/su758969/w59029',
+  },
+];
+
+export const mensTripPieces = [
+  {
+    name: 'Navy wool-cashmere overcoat', retailer: 'Quince', image: mensImage('navy-overcoat'),
+    href: 'https://www.quince.com/ca/men/wool-cashmere-overcoat?color=melange-atlas-navy',
+  },
+  {
+    name: 'Black cashmere turtleneck', retailer: 'Quince', image: mensImage('black-turtleneck'),
+    href: 'https://www.quince.com/ca/men/cashmere/cashmere-turtleneck-sweater?color=black',
+  },
+  {
+    name: 'Brandy leather penny loafers', retailer: 'Quince', image: mensImage('brandy-loafers'),
+    href: 'https://www.quince.com/ca/men/calfskin-leather-penny-loafer?color=brandy',
+  },
+];
+
+export const mensWorkPieces = [
+  {
+    name: 'Heather grey wool-cashmere overcoat', retailer: 'Quince', image: mensImage('grey-overcoat'),
+    href: 'https://www.quince.com/ca/men/wool-cashmere-overcoat?color=heather-grey',
+  },
+  {
+    name: 'Black button-down shirt', retailer: 'H&M', image: mensImage('black-shirt'),
+    href: 'https://www2.hm.com/en_ca/productpage.1296209001.html',
+  },
+  {
+    name: 'JARED SUN sunglasses', retailer: 'MOSCOT',
+    image: 'https://moscot.com/cdn/shop/files/jared-sun-color-black-pos-2.jpg?v=1766592433&width=900',
+    href: 'https://moscot.com/products/jared-sun?variant=42326683156542',
+  },
+];
+
+export const mensGiftPieces = [
+  {
+    name: 'Beige mohair-blend polo sweater', retailer: 'H&M', image: mensImage('beige-mohair'),
+    href: 'https://www2.hm.com/en_ca/productpage.1371618001.html',
+  },
+  {
+    name: 'Dark brown tailored trousers', retailer: 'H&M', image: mensImage('brown-trousers'),
+    href: 'https://www2.hm.com/en_ca/productpage.1316752002.html',
+  },
+  {
+    name: 'Glenmorangie Original whisky', retailer: 'LCBO', image: mensImage('whisky'),
+    href: 'https://www.lcbo.com/en/glenmorangie-original-highland-single-malt-scotch-38971',
+  },
+];

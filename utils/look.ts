@@ -7,8 +7,8 @@
  * The editorial is the dark mode.
  */
 
-export type LookId = 'classic' | 'living' | 'editorial';
-export type AccentId = 'cobalt' | 'copper' | 'emerald' | 'red' | 'tangerine';
+export type LookId = 'classic' | 'editorial';
+export type AccentId = 'cobalt' | 'copper';
 
 export interface Look {
   id: LookId;
@@ -33,20 +33,12 @@ export const LOOKS: Look[] = [
     preview: { bg: '#FFFFFF', ink: '#151413', font: "'Libre Baskerville', serif", dots: ['#151413', '#1F5FD6'] },
   },
   {
-    id: 'living',
-    name: 'The living room',
-    line: 'Colour, pattern and a little funk.',
-    take: "You're not afraid of colour, or a little fun. My edit: one neutral underneath, so the colour gets the attention.",
-    accent: 'tangerine',
-    preview: { bg: '#FFC9AE', ink: '#2B1638', font: "'Fraunces', serif", dots: ['#E2552B', '#F2B43C'] },
-  },
-  {
     id: 'editorial',
     name: 'The editorial',
-    line: 'After dark. Black, sharp and a flash of copper.',
-    take: 'You like it dark and sharp. My edit: one warm metal, copper or gold, so it never looks severe.',
-    accent: 'copper',
-    preview: { bg: '#121212', ink: '#F3F0EB', font: "'DM Serif Display', serif", dots: ['#F3F0EB', '#E2854A'] },
+    line: 'After dark. Black, sharp and a flash of cobalt.',
+    take: 'You like it dark and sharp. My edit: one flash of cobalt, so it never looks severe.',
+    accent: 'cobalt',
+    preview: { bg: '#121212', ink: '#F3F0EB', font: "'DM Serif Display', serif", dots: ['#F3F0EB', '#1F5FD6'] },
   },
 ];
 
@@ -113,6 +105,11 @@ export function applyLook(choice: LookChoice | null, animate = true): void {
     delete html.dataset.look;
     delete html.dataset.accent;
   }
+}
+
+/** Pick the site appearance that matches the device's light or dark mode. */
+export function lookForColorScheme(dark: boolean): LookChoice {
+  return withAccent(dark ? 'editorial' : 'classic');
 }
 
 /** Save and apply a choice, and tell the page (the toast listens). */

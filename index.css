@@ -26,7 +26,7 @@ html, body {
   --color-sand-500: #d5c0a1;
 
   --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-serif: 'Cormorant Garamond', serif;
 
   --animate-fade-in: fadeInUp 0.5s ease-out;
 
@@ -478,7 +478,7 @@ html[data-accent] {
   --color-sage-900: color-mix(in oklab, var(--accent) 42%, black);
 }
 html[data-look='classic'] {
-  --font-serif: 'Libre Baskerville', serif;
+  --font-serif: 'Cormorant Garamond', serif;
   --color-sand-50: #FFFFFF;
   --color-sand-100: #FFFFFF;
   --color-sand-200: #F5F5F4;
@@ -574,8 +574,7 @@ html[data-look='living'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: co
 /* ---- The editorial: the dark mode. Near-black ground, warm off-white type, copper statement. The neutral scale
    is flipped (light text, dark surfaces), white surfaces turn charcoal, and the few dark-on-light pieces flip back. ---- */
 html[data-look='editorial'] {
-  --font-serif: 'DM Serif Display', serif;
-  /* DM Serif Display has one weight: don't fake bold */
+  --font-serif: 'Cormorant Garamond', serif;
   font-synthesis-weight: none;
   color-scheme: dark;
   --surface: #181716;
@@ -596,9 +595,9 @@ html[data-look='editorial'] {
   --color-stone-800: #E8E4DE;
   --color-stone-900: #F3F0EB;
   --color-stone-950: #FAF8F5;
-  /* Copper actions with dark type */
-  --color-brand: #E2854A;
-  --color-brand-dark: #C96C33;
+  /* Cobalt actions use white type in both appearances */
+  --color-brand: #1F5FD6;
+  --color-brand-dark: #174AAE;
   /* The deep shades stay deep for the dark sections; light tints stay light (they're text there) */
   --color-sage-600: var(--accent);
   --color-sage-700: color-mix(in oklab, var(--accent) 78%, white);
@@ -606,6 +605,9 @@ html[data-look='editorial'] {
   --color-sage-900: #121110;
   background-color: #0F0F0E;
 }
+
+/* Keep serif display type consistent and light across both system appearances. */
+html[data-look] [data-site] .font-serif { font-family: 'Cormorant Garamond', serif; }
 html[data-look='editorial'] body { background-color: #0F0F0E; }
 /* White surfaces turn charcoal (text-white stays white, for photos and dark panels) */
 html[data-look='editorial'] [data-site] .bg-white,
@@ -626,8 +628,8 @@ html[data-look='editorial'] [data-site] .bg-sage-50 { background-color: color-mi
 html[data-look='editorial'] [data-site] .bg-sage-100 { background-color: color-mix(in oklab, var(--accent) 20%, #121212); }
 html[data-look='editorial'] [data-site] .bg-sage-200 { background-color: color-mix(in oklab, var(--accent) 32%, #121212); }
 /* Pieces that were dark with white type (the "Text us" pill, dark buttons) are now light: give them dark type */
-html[data-look='editorial'] [data-site] :is(.bg-stone-900, .bg-stone-800, .bg-brand):is(.text-white, :has(> .text-white)),
-html[data-look='editorial'] [data-site] :is(.bg-stone-900, .bg-stone-800, .bg-brand) :is(.text-white, svg) { color: #121212; }
+html[data-look='editorial'] [data-site] :is(.bg-stone-900, .bg-stone-800):is(.text-white, :has(> .text-white)),
+html[data-look='editorial'] [data-site] :is(.bg-stone-900, .bg-stone-800) :is(.text-white, svg) { color: #121212; }
 html[data-look='editorial'] [data-site] .hover\:bg-stone-800:hover,
 html[data-look='editorial'] [data-site] .hover\:bg-stone-700:hover { color: #121212; }
 /* Type on the yellow badge stays dark */

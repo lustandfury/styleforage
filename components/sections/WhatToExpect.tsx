@@ -4,16 +4,16 @@ import { FadeInOnScroll } from '../FadeInOnScroll';
 import { STEP_TOUCHPOINTS } from './StepTouchpoints';
 const STEPS = [
   {
-    title: 'Start with a quick chat',
-    body: "Text us, and I'll get to know you: your sizes, what you already love, and what's ahead this year. Your first look comes out of that chat.",
+    title: 'Start with what’s coming up',
+    body: "A keynote, a new role, a board offsite, a long trip. We start with the moment that brought you here and the wardrobe you already have.",
   },
   {
-    title: 'Text whenever something comes up',
-    body: 'A keynote, a trip, a new role. Because I already know you and your wardrobe, one text is enough.',
+    title: 'Build your Wardrobe Plan',
+    body: 'We map your wardrobe, priorities, and the year ahead. Share the dates that matter, and we can plan well before they arrive.',
   },
   {
-    title: 'Get your look, keep what you love',
-    body: "I send a link to hand-picked pieces that work with what you own. Order straight from it, or just reply with what's working.",
+    title: 'We stay ahead and follow through',
+    body: 'We prepare outfits, source considered additions, and coordinate the details as your calendar and needs evolve.',
   },
 ];
 
@@ -27,7 +27,7 @@ export const WhatToExpect: React.FC = () => (
         className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight text-stone-900 max-w-xl"
         style={{ fontWeight: 700 }}
       >
-        One text, and it's handled.
+        Your wardrobe, managed around your life.
       </h2>
       <ol className="mt-10 md:mt-14 grid gap-6 md:grid-cols-3 md:gap-x-5 md:gap-y-0 lg:gap-x-6">
         {STEPS.map((s, i) => (

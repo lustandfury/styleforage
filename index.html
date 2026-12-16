@@ -125,25 +125,26 @@
     <!-- The visitor's saved look (utils/look.ts), applied before first paint -->
     <script>
       try {
-        var sfLook = JSON.parse(localStorage.getItem('sf-look') || 'null');
+        var sfDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var sfLook = sfDark ? 'editorial' : 'classic';
         // The statement colour comes with the look (utils/look.ts LOOKS)
-        var sfAccents = { classic: 'cobalt', living: 'tangerine', editorial: 'copper' };
+        var sfAccent = 'cobalt';
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfWelcoming = sfMainSite && (/[?&]welcome\b/.test(location.search) || (!sfLook && !navigator.webdriver));
+        var sfWelcoming = sfMainSite && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) {
           // The welcome is always in the house style; picking a look dresses the site
           document.documentElement.classList.add('sf-welcoming');
-        } else if (sfLook && sfAccents[sfLook.look]) {
-          document.documentElement.dataset.look = sfLook.look;
-          document.documentElement.dataset.accent = sfAccents[sfLook.look];
+        } else {
+          document.documentElement.dataset.look = sfLook;
+          document.documentElement.dataset.accent = sfAccent;
         }
       } catch (e) {}
     </script>
     <!-- Preconnect for fonts (performance optimization) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Libre+Baskerville:wght@400;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Libre+Baskerville:wght@400;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=DM+Serif+Display&family=Cormorant+Garamond:wght@300..700&display=swap" rel="stylesheet" />
 
     <!-- Preload the Hero's likely LCP image (desktop only, matches Hero.tsx's `hidden md:block`) -->
     <link rel="preload" as="image" href="/images/styleforage-black-winter1.webp" media="(min-width: 768px)" />

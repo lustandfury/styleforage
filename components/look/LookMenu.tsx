@@ -16,10 +16,24 @@ function useLookChoice(): LookChoice {
 /** The three looks (each brings its own statement colour). `dark` for the mobile menu's dark background. */
 const LookOptions: React.FC<{ dark?: boolean; onChosen?: () => void }> = ({ dark = false, onChosen }) => {
   const choice = useLookChoice();
+  const [imagePreference, setImagePreference] = useState<'women' | 'men'>(() => {
+    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
+  });
+  useEffect(() => {
+    const onPreferenceChange = (event: Event) => setImagePreference((event as CustomEvent<'women' | 'men'>).detail);
+    window.addEventListener('sf-image-preference-change', onPreferenceChange);
+    return () => window.removeEventListener('sf-image-preference-change', onPreferenceChange);
+  }, []);
   const pick = (next: LookChoice['look']) => {
     if (next === choice.look) return;
     chooseLook(next, 'menu');
     onChosen?.();
+  };
+  const pickImagePreference = (next: 'women' | 'men') => {
+    if (next === imagePreference) return;
+    setImagePreference(next);
+    try { localStorage.setItem('sf-image-preference', next); } catch { /* keep the choice for this visit */ }
+    window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: next }));
   };
   const muted = dark ? 'text-sage-300' : 'text-stone-500';
   return (
@@ -55,6 +69,18 @@ const LookOptions: React.FC<{ dark?: boolean; onChosen?: () => void }> = ({ dark
           );
         })}
       </ul>
+      <div className={`mt-4 border-t pt-4 ${dark ? 'border-white/15' : 'border-stone-200'}`}>
+        <p className={`text-[11px] uppercase tracking-[0.2em] mb-2 ${muted}`}>Images for</p>
+        <div className={`grid grid-cols-2 gap-1 rounded-full p-1 ${dark ? 'bg-white/10' : 'bg-stone-100'}`} role="group" aria-label="Choose which gender the site imagery features">
+          {([{ id: 'women', label: 'Woman' }, { id: 'men', label: 'Man' }] as const).map(option => {
+            const active = imagePreference === option.id;
+            return <button key={option.id} type="button" aria-pressed={active} onClick={() => pickImagePreference(option.id)}
+              className={`rounded-full px-3 py-2 text-sm font-medium cursor-pointer transition-colors ${active ? (dark ? 'bg-white text-stone-900' : 'bg-white text-stone-900 shadow-sm') : (dark ? 'text-white/70 hover:text-white' : 'text-stone-600 hover:text-stone-900')}`}>
+              {option.label}
+            </button>;
+          })}
+        </div>
+      </div>
     </div>
   );
 };

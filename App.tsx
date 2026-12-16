@@ -5,7 +5,7 @@ import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
 import { LookToast } from './components/look/LookToast';
-import { applyLook, getSavedLook } from './utils/look';
+import { applyLook, lookForColorScheme } from './utils/look';
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home').then(module => ({ default: module.Home })));
@@ -61,15 +61,17 @@ const AppLayout = () => {
       applyLook(null);
       return;
     }
-    // The welcome is always shown in the house style, even with a saved look (?welcome); picking applies the look
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncLook = () => applyLook(lookForColorScheme(media.matches), false);
+    syncLook();
+    media.addEventListener('change', syncLook);
+    // The welcome stays visually independent of the site theme.
     if (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome()) {
-      applyLook(null, false);
       setWelcoming(true);
-      return;
+    } else {
+      document.documentElement.classList.remove('sf-welcoming');
     }
-    document.documentElement.classList.remove('sf-welcoming');
-    const saved = getSavedLook();
-    if (saved && document.documentElement.dataset.look !== saved.look) applyLook(saved);
+    return () => media.removeEventListener('change', syncLook);
   }, [isStandalonePage]);
   
   return (
