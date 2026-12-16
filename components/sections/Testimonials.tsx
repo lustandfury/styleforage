@@ -257,6 +257,56 @@ const Deck: React.FC = () => {
   );
 };
 
+// Short texts from Roz, rotating in the gap. Roz's own voice, not client quotes.
+const rozMessages = [
+  { label: "Handled", text: "Your closet needs someone who knows it. Text me and I'll take it from there." },
+  { label: "Travel", text: "One carry-on, the right look for every room." },
+  { label: "Body changing", text: "Looking good now, not someday. We go in stages, so you never buy it twice." },
+  { label: "New role", text: "New job, new room, same you." },
+  { label: "Big event", text: "One occasion, one outfit, and you feel like yourself in it." },
+  { label: "Learning the why", text: "Every pick comes with the why, so you learn your own rules." },
+  { label: "Roz on call", text: "Text me when life changes and we'll sort it out." },
+];
+
+const RozRotator: React.FC = () => {
+  const [i, setI] = useState(0);
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % rozMessages.length), 6000);
+    return () => window.clearInterval(id);
+  }, [reduced]);
+
+  const m = rozMessages[i];
+  return (
+    <figure className="mt-10 md:mt-14 mx-auto max-w-xl bg-white rounded-2xl md:rounded-3xl border border-stone-200 p-6 md:p-8 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.18)]">
+      <div className="flex items-center gap-3">
+        <img src="/images/roz-avatar.jpg" alt="" width={36} height={36} className="w-9 h-9 rounded-full object-cover" />
+        <span className="text-xs font-medium text-stone-500">A note from Roz</span>
+      </div>
+      <div className="mt-4 min-h-[5.5rem] flex flex-col justify-center" aria-live="polite">
+        <p key={i} className="transition-opacity duration-500 font-serif text-xl md:text-2xl text-stone-900 leading-snug">
+          {m.text}
+        </p>
+        <span className="mt-3 text-xs text-sage-600 uppercase tracking-[0.2em] font-semibold">{m.label}</span>
+      </div>
+      <div className="flex gap-2 mt-5" role="group" aria-label="Choose a note from Roz">
+        {rozMessages.map((r, n) => (
+          <button
+            key={r.label}
+            type="button"
+            onClick={() => setI(n)}
+            aria-label={`Show note: ${r.label}`}
+            aria-pressed={n === i}
+            className={`cursor-pointer h-1.5 rounded-full transition-all ${n === i ? 'w-5 bg-sage-500' : 'w-1.5 bg-stone-300'}`}
+          />
+        ))}
+      </div>
+    </figure>
+  );
+};
+
 export const Testimonials: React.FC = () => {
   const desktop = useMedia('(min-width: 768px)');
   return (
@@ -271,6 +321,7 @@ export const Testimonials: React.FC = () => {
           />
         </FadeInOnScroll>
         {desktop ? <FanGrid /> : <Deck />}
+        <RozRotator />
       </div>
     </section>
   );
