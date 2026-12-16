@@ -79,8 +79,8 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         ))}
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }}>
           <div className="px-6">
-            <p className="text-xl font-bold uppercase tracking-[2px] lg:text-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</p>
-            <p className={`mt-3 text-[8px] uppercase tracking-[0.24em] sm:text-[10px] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}>Personal wardrobe management</p>
+            <p className="text-[clamp(2.5rem,7vw,6rem)] leading-none font-bold uppercase tracking-[0.035em]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</p>
+            <p className={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}>Personal wardrobe management</p>
           </div>
         </div>
       </main>

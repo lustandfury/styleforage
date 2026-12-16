@@ -14,10 +14,6 @@ export const Hero: React.FC = () => {
       className="relative overflow-hidden bg-sand-100 pt-28 pb-16 md:pt-32 md:pb-24 lg:pt-36"
       aria-label="Start"
     >
-      {/* Soft paper grain so the cream isn't flat */}
-      <div aria-hidden className="absolute inset-0 opacity-[0.35] mix-blend-multiply pointer-events-none hero-paper" />
-
-
       <div className="relative container mx-auto max-w-[1400px] px-4 [container-type:inline-size]">
           <div className="mb-4">
             <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
