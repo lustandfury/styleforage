@@ -193,7 +193,7 @@ export const Header: React.FC = () => {
         <div className="lg:hidden container mx-auto px-4 h-20 flex items-center justify-between gap-2">
           <span
             className={`inline-block min-w-0 transition-all duration-300 ${hasScrolledOnce ? 'rounded-full px-3 py-2' : ''}`}
-            style={showPillBg ? { backgroundColor: `rgba(255,255,255,${pillBgOpacity * 0.95})` } : undefined}
+            style={showPillBg ? { backgroundColor: `color-mix(in oklab, var(--pill-bg, #ffffff) ${pillBgOpacity * 95}%, transparent)` } : undefined}
           >
             <Link
               to="/"
@@ -210,7 +210,7 @@ export const Header: React.FC = () => {
             className={`px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
               isNavDark && !showPillBg ? 'text-white hover:bg-white/10' : 'text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
             }`}
-            style={showPillBg ? { backgroundColor: `rgba(255,255,255,${pillBgOpacity * 0.95})` } : undefined}
+            style={showPillBg ? { backgroundColor: `color-mix(in oklab, var(--pill-bg, #ffffff) ${pillBgOpacity * 95}%, transparent)` } : undefined}
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-expanded={isMobileMenuOpen}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}

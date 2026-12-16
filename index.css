@@ -579,6 +579,8 @@ html[data-look='editorial'] {
   font-synthesis-weight: none;
   color-scheme: dark;
   --surface: #181716;
+  /* The floating header pill follows the look (Header.tsx) */
+  --pill-bg: #1A1918;
   --color-sand-50: #0F0F0E;
   --color-sand-100: #141413;
   --color-sand-200: #1E1D1C;
