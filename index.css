@@ -610,6 +610,9 @@ html[data-look='editorial'] [data-site] .bg-white,
 html[data-look='editorial'] [data-site] .focus\:bg-white:focus,
 html[data-look='editorial'] [data-site] .hover\:bg-white:hover,
 html[data-look='editorial'] [data-site] .active\:bg-white:active { background-color: var(--surface); }
+/* The get-ready sheet is portalled outside [data-site], so its white option cards need the same charcoal surface */
+html[data-look='editorial'] [role='dialog'] .bg-white,
+html[data-look='editorial'] [role='dialog'] .hover\:bg-white:hover { background-color: var(--surface); }
 html[data-look='editorial'] [data-site] .bg-white\/95 { background-color: color-mix(in oklab, var(--surface) 95%, transparent); }
 html[data-look='editorial'] [data-site] .bg-white\/85 { background-color: color-mix(in oklab, var(--surface) 85%, transparent); }
 html[data-look='editorial'] [data-site] .bg-white\/70 { background-color: color-mix(in oklab, var(--surface) 75%, transparent); }
