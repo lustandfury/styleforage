@@ -52,7 +52,7 @@ const STATE_STYLES: Record<Member['status']['state'], { dot: string; text: strin
 export const Team: React.FC = () => (
   <section id="team" data-nav-theme="dark" className="py-16 md:py-24 mobile-menu-leather border-b border-sage-800 scroll-mt-20">
     <FadeInOnScroll>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <div className="mb-10 md:mb-16 flex items-center gap-8">
           <div>
             <EditorialSectionLabel number="04" label="Your team" dark className="mb-8 md:mb-12" />

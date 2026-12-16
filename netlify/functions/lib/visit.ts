@@ -70,7 +70,7 @@ export function cleanVisit(body: Record<string, unknown>): Visit | null {
     ref: (body.ref as string).toUpperCase(),
     at: new Date().toISOString(),
     request: clip(body.request, 500),
-    answers: pick(body.answers, ['who', 'when', 'need'], 32),
+    answers: pick(body.answers, ['who', 'when', 'need', 'priority', 'piece'], 60),
     look: word(body.look),
     accent: word(body.accent),
     landing: clip(body.landing, 200),

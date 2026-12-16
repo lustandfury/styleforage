@@ -282,7 +282,7 @@ export const Testimonials: React.FC = () => {
   const desktop = useMedia('(min-width: 768px)');
   return (
     <section id="testimonials" className="pt-16 md:pt-24 pb-4 relative scroll-mt-20">
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto max-w-[1400px] px-4 relative z-10">
         <FadeInOnScroll>
           <EditorialSectionHeader
             number="07"

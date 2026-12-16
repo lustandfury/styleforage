@@ -20,7 +20,7 @@ const STEPS = [
 /** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab, with a piece of the experience (StepTouchpoints) inside the card under the text. */
 export const WhatToExpect: React.FC = () => (
   <section id="what-to-expect" className="bg-sand-50 py-16 md:py-24 scroll-mt-24" aria-labelledby="what-to-expect-title">
-    <div className="container mx-auto px-4">
+    <div className="container mx-auto max-w-[1400px] px-4">
       <EditorialSectionLabel number="01" label="What to expect" className="mb-6 md:mb-8" />
       <h2
         id="what-to-expect-title"

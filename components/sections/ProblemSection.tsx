@@ -4,7 +4,7 @@ import { FadeInOnScroll } from '../FadeInOnScroll';
 export const ProblemSection: React.FC = () => (
   <section data-nav-theme="dark" className="py-16 md:py-24 mobile-menu-leather">
     <FadeInOnScroll>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <div className="flex items-start gap-8">
           <div className="flex-1 max-w-2xl space-y-4 text-sage-200 text-sm md:text-base leading-relaxed font-light">
             <p className="font-serif text-white text-xl md:text-2xl font-bold" style={{ fontWeight: 700 }}>Your life is full by design.</p>

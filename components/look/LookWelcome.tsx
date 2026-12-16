@@ -235,7 +235,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               type="button"
               tabIndex={trayUp ? 0 : -1}
               onClick={(e) => pickLook('classic', 'You pick for me!', e)}
-              className="w-full md:w-auto md:block md:mx-auto mt-1 md:mt-2 py-2.5 md:py-2 md:px-4 text-[15px] font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 cursor-pointer rounded-2xl active:bg-black/[0.04] focus:outline-none focus-visible:bg-black/[0.04]"
+              className="w-full mt-2 min-h-12 px-4 py-3 text-base font-semibold text-white bg-stone-900 hover:bg-stone-800 cursor-pointer rounded-2xl focus-visible:outline-offset-2"
             >
               Can't decide? You pick for me
             </button>

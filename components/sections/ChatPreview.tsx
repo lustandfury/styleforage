@@ -1,3 +1,5 @@
+import { tripPieces } from '../../data/occasionPieces';
+import { keynotePieces } from './KeynotePieces';
 import React from 'react';
 
 type Bubble =
@@ -33,23 +35,19 @@ export const EXAMPLES: Record<ExampleId, Example> = {
     label: 'A keynote',
     caption: 'An example: a member texting about her next event',
     conversation: [
-      ...HISTORY,
+
       { from: 'status', text: 'Today 9:14 AM' },
       { from: 'client', text: "I've been asked to keynote a finance summit. March 12 in Toronto. Help!" },
-      { from: 'roz', text: 'Congrats!! Big stage, so we build around your navy blazer: it reads beautifully from the back row.' },
+      { from: 'roz', text: 'Congrats!! I’d put you in an ivory blazer over chocolate brown. The pale lapels will frame your face on the big screen.' },
       { from: 'roz', text: 'Anything I should know about the day?' },
       { from: 'client', text: "I'll be walking the stage, so nothing too tight." },
-      { from: 'roz', text: "Noted. Here's your look: your blazer and boots, plus a new silk blouse in your size. Order by Friday if you want time for tailoring." },
+      { from: 'roz', text: "Try a soft cowl neck and wide-leg trousers under the blazer. Bring your pointed pumps to the fitting so we can check the hem while you walk." },
       { from: 'roz', link: true },
     ],
     link: {
       title: 'Your look · Keynote, March 12',
-      meta: 'styleforage.com · 1 new + 2 you own',
-      pieces: [
-        { name: 'Your blazer', image: '/images/first-look/blazer.jpg' },
-        { name: 'New blouse', image: '/images/first-look/blouse.jpg' },
-        { name: 'Your boots', image: '/images/first-look/boots.jpg' },
-      ],
+      meta: 'Three similar pieces · Cream and chocolate',
+      pieces: keynotePieces,
     },
   },
   trip: {
@@ -58,21 +56,17 @@ export const EXAMPLES: Record<ExampleId, Example> = {
     conversation: [
       ...HISTORY,
       { from: 'status', text: 'Today 7:40 AM' },
-      { from: 'client', text: 'Milan then Lisbon in April, 10 days. Client dinners in Milan, then a few days off. Carry-on only!' },
+      { from: 'client', text: 'Milan then Lisbon in April, nine days. Client dinners in Milan, then a few days off. Carry-on only!' },
       { from: 'roz', text: 'Love this trip. Milan will be cool and dressy; Lisbon is warmer and all hills, so flat shoes all the way.' },
       { from: 'roz', text: 'Which dinner needs you at your most polished?' },
       { from: 'client', text: 'The big one is April 8.' },
-      { from: 'roz', text: 'Done. Your packing plan: 9 pieces, 14 outfits, one carry-on. Your navy blazer covers Milan and the 8th, and 3 new pieces fill the gaps.' },
+      { from: 'roz', text: 'Wear the cherry-red crewneck and navy trousers with your blazer for dinner. Leave the jacket at the hotel for Lisbon and take the same flat loafers.' },
       { from: 'roz', link: true },
     ],
     link: {
       title: 'Your packing plan · Milan + Lisbon',
-      meta: 'styleforage.com · 9 pieces, 14 outfits · 3 new + 6 you own',
-      pieces: [
-        { name: 'Your blazer', image: '/images/first-look/blazer.jpg' },
-        { name: 'Your boots', image: '/images/first-look/boots.jpg' },
-        { name: '+7 more' },
-      ],
+      meta: 'Red knit, navy trousers and flat loafers',
+      pieces: tripPieces,
     },
   },
 };

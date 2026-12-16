@@ -53,7 +53,7 @@ const WHO: { lead: string; rest: string; image: string; chat: StartChat }[] = [
 export const WhoAreYou: React.FC = () => (
   <section id="who-are-you" className="bg-white py-16 md:py-24 scroll-mt-24 border-t border-stone-100" aria-labelledby="who-are-you-title">
     <FadeInOnScroll>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <div className="max-w-3xl">
           <EditorialSectionLabel number="02" label="Who are you?" className="mb-6 md:mb-8" />
           <h2

@@ -159,7 +159,7 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
 export const Membership: React.FC = () => (
   <section id="services" className="bg-sand-50 pt-20 md:pt-32 pb-12 md:pb-16 scroll-mt-20 border-t border-stone-100">
     <FadeInOnScroll>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <EditorialSectionHeader
           number="05"
           label="Membership"

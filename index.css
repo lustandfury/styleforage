@@ -781,6 +781,10 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 /* Hero card tab timer: the outline draws itself around the active tab (the rect has pathLength=100) */
 @keyframes occ-tab-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .occ-tab-progress { stroke-dasharray: 100; animation: occ-tab-trace linear both; opacity: 0.7; }
+.occasion-showcase:focus-within .occ-tab-progress { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .occasion-showcase .occ-tab-progress { animation: none; stroke-dashoffset: 0; }
+}
 /* Hero card tabs: the highlight glides between tabs; the card's screen slides in from the side you switched towards */
 .occ-pill { transition: transform 0.35s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.35s cubic-bezier(0.3, 1.25, 0.4, 1); }
 @keyframes occ-screen-next { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
@@ -793,3 +797,8 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 /* The step cards' folder tab joins its card with an inward curve, in the card's own (look-aware) colour */
 .step-tab-curve { --tab: color-mix(in oklab, var(--color-white) 70%, transparent); background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--tab) 16px); }
 html[data-look='editorial'] [data-site] .step-tab-curve { --tab: color-mix(in oklab, var(--surface) 75%, transparent); }
+
+/* Occasion photos crossfade between examples while the recommendation card remains readable. */
+@keyframes occasion-photo-in { from { opacity: 0; } to { opacity: 1; } }
+.occasion-photo-in { animation: occasion-photo-in 0.65s ease both; }
+@media (prefers-reduced-motion: reduce) { .occasion-photo-in { animation: none; } }

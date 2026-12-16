@@ -62,7 +62,7 @@ export const FAQ: React.FC = () => (
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
     </Helmet>
     <FadeInOnScroll>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <EditorialSectionHeader
           number="06"
           label="Questions"

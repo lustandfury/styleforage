@@ -345,7 +345,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const marker = primary ? { 'data-text-start': '' } : {};
   // Untouched, the cycling occasion was only an example: send what we know (that they want help), never
   // an occasion they didn't pick, like "my first board meeting"
-  const request = (draft.trim() || `${PREFIX}what's coming up.`).slice(0, 500);
+  const request = draft.trim().slice(0, 500);
   const message = (outgoing || request).slice(0, 700);
 
   const launch = (e: React.FormEvent) => {
@@ -356,10 +356,11 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     setSheetOpen(true);
   };
 
-  const send = (composed: string, answers: Answers = {}) => {
+  const send = (composed: string, answers: Answers, occasion: string) => {
     // Note what this visit did (request, answers, look, source). The text itself carries no reference code:
     // it read as odd in a personal hello (decided Dec 14), so visits are no longer linked to texts automatically
-    recordVisit({ request, answers, device: onPhone ? 'phone' : 'computer' });
+    setDraft(occasion);
+    recordVisit({ request: occasion, answers, device: onPhone ? 'phone' : 'computer' });
     const text = composed.slice(0, 700);
     setOutgoing(text);
     setSheetOpen(false);
@@ -542,17 +543,16 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           </div>
           <button
             type="submit"
-            aria-label={collapsed ? 'Get my first look: open the message box' : undefined}
+            aria-label={collapsed ? 'Get an outfit idea' : undefined}
             className={`px-6 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
               collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
             }`}
           >
             <MessageCircle size={18} />
-            Get my first look
+            Get an outfit idea
           </button>
         </div>
       </form>
-      {info?.enabled && !collapsed && showNote ? <AvailabilityNote info={info} /> : null}
       <GetReadySheet
         open={sheetOpen}
         request={request}
@@ -563,7 +563,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           setPreset(undefined);
           scrollAfterSend.current = false;
         }}
-        onDone={(text, answers) => send(text, answers)}
+        onDone={send}
       />
     </div>
   );

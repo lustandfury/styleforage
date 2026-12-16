@@ -1,17 +1,13 @@
+import { tripPieces, dinnerPieces } from '../../data/occasionPieces';
+import { KeynotePieces } from './KeynotePieces';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronRight, X, ArrowLeft, MessageCircle } from 'lucide-react';
-
-/**
- * Three quick taps before the text opens, in the spirit of Boardy's "Who are you looking to meet?" sheet.
- * The answers segment the client (who they are, how soon, what they need most) and are folded into the
- * text they send, so Roz's first reply can be specific instead of starting with questions.
- */
+import { X, ArrowLeft } from 'lucide-react';
 
 interface Option {
   id: string;
   label: string;
-  /** How the choice reads inside the text message */
+  /** How the choice reads inside the text message. Empty = keep it off the text (it's already implied). */
   phrase: string;
 }
 
@@ -48,39 +44,44 @@ export const QUESTIONS: Question[] = [
     id: 'need',
     title: 'What do you need most?',
     options: [
-      { id: 'occasion', label: 'The right look for one occasion', phrase: 'what I need most is the right look for this occasion' },
-      { id: 'fit', label: 'Pieces that actually fit', phrase: 'what I need most is pieces that actually fit' },
-      { id: 'everyday', label: 'A wardrobe that works every day', phrase: 'what I need most is a wardrobe that works every day' },
-      { id: 'year', label: 'Someone to keep me ready all year', phrase: 'what I need most is someone to keep me ready all year' },
+      { id: 'occasion', label: 'One occasion or trip', phrase: '' },
+      { id: 'fit', label: 'Pieces that actually fit', phrase: 'I need pieces that actually fit' },
+      { id: 'everyday', label: 'A wardrobe that works every day', phrase: 'I need a wardrobe that works every day' },
+      { id: 'year', label: 'Someone to keep me ready all year', phrase: 'I want someone to keep me ready all year' },
     ],
   },
 ];
 
-export type Answers = Partial<Record<Question['id'], string>>;
+export type Answers = Partial<Record<Question['id'] | 'priority' | 'piece', string>>;
 
-/**
- * Their request in their own voice, as a first-person ask: "Help me get ready for …" (how the box and the
- * cards phrase it) becomes "I need help getting ready for …". Anything they typed another way is left alone.
- */
-function asAsk(request: string): string {
-  const r = request.trim().replace(/[.!?]*$/, '.');
-  if (/^help me get ready for /i.test(r)) return r.replace(/^help me get ready for /i, 'I need help getting ready for ');
-  if (/^help me look /i.test(r)) return r.replace(/^help me look /i, 'I need help looking ');
-  // Typed straight after the box's "Help me get ready for …" placeholder: "my sister's wedding in May"
-  if (/^[a-z]/.test(r) && !/^i\b/.test(r)) return `I need help getting ready for ${r}`;
-  return r.charAt(0).toUpperCase() + r.slice(1);
-}
+const prompts = {
+  travel: {
+    question: 'What should your travel wardrobe do best?',
+    choices: [
+      ['Fit in a carry-on', 'Wear the navy trousers and red wool-cashmere knit on the flight. Pack your flat leather loafers for both client dinners and walking days.'],
+      ['Go from day to dinner', 'Half-tuck the cherry-red crewneck into navy wide-leg trousers for dinner. Push the sleeves back and let the gold buckle on the loafers catch the light.'],
+    ],
+  },
+  stage: {
+    question: 'What matters most on stage?',
+    choices: [
+      ['Standing out on camera', 'Try an ivory double-breasted blazer over a chocolate cowl-neck top. Worn open, the pale lapels frame your face while the brown top and trousers read as one column on camera.'],
+      ['Moving comfortably', 'Pleated chocolate trousers give you room to stride. Tuck in a draped top, leave the ivory blazer open and try the hem with your stage shoes. It should just clear the floor.'],
+    ],
+  },
+  other: {
+    question: 'What would make the outfit work for you?',
+    choices: [
+      ['Comfort through a long day', 'Start with the shoes you can wear for hours. Try the whole outfit sitting down, then add a layer you can take off without losing the shape.'],
+      ['Feeling a little more dressed up', 'Keep a familiar silhouette and change one finish. A polished shoe or a textured jacket can dress up pieces you already reach for.'],
+    ],
+  },
+};
 
-/** The text they'll send: a hello to Roz, their request, then the answers as one natural sentence. */
-export function composeMessage(request: string, answers: Answers): string {
-  const phrases = QUESTIONS.map((q) => q.options.find((o) => o.id === answers[q.id])?.phrase).filter(Boolean) as string[];
-  const first = asAsk(request);
-  if (!phrases.length) return `Hi Roz! ${first}`;
-  const joined =
-    phrases.length === 1
-      ? phrases[0]
-      : `${phrases.slice(0, -1).join(', ')}${phrases.length > 2 ? ',' : ''} and ${phrases[phrases.length - 1]}`;
-  return `Hi Roz! ${first} ${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
+function promptFor(occasion: string) {
+  if (/\b(trip|travel|flight|vacation|packing|carry-on)\b/i.test(occasion)) return prompts.travel;
+  if (/\b(keynote|stage|camera|speech|presentation|panel)\b/i.test(occasion)) return prompts.stage;
+  return prompts.other;
 }
 
 interface Props {
@@ -88,7 +89,7 @@ interface Props {
   request: string;
   onClose: () => void;
   /** Called with the finished text and the answers when they tap "Text Style Forage" */
-  onDone: (message: string, answers: Answers) => void;
+  onDone: (message: string, answers: Answers, occasion: string) => void;
   /** Is the AI assistant answering texts yet? (Changes the expectation line.) */
   assistant?: boolean;
   /** Answers already known (e.g. "what do you need most" from the membership card): those questions are skipped */
@@ -96,16 +97,20 @@ interface Props {
 }
 
 export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, assistant = false, preset }) => {
+  const [occasion, setOccasion] = useState('');
+  const [priority, setPriority] = useState('');
+  const [piece, setPiece] = useState('');
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Answers>({});
   const [shown, setShown] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Start fresh each time it opens; slide in on the next frame
   useEffect(() => {
     if (!open) return;
-    setStep(0);
-    setAnswers(preset ?? {});
+    setOccasion(request);
+    setPiece('');
+    setPriority('');
+    setStep(request.trim() ? 1 : 0);
     const id = requestAnimationFrame(() => setShown(true));
     const scrollY = window.scrollY;
     const body = document.body.style;
@@ -139,16 +144,12 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
 
   if (!open) return null;
 
-  const remaining = QUESTIONS.filter((q) => !preset?.[q.id]);
-  const total = remaining.length;
-  const question = remaining[step];
-  const message = composeMessage(request, answers);
-
-  const choose = (q: Question, optionId: string) => {
-    setAnswers((a) => ({ ...a, [q.id]: optionId }));
-    setStep((s) => s + 1);
-  };
-
+  const prompt = promptFor(occasion);
+  const direction = prompt.choices.find(([label]) => label === priority)?.[1];
+  const message = [`Hi Roz! Could you help me with this? ${occasion.trim()}`, `My priority is: ${priority}.`, piece.trim() && `I'd like to wear: ${piece.trim()}.`].filter(Boolean).join(' ');
+  const title = ['What are you getting dressed for?', prompt.question, 'Your styling direction'][step];
+  const button = 'w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-left font-medium text-stone-900 hover:border-stone-700 cursor-pointer';
+  const primary = 'w-full rounded-full bg-brand px-4 py-3 font-semibold text-white cursor-pointer disabled:opacity-40';
   return createPortal(
     <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="get-ready-title">
       <button
@@ -165,86 +166,35 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
       >
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-stone-300 md:hidden" aria-hidden />
 
-        <div className="flex items-start gap-3.5">
-          <img
-            src="/images/roz-avatar.jpg"
-            alt=""
-            aria-hidden="true"
-            width={44}
-            height={44}
-            className="w-11 h-11 rounded-2xl object-cover flex-shrink-0 bg-sand-200"
-          />
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-900">Style Forage</p>
-            <p className="text-sm text-stone-500">Roz and her team</p>
-            <p className="mt-0.5 text-xs font-semibold tracking-[0.15em] text-stone-500 tabular-nums">
-              {String(Math.min(step + 1, total)).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </p>
-          </div>
-          <div className="flex items-center gap-1 -mr-2">
-            {step > 0 && (
-              <button type="button" onClick={() => setStep((s) => s - 1)} aria-label="Back" className="p-2 rounded-full text-stone-500 hover:text-stone-900 cursor-pointer">
-                <ArrowLeft size={20} />
-              </button>
-            )}
-            <button type="button" onClick={close} aria-label="Close" className="p-2 rounded-full text-stone-500 hover:text-stone-900 cursor-pointer">
-              <X size={20} />
-            </button>
+        <div className="flex items-center justify-between mb-5">
+          <span className="text-sm font-semibold">Style Forage</span>
+          <div className="flex gap-2">
+            {step > 0 && <button aria-label="Back" onClick={() => setStep(step - 1)} className="p-2 cursor-pointer"><ArrowLeft size={20} /></button>}
+            <button aria-label="Close" onClick={close} className="p-2 cursor-pointer"><X size={20} /></button>
           </div>
         </div>
-
-        {question ? (
-          <div key={question.id} className="mt-5 animate-fade-in">
-            <h2 id="get-ready-title" className="font-serif font-bold text-[1.6rem] md:text-[1.75rem] leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
-              {question.title}
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              {question.options.map((o, i) => {
-                const selected = answers[question.id] === o.id;
-                return (
-                  <li key={o.id}>
-                    <button
-                      type="button"
-                      data-autofocus={i === 0 ? '' : undefined}
-                      onClick={() => choose(question, o.id)}
-                      className={`w-full min-h-[3.25rem] px-4 py-2.5 rounded-2xl border bg-white text-left text-base text-stone-900 flex items-center justify-between gap-3 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
-                        selected ? 'border-stone-900' : 'border-stone-200 hover:border-stone-400'
-                      }`}
-                    >
-                      <span>{o.label}</span>
-                      <ChevronRight size={20} className="text-stone-400 flex-shrink-0" aria-hidden />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : (
-          <div className="mt-5 animate-fade-in">
-            <h2 id="get-ready-title" className="font-serif font-bold text-[1.6rem] md:text-[1.75rem] leading-[1.15] text-stone-900" style={{ fontWeight: 700 }}>
-              Here's your text to Style Forage.
-            </h2>
-            <div className="mt-4 flex justify-end">
-              <p className="max-w-[88%] rounded-3xl rounded-br-md bg-[#2f7ef6] text-white px-4 py-3 text-[16px] leading-snug">{message}</p>
-            </div>
-            <button
-              type="button"
-              data-autofocus=""
-              onClick={() => onDone(message, answers)}
-              className="mt-5 w-full h-14 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <MessageCircle size={18} />
-              Text Style Forage
-            </button>
-            <p className="mt-3 text-center text-xs text-stone-500">
-              {assistant
-                ? "That's Roz and her team. Her assistant (an AI) will check if she's free to chat."
-                : "That's Roz and her team. You'll hear back personally."}
-            </p>
-          </div>
-        )}
+        <h2 id="get-ready-title" tabIndex={-1} data-autofocus="" className="font-serif text-3xl text-stone-900 mb-5">{title}</h2>
+        {step === 0 && <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (occasion.trim()) setStep(1); }}>
+          <textarea aria-label="Your occasion" value={occasion} maxLength={500} onChange={e => setOccasion(e.target.value)} className={button} placeholder="My first keynote, a trip to Milan…" />
+          {['A keynote', 'A work trip', 'A dinner out'].map(item => <button type="button" key={item} className={button} onClick={() => { setOccasion(item); setStep(1); }}>{item}</button>)}
+          <button className={primary} disabled={!occasion.trim()}>Continue</button>
+        </form>}
+        {step === 1 && <div className="space-y-4">
+          <p className="text-stone-600 break-words">{occasion}</p>
+          <label className="block text-sm">Anything you want to wear again? (optional)
+            <input value={piece} onChange={e => setPiece(e.target.value)} maxLength={60} placeholder="My navy blazer" className={button + ' mt-2'} />
+          </label>
+          {prompt.choices.map(([label]) => <button className={button} key={label} onClick={() => { setPriority(label); setStep(2); }}>{label}</button>)}
+        </div>}
+        {step === 2 && <div className="space-y-4">
+          <p className="rounded-2xl bg-white p-4 text-lg text-stone-900">{piece.trim() && <>Build around {piece.trim()}. </>}{direction}</p>
+          {prompt === prompts.travel ? <KeynotePieces pieces={tripPieces} /> : prompt === prompts.stage ? <KeynotePieces /> : /dinner/i.test(occasion) && <KeynotePieces pieces={dinnerPieces} />}
+          <p className="text-sm text-stone-700">{assistant ? 'Roz’s AI assistant answers the first text and gathers any missing details.' : 'Your text goes to Roz and her team.'} Roz reviews your first look, with pieces for your occasion and a note on why they work together.</p>
+          <p className="text-sm text-stone-700">Your first look is free. You pay only if you choose the $95 Event Edit or join the membership.</p>
+          <details className="text-sm"><summary className="cursor-pointer">Preview your message</summary><p className="mt-2 break-words">{message}</p></details>
+          <button className={primary} onClick={() => onDone(message, { ...preset, priority, piece: piece.trim() }, occasion.trim())}>Ask Roz to finish this look</button>
+        </div>}
       </div>
-    </div>,
-    document.body,
+    </div>, document.body
   );
 };

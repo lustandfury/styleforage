@@ -90,7 +90,7 @@ export const About: React.FC = () => {
   return (
   <section id="about" className="py-16 md:py-24 bg-stone-50 md:bg-transparent relative overflow-hidden scroll-mt-20">
     <FadeInOnScroll>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <div className="grid md:grid-cols-[1fr_auto] gap-10 lg:gap-14 xl:gap-16 items-end">
           <div className="max-w-xl">
             <EditorialSectionLabel number="03" label="Founder · Style Forage" className="mb-6 md:mb-8" />

@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
       className="relative z-30 mobile-menu-leather text-white pt-10 md:pt-12 pb-[max(6rem,calc(5rem+env(safe-area-inset-bottom)))] md:pb-12 border-t border-sage-800"
       role="contentinfo"
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-[1400px] px-4">
         <div className="grid md:grid-cols-4 gap-8 mb-6 md:mb-8">
 
           {/* Brand */}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Check, Link2 } from 'lucide-react';
+import { keynotePieces } from './KeynotePieces';
+import { Link2 } from 'lucide-react';
 
 /**
  * Inside each "What to expect" card, under the step text: a small piece of the real experience at that step.
@@ -56,19 +57,13 @@ const OneText: React.FC = () => (
         <p className={`${meta} text-center`}>Today 9:41 AM</p>
         <p className={outBubble}>Keynote on the 12th. Sharp, not stiff.</p>
         <p className={`${meta} text-center mt-1`}>9:52 AM</p>
-        <p className={inBubble}>On it. You already own the jacket. Looks to you by Thursday.</p>
+        <p className={inBubble}>Let’s use your ivory blazer. I’ll find a soft top and trousers you can walk in.</p>
       </div>
     </div>
   </div>
 );
 
 /** Step 3: the lookbook link, ready to order from */
-const P = '/images/hero-items';
-const PIECES = [
-  { img: `${P}/black-sheath-dress.webp`, name: 'Sheath dress', yours: false },
-  { img: `${P}/camel-coat.webp`, name: 'Camel coat', yours: true },
-  { img: `${P}/block-heels.webp`, name: 'Block heels', yours: false },
-];
 const Lookbook: React.FC = () => (
   <div>
     <p className={label}>Your lookbook</p>
@@ -81,22 +76,17 @@ const Lookbook: React.FC = () => (
         <span className={`ml-auto ${meta}`}>3 pieces</span>
       </div>
       <ul className="grid grid-cols-3 gap-1.5">
-        {PIECES.map((p) => (
-          <li key={p.name} className="relative">
-            <img src={p.img} alt="" width={120} height={120} loading="lazy" className="w-full aspect-square object-cover rounded-lg bg-[#F2F2F7]" />
-            {p.yours && (
-              <span className="absolute left-1 top-1 inline-flex items-center gap-0.5 rounded-full bg-[#FFFFFF]/90 px-1.5 py-0.5 text-[9.5px] font-medium text-[#1C1C1E]">
-                <Check className="w-2.5 h-2.5" strokeWidth={3} aria-hidden /> Yours
-              </span>
-            )}
-            <span className="mt-1 block truncate text-[11px] text-[#8E8E93]">{p.name}</span>
+        {keynotePieces.map((piece, index) => (
+          <li key={piece.href}>
+            <a href={piece.href} target="_blank" rel="noreferrer" className="block rounded-lg text-xs">
+              <img src={piece.image} alt="" loading="lazy" width={120} height={160} className="w-full aspect-[3/4] object-contain rounded-lg bg-[#F2F2F7]" />
+              <span className="mt-1 block font-medium text-[#1C1C1E]">{piece.name}</span>
+              <span className="text-[#545459]">{index === 0 ? 'Like yours · ' : ''}{piece.retailer}</span>
+            </a>
           </li>
         ))}
       </ul>
-      <div className="mt-2.5 flex gap-1.5 text-[12px]">
-        <span className="flex-1 text-center rounded-full bg-[#0A84FF] text-[#FFFFFF] py-1.5 font-medium">Order 2 pieces</span>
-        <span className="flex-1 text-center rounded-full bg-[#F2F2F7] text-[#0A84FF] py-1.5">Swap the shoes</span>
-      </div>
+      <p className="mt-3 text-[13px] leading-snug text-[#1C1C1E]"><strong>Roz’s note</strong> · Leave your blazer open so the soft brown neckline shows. Try the wide-leg trousers with your stage shoes before hemming them.</p>
     </div>
   </div>
 );
