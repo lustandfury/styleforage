@@ -89,7 +89,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   return (
     <div className="fixed inset-0 z-[80]" style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <div className="absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8">
+      <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
         <span className="text-xl font-bold uppercase tracking-[2px] lg:text-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</span>
         <span className="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]">Personal wardrobe management</span>
       </div>
