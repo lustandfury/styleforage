@@ -11,10 +11,12 @@ const WELCOME_SLIDES = {
   women: [
     { src: '/images/keynote/outfit.webp', alt: 'Woman presenting on stage in a tailored ivory blazer', className: 'object-[67%_0%] origin-[55%_17%] scale-[1.15] group-hover:scale-[1.19] sm:origin-center sm:scale-100 sm:object-top sm:group-hover:scale-[1.04]' },
     { src: '/images/new-role-laptop.webp', alt: 'Woman in a taupe suit holding a laptop', className: 'object-center sm:group-hover:scale-[1.04] group-hover:scale-[1.04]' },
+    { src: '/images/trip-woman.webp', alt: 'A woman in a camel coat pulling a black carry-on along a wet path', className: 'object-top sm:group-hover:scale-[1.04] group-hover:scale-[1.04]' },
   ],
   men: [
     { src: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer', className: 'object-[41%_50%] origin-[44%_100%] scale-[1.18] group-hover:scale-[1.22] sm:origin-center sm:scale-100 sm:object-center sm:group-hover:scale-[1.04]' },
     { src: '/images/hero-mens/new-role.webp', alt: 'Man in a grey wool coat and sunglasses on a city street', className: 'object-[40%_0%] sm:object-[0%_0%] origin-top -translate-y-[23%] scale-[1.25]' },
+    { src: '/images/hero-mens/resort.webp', alt: 'Man in a dark coat with a suitcase, travelling through the city', className: 'object-top sm:group-hover:scale-[1.04] group-hover:scale-[1.04]' },
   ],
 } as const;
 
@@ -31,7 +33,11 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
   const [darkMode, setDarkMode] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
-  const [slides, setSlides] = useState({ women: 0, men: 0 });
+  // Each visit starts on a random pair, so returning visitors don't always see the same first photo
+  const [slides, setSlides] = useState(() => {
+    const start = Math.floor(Math.random() * WELCOME_SLIDES.women.length);
+    return { women: start, men: start };
+  });
 
   // Both sides change together, in sets (a still image for reduced motion)
   useEffect(() => {

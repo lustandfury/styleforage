@@ -23,10 +23,10 @@ const examples = [
     menPieces: mensKeynotePieces,
   },
   {
-    name: 'Trip', occasion: 'A resort weekend with friends', photo: '/images/trip-resort.webp',
-    photoPosition: '50% 95%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5,
+    name: 'Trip', occasion: 'A resort weekend with friends', photo: '/images/trip-woman.webp',
+    photoPosition: '50% 30%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5,
     menPhotoLift: '3.75rem',
-    alt: 'Three friends under palms in white crochet, black and white polka dots, and a blue kaftan',
+    alt: 'A woman in a camel coat pulling a black carry-on along a wet path',
     menPhoto: '/images/hero-mens/resort.webp',
     menAlt: 'A man in a dark coat with a suitcase, travelling through the city',
     menOccasion: 'A city trip with one carry-on',
