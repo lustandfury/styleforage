@@ -6,13 +6,7 @@ import './WardrobeCard.css';
 export function WardrobeCard() {
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const hoverTimer = useRef<number>();
   const [flipped, setFlipped] = useState(false);
-
-  const clearHover = () => {
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = undefined;
-  };
 
   useLayoutEffect(() => {
     const element = button.current!;
@@ -95,7 +89,6 @@ export function WardrobeCard() {
     });
 
     return () => {
-      clearHover();
       media.revert();
     };
   }, []);
@@ -122,20 +115,17 @@ export function WardrobeCard() {
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
-        if (!flipped && hoverTimer.current === undefined) {
-          hoverTimer.current = window.setTimeout(() => setFlipped(true), 430);
-        }
         const rect = event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        event.currentTarget.style.setProperty('--card-reflection', (17 + 60 * x) + '%');
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`);
+        event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 8}deg`);
       }}
       onPointerLeave={event => {
-        clearHover();
-        event.currentTarget.style.removeProperty('--card-reflection');
-        if (event.pointerType === 'mouse') setFlipped(false);
+        event.currentTarget.style.removeProperty('--tilt-x');
+        event.currentTarget.style.removeProperty('--tilt-y');
       }}
-      onClick={() => { clearHover(); setFlipped(value => !value); }}
-      onBlur={() => setFlipped(false)}
+      onClick={() => setFlipped(value => !value)}
       onKeyDown={event => { if (event.key === 'Escape') setFlipped(false); }}
     >
       <CardFaces />
@@ -156,15 +146,30 @@ function CardFaces() {
         <span className="rotor">
           <i className="edge" /><i className="edge" />
           <span className="face">
-            <span className="line"><span className="logo">Style Forage</span>Nº 0048</span>
+            <span className="line">
+              <span className="card-brand">
+                <span className="logo">Style Forage</span>
+                <svg viewBox="0 0 160 16" fill="currentColor">
+                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">Wardrobe Membership</text>
+                </svg>
+              </span>
+            </span>
+            <svg className="card-chip" viewBox="0 0 90 80" fill="none" stroke="#493519" strokeWidth="1.6">
+              <path d="M0 12H25L31 18V80 M31 18H56 M43 18L52 32H90 M59 32V18L65 12H90
+                       M0 32H31 M0 49H37L45 62 M0 69H25L31 63 M33 62H56L63 69H90
+                       M59 80V49H90" />
+            </svg>
             <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" /></span>
-            <span className="line"><span>Alex Morgan</span>Wardrobe Membership</span>
+            <span className="line">
+              <span>BERTRAND K.</span>
+              <span>Privileged Member <span className="gold-text">Nº 001</span></span>
+            </span>
           </span>
           <span className="face back">
             <i className="stripe" />
             <span className="message">It's handled</span>
             <span className="credentials">
-              MEMBER Nº 0048
+              <span className="gold-text">MEMBER Nº 001</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M4 9q2 3 0 6 M8 7q3 5 0 10 M12 5q4 7 0 14 M16 3q5 9 0 18" />
               </svg>
