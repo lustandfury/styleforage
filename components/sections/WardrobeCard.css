@@ -1,0 +1,193 @@
+@property --card-reflection {
+  syntax: '<percentage>';
+  initial-value: 44%;
+  inherits: true;
+}
+
+.membership-feature {
+  container-type: inline-size;
+}
+.membership-feature article {
+  /* Reserve the exposed card height above the velvet panel. */
+  --overhang: calc(min(100cqw - 3rem - 2px, 25rem) / 1.65 - 2rem);
+  margin-top: var(--overhang);
+  height: auto;
+  padding-top: 0;
+}
+@media (min-width: 768px) {
+  .membership-feature article {
+    --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
+  }
+}
+.membership-feature .wardrobe-card {
+  margin-top: calc(-1 * var(--overhang));
+}
+.wardrobe-card {
+  position: relative;
+  display: block;
+  width: min(100%, 25rem);
+  aspect-ratio: 1.65;
+  margin: .5rem auto 2rem;
+  flex: none;
+  cursor: pointer;
+  container-type: inline-size;
+  border-radius: 1rem;
+  perspective: 1050px;
+  transition: --card-reflection .45s ease-out;
+}
+.wardrobe-card:focus-visible {outline: 2px solid white; outline-offset: 6px}
+.wardrobe-card .plate,
+.wardrobe-card .rotor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.wardrobe-card .rotor {transition: transform .86s cubic-bezier(.22,.71,.22,1)}
+.wardrobe-card[aria-pressed=true] .rotor {transform:rotateY(180deg)}
+.wardrobe-card .face {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.wardrobe-card .line {
+  display:flex;
+  justify-content:space-between;
+  text-transform:uppercase;
+  font-family:Inter,Arial,sans-serif;
+  font-weight:500;
+}
+.wardrobe-card .back {justify-content:center;font:italic 500 7cqw 'Cormorant Garamond',Georgia,serif}
+.wardrobe-card .face {
+  padding:5.5cqw;
+  border-radius:4.2cqw;
+  color:#fafafa;
+  background:linear-gradient(119deg,
+    #9ca3aa calc(var(--card-reflection) - 58%),
+    #d4d6d9 calc(var(--card-reflection) - 22%),
+    #bdc8cd calc(var(--card-reflection) - 7%),
+    #607886 calc(var(--card-reflection) - 2%),
+    #0c2433 var(--card-reflection),
+    #020305 calc(var(--card-reflection) + 2%),
+    #050507 calc(var(--card-reflection) + 49%),
+    #233a47 calc(var(--card-reflection) + 54%),
+    #d8e2e7 calc(var(--card-reflection) + 61%));
+  box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #7a838b,0 2px 0 #363b3f,0 4px 1px #08090b,0 23px 34px -14px #0009;
+  transform:translateZ(1.6px);
+}
+
+.wardrobe-card .line {align-items:baseline;font-size:2.1cqw;letter-spacing:.14em}
+.wardrobe-card .logo {font:600 4.45cqw 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em}
+.wardrobe-card .line, .wardrobe-card .medallion, .wardrobe-card .back .message {
+  text-shadow:none;
+  filter:drop-shadow(-.16cqw -.16cqw .07cqw #fff) drop-shadow(.2cqw .27cqw .09cqw #000e);
+}
+.wardrobe-card .medallion {
+  position:absolute;
+  inset:0;
+  margin:auto;
+  height:56%;
+  width:17%;
+}
+.wardrobe-card .medallion img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:grayscale(1) brightness(1.18);
+}
+.wardrobe-card .back .message {
+  margin-top:6cqw;
+  font-size:9cqw;
+  letter-spacing:-.035em;
+}
+.wardrobe-card .back .stripe {
+  position:absolute;
+  inset:10% 0 auto;
+  height:16%;
+  background:linear-gradient(108deg,#858c93,#e5e7e9 32%,#b2b8bf 64%,#f8f9fa);
+  box-shadow:inset 0 1px #fff8,0 1px 2px #0009;
+}
+.wardrobe-card .back .credentials {
+  position:absolute;
+  inset:auto 6% 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#d8dce1;
+  font:500 2.25cqw monospace;
+  letter-spacing:.14em;
+  text-shadow:0 1px 1px #000;
+}
+.wardrobe-card .credentials svg {width:5cqw;height:5cqw}
+.wardrobe-card .back {
+  transform:rotateY(180deg) translateZ(1.6px);
+  background:linear-gradient(119deg,#8998a1 calc(var(--card-reflection) - 60%),#16232e calc(var(--card-reflection) - 30%),#020303 var(--card-reflection),#11161b);
+  align-items:center;
+  gap:3cqw;
+  line-height:1.04;
+}
+
+
+.wardrobe-card .edge {
+ position:absolute;top:50%;left:3%;width:94%;height:3.2px;
+ backface-visibility:hidden;
+ margin-top:-1.6px;background:linear-gradient(90deg,#43474a,#fff 28%,#8197a4 53%,#f7ffff 88%,#333);
+ transform:translateY(var(--side)) rotateX(-90deg);
+}
+.wardrobe-card .edge:first-child {--side:-30.2cqw; transform:translateY(var(--side)) rotateX(90deg)}
+.wardrobe-card .edge:nth-child(2) {--side:30.2cqw}
+
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe-card .rotor {transition:none}
+  .wardrobe-card .face {--card-reflection:44%}
+}
+
+.membership-stage,
+.membership-runway {
+  --membership-ground: 255 255 255;
+}
+html[data-look='editorial'] :is(.membership-stage, .membership-runway) {
+  --membership-ground: 6 6 7;
+}
+.membership-stage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  place-items: center;
+  overflow: hidden;
+}
+.membership-stage .wardrobe-card {
+  margin: 0;
+  pointer-events: none;
+  transition: none;
+}
+.membership-stage .face {
+  box-shadow: inset 0 0 0 1px #ffffff66, 0 12px 36px -12px rgb(0 0 0 / .24);
+}
+.membership-stage .edge {box-shadow: 0 0 0 .5px #666}
+
+/* Keep the rotating metal luminous until it settles into the two-tone front. */
+html[data-look='classic'] .membership-stage .face {
+  --card-reflection: max(44%, var(--sweep));
+  box-shadow: inset 0 0 0 1px #67758247, 0 12px 32px -16px #37485940;
+}
+html[data-look='classic'] .wardrobe-card .back {
+  background: linear-gradient(119deg,
+    #b7c2cc, #f9fbfc var(--sweep, var(--card-reflection)), #c1cbd3, #edf1f4);
+  color: #28333c;
+}
+html[data-look='classic'] .wardrobe-card .credentials {
+  color: #374651;
+  text-shadow: 0 1px 1px white;
+}
+html[data-look='classic'] .wardrobe-card .stripe {
+  background: linear-gradient(108deg, #76838e, #abb7c1 60%, #798894);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .membership-runway {height: 125svh; background: rgb(var(--membership-ground))}
+}

@@ -98,7 +98,7 @@ html[data-look='living'] [data-site] .site-outline-button {
 }
 html[data-look='editorial'] [data-site] .site-outline-button {
   border-color: #77716B;
-  color: #F3F0EB;
+  color: #F5F5F6;
 }
 
 /* Scroll-triggered reveal: a short, calm rise as a section enters the viewport (once).
@@ -609,44 +609,43 @@ html[data-look='living'] [data-site] :is(section, footer).mobile-menu-leather {
 /* The floating nav pill and other glass bits pick up the cream */
 html[data-look='living'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #FFF8EE 88%, transparent); }
 
-/* ---- The editorial: the dark mode. Near-black ground, warm off-white type, copper statement. The neutral scale
-   is flipped (light text, dark surfaces), white surfaces turn charcoal, and the few dark-on-light pieces flip back. ---- */
+/* Dark theme: neutral black backgrounds with lighter surfaces and borders. */
 html[data-look='editorial'] {
   --font-serif: 'Cormorant Garamond', serif;
   font-synthesis-weight: none;
   color-scheme: dark;
-  --surface: #181716;
+  --surface: #101011;
   /* The floating header pill follows the look (Header.tsx) */
-  --pill-bg: #1A1918;
-  --color-sand-50: #0F0F0E;
-  --color-sand-100: #141413;
-  --color-sand-200: #1E1D1C;
-  --color-sand-500: #3A3734;
-  --color-stone-50: #1D1C1B;
-  --color-stone-100: #252321;
-  --color-stone-200: #312E2C;
-  --color-stone-300: #48443F;
-  --color-stone-400: #8A847D;
-  --color-stone-500: #A9A39B;
-  --color-stone-600: #C2BCB4;
-  --color-stone-700: #D6D1CA;
-  --color-stone-800: #E8E4DE;
-  --color-stone-900: #F3F0EB;
-  --color-stone-950: #FAF8F5;
+  --pill-bg: #121213;
+  --color-sand-50: #060607;
+  --color-sand-100: #080809;
+  --color-sand-200: #171719;
+  --color-sand-500: #303033;
+  --color-stone-50: #111113;
+  --color-stone-100: #1C1C1F;
+  --color-stone-200: #29292D;
+  --color-stone-300: #414146;
+  --color-stone-400: #89898F;
+  --color-stone-500: #A6A6AB;
+  --color-stone-600: #C1C1C6;
+  --color-stone-700: #D7D7DA;
+  --color-stone-800: #E8E8EA;
+  --color-stone-900: #F5F5F6;
+  --color-stone-950: #FAFAFB;
   /* Cobalt actions use white type in both appearances */
   --color-brand: #1F5FD6;
   --color-brand-dark: #174AAE;
   /* The deep shades stay deep for the dark sections; light tints stay light (they're text there) */
   --color-sage-600: var(--accent);
   --color-sage-700: color-mix(in oklab, var(--accent) 78%, white);
-  --color-sage-800: #1A1918;
-  --color-sage-900: #121110;
-  background-color: #0F0F0E;
+  --color-sage-800: #121213;
+  --color-sage-900: #09090A;
+  background-color: #060607;
 }
 
 /* Keep serif display type consistent and light across both system appearances. */
 html[data-look] [data-site] .font-serif { font-family: 'Cormorant Garamond', serif; }
-html[data-look='editorial'] body { background-color: #0F0F0E; }
+html[data-look='editorial'] body { background-color: var(--color-sand-50); }
 /* White surfaces turn charcoal (text-white stays white, for photos and dark panels) */
 html[data-look='editorial'] [data-site] .bg-white,
 html[data-look='editorial'] [data-site] .focus\:bg-white:focus,
@@ -660,7 +659,7 @@ html[data-look='editorial'] [data-site] .bg-white\/85 { background-color: color-
 html[data-look='editorial'] [data-site] .bg-white\/70 { background-color: color-mix(in oklab, var(--surface) 75%, transparent); }
 html[data-look='editorial'] [data-site] .bg-white\/50 { background-color: color-mix(in oklab, var(--surface) 60%, transparent); }
 @media (min-width: 768px) { html[data-look='editorial'] [data-site] .md\:hover\:bg-white:hover { background-color: var(--surface); } }
-html[data-look='editorial'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #1A1918 85%, transparent); }
+html[data-look='editorial'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #121213 85%, transparent); }
 /* Light accent tints used as backgrounds (icon tiles, chips) become dark accent tints */
 html[data-look='editorial'] [data-site] .bg-sage-50 { background-color: color-mix(in oklab, var(--accent) 12%, #121212); }
 html[data-look='editorial'] [data-site] .bg-sage-100 { background-color: color-mix(in oklab, var(--accent) 20%, #121212); }
@@ -673,14 +672,14 @@ html[data-look='editorial'] [data-site] .hover\:bg-stone-700:hover { color: #121
 /* Type on the yellow badge stays dark */
 html[data-look='editorial'] [data-site] .bg-\[\#FDD245\] { color: #121212; }
 /* Panels that sit on the dark sections keep a visible edge */
-html[data-look='editorial'] [data-site] .mobile-menu-leather { background-color: #121110; box-shadow: inset 0 1px 0 #2A2826; }
+html[data-look='editorial'] [data-site] .mobile-menu-leather { background-color: #09090A; box-shadow: inset 0 1px 0 #2A2826; }
 /* Hairlines on photos and cards: light, not black, on dark */
 html[data-look='editorial'] [data-site] :is(.ring-black\/\[0\.04\], .ring-black\/\[0\.05\], .ring-black\/\[0\.06\], .ring-black\/10) { --tw-ring-color: rgb(255 255 255 / 0.08); }
 /* Paper texture multiplies to black on a dark ground: soften it instead */
 html[data-look='editorial'] [data-site] .hero-paper { mix-blend-mode: soft-light; opacity: 0.25; }
 /* Grey chat bubbles in the previews read as dark ones */
-html[data-look='editorial'] [data-site] .bg-\[\#e9e9eb\] { background-color: #2C2B29; color: #F3F0EB; }
-html[data-look='editorial'] .wardrobe-tile { background: #1E1D1C; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -12px rgb(0 0 0 / 0.8); }
+html[data-look='editorial'] [data-site] .bg-\[\#e9e9eb\] { background-color: #2C2B29; color: #F5F5F6; }
+html[data-look='editorial'] .wardrobe-tile { background: #171719; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -12px rgb(0 0 0 / 0.8); }
 html[data-look='editorial'] ::selection { background: #E2854A; color: #121212; }
 
 /* A short, gentle fade when the look changes */

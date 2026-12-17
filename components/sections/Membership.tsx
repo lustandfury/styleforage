@@ -1,9 +1,10 @@
 import React from 'react';
 import { BadgeCheck, Check, MessageCircle } from 'lucide-react';
-import { FadeInOnScroll } from '../FadeInOnScroll';
+
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 import { TextRoz, startChat, type StartChat } from './TextRoz';
 import { RozNote } from './RozNote';
+import { WardrobeCard } from './WardrobeCard';
 
 interface Tier {
   id: string;
@@ -23,17 +24,6 @@ interface Tier {
 
 const TIERS: Tier[] = [
   {
-    id: 'event-readiness', name: 'Event Readiness', price: '$195',
-    tagline: 'One look for a date that matters.', priceNote: 'per event',
-    includes: [
-      'A look Roz builds around pieces you already own',
-      'Options for any gaps, with costs for your approval',
-      'Concierge coordinates orders, returns and alterations after you approve',
-    ],
-    note: 'Upgrade to the Wardrobe Membership within 30 days and the full $195 counts toward your annual fee.',
-    cta: { label: 'Start Event Readiness', chat: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } },
-  },
-  {
     id: 'trade-pass', name: 'Wardrobe Membership', price: '$2,000',
     tagline: 'Roz plans what you’ll wear throughout the year.', priceNote: 'per year',
     includes: [
@@ -44,6 +34,17 @@ const TIERS: Tier[] = [
     note: 'Already paid $195 for Event Readiness? Join within 30 days and pay $1,805 for your first year.',
     cta: { label: 'Ask about the Wardrobe Membership', chat: { request: 'I’m interested in the annual Wardrobe Membership.', answers: { need: 'year' } } },
     featured: true,
+  },
+  {
+    id: 'event-readiness', name: 'Event Readiness', price: '$195',
+    tagline: 'One look for a date that matters.', priceNote: 'per event',
+    includes: [
+      'A look Roz builds around pieces you already own',
+      'Options for any gaps, with costs for your approval',
+      'Concierge coordinates orders, returns and alterations after you approve',
+    ],
+    note: 'Upgrade to the Wardrobe Membership within 30 days and the full $195 counts toward your annual fee.',
+    cta: { label: 'Start Event Readiness', chat: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } },
   },
 ];
 
@@ -93,11 +94,7 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
           : 'bg-white border-stone-200'
       }`}
     >
-      {dark && (
-        <span className="absolute top-0 left-6 md:left-8 -translate-y-1/2 inline-flex items-center px-2.5 py-1 text-xs font-sans uppercase tracking-[0.15em] bg-[#FDD245] text-stone-900">
-          Recommended
-        </span>
-      )}
+      {dark && <WardrobeCard />}
       <h3
         className={`font-serif font-bold text-2xl md:text-3xl mb-2 ${dark ? 'text-white' : 'text-stone-900'}`}
         style={{ fontWeight: 700 }}
@@ -163,8 +160,9 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
  * Pricing for one event and the annual membership, with a note on separate costs.
  */
 export const Membership: React.FC = () => (
-  <section id="services" className="bg-sand-50 pt-20 md:pt-32 pb-12 md:pb-16 scroll-mt-20 border-t border-stone-100">
-    <FadeInOnScroll>
+  <>
+    <div className="membership-runway" aria-hidden="true" />
+    <section id="services" className="bg-sand-50 pt-20 md:pt-32 pb-12 md:pb-16 scroll-mt-20 border-t border-stone-100">
       <div className="container mx-auto max-w-[1400px] px-4">
         <EditorialSectionHeader
           number="05"
@@ -173,9 +171,9 @@ export const Membership: React.FC = () => (
           description="With a Wardrobe Membership, Roz plans outfits for the dates on your calendar all year. Event Readiness covers one event."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 lg:gap-8 items-stretch md:pt-4">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-8 md:pt-4">
           {TIERS.map((tier, i) => (
-            <div key={tier.id} data-reveal-item style={{ '--i': i } as React.CSSProperties} className={tier.featured ? undefined : 'md:my-3'}>
+            <div key={tier.id} data-reveal-item style={{ '--i': i } as React.CSSProperties} className={tier.featured ? 'membership-feature' : undefined}>
               <TierCard tier={tier} />
             </div>
           ))}
@@ -186,20 +184,18 @@ export const Membership: React.FC = () => (
           <TextRoz />
         </div>
 
-        {/* Trust line: how Roz is paid (the counter-position), as a run of texts from Roz like the "Who are you?" note.
-            The 30-day promise lives on the membership card only, so it's stated once. */}
-        <div className="mt-12 md:mt-16 grid md:grid-cols-[9rem_1fr] gap-x-10 gap-y-4 md:gap-y-10 items-start max-w-4xl">
-          <span className="text-stone-500 font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] md:pt-1">How I'm paid</span>
+        <div className="mx-auto mt-12 max-w-xl md:mt-16">
           <RozNote
-            className="max-w-xl"
+            className="mx-auto w-full"
             ask="So how do you get paid?"
             text={[
-              "Event Readiness covers my work for one event. Clothing is a separate purchase.",
-              "Before you approve a purchase or alteration, we’ll confirm the costs with you by text.",
+              "With Wardrobe Membership, you pay $2,000 a year for me to plan your outfits and manage your wardrobe with my team.",
+              "For a single event, Event Readiness covers my styling fee of $195.",
+              "Clothing and alterations are separate. We’ll text you the costs for approval first.",
             ]}
           />
         </div>
       </div>
-    </FadeInOnScroll>
-  </section>
+    </section>
+  </>
 );
