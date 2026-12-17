@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
 const SLIDE_MS = 3600;
+const FLIP_MS = 1100;
 
 /** Professional photos from the site's hero, flipping in step on each side (same count for both) */
 const WELCOME_SLIDES = {
@@ -29,13 +30,21 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
   const [darkMode, setDarkMode] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
-  const [slide, setSlide] = useState(0);
+  const [slides, setSlides] = useState({ women: 0, men: 0 });
 
-  // Flip both sides together through the professional photos (a still image for reduced motion)
+  // Each side flips through its photos on its own clock; the men's side starts half a beat behind
+  // (a still image for reduced motion)
   useEffect(() => {
     if (picked || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => setSlide((s) => (s + 1) % WELCOME_SLIDES.women.length), SLIDE_MS);
-    return () => window.clearInterval(id);
+    const tick = (side: 'women' | 'men') => setSlides((s) => ({ ...s, [side]: (s[side] + 1) % WELCOME_SLIDES[side].length }));
+    const womenId = window.setInterval(() => tick('women'), SLIDE_MS);
+    let menId: number | undefined;
+    const menStart = window.setTimeout(() => { menId = window.setInterval(() => tick('men'), SLIDE_MS); }, SLIDE_MS / 2);
+    return () => {
+      window.clearInterval(womenId);
+      window.clearTimeout(menStart);
+      if (menId !== undefined) window.clearInterval(menId);
+    };
   }, [picked]);
 
   useEffect(() => {
@@ -88,19 +97,30 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           { id: 'women' as const, label: 'For Woman' },
           { id: 'men' as const, label: 'For Man' },
         ]).map((option) => (
-          <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked}
+          <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked} style={{ perspective: '1400px' }}
             className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden text-left text-white transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
-            {WELCOME_SLIDES[option.id].map((photo, i) => (
-              <img key={photo.src} src={photo.src} alt={i === slide ? photo.alt : ''} aria-hidden={i !== slide} className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1200ms] ease-out ${i === slide ? 'opacity-100' : 'opacity-0'} ${photo.className}`} />
-            ))}
-            <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/30 transition-colors group-hover:from-black/65" />
-            <span className="absolute inset-x-0 bottom-0 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 md:p-12 md:pb-14">
+            {WELCOME_SLIDES[option.id].map((photo, i) => {
+              const active = slides[option.id] === i;
+              return (
+                <div key={photo.src} aria-hidden={!active} className="absolute inset-0"
+                  style={{
+                    zIndex: active ? 1 : 0,
+                    transform: active ? 'rotateY(0deg)' : 'rotateY(90deg)',
+                    transition: `transform ${FLIP_MS}ms cubic-bezier(.76,0,.24,1)`,
+                    backfaceVisibility: 'hidden',
+                  }}>
+                  <img src={photo.src} alt={active ? photo.alt : ''} className={`h-full w-full object-cover transition-transform duration-[1200ms] ease-out ${photo.className}`} />
+                </div>
+              );
+            })}
+            <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-black/10 to-black/30 transition-colors group-hover:from-black/65" />
+            <span className="absolute inset-x-0 bottom-0 z-[2] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 md:p-12 md:pb-14">
               <span className="inline-flex items-center gap-2 whitespace-nowrap font-serif text-[clamp(1.375rem,6.8vw,1.875rem)] font-normal leading-none tracking-tight md:gap-4 md:text-5xl lg:text-7xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                 {option.label}
                 <ArrowRight aria-hidden="true" strokeWidth={1.5} className="relative top-[0.055em] size-[0.65em] shrink-0 text-white/80 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none" />
               </span>
             </span>
-            <span className="absolute inset-y-0 right-0 w-px bg-white/35" aria-hidden />
+            <span className="absolute inset-y-0 right-0 z-[2] w-px bg-white/35" aria-hidden />
           </button>
         ))}
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }}>
