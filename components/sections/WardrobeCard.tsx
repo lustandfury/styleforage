@@ -161,7 +161,7 @@ function CardFaces() {
             </svg>
             <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" /></span>
             <span className="line">
-              <span>BERTRAND K.</span>
+              <span>FIDELIA H.</span>
               <span>Privileged Member <span className="gold-text">Nº 001</span></span>
             </span>
           </span>
