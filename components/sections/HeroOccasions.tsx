@@ -107,16 +107,6 @@ export function HeroOccasions() {
   };
   const altFor = imagePreference === 'men' ? example.menAlt : example.alt;
   const activePhoto = photoFor(index, imagePreference);
-  const opening = imagePreference === 'men' ? example.menOpening : example.opening;
-  const clientReply = imagePreference === 'men' ? example.menClientReply : example.clientReply;
-  const reply = imagePreference === 'men' ? example.menReply : example.reply;
-  const pieces = imagePreference === 'men' ? example.menPieces : example.pieces;
-  const occasion = imagePreference === 'men' ? (example.menOccasion || example.occasion) : example.occasion;
-  const messages = [
-    { sender: 'Roz', text: opening },
-    { sender: 'Client', text: clientReply },
-    { sender: 'Roz', text: reply },
-  ];
 
   useEffect(() => {
     setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -160,7 +150,7 @@ export function HeroOccasions() {
             <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
-                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: '8s', animationPlayState: visible ? undefined : 'paused' }}
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: '6.5s', animationPlayState: visible ? undefined : 'paused' }}
                   onAnimationEnd={() => select((index + 1) % examples.length)} />
               </svg>
             </div>
@@ -172,8 +162,16 @@ export function HeroOccasions() {
             </button>
           ))}
         </div>
-        <figure className="rounded-[1.25rem] bg-white p-3 shadow-lg">
-          <figcaption className="text-xs font-medium text-stone-600">Sample exchange · {occasion} · Wardrobe Membership</figcaption>
+        <figure className="grid rounded-[1.25rem] bg-white p-3 shadow-lg">
+          {examples.map((item, i) => {
+            const men = imagePreference === 'men';
+            const messages = [
+              { sender: 'Roz', text: men ? item.menOpening : item.opening },
+              { sender: 'Client', text: men ? item.menClientReply : item.clientReply },
+              { sender: 'Roz', text: men ? item.menReply : item.reply },
+            ];
+            return <div key={`${item.name}-${imagePreference}`} aria-hidden={i !== index} className={`col-start-1 row-start-1 ${i !== index ? 'invisible' : previousIndex !== null && motion ? 'occasion-exchange-in' : ''}`}>
+          <div className="text-xs font-medium text-stone-600">Sample exchange · {men ? item.menOccasion : item.occasion} · Wardrobe Membership</div>
           <ol aria-label="Sample text conversation" className="mt-2 flex flex-col gap-1.5">
             {messages.map(({ sender, text }) => (
               <li key={text} className={`max-w-[92%] rounded-2xl px-3 py-2 text-sm leading-snug ${sender === 'Client'
@@ -183,7 +181,9 @@ export function HeroOccasions() {
               </li>
             ))}
           </ol>
-          <div className="mt-2.5"><KeynotePieces pieces={pieces} /></div>
+          <div className="mt-2.5"><KeynotePieces pieces={men ? item.menPieces : item.pieces} /></div>
+          </div>;
+          })}
         </figure>
       </div>
     </div>

@@ -50,7 +50,7 @@ const STATE_STYLES: Record<Member['status']['state'], { dot: string; text: strin
  * This is where the page explains how the service works; the hero stays about the outcome.
  */
 export const Team: React.FC = () => (
-  <section id="team" data-nav-theme="dark" className="py-16 md:py-24 velvet-texture border-b border-sage-800 scroll-mt-20">
+  <section id="team" data-nav-theme="dark" className="py-16 md:py-24 bg-sage-900 border-b border-sage-800 scroll-mt-20">
     <FadeInOnScroll>
       <div className="container mx-auto max-w-[1400px] px-4">
         <div className="mb-10 md:mb-16 flex items-center gap-8">
@@ -59,7 +59,7 @@ export const Team: React.FC = () => (
             <h2 className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight max-w-md text-white" style={{ fontWeight: 700 }}>
               Your own style team
             </h2>
-            <p className="mt-4 text-sage-200 text-base leading-relaxed md:text-sage-300 md:font-light max-w-lg">
+            <p className="mt-4 text-white text-base leading-relaxed md:font-light max-w-lg">
               The kind of team people in the spotlight have: a stylist with the taste, and a crew that never misses a detail.
               I lead and sign off on everything. My AI-powered crew does the legwork, around the clock.
             </p>
@@ -98,19 +98,19 @@ export const Team: React.FC = () => (
                   <h3 className="font-serif font-bold text-xl md:text-2xl text-white" style={{ fontWeight: 700 }}>{m.name}</h3>
                 </div>
                 <p className="text-xs uppercase tracking-[0.15em] text-sage-400 mb-4">{m.role}</p>
-                <p className="text-[15px] md:text-sm text-sage-200 leading-relaxed mb-6">{m.description}</p>
+                <p className="text-[15px] md:text-sm text-white leading-relaxed mb-6">{m.description}</p>
                 <div className="mt-auto rounded-md border border-white/10 bg-black/25 px-3 py-2.5 font-mono text-[11px] leading-snug">
                   <span className={`inline-flex items-center gap-1.5 uppercase tracking-wider ${state.text}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${state.dot}`} aria-hidden />
                     {state.label}
                   </span>
-                  <p className="text-sage-200 mt-1">{m.status.label}</p>
+                  <p className="text-white mt-1">{m.status.label}</p>
                 </div>
               </li>
             );
           })}
         </ul>
-        <p className="mt-6 text-xs text-sage-400">Status cards are examples. Roz approves every recommendation before you see it.</p>
+        <p className="mt-6 text-xs text-white">Status cards are examples. Roz approves every recommendation before you see it.</p>
       </div>
     </FadeInOnScroll>
   </section>

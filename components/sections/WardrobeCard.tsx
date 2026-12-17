@@ -48,7 +48,9 @@ export function WardrobeCard() {
           hide();
           return;
         }
-        const progress = gsap.utils.clamp(0, 1, (height - top) / (height + end - top - 80));
+        // Give the preceding section time to leave before the card begins to rise.
+        const entryDelay = height * 0.45;
+        const progress = gsap.utils.clamp(0, 1, (height - top - entryDelay) / (height + end - top - 80 - entryDelay));
         entrance.progress(progress);
         const target = element.getBoundingClientRect();
         const centerX = window.innerWidth / 2;
@@ -64,7 +66,8 @@ export function WardrobeCard() {
           pose.dock,
         );
         overlay.style.display = 'grid';
-        overlay.style.clipPath = `inset(${Math.max(0, top) ** 2 / height}px 0 0)`;
+        // Keep the transition inside the runway until the preceding section has scrolled away.
+        overlay.style.clipPath = `inset(${Math.max(0, top)}px 0 0)`;
         overlay.style.backgroundColor = `rgb(var(--membership-ground) / ${1 - pose.dock ** 3})`;
         floating.style.width = width + 'px';
         floating.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -99,6 +102,18 @@ export function WardrobeCard() {
 
   return (
     <>
+    <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
+      <defs>
+        <filter id="wardrobe-card-inset" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="blur" />
+          <feOffset in="blur" dx="1" dy="1" result="offset" />
+          <feComposite in="SourceAlpha" in2="offset" operator="out" result="innerEdge" />
+          <feFlood floodColor="#000" floodOpacity="0.65" result="shade" />
+          <feComposite in="shade" in2="innerEdge" operator="in" result="innerShadow" />
+          <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="innerShadow" /></feMerge>
+        </filter>
+      </defs>
+    </svg>
     <button
       ref={button}
       type="button"

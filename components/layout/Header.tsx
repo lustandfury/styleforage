@@ -291,8 +291,8 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu: full-screen overlay */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-opacity duration-300 ${
-          isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-50 lg:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-[opacity,visibility] duration-500 ease-in-out motion-reduce:transition-none ${
+          isMobileMenuOpen ? 'visible opacity-100 pointer-events-auto' : 'invisible opacity-0 pointer-events-none'
         }`}
         role="dialog"
         aria-modal
@@ -300,7 +300,8 @@ export const Header: React.FC = () => {
         aria-hidden={!isMobileMenuOpen}
       >
         {/* Menu header row: logo + close */}
-        <div className="flex items-center justify-between px-6 h-20 shrink-0 border-b border-sage-700">
+        <div className="flex items-center justify-between gap-2 px-4 h-20 shrink-0">
+          <span className={`inline-block min-w-0 ${hasScrolledOnce ? 'px-3 py-2' : ''}`}>
           <Link
             to="/"
             onClick={closeMobileMenu}
@@ -309,10 +310,11 @@ export const Header: React.FC = () => {
           >
             STYLE FORAGE
           </Link>
+          </span>
           <button
             type="button"
             onClick={closeMobileMenu}
-            className="p-2 -mr-1 rounded-full text-sage-300 hover:bg-sage-800 cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-full text-white hover:bg-sage-800 cursor-pointer transition-colors"
             aria-label="Close menu"
           >
             <X size={24} aria-hidden />
@@ -320,8 +322,10 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Nav items — vertically centered, staggered animation */}
-        <nav className="flex-1 flex flex-col justify-center px-6 md:px-10" aria-label="Main navigation">
-          <ImagePreferenceToggle dark />
+        <nav className="flex flex-col px-4 pt-5 md:px-10" aria-label="Main navigation">
+          <div className={`transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}>
+            <ImagePreferenceToggle dark />
+          </div>
           {NAV_ITEMS.map((item, i) => {
             const isActive = 'path' in item ? location.pathname === item.path : activeNav === item.id;
             return (
@@ -329,13 +333,13 @@ export const Header: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavAction(item)}
-                className={`group w-full flex items-center justify-between py-5 border-b border-sage-700/50 text-left cursor-pointer touch-manipulation transition-[opacity,transform] duration-500 ${
-                  isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                className={`group w-full flex items-center justify-between py-3 border-b border-sage-700/50 text-left cursor-pointer touch-manipulation transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
+                  isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
                 }`}
-                style={{ transitionDelay: isMobileMenuOpen ? `${i * 60 + 50}ms` : '0ms' }}
+                style={{ transitionDelay: isMobileMenuOpen ? `${i * 45 + 60}ms` : '0ms' }}
               >
                 <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-sage-500 shrink-0 tabular-nums">
+                  <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-sage-400 shrink-0 tabular-nums">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
@@ -345,7 +349,7 @@ export const Header: React.FC = () => {
                     <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-sage-400 block mt-1">{item.description}</span>
                   </div>
                 </div>
-                <span className="text-sage-500 text-xl transition-transform duration-300 group-hover:translate-x-1 shrink-0 ml-4" aria-hidden>→</span>
+                <span className="text-sage-400 text-xl transition-transform duration-300 group-hover:translate-x-1 shrink-0 ml-4" aria-hidden>→</span>
               </button>
             );
           })}
@@ -353,8 +357,8 @@ export const Header: React.FC = () => {
 
         {/* Change your look (the menu closes so they see the site re-dress) */}
         <div
-          className={`px-6 pt-6 shrink-0 transition-[opacity,transform] duration-500 ${
-            isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          className={`px-4 pt-5 shrink-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
+            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 20}ms` : '0ms' }}
         >
@@ -363,8 +367,8 @@ export const Header: React.FC = () => {
 
         {/* Text us — animates in last */}
         <div
-          className={`px-6 pb-12 pt-8 shrink-0 transition-[opacity,transform] duration-500 ${
-            isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          className={`px-4 pb-8 pt-5 shrink-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
+            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 50}ms` : '0ms' }}
         >

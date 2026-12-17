@@ -53,7 +53,7 @@ function TradePricing() {
   const explanationId = React.useId();
 
   return (
-    <li className="flex items-start text-[15px] leading-relaxed text-sage-100 md:text-sm">
+    <li className="flex items-start text-[15px] leading-relaxed text-white md:text-sm">
       <Check size={14} className="mr-2 mt-1 shrink-0 text-[#FDD245]" aria-hidden />
       <div className="relative min-w-0">
         We work with retailers to get{' '}
@@ -69,7 +69,7 @@ function TradePricing() {
           onKeyDown={(event) => {
             if (event.key === 'Escape') setOpen(false);
           }}
-          className="cursor-pointer font-semibold text-white underline decoration-dotted underline-offset-4"
+          className="cursor-pointer font-semibold text-sage-300 underline decoration-dotted underline-offset-4"
         >
           trade pricing
         </button>
@@ -77,7 +77,7 @@ function TradePricing() {
         <p id={explanationId} hidden={!open} className="absolute inset-x-0 bottom-full z-10 mb-2 rounded-lg border border-stone-200 bg-white p-3 text-sm text-stone-700 shadow-lg html-[data-look='editorial']:border-stone-700 html-[data-look='editorial']:bg-sage-900 html-[data-look='editorial']:text-white">
           Trade pricing is a discount some retailers offer stylists on eligible items. If it’s available for something you buy, we’ll show you the discounted price before you approve the purchase.
         </p>
-        <strong className="mt-2 block text-white">The savings could cover your $2,000 annual fee, depending on what you buy.</strong>
+        <strong className="mt-2 block text-sage-300">The savings could cover your $2,000 annual fee, depending on what you buy.</strong>
       </div>
     </li>
   );
@@ -101,16 +101,16 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
       >
         {tier.name}
       </h3>
-      <p className={`text-[15px] md:text-base leading-relaxed mb-6 ${dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-600 md:text-stone-500'}`}>{tier.tagline}</p>
+      <p className={`text-[15px] md:text-base leading-relaxed mb-6 ${dark ? 'text-white' : 'text-stone-600 md:text-stone-500'}`}>{tier.tagline}</p>
 
       <div className={`pb-6 mb-6 border-b ${dark ? 'border-sage-700' : 'border-stone-100'}`}>
         <div className={`font-serif font-bold text-3xl md:text-4xl ${dark ? 'text-white' : 'text-stone-900'}`}>{tier.price}</div>
-        <p className={`mt-1 text-xs tracking-wide ${dark ? 'text-sage-300' : 'text-stone-500'}`}>{tier.priceNote}</p>
+        <p className={`mt-1 text-xs tracking-wide ${dark ? 'text-white' : 'text-stone-500'}`}>{tier.priceNote}</p>
       </div>
 
       <ul className="space-y-2.5 mb-6">
         {tier.includes.map((item) => (
-          <li key={item} className={`flex items-start text-[15px] md:text-sm ${dark ? 'text-sage-100' : 'text-stone-700 md:text-stone-600'}`}>
+          <li key={item} className={`flex items-start text-[15px] md:text-sm ${dark ? 'text-white' : 'text-stone-700 md:text-stone-600'}`}>
             <Check size={14} className={`mr-2 flex-shrink-0 mt-1 ${dark ? 'text-[#FDD245]' : 'text-sage-500'}`} aria-hidden />
             <span>{item}</span>
           </li>
@@ -118,7 +118,7 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
         {tier.tradePricing && <TradePricing />}
       </ul>
 
-      {tier.note && <p className={`text-[13px] md:text-xs italic mb-6 ${dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-500'}`}>{tier.note}</p>}
+      {tier.note && <p className={`text-[13px] md:text-xs italic mb-6 ${dark ? 'text-white' : 'text-stone-500'}`}>{tier.note}</p>}
 
       {tier.promise && (
         <div
@@ -135,7 +135,7 @@ const TierCard: React.FC<{ tier: Tier }> = ({ tier }) => {
           </span>
           <p className="text-sm leading-snug">
             <span className={`block font-semibold ${dark ? 'text-white' : 'text-stone-900'}`}>{tier.promise.title}</span>
-            <span className={dark ? 'text-sage-100' : 'text-stone-600'}>{tier.promise.body}</span>
+            <span className={dark ? 'text-white' : 'text-stone-600'}>{tier.promise.body}</span>
           </p>
         </div>
       )}
