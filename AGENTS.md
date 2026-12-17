@@ -1,6 +1,6 @@
 # Working in Style Forage
 
-Start by inspecting `git status --short --branch` and the relevant files. Preserve existing work. Read `CLAUDE.md` for the broader architecture, but verify older design descriptions against the current code and the user's instructions.
+Start by inspecting `git status --short --branch` and the relevant files. Preserve existing work. This file is the source of truth for the current site; verify it against the current code and the user's instructions.
 
 ## Short sessions and handoffs
 

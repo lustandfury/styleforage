@@ -8,7 +8,7 @@
  */
 
 export type LookId = 'classic' | 'editorial';
-export type AccentId = 'cobalt' | 'copper';
+export type AccentId = 'cobalt' | 'copper' | 'emerald' | 'red' | 'tangerine';
 
 export interface Look {
   id: LookId;

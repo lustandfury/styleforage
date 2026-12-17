@@ -764,7 +764,7 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
   for (const [key, value] of Object.entries(parsed.intake || {})) {
     if (typeof value === 'string' && value.trim()) (convo.intake as Record<string, string>)[key] = value.trim().slice(0, 500);
   }
-  if (parsed.recommendedTier && ['event-edit', 'membership', 'concierge'].includes(parsed.recommendedTier)) {
+  if (parsed.recommendedTier && ['event-edit', 'membership'].includes(parsed.recommendedTier)) {
     convo.recommendedTier = parsed.recommendedTier;
   }
   // Stages only move forward from intake → first_look → offer; won/lost are set by Roz

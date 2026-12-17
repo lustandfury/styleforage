@@ -100,12 +100,12 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'membership',
-    title: 'Membership',
+    title: 'Executive Membership',
     unlisted: true,
     description:
       'Your wardrobe, handled all year. Starts with your Wardrobe Plan session.',
     longDescription:
-      'Membership begins with your Wardrobe Plan: a closet edit and a map of your next 12 months, from talks and trips to seasons and life changes. From there I prepare you for every event on the plan, send a curated selection each season, and I am a text away. Pick a time for your Wardrobe Plan session and we will confirm quarterly ($900) or annual ($3,000) billing together. The 30-day promise: if your first month isn\'t right, I\'ll make it right, and if I can\'t, you get every dollar of your membership back.',
+      'Executive Membership begins with your Wardrobe Plan: a closet edit and a map of your next 12 months, from talks and trips to seasons and life changes. From there I prepare you for every event on the plan, send a curated selection each season, and I am a text away. Pick a time for your Wardrobe Plan session and we will confirm annual ($2,000) billing together. The 30-day promise: if your first month isn\'t right, I\'ll make it right, and if I can\'t, you get every dollar of your membership back.',
     features: [
       'Wardrobe Plan: closet edit + your next 12 months',
       'Prep for every event on your plan',
@@ -114,8 +114,8 @@ export const SERVICES: Service[] = [
       'Quarterly check-ins',
       '30-day promise: made right, or every dollar back',
     ],
-    price: 300,
-    priceLabel: '/ month',
+    price: 2000,
+    priceLabel: '/ year',
     durationMin: 180,
     notesLabel: 'Your year ahead',
     notesPlaceholder: "What's coming up in the next 12 months? Talks, travel, a new role, a change in routine. Anything you'd like to get ahead of.",
@@ -123,13 +123,13 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'event-edit',
-    title: 'The Event Edit',
+    title: 'Event Readiness',
     unlisted: true,
     noAppointment: true,
     description:
       'Ready for one occasion — a talk, an interview, a dinner — mostly from what you already own.',
     longDescription:
-      'Tell me about the event and I\'ll put together one or two outfits, mostly from your own wardrobe, with a few pieces to fill any gaps. Delivered to your lookbook within three business days. Credited in full toward a membership if you join within 30 days.',
+      'Tell me about the event and I\'ll put together one or two outfits, mostly from your own wardrobe, with a few pieces to fill any gaps. Delivered to your lookbook within three business days. If you join Executive Membership within 30 days, the full $195 counts toward your first year.',
     features: [
       'One or two complete outfits',
       'Built mostly from what you already own',
@@ -137,7 +137,7 @@ export const SERVICES: Service[] = [
       'A short note on how to wear it',
       'Delivered within 3 business days',
     ],
-    price: 95,
+    price: 195,
     priceLabel: 'online',
     durationMin: 30,
     notesLabel: 'About your event',
