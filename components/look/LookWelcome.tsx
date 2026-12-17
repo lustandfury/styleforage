@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
-const SLIDE_MS = 3600;
-const FLIP_MS = 1100;
+const SLIDE_MS = 4200;
+const FADE_MS = 1400;
+const ZOOM_MS = 5000;
 
 /** Professional photos from the site's hero, flipping in step on each side (same count for both) */
 const WELCOME_SLIDES = {
@@ -97,7 +98,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           { id: 'women' as const, label: 'For Woman' },
           { id: 'men' as const, label: 'For Man' },
         ]).map((option) => (
-          <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked} style={{ perspective: '1400px' }}
+          <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked}
             className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden text-left text-white transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
             {WELCOME_SLIDES[option.id].map((photo, i) => {
               const active = slides[option.id] === i;
@@ -105,9 +106,9 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                 <div key={photo.src} aria-hidden={!active} className="absolute inset-0"
                   style={{
                     zIndex: active ? 1 : 0,
-                    transform: active ? 'rotateY(0deg)' : 'rotateY(90deg)',
-                    transition: `transform ${FLIP_MS}ms cubic-bezier(.76,0,.24,1)`,
-                    backfaceVisibility: 'hidden',
+                    opacity: active ? 1 : 0,
+                    transform: active ? 'scale(1)' : 'scale(1.05)',
+                    transition: `opacity ${FADE_MS}ms ease-in-out, transform ${ZOOM_MS}ms ease-out`,
                   }}>
                   <img src={photo.src} alt={active ? photo.alt : ''} className={`h-full w-full object-cover transition-transform duration-[1200ms] ease-out ${photo.className}`} />
                 </div>
