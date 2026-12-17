@@ -4,6 +4,7 @@ import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
+import { BrandIntro, shouldBrandIntro } from './components/look/BrandIntro';
 import { LookToast } from './components/look/LookToast';
 import { applyLook, lookForColorScheme } from './utils/look';
 
@@ -56,6 +57,7 @@ const AppLayout = () => {
 
   // The visitor's look dresses the main site only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
+  const [brandIntro, setBrandIntro] = React.useState(false);
   React.useEffect(() => {
     if (isStandalonePage) {
       applyLook(null);
@@ -76,7 +78,12 @@ const AppLayout = () => {
   
   return (
     <>
-    {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
+    {!isStandalonePage && welcoming && <LookWelcome onDone={() => {
+      setWelcoming(false);
+      // First visit only: the brand card follows the welcome, then the site is shown
+      if (shouldBrandIntro()) setBrandIntro(true);
+    }} />}
+    {!isStandalonePage && brandIntro && <BrandIntro onDone={() => setBrandIntro(false)} />}
     <div className="min-h-screen flex flex-col font-sans text-stone-900" data-site>
       {!isStandalonePage && <Header />}
       {/* pt-20 added to offset the fixed header height, except on home page where hero overlays header */}
