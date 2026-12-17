@@ -14,7 +14,7 @@ const WELCOME_SLIDES = {
   ],
   men: [
     { src: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer', className: 'object-[41%_50%] origin-[44%_100%] scale-[1.18] group-hover:scale-[1.22] sm:origin-center sm:scale-100 sm:object-center sm:group-hover:scale-[1.04]' },
-    { src: '/images/hero-mens/new-role.webp', alt: 'Man in a grey wool coat and sunglasses on a city street', className: 'object-center sm:group-hover:scale-[1.04] group-hover:scale-[1.04]' },
+    { src: '/images/hero-mens/new-role.webp', alt: 'Man in a grey wool coat and sunglasses on a city street', className: 'object-top origin-top -translate-y-[23%] scale-[1.25]' },
   ],
 } as const;
 
