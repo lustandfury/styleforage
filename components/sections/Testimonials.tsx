@@ -9,19 +9,19 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
 const originalTestimonials = [
   {
     id: 1,
-    name: "Maya Chen",
+    name: "Maya C.",
     role: "Founder · keynote speaker",
     text: "I had a keynote, investor meetings and two days of travel in one week. Roz planned around pieces I already owned, and I felt ready for every room without packing half my closet.",
   },
   {
     id: 2,
-    name: "Daniel Brooks",
+    name: "Daniel B.",
     role: "Partner · frequent traveler",
     text: "I used to leave outfit decisions until the night before a client meeting. Now I get a clear plan, know why each combination works, and only buy something when there’s a real gap.",
   },
   {
     id: 3,
-    name: "Priya Shah",
+    name: "Priya S.",
     role: "Executive · new role",
     text: "Starting a new role meant being on camera and meeting clients every day. The plan helped me use what I had, fill a few gaps thoughtfully, and still feel like myself.",
   },
