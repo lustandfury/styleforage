@@ -67,7 +67,7 @@ export const BrandIntro: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center" aria-hidden="true"
+    <div className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center" aria-hidden="true"
       style={{ perspective: '1400px', backgroundColor: 'rgba(12,10,9,0.45)' }}>
       <div ref={card} className="relative" style={{ width: 'min(86vw, 420px)', aspectRatio: '1.586', transformStyle: 'preserve-3d' }}>
         {/* Front: embossed brand face */}

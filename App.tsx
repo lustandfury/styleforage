@@ -78,11 +78,10 @@ const AppLayout = () => {
   
   return (
     <>
-    {!isStandalonePage && welcoming && <LookWelcome onDone={() => {
-      setWelcoming(false);
-      // First visit only: the brand card follows the welcome, then the site is shown
-      if (shouldBrandIntro()) setBrandIntro(true);
-    }} />}
+    {!isStandalonePage && welcoming && <LookWelcome
+      // First visit only: the brand card starts with the selection, as the welcome panels slide away
+      onSelect={() => { if (shouldBrandIntro()) setBrandIntro(true); }}
+      onDone={() => setWelcoming(false)} />}
     {!isStandalonePage && brandIntro && <BrandIntro onDone={() => setBrandIntro(false)} />}
     <div className="min-h-screen flex flex-col font-sans text-stone-900" data-site>
       {!isStandalonePage && <Header />}
