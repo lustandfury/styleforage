@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
             <div className="mt-4 text-sm">
               <p className="font-semibold text-stone-900">Your first text is free.</p>
               <p className="text-stone-600">Roz confirms the plan before you pay.</p>
-              <a href="#services" className="mt-3 inline-block font-semibold text-sage-600 hover:underline underline-offset-4">Explore the Wardrobe Membership <span aria-hidden="true">→</span></a>
+              <a href="#services" className="mt-3 inline-block font-semibold text-sage-600 hover:underline underline-offset-4">Need more than a one-off event? Explore our Executive Membership <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>

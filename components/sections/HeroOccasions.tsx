@@ -171,7 +171,7 @@ export function HeroOccasions() {
               { sender: 'Roz', text: men ? item.menReply : item.reply },
             ];
             return <div key={`${item.name}-${imagePreference}`} aria-hidden={i !== index} className={`col-start-1 row-start-1 ${i !== index ? 'invisible' : previousIndex !== null && motion ? 'occasion-exchange-in' : ''}`}>
-          <div className="text-xs font-medium text-stone-600">Sample exchange · {men ? item.menOccasion : item.occasion} · Wardrobe Membership</div>
+          <div className="text-xs font-medium text-stone-600">Sample exchange · {men ? item.menOccasion : item.occasion} · Executive Membership</div>
           <ol aria-label="Sample text conversation" className="mt-2 flex flex-col gap-1.5">
             {messages.map(({ sender, text }) => (
               <li key={text} className={`max-w-[92%] rounded-2xl px-3 py-2 text-sm leading-snug ${sender === 'Client'

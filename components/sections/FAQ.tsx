@@ -22,7 +22,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What if I already paid for one event?',
-    a: 'Join within 30 days of paying for Event Readiness and we’ll take the full $195 off your first year of Wardrobe Membership. You’ll pay $1,805.',
+    a: 'Join within 30 days of paying for Event Readiness and we’ll take the full $195 off your first year of Executive Membership. You’ll pay $1,805.',
   },
   {
     q: 'Do members get discounts on clothes?',

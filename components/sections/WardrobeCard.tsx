@@ -150,7 +150,7 @@ function CardFaces() {
               <span className="card-brand">
                 <span className="logo">Style Forage</span>
                 <svg viewBox="0 0 160 16" fill="currentColor">
-                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">Wardrobe Membership</text>
+                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">Executive Membership</text>
                 </svg>
               </span>
             </span>

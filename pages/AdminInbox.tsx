@@ -747,8 +747,8 @@ export const AdminInbox: React.FC = () => {
               <p className={labelClass}>Payment links (Stripe), used in offers</p>
               {([
                 ['eventReadiness', 'Event Readiness ($195)'],
-                ['tradePassUpgrade', 'Credited Wardrobe Membership upgrade ($1,805)'],
-                ['tradePass', 'Annual Wardrobe Membership ($2,000)'],
+                ['tradePassUpgrade', 'Credited Executive Membership upgrade ($1,805)'],
+                ['tradePass', 'Annual Executive Membership ($2,000)'],
               ] as const).map(([key, label]) => (
                 <div key={key}>
                   <label htmlFor={`s-${key}`} className="text-xs text-stone-500">{label}</label>

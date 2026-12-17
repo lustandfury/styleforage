@@ -24,7 +24,7 @@ interface Tier {
 
 const TIERS: Tier[] = [
   {
-    id: 'trade-pass', name: 'Wardrobe Membership', price: '$2,000',
+    id: 'trade-pass', name: 'Executive Membership', price: '$2,000',
     tagline: 'Roz plans what you’ll wear throughout the year.', priceNote: 'per year',
     includes: [
       'Get outfits planned around clothes you own for talks, meetings and trips',
@@ -32,7 +32,7 @@ const TIERS: Tier[] = [
     ],
     tradePricing: true,
     note: 'Already paid $195 for Event Readiness? Join within 30 days and pay $1,805 for your first year.',
-    cta: { label: 'Ask about the Wardrobe Membership', chat: { request: 'I’m interested in the annual Wardrobe Membership.', answers: { need: 'year' } } },
+    cta: { label: 'Ask about the Executive Membership', chat: { request: 'I’m interested in the annual Executive Membership.', answers: { need: 'year' } } },
     featured: true,
   },
   {
@@ -43,7 +43,7 @@ const TIERS: Tier[] = [
       'Options for any gaps, with costs for your approval',
       'Concierge coordinates orders, returns and alterations after you approve',
     ],
-    note: 'Upgrade to the Wardrobe Membership within 30 days and the full $195 counts toward your annual fee.',
+    note: 'Upgrade to the Executive Membership within 30 days and the full $195 counts toward your annual fee.',
     cta: { label: 'Start Event Readiness', chat: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } },
   },
 ];
@@ -168,7 +168,7 @@ export const Membership: React.FC = () => (
           number="05"
           label="Pricing"
           heading="Wardrobe help for the year"
-          description="With a Wardrobe Membership, Roz plans outfits for the dates on your calendar all year. Event Readiness covers one event."
+          description="With an Executive Membership, Roz plans outfits for the dates on your calendar all year. Event Readiness covers one event."
         />
 
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-8 md:pt-4">
@@ -189,7 +189,7 @@ export const Membership: React.FC = () => (
             className="mx-auto w-full"
             ask="So how do you get paid?"
             text={[
-              "With Wardrobe Membership, you pay $2,000 a year for me to plan your outfits and manage your wardrobe with my team.",
+              "With Executive Membership, you pay $2,000 a year for me to plan your outfits and manage your wardrobe with my team.",
               "For a single event, Event Readiness covers my styling fee of $195.",
               "Clothing and alterations are separate. We’ll text you the costs for approval first.",
             ]}

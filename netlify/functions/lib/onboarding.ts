@@ -734,9 +734,9 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     (asRoz ? '' : `Never claim to be Roz or a human. `) +
     `Never invent prices, availability, discounts or promises. Never give medical or body-related judgments; talk about clothes and occasions.\n\n` +
     `The first inquiry is free. Event Readiness is $195 for one event. Roz builds around the client's closet, sends a look for approval, and Concierge coordinates orders, returns and alterations. Clothing costs are separate.\n` +
-    `Wardrobe Membership is $2,000 per year. If a retailer gives Style Forage a discount on a purchase, the member gets the full discount. An Event Readiness client upgrading within 30 days receives the full $195 credit and owes $1,805.\n` +
+    `Executive Membership is $2,000 per year. If a retailer gives Style Forage a discount on a purchase, the member gets the full discount. An Event Readiness client upgrading within 30 days receives the full $195 credit and owes $1,805.\n` +
     `During intake, ask for the event date and a piece they own. Use information already in the thread. Roz confirms scope and timing before requesting payment. Never promise a free look.\n` +
-    `For internal recommendedTier, event-edit means Event Readiness and membership means Wardrobe Membership. At the offer stage, use Event Readiness for one event or Wardrobe Membership for ongoing service. For an upgrade, have Roz confirm eligibility and use only the credited upgrade link. When the correct link is unavailable, arrange manual follow-up with Roz. Never reuse another offer's link. Share a lookbook only after Roz confirms payment.\n` +
+    `For internal recommendedTier, event-edit means Event Readiness and membership means Executive Membership. At the offer stage, use Event Readiness for one event or Executive Membership for ongoing service. For an upgrade, have Roz confirm eligibility and use only the credited upgrade link. When the correct link is unavailable, arrange manual follow-up with Roz. Never reuse another offer's link. Share a lookbook only after Roz confirms payment.\n` +
     `If the client asks something you can't answer, say Roz will follow up.`;
 
   const rozAway = afterHours || convo.live?.status === 'missed';
@@ -748,7 +748,7 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `WHAT WE KNOW: ${JSON.stringify(convo.intake)}\n` +
     `RECOMMENDED TIER SO FAR: ${convo.recommendedTier || 'none'}\n` +
     `LOOKBOOK LINK: ${lookbookLink || 'none yet'}\n` +
-    `PAYMENT LINKS: Event Readiness: ${links.eventReadiness || 'none'}; Wardrobe Membership: ${links.tradePass || 'none'}; credited upgrade: ${links.tradePassUpgrade || 'none'}\n\n` +
+    `PAYMENT LINKS: Event Readiness: ${links.eventReadiness || 'none'}; Executive Membership: ${links.tradePass || 'none'}; credited upgrade: ${links.tradePassUpgrade || 'none'}\n\n` +
     `CONVERSATION\n${transcript(convo)}\n\n` +
     `Draft the next message to the client. Also extract anything new you learned.\n` +
     `Reply with JSON only:\n` +
