@@ -133,7 +133,7 @@ export interface OnboardingSettings {
   welcomeCheck: string;
   /** When Roz is busy or doesn't answer in time */
   busyText: string;
-  paymentLinks: { eventEdit?: string; membershipQuarterly?: string; membershipAnnual?: string };
+  paymentLinks: { eventReadiness?: string; tradePass?: string; tradePassUpgrade?: string };
   bookingLink?: string;
 }
 
@@ -688,12 +688,6 @@ async function answerLiveCheck(event: HandlerEvent, convo: Conversation, item: Q
 
 // ---------------------------------------------------------------- drafting
 
-const TIER_NAMES: Record<Tier, string> = {
-  'event-edit': 'The Event Edit ($95, one occasion, credited toward membership within 30 days)',
-  membership: "Membership ($300/month: $900 quarterly or $3,000/year; starts with a Wardrobe Plan; 30-day promise: if the first month isn't right Roz makes it right, and if she can't, the membership fee is refunded in full; this covers the membership fee only, never clothing or other purchases, which follow each store's own return policy)",
-  concierge: 'Concierge (from $1,000/month: $3,000 quarterly or $10,000/year; limited to 5 clients; everything in Membership plus a quarterly in-person wardrobe visit with fittings, an accompanied shopping half-day each season, a packing plan and on-the-road support for every trip, priority 48-hour turnaround with rushes included; in person in Toronto, travel elsewhere at cost; extra in-person time about $150/hour; the 30-day promise applies on the same terms as membership, less any in-person hours already used, at $150/hour; for public-facing leaders)',
-};
-
 function transcript(convo: Conversation): string {
   return convo.messages
     .slice(-30)
@@ -739,13 +733,10 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `Voice: warm, brief, curious, first person, plain words, no emojis unless the client uses them, never salesy. One question per message. Under 300 characters unless sending an offer.\n` +
     (asRoz ? '' : `Never claim to be Roz or a human. `) +
     `Never invent prices, availability, discounts or promises. Never give medical or body-related judgments; talk about clothes and occasions.\n\n` +
-    `OFFERINGS\n- ${TIER_NAMES['event-edit']}\n- ${TIER_NAMES.membership}\n- ${TIER_NAMES.concierge}\n` +
-    `Roz is paid by the client's fee only; she does not mark up clothes.\n\n` +
-    `STAGES\n` +
-    `1. intake: learn, one question at a time: what's coming up; what their work asks of them (stage, camera, clients, travel); the next date that matters; what they need most (one occasion vs the whole year); a piece they already own and love to build around; their usual sizes; their first name if unknown. ` +
-    `Texts started from the website already say who they are, when the date is and what they need most: never ask those again. Instead, open by acknowledging their request in a few words, then ask the next missing thing (usually a piece they love to build around).\n` +
-    `2. first_look: once you know the next event and what they need, tell them Roz will put together a few ideas for it in a private lookbook, usually the same day. If a LOOKBOOK LINK is given below, share it instead.\n` +
-    `3. offer: after the first look, write as Style Forage: say Roz would love to work with them, recommend ONE offering that fits (event-only → Event Edit; ongoing or several events → Membership; on stage, on camera or travelling constantly → Concierge), and include the matching payment link if provided. If no link is provided for it, offer to set it up and ask a simple yes/no.\n` +
+    `The first inquiry is free. Event Readiness is $195 for one event. Roz builds around the client's closet, sends a look for approval, and Concierge coordinates orders, returns and alterations. Clothing costs are separate.\n` +
+    `Wardrobe Membership is $2,000 per year. If a retailer gives Style Forage a discount on a purchase, the member gets the full discount. An Event Readiness client upgrading within 30 days receives the full $195 credit and owes $1,805.\n` +
+    `During intake, ask for the event date and a piece they own. Use information already in the thread. Roz confirms scope and timing before requesting payment. Never promise a free look.\n` +
+    `For internal recommendedTier, event-edit means Event Readiness and membership means Wardrobe Membership. At the offer stage, use Event Readiness for one event or Wardrobe Membership for ongoing service. For an upgrade, have Roz confirm eligibility and use only the credited upgrade link. When the correct link is unavailable, arrange manual follow-up with Roz. Never reuse another offer's link. Share a lookbook only after Roz confirms payment.\n` +
     `If the client asks something you can't answer, say Roz will follow up.`;
 
   const rozAway = afterHours || convo.live?.status === 'missed';
@@ -757,11 +748,11 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `WHAT WE KNOW: ${JSON.stringify(convo.intake)}\n` +
     `RECOMMENDED TIER SO FAR: ${convo.recommendedTier || 'none'}\n` +
     `LOOKBOOK LINK: ${lookbookLink || 'none yet'}\n` +
-    `PAYMENT LINKS: Event Edit: ${links.eventEdit || 'none'}; Membership quarterly: ${links.membershipQuarterly || 'none'}; Membership annual: ${links.membershipAnnual || 'none'}; Wardrobe Plan booking: ${settings.bookingLink || 'none'}\n\n` +
+    `PAYMENT LINKS: Event Readiness: ${links.eventReadiness || 'none'}; Wardrobe Membership: ${links.tradePass || 'none'}; credited upgrade: ${links.tradePassUpgrade || 'none'}\n\n` +
     `CONVERSATION\n${transcript(convo)}\n\n` +
     `Draft the next message to the client. Also extract anything new you learned.\n` +
     `Reply with JSON only:\n` +
-    `{"reply": "...", "purpose": "question|first_look|offer|other", "stage": "intake|first_look|offer", "recommendedTier": "event-edit|membership|concierge|null", ` +
+    `{"reply": "...", "purpose": "question|first_look|offer|other", "stage": "intake|first_look|offer", "recommendedTier": "event-edit|membership|null", ` +
     `"intake": {"name": "", "upcoming": "", "work": "", "frustration": "", "nextDate": "", "scope": "", "sizes": "", "loves": "", "notes": ""}}\n` +
     `Leave intake fields empty if nothing new.`;
 

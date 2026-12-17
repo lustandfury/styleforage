@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
 import { GetReadySheet, type Answers } from './GetReadySheet';
 import { recordVisit } from '../../utils/visit';
@@ -113,7 +112,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
   const text = dark ? 'text-white' : 'text-stone-900';
   const muted = dark ? 'text-sage-300' : 'text-stone-500';
   const primary = dark ? 'bg-white text-stone-900 hover:bg-sage-100' : 'bg-brand text-white hover:bg-brand-dark';
-  const secondary = dark ? 'border border-sage-600 text-white hover:border-white' : 'border border-stone-300 text-stone-900 hover:border-stone-900';
+  const secondary = 'site-outline-button';
   const field = `w-full h-12 px-5 rounded-full border text-base focus:outline-none focus:ring-2 focus:ring-[#FDD245] ${
     dark ? 'bg-white/10 border-sage-700 text-white placeholder-sage-300' : 'bg-white border-stone-200 text-stone-900 placeholder-stone-400'
   }`;
@@ -134,7 +133,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
     <div className="space-y-3">
       {canTap && (
         <a href={smsHref(info.number!)} className={`flex items-center justify-center gap-2 h-14 rounded-full text-base font-medium transition-colors cursor-pointer ${primary}`}>
-          <MessageCircle size={20} /> Text Style Forage
+          <MessageCircle size={20} /> Text Style Forage - Have It Handled
         </a>
       )}
       {canTap && !showForm && (
@@ -252,6 +251,7 @@ interface ComposerProps {
   primary?: boolean;
   /** Show the "Roz is in now" line under the box (off while it floats over the page) */
   showNote?: boolean;
+  stackOnDesktop?: boolean;
   /** An occasion to type first (the hero passes the next dress-up date of the year) */
   leadOccasion?: string;
   /** Handles "start a chat" requests from elsewhere on the page (the membership cards). Only one box should. */
@@ -283,11 +283,11 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   onActiveChange,
   primary = true,
   showNote = true,
+  stackOnDesktop = false,
   leadOccasion,
   handlesStart = false,
 }) => {
   const info = useTextStart();
-  const navigate = useNavigate();
   const [draft, setDraft] = useState('');
   const [focused, setFocused] = useState(false);
   const [step, setStep] = useState<'compose' | 'number' | 'sent' | 'direct'>('compose');
@@ -366,11 +366,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     setSheetOpen(false);
     setPreset(undefined);
     const live = !!info?.enabled;
-    const number = live ? info?.number : ROZ_NUMBER;
-    if (!number) {
-      navigate('/book/membership');
-      return;
-    }
+    const number = (live && info?.number) || ROZ_NUMBER;
     if (onPhone || !live) {
       // Open a text to Style Forage with their request filled in (Messages on phones and Macs)
       window.location.href = `sms:${number}?&body=${encodeURIComponent(text)}`;
@@ -450,7 +446,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           <button
             type="button"
             onClick={copyMessage}
-            className="h-12 rounded-full border border-stone-300 text-stone-900 text-base font-medium hover:border-stone-900 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="site-outline-button h-12 text-base"
           >
             {copied ? <Check size={18} /> : <Copy size={18} />}
             {copied ? 'Copied' : 'Copy message'}
@@ -506,7 +502,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             : 'bg-white border-stone-200 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] p-2 md:p-2.5'
         }`}
       >
-        <div className={`flex flex-col sm:flex-row sm:items-center ${collapsed ? 'gap-0' : 'gap-2'}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-center ${stackOnDesktop ? 'lg:flex-col lg:items-stretch' : ''} ${collapsed ? 'gap-0' : 'gap-2'}`}>
           {/* Collapses to nothing for the floating pill, then opens up (height on phones, width on wider screens) */}
           <div
             className={`grid flex-1 min-w-0 transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
@@ -544,11 +540,11 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           <button
             type="submit"
             className={`px-6 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
-              collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
+              collapsed ? 'h-14 w-full px-3 text-sm sm:px-6 sm:text-base shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
             }`}
           >
             <MessageCircle size={18} />
-            Tell us what’s coming up
+            Text Style Forage - Have It Handled
           </button>
         </div>
       </form>
@@ -642,7 +638,7 @@ export const FloatingComposer: React.FC = () => {
   return (
     <div
       className={`fixed z-40 left-4 right-4 mx-auto bottom-[calc(1rem+env(safe-area-inset-bottom))] transition-[max-width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
-        expanded ? 'max-w-2xl' : 'max-w-[17rem]'
+        expanded ? 'max-w-2xl' : 'max-w-[24rem]'
       }`}
     >
       <div
@@ -708,8 +704,7 @@ export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
             Just text us.
           </h3>
           <p className={`text-sm md:text-base leading-relaxed ${muted}`}>
-            No forms, no app. Tell us what's coming up and you'll get a few quick questions, then a first look for your next
-            occasion, usually the same day.
+            Tell Roz what’s coming up. She’ll confirm how she can help before you pay.
           </p>
           <AvailabilityNote info={info} dark={dark} />
         </div>

@@ -61,6 +61,46 @@ html, body {
   background-repeat: repeat, repeat;
 }
 
+/* Soft directional pile for the featured membership card. */
+.velvet-texture {
+  background-color: var(--color-sage-900);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.08), transparent 48%),
+    repeating-linear-gradient(112deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62 0.12' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23v)' opacity='0.12'/%3E%3C/svg%3E");
+  background-size: auto, auto, 360px 360px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+
+.site-outline-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-stone-300);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  color: var(--color-stone-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+.site-outline-button:hover {
+  border-color: var(--color-stone-900);
+}
+html[data-look='living'] [data-site] .site-outline-button {
+  border: 2px solid var(--ink);
+  background: var(--color-white);
+  color: var(--ink);
+}
+html[data-look='editorial'] [data-site] .site-outline-button {
+  border-color: #77716B;
+  color: #F3F0EB;
+}
+
 /* Scroll-triggered reveal: a short, calm rise as a section enters the viewport (once).
    Small distance, one easing, no delay, so content is readable as soon as it's on screen. */
 .scroll-fade-in {
@@ -554,8 +594,6 @@ html[data-look='living'] [data-site] #services article.bg-sage-900 { background-
 /* Who are you cards and the step cards: always plain white, no polka dots, no hover tint (Dec 14) */
 html[data-look='living'] [data-site] #who-are-you li > button,
 html[data-look='living'] [data-site] #who-are-you li > button:hover,
-html[data-look='living'] [data-site] #what-to-expect .bg-white\/70 { background-color: #FFFFFF !important; background-image: none !important; }
-html[data-look='living'] [data-site] #what-to-expect .step-tab-curve { --tab: #FFFFFF; }
 /* Section labels: the number in a mustard disc (no squiggles, decided Dec 14) */
 html[data-look='living'] [data-site] .section-label > span:first-child {
   display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px;
@@ -796,9 +834,26 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
 #occasion-panel { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .occ-row, .occ-screen-next, .occ-screen-prev { animation: none; } .occ-pill { transition: none; } }
 
-/* The step cards' folder tab joins its card with an inward curve, in the card's own (look-aware) colour */
-.step-tab-curve { --tab: color-mix(in oklab, var(--color-white) 70%, transparent); background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--tab) 16px); }
-html[data-look='editorial'] [data-site] .step-tab-curve { --tab: color-mix(in oklab, var(--surface) 75%, transparent); }
+/* The tab and its inward curve share the card's surface and outline. */
+.step-card {
+  --step-surface: var(--color-white);
+  --step-outline: var(--color-stone-200);
+}
+html[data-look='editorial'] .step-card {
+  --step-surface: var(--surface);
+  --step-outline: transparent;
+}
+.step-card-tab,
+.step-card-body {
+  background-color: var(--step-surface);
+  border-color: var(--step-outline);
+}
+.step-card-tab {
+  top: 1px;
+}
+.step-tab-curve {
+  background: radial-gradient(circle at 100% 0, transparent 15px, var(--step-outline) 15.5px 16px, var(--step-surface) 16.5px);
+}
 
 /* Occasion photos crossfade between examples while the recommendation card remains readable. */
 @keyframes occasion-photo-in { from { opacity: 0; } to { opacity: 1; } }

@@ -50,7 +50,7 @@ const STATE_STYLES: Record<Member['status']['state'], { dot: string; text: strin
  * This is where the page explains how the service works; the hero stays about the outcome.
  */
 export const Team: React.FC = () => (
-  <section id="team" data-nav-theme="dark" className="py-16 md:py-24 mobile-menu-leather border-b border-sage-800 scroll-mt-20">
+  <section id="team" data-nav-theme="dark" className="py-16 md:py-24 velvet-texture border-b border-sage-800 scroll-mt-20">
     <FadeInOnScroll>
       <div className="container mx-auto max-w-[1400px] px-4">
         <div className="mb-10 md:mb-16 flex items-center gap-8">
@@ -79,7 +79,7 @@ export const Team: React.FC = () => (
             return (
               <li
                 key={m.name}
-                className={`flex flex-col p-5 md:p-6 rounded-sm border leather-texture ${
+                className={`flex flex-col p-5 md:p-6 rounded-sm border ${
                   m.lead ? 'bg-white/[0.07] border-white/25' : 'bg-black/20 border-white/10'
                 }`}
               >

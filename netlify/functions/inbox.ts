@@ -102,9 +102,9 @@ const handler: Handler = async (event: HandlerEvent) => {
         busyText: str(incoming.busyText, 600, current.busyText),
         bookingLink: link(incoming.bookingLink) ?? current.bookingLink,
         paymentLinks: {
-          eventEdit: link(incoming.paymentLinks?.eventEdit),
-          membershipQuarterly: link(incoming.paymentLinks?.membershipQuarterly),
-          membershipAnnual: link(incoming.paymentLinks?.membershipAnnual),
+          eventReadiness: link(incoming.paymentLinks?.eventReadiness),
+          tradePassUpgrade: link(incoming.paymentLinks?.tradePassUpgrade),
+          tradePass: link(incoming.paymentLinks?.tradePass),
         },
       };
       await saveSettings(event, next);

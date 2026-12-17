@@ -13,40 +13,24 @@ import { EditorialSectionHeader } from '../EditorialSectionHeader';
  */
 const FAQS: { q: string; a: string }[] = [
   {
-    q: 'How quickly can you get me ready?',
-    a: "An Event Edit lands in your private lookbook within 3 business days. In a rush? I can do 48 hours for $140. Members text me anytime and hear back within one business day, and because I already know your closet, most looks come together fast.",
+    q: 'What does Event Readiness cover?',
+    a: 'For $195, I plan a look for one event using what you own, source any missing pieces and send the look for approval. Concierge coordinates orders, returns and alterations in the same thread. We confirm any separate costs before you approve.',
   },
   {
-    q: 'How much of my time does it take?',
-    a: "Barely any. You text me what's coming up, I send a link with a few pieces I've picked, and you keep what you love. Most members spend minutes a month. The one real sit-down is your Wardrobe Plan at the start. It all happens by text, wherever you are; in-person sessions are in Toronto.",
+    q: 'Can you get me ready in time?',
+    a: 'Text me your event date and what you have in mind. I’ll confirm what we can arrange before you pay.',
   },
   {
-    q: 'How is this different from a personal shopper?',
-    a: "A personal shopper gets you through one trip to the store. I plan your year: the trips, the events, the seasons and the changes, so you're ready before you have to think about it. Shopping is part of the job. It just isn't the point.",
+    q: 'What if I already paid for one event?',
+    a: 'Join within 30 days of paying for Event Readiness and we’ll take the full $195 off your first year of Wardrobe Membership. You’ll pay $1,805.',
   },
   {
-    q: 'What does it cost, and can I try it first?',
-    a: "Please do try it. Start with an Event Edit ($95) for one occasion, and if you join within 30 days, the whole $95 counts toward your membership. Membership is $300 a month, billed quarterly ($900) or yearly ($3,000, about two months free). No markup on clothes, and no surprises.",
+    q: 'Do members get discounts on clothes?',
+    a: 'If a retailer gives us a discount on a purchase, we pass the full discount on to you. We’ll confirm your price before you approve the order.',
   },
   {
-    q: 'My body is changing. Is now the wrong time?',
-    a: "Honestly, it's often the best time. We go in stages: a few pieces that work now, and the bigger buys once your size settles, so you never buy your wardrobe twice. No judgement, and no weight talk unless you bring it up.",
-  },
-  {
-    q: 'I just started a new role. Can you help me look the part?',
-    a: "That's my favourite kind of brief. We'll build a set of outfits for every kind of day in the new job, and I'll tell you why each piece works, so you're not just following orders.",
-  },
-  {
-    q: 'Is this AI?',
-    a: 'Partly, and I\'ll always say so. AI helps with the legwork: searching stores, keeping track of what\'s coming up, drafting messages. I choose every piece and sign off on everything you see.',
-  },
-  {
-    q: 'Can my employer pay for it?',
-    a: 'Often, yes. Some companies cover it for a new role, a promotion or from a professional development budget. If you have a lifestyle or wellness spending account, ask whether it includes services like mine. Text "for my company" and I\'ll send an invoice or a one-page summary for HR.',
-  },
-  {
-    q: "What if it isn't right for me?",
-    a: "Then tell me. If your first month isn't right, I'll make it right, or refund your membership fee in full. Clothes you buy are covered by each store's own return policy.",
+    q: 'Who chooses my look?',
+    a: 'I do. My AI crew helps with planning and sourcing. I review your look and you approve it by text.',
   },
 ];
 

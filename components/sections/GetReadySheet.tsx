@@ -79,7 +79,7 @@ function preferencesFor(occasion: string) {
   if (/\b(gift|present)\b/i.test(occasion)) return preferences.gift;
   if (/\b(new job|new role|first day)\b/i.test(occasion)) return preferences.newJob;
   if (/\b(trip|travel|flight|vacation|packing|carry-on)\b/i.test(occasion)) return preferences.travel;
-  if (/\b(keynote|stage|camera|speech|presentation|panel)\b/i.test(occasion)) return preferences.stage;
+  if (/\b(keynote|public speaking|stage|camera|speech|presentation|panel)\b/i.test(occasion)) return preferences.stage;
   return preferences.other;
 }
 
@@ -137,7 +137,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
   useEffect(() => {
     if (!open) return;
     const target = step === 2
-      ? panelRef.current?.querySelector<HTMLTextAreaElement>('textarea[aria-label="Message to Roz"]')
+      ? panelRef.current?.querySelector<HTMLTextAreaElement>('textarea[aria-label="Message to Style Forage"]')
       : panelRef.current?.querySelector<HTMLElement>('[data-autofocus]');
     target?.focus();
   }, [open, step, shown]);
@@ -154,14 +154,20 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     ? occasion.trim().replace(/^a/i, 'a')
     : occasion.trim();
   const isGift = /\b(gift|present)\b/i.test(occasion);
-  const composeMessage = (selectedPriority: string) => isGift
-    ? `Hi Style Forage! I’m looking for a gift for someone. I’m hoping for ${selectedPriority.toLowerCase()}.`
-    : `Hi Style Forage! I’m getting dressed for ${messageOccasion}. I’d like the look to feel ${selectedPriority.toLowerCase()}.`;
+  const composeMessage = (selectedPriority: string) => {
+    const detail = /comfort/i.test(selectedPriority)
+      ? 'I need a look I can wear comfortably all day.'
+      : `My priority is ${selectedPriority.toLowerCase()}.`;
+    const opening = /^a /i.test(messageOccasion)
+      ? `I’d like help with ${messageOccasion}.`
+      : messageOccasion.replace(/[.!?]?$/, '.');
+    return `Hi Roz! ${opening} ${detail}`;
+  };
   const title = ['What are you getting dressed for?', preference.question, 'Your note for Style Forage'][step];
   const button = 'w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-left font-medium text-stone-900 hover:border-stone-700 cursor-pointer';
   const primary = 'w-full rounded-full bg-brand px-4 py-3 font-semibold text-white cursor-pointer disabled:opacity-40';
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="get-ready-title">
+    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="get-ready-title">
       <button
         type="button"
         aria-label="Close"
@@ -213,7 +219,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             <p><span className="font-semibold">{isGift ? 'Gift request' : 'Occasion'}</span> · {occasion}</p>
             <p><span className="font-semibold">Your priority</span> · {priority}</p>
           </div>
-          <p className="text-sm text-stone-700">I’ll pass this along so Style Forage has a little context when you text. {isGift ? 'Roz will help you find a thoughtful gift.' : 'Roz will help shape your first styling idea with you.'} The first text is free. You pay only if you choose the $95 Event Edit or a membership.</p>
+          <p className="text-sm text-stone-700">Your first text is free. Roz confirms the scope and timing before sending a payment link.</p>
           <label className="block text-sm font-medium text-stone-800">
             Edit your message to Style Forage
             <textarea

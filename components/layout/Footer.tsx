@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
   return (
     <footer
       data-nav-theme="dark"
-      className="relative z-30 mobile-menu-leather text-white pt-10 md:pt-12 pb-[max(6rem,calc(5rem+env(safe-area-inset-bottom)))] md:pb-12 border-t border-sage-800"
+      className="relative z-30 velvet-texture text-white pt-10 md:pt-12 pb-[max(6rem,calc(5rem+env(safe-area-inset-bottom)))] md:pb-12 border-t border-sage-800"
       role="contentinfo"
     >
       <div className="container mx-auto max-w-[1400px] px-4">
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
               {[
                 { to: '/',             label: 'Home' },
                 { to: '/#about',       label: 'About' },
-                { to: '/#services',    label: 'Membership' },
+                { to: '/#services',    label: 'Pricing' },
                 { to: '/#faq',         label: 'FAQ' },
                 { to: '/#testimonials',label: 'Testimonials' },
               ].map(({ to, label }) => (
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
           </nav>
 
           {/* Get in touch: Instagram, and a text (no email while it's text-first) */}
-          <div>
+          <div className="flex flex-col items-start">
             <h4 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Get in touch</h4>
             <a
               href="https://instagram.com/styleforage"
@@ -100,10 +100,10 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={startTexting}
-              className="flex items-center gap-2 rounded-full bg-white text-stone-900 px-5 h-11 text-sm font-medium hover:bg-sage-100 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/60"
+              className="site-outline-button px-5 text-sm focus:outline-none focus:ring-2 focus:ring-white/60"
             >
               <MessageCircle size={16} aria-hidden />
-              Text Style Forage
+              Text Style Forage - Have It Handled
             </button>
           </div>
 
@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
         <div className="pt-6 md:pt-8 border-t border-sage-800 text-sage-400 text-xs grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-0 items-center">
           <span className="text-left">© {new Date().getFullYear()} Style Forage. All rights reserved.</span>
           <a href="/sitemap.xml" className="hover:text-sage-200 transition-colors md:text-center order-last md:order-none">Sitemap</a>
-          <a href="https://thefaintsignal.com/" target="_blank" rel="noopener noreferrer" className="hover:text-sage-200 transition-colors md:text-right">Made with ❤️ & 🤖 by The Faint Signal</a>
+          <span className="md:text-right">Style Forage. Private wardrobe operations. Toronto &amp; worldwide.</span>
         </div>
       </div>
     </footer>

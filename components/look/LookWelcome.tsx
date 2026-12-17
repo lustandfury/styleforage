@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
 
@@ -63,16 +64,18 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       <main className="relative grid h-full grid-cols-2 grid-rows-1 overflow-hidden" aria-labelledby="welcome-title">
         <h1 id="welcome-title" className="sr-only">Who are we dressing?</h1>
         {([
-          { id: 'women' as const, label: 'Women', image: '/images/keynote/outfit.webp', alt: 'Woman presenting on stage in a tailored ivory blazer' },
-          { id: 'men' as const, label: 'Men', image: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer' },
+          { id: 'women' as const, label: 'For Woman', image: '/images/keynote/outfit.webp', alt: 'Woman presenting on stage in a tailored ivory blazer' },
+          { id: 'men' as const, label: 'For Man', image: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer' },
         ]).map((option) => (
           <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked}
             className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden text-left text-white transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
             <img src={option.image} alt={option.alt} className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out ${option.id === 'women' ? 'object-[67%_0%] origin-[55%_17%] scale-[1.15] group-hover:scale-[1.19] sm:origin-center sm:scale-100 sm:object-top sm:group-hover:scale-[1.04]' : 'object-[41%_50%] origin-[44%_100%] scale-[1.18] group-hover:scale-[1.22] sm:origin-center sm:scale-100 sm:object-center sm:group-hover:scale-[1.04]'}`} />
             <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/30 transition-colors group-hover:from-black/65" />
             <span className="absolute inset-x-0 bottom-0 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 md:p-12 md:pb-14">
-              <span className="mt-1 block font-serif text-4xl font-normal tracking-tight sm:mt-2 md:mt-3 md:text-7xl lg:text-8xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{option.label}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-white/90 sm:mt-4 sm:text-xs sm:tracking-[0.18em] md:mt-6 md:text-sm">Enter <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap font-serif text-[clamp(1.375rem,6.8vw,1.875rem)] font-normal leading-none tracking-tight md:gap-4 md:text-5xl lg:text-7xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                {option.label}
+                <ArrowRight aria-hidden="true" strokeWidth={1.5} className="relative top-[0.055em] size-[0.65em] shrink-0 text-white/80 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none" />
+              </span>
             </span>
             <span className="absolute inset-y-0 right-0 w-px bg-white/35" aria-hidden />
           </button>

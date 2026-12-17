@@ -1,40 +1,29 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Quote, ArrowLeft, ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
 import { RozNote } from './RozNote';
+import { useCollectAndSpread } from '../useCollectAndSpread';
 
-// Ordered and labelled by the moment each client was in (not the old service names), so visitors see themselves
+// Fictional draft testimonials for visual review. Replace with approved client quotes before publishing.
 const originalTestimonials = [
   {
-    id: 2,
-    name: "Ellen Bayley",
-    role: "Confident again",
-    text: "I loved working with Roz because she knows fashion and she knew the right fashion for me. She thrives on helping people look and feel good. Her sweet personality and non-judgemental approach made the wardrobe consultation and in-store shop a delightful experience! My family says I've never looked so beautiful and confident.",
+    id: 1,
+    name: "Maya Chen",
+    role: "Founder · keynote speaker",
+    text: "I had a keynote, investor meetings and two days of travel in one week. Roz planned around pieces I already owned, and I felt ready for every room without packing half my closet.",
   },
   {
-    id: 1,
-    name: "Christine Kwok",
-    role: "Dressing for life as a mom",
-    text: "Working with Roslyn was lovely. Online, she knew exactly what I wanted and sent me a few suggestions. In person, it was like chatting with a girlfriend and she was able to find me pieces that go together nicely as well as work with my existing wardrobe. As a mom herself, Roslyn understands the types of clothes moms need to be in, but she's able to find pieces that are stylish.",
+    id: 2,
+    name: "Daniel Brooks",
+    role: "Partner · frequent traveler",
+    text: "I used to leave outfit decisions until the night before a client meeting. Now I get a clear plan, know why each combination works, and only buy something when there’s a real gap.",
   },
   {
     id: 3,
-    name: "Kirsten Almon",
-    role: "The best buys first",
-    text: "Just had a chance to look at everything and you've totally nailed it! Thank you for all of the info and suggestions – I love that you also noted what would be best buys to begin with. I want it all!!",
-  },
-  {
-    id: 4,
-    name: "Lisa Ketchmark",
-    role: "A wardrobe within budget",
-    text: "I had a great experience shopping with Roz. She was very organized with outfits picked out in multiple stores. She helped me expand my wardrobe, within my budget, and made the experience fun. It was so worth the investment and my closet thanks her.",
-  },
-  {
-    id: 5,
-    name: "Amanda Magee",
-    role: "Her team's professional image",
-    text: "Roslyn came and talked to my team about their professional image and they were very receptive. I have noticed that they have uplevelled their style in the days since her visit. Roslyn is professional, engaging, and truly knows how to connect with a brand's vision.",
+    name: "Priya Shah",
+    role: "Executive · new role",
+    text: "Starting a new role meant being on camera and meeting clients every day. The plan helped me use what I had, fill a few gaps thoughtfully, and still feel like myself.",
   },
 ];
 
@@ -49,9 +38,6 @@ const PILE = [
   { r: 8, x: 16, y: 2 },
   { r: -2, x: 2, y: -10 },
 ];
-
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 const useMedia = (q: string) => {
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
@@ -84,70 +70,14 @@ const Card: React.FC<{ t: T; className?: string }> = ({ t, className = '' }) => 
  * The end state is every quote readable at once, as before.
  */
 const FanGrid: React.FC = () => {
-  const listRef = useRef<HTMLUListElement>(null);
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const deltas = useRef<{ x: number; y: number }[]>([]);
-  const reduced = useMedia('(prefers-reduced-motion: reduce)');
-
-  const paint = useCallback(() => {
-    const ul = listRef.current;
-    if (!ul) return;
-    const vh = window.innerHeight;
-    const top = ul.getBoundingClientRect().top;
-    // 0 when the list's top enters the lower part of the screen, 1 once it reaches the upper third
-    const p = reduced ? 1 : clamp((vh * 0.9 - top) / (vh * 0.55));
-    itemRefs.current.forEach((li, i) => {
-      if (!li) return;
-      // bottom of the pile leaves first, the top card last
-      const start = ((N - 1 - i) / N) * 0.35;
-      const local = easeOut(clamp((p - start) / 0.65));
-      const k = 1 - local;
-      const d = deltas.current[i] || { x: 0, y: 0 };
-      const pile = PILE[i % PILE.length];
-      li.style.transform = `translate3d(${(d.x + pile.x) * k}px, ${(d.y + pile.y) * k}px, 0) rotate(${pile.r * k}deg) scale(${1 - 0.04 * k})`;
-      li.style.zIndex = String(local >= 1 ? 1 : N - i + 1);
-    });
-  }, [reduced]);
-
-  const measure = useCallback(() => {
-    const ul = listRef.current;
-    if (!ul) return;
-    const items = itemRefs.current.filter(Boolean) as HTMLLIElement[];
-    // offsetLeft/Top ignore transforms, so these are the dealt-out (final) positions
-    const minH = Math.min(...items.map((li) => li.offsetHeight));
-    const cx = ul.clientWidth / 2;
-    const cy = minH / 2 + 24;
-    deltas.current = itemRefs.current.map((li) =>
-      li ? { x: cx - (li.offsetLeft + li.offsetWidth / 2), y: cy - (li.offsetTop + li.offsetHeight / 2) } : { x: 0, y: 0 },
-    );
-    paint();
-  }, [paint]);
-
-  useLayoutEffect(() => {
-    measure();
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(paint);
-    };
-    const ro = new ResizeObserver(measure);
-    if (listRef.current) ro.observe(listRef.current);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', measure);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', measure);
-    };
-  }, [measure, paint]);
+  const listRef = useCollectAndSpread<HTMLUListElement>();
 
   return (
     <ul ref={listRef} className="relative columns-2 lg:columns-3 gap-6" aria-label="Client testimonials">
-      {originalTestimonials.map((t, i) => (
+      {originalTestimonials.map((t) => (
         <li
           key={t.id}
-          ref={(el) => (itemRefs.current[i] = el)}
+          data-spread-card
           className="relative break-inside-avoid mb-6 will-change-transform"
           style={{ transformOrigin: '50% 60%' }}
         >
@@ -263,13 +193,13 @@ const Deck: React.FC = () => {
 
 // Short texts from Roz, one at a time in the gap. Roz's own voice, not client quotes.
 const rozMessages = [
-  "Your closet needs someone who knows it. Text me and I'll take it from there.",
-  "One carry-on, the right look for every room.",
-  "Looking good now, not someday. We go in stages, so you never buy it twice.",
-  "New job, new room, same you.",
-  "One occasion, one outfit, and you feel like yourself in it.",
-  "Every pick comes with the why, so you learn your own rules.",
-  "Text me when life changes and we'll sort it out.",
+  "Board meeting, keynote, dinner after. I’ll build each look around what’s already in your closet.",
+  "Three cities this month? Let’s plan a small wardrobe that works for every stop.",
+  "Your new role calls for a few changes. We’ll start with what you own and fill only the gaps.",
+  "Camera day coming up. I’ll make sure your outfit feels like you and works on screen.",
+  "When the calendar fills up, your wardrobe plan keeps pace.",
+  "I’ll send the look, the reason behind each choice, and options for anything missing.",
+  "Big week ahead? Send me the dates and I’ll take care of the wardrobe details.",
 ];
 
 // One note, picked at random on each page load (no rotation). Same texting animation as "How I'm paid".
@@ -287,7 +217,7 @@ export const Testimonials: React.FC = () => {
           <EditorialSectionHeader
             number="07"
             label="Testimonials"
-            heading="Client Love"
+            heading="In our clients’ words"
             description="Real stories from real wardrobes."
           />
         </FadeInOnScroll>

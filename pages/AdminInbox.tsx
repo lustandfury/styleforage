@@ -115,7 +115,7 @@ interface Settings {
   welcomeCheck: string;
   busyText: string;
   bookingLink?: string;
-  paymentLinks: { eventEdit?: string; membershipQuarterly?: string; membershipAnnual?: string };
+  paymentLinks: { eventReadiness?: string; tradePassUpgrade?: string; tradePass?: string };
 }
 
 interface Overview {
@@ -746,9 +746,9 @@ export const AdminInbox: React.FC = () => {
             <div className="space-y-3">
               <p className={labelClass}>Payment links (Stripe), used in offers</p>
               {([
-                ['eventEdit', 'Event Edit ($95)'],
-                ['membershipQuarterly', 'Membership, quarterly ($900)'],
-                ['membershipAnnual', 'Membership, annual ($3,000)'],
+                ['eventReadiness', 'Event Readiness ($195)'],
+                ['tradePassUpgrade', 'Credited Wardrobe Membership upgrade ($1,805)'],
+                ['tradePass', 'Annual Wardrobe Membership ($2,000)'],
               ] as const).map(([key, label]) => (
                 <div key={key}>
                   <label htmlFor={`s-${key}`} className="text-xs text-stone-500">{label}</label>

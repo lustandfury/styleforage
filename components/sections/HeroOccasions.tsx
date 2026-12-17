@@ -8,59 +8,72 @@ import { KeynotePieces, keynotePieces } from './KeynotePieces';
 const examples = [
   {
     name: 'Keynote', occasion: 'A keynote in Toronto', photo: '/images/keynote/outfit.webp',
+    photoPosition: '64% 18%', menPhotoPosition: '45% 49%',
     alt: 'A keynote speaker in an ivory blazer and chocolate trousers on a blue stage',
     menPhoto: '/images/keynote/outfit-mens.webp',
     menAlt: 'A man speaking at an event in a camel blazer',
     menOccasion: 'A keynote in Toronto',
-    request: 'I’ll be walking the stage, so nothing too tight.',
+    opening: 'Your keynote is three weeks away. Let’s build around your ivory blazer. Want me to arrange a fitting?',
+    clientReply: 'Yes, please. Thursday after the board meeting works.',
     reply: 'Wear the ivory blazer open. Its lapels frame your face, and the chocolate top and trousers make one long line underneath. Try the hem with your stage shoes so it clears the floor.',
     pieces: keynotePieces,
-    menRequest: 'I’ll be on stage all day. Can you make this feel polished, but still like me?',
+    menOpening: 'Your keynote is three weeks away. Let’s build around your camel blazer. Want me to arrange a fitting?',
+    menClientReply: 'Yes, please. Thursday after the board meeting works.',
     menReply: 'The rust merino mock turtleneck warms up the camel blazer and keeps the look relaxed. Finish with the chocolate trousers, hemmed to sit cleanly over your stage shoes.',
     menPieces: mensKeynotePieces,
   },
   {
     name: 'Trip', occasion: 'A resort weekend with friends', photo: '/images/trip-resort.webp',
+    photoPosition: '50% 95%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5,
+    menPhotoLift: '3.75rem',
     alt: 'Three friends under palms in white crochet, black and white polka dots, and a blue kaftan',
     menPhoto: '/images/hero-mens/resort.webp',
     menAlt: 'A man in a dark coat with a suitcase, travelling through the city',
     menOccasion: 'A city trip with one carry-on',
-    request: 'Pool in the morning, lunch on the terrace. What should I pack?',
+    opening: 'Your resort weekend is in two weeks. I’m putting together a packing list that covers the pool and lunch on the terrace.',
+    clientReply: 'Perfect. I’d love something I can wear straight to lunch.',
     reply: 'The blue kaftan slips straight over your swimsuit for lunch. If you like more coverage, pack the polka-dot dress. Its square neckline leaves room for a short gold chain.',
     pieces: resortPieces,
-    menRequest: 'Two days away, one carry-on. What would you pack?',
+    menOpening: 'Your city trip is next week. I’m putting together a two-day wardrobe that fits in one carry-on.',
+    menClientReply: 'Great. I’ll need something for dinner too.',
     menReply: 'Wear the dark coat in transit with the black cashmere turtleneck underneath. The loafers keep the look polished for dinner and comfortable for a full day out.',
     menPieces: mensTripPieces,
   },
   {
     name: 'New role', occasion: 'The first day at a new job', photo: '/images/new-role-laptop.webp',
+    photoPosition: '48% top', menPhotoPosition: '48% 66%',
     alt: 'A woman holding a laptop in a taupe suit, white top and rust neck scarf',
     menPhoto: '/images/hero-mens/new-role.webp',
     menAlt: 'A man in a gray coat and sunglasses',
     menOccasion: 'The first day at a new job',
-    request: 'I want to feel put together on day one and still feel like me.',
+    opening: 'You start your new role on Monday. I’ve pulled together a first-day look using the stone suit you already own.',
+    clientReply: 'Great. I want to feel put together and still feel like me.',
     reply: 'Wear the stone suit over your favourite white tee. Fold the rust scarf narrow and knot it off to one side. That little flash of red feels personal, even with the jacket buttoned.',
     pieces: workPieces,
-    menRequest: 'I start my new role Monday. Help me make the right first impression.',
+    menOpening: 'Your first day is next Monday. I’ve put together a look for the commute and your first round of meetings.',
+    menClientReply: 'Sounds good. What would you wear with the overcoat?',
     menReply: 'The light grey overcoat gives the black button-down a sharp frame. Finish with dark sunglasses for the same composed, modern feel as the reference look.',
     menPieces: mensWorkPieces,
   },
   {
     name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-exchange.webp',
+    photoPosition: '50% 70%', menPhotoPosition: '80% top',
     alt: 'A couple in patterned holiday sweaters share a red gift box tied with a gold ribbon',
     menPhoto: '/images/hero-mens/gift.webp',
     menAlt: 'A man holding a wrapped bottle as a holiday gift',
     menOccasion: 'Holiday gifts for three',
-    request: 'She wears her charcoal coat everywhere. Any ideas for a gift?',
+    opening: 'Your holiday dinner is in two weeks. I’ve shortlisted gifts for the three people on your list.',
+    clientReply: 'Thank you. She wears that charcoal coat everywhere, so something to go with it would be perfect.',
     reply: 'I’d pick the soft pink scarf. The colour lights up the grey, and the ribbed wool adds texture to a smooth coat. For the friend who always carries a black tote, tie the printed silk scarf around its handle.',
     pieces: giftPieces,
-    menRequest: 'He lives in a cream knit and loves a good bottle. What else could I give him?',
+    menOpening: 'Your holiday dinner is in two weeks. I’ve started on the gift list you shared.',
+    menClientReply: 'Perfect. He lives in knits and loves a good bottle of whisky.',
     menReply: 'Pair the whisky with the beige mohair sweater and dark brown trousers: a warm, considered gift he can wear together or separately.',
     menPieces: mensGiftPieces,
   },
 ];
 
-export function HeroOccasions({ children }: { children: React.ReactNode }) {
+export function HeroOccasions() {
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [motion, setMotion] = useState(true);
@@ -80,12 +93,30 @@ export function HeroOccasions({ children }: { children: React.ReactNode }) {
     const item = examples[itemIndex];
     return preference === 'men' ? item.menPhoto : item.photo;
   };
+  const photoStyle = (itemIndex: number): React.CSSProperties => {
+    const item = examples[itemIndex];
+    const position = imagePreference === 'men' ? item.menPhotoPosition : item.photoPosition;
+    const scale = imagePreference === 'men' ? item.menPhotoScale : undefined;
+    const lift = imagePreference === 'men' ? item.menPhotoLift : undefined;
+    return {
+      objectPosition: position,
+      scale,
+      transformOrigin: scale ? '90% 100%' : undefined,
+      translate: lift ? `0 calc(-1 * ${lift})` : undefined,
+    };
+  };
   const altFor = imagePreference === 'men' ? example.menAlt : example.alt;
   const activePhoto = photoFor(index, imagePreference);
-  const request = imagePreference === 'men' ? example.menRequest : example.request;
+  const opening = imagePreference === 'men' ? example.menOpening : example.opening;
+  const clientReply = imagePreference === 'men' ? example.menClientReply : example.clientReply;
   const reply = imagePreference === 'men' ? example.menReply : example.reply;
   const pieces = imagePreference === 'men' ? example.menPieces : example.pieces;
   const occasion = imagePreference === 'men' ? (example.menOccasion || example.occasion) : example.occasion;
+  const messages = [
+    { sender: 'Roz', text: opening },
+    { sender: 'Client', text: clientReply },
+    { sender: 'Roz', text: reply },
+  ];
 
   useEffect(() => {
     setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -112,39 +143,48 @@ export function HeroOccasions({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={container} className="occasion-showcase mt-7 border-t border-stone-200 pt-5">
-      <div role="group" aria-label="Choose a sample exchange" className="relative isolate grid grid-cols-4 w-full md:max-w-sm mb-5 rounded-full bg-stone-100 p-1">
-        <div aria-hidden className="pointer-events-none absolute inset-1">
-          <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
-            <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
-              <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
-                style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: '8s', animationPlayState: visible ? undefined : 'paused' }}
-                onAnimationEnd={() => select((index + 1) % examples.length)} />
-            </svg>
-          </div>
-        </div>
-        {examples.map((item, i) => (
-          <button key={item.name} type="button" aria-pressed={i === index} onClick={() => select(i)}
-            className={'relative rounded-full px-2 py-2 text-sm font-medium cursor-pointer ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
-            {item.name}
-          </button>
-        ))}
+    <div ref={container} className="occasion-showcase relative mt-7 grid border-t border-stone-200 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:mt-0 lg:min-w-0 lg:grid-cols-1 lg:border-0 lg:pt-0">
+      <div
+        className="relative min-w-0 overflow-hidden rounded-3xl md:col-start-1 md:row-start-1"
+        style={imagePreference === 'men' && example.menPhotoLift
+          ? { clipPath: `inset(0 0 ${example.menPhotoLift} round 1.5rem)` }
+          : undefined}
+      >
+        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
+        <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
+          className={`w-full h-[clamp(22rem,108vw,32rem)] md:h-[clamp(40rem,54vw,50rem)] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
       </div>
-      <div className="relative grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
-        <div className="relative min-w-0 md:col-span-1">
-          {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" className="occasion-photo absolute inset-0 w-full h-full object-cover object-[50%_30%] rounded-3xl" />}
-          <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} width={480} height={560}
-            className={`w-full h-[clamp(22rem,108vw,32rem)] md:h-[clamp(40rem,54vw,50rem)] object-cover object-[50%_30%] rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+      <div className="relative -top-6 z-[1] mx-3 -mt-16 grid min-w-0 gap-2 md:col-start-2 md:row-start-1 md:mx-0 md:mt-0 md:-ml-12 lg:col-start-1 lg:row-start-2 lg:mx-4 lg:w-[calc(100%-2rem)] lg:max-w-[38.88rem] lg:justify-self-center lg:-mt-[clamp(9rem,20vw,18rem)]">
+        <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full grid-cols-4 rounded-full bg-stone-100 p-1">
+          <div aria-hidden className="pointer-events-none absolute inset-1">
+            <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
+              <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
+                <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: '8s', animationPlayState: visible ? undefined : 'paused' }}
+                  onAnimationEnd={() => select((index + 1) % examples.length)} />
+              </svg>
+            </div>
+          </div>
+          {examples.map((item, i) => (
+            <button key={item.name} type="button" aria-pressed={i === index} onClick={() => select(i)}
+              className={'relative rounded-full px-2 py-2 text-sm font-medium cursor-pointer ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
+              {item.name}
+            </button>
+          ))}
         </div>
-        <div className="z-[1] min-w-0 md:col-span-1 md:-ml-12 lg:-ml-16 md:py-8">
-          <figure className="relative mx-3 -mt-16 rounded-3xl bg-white p-4 shadow-lg md:mx-0 md:mt-0 md:p-6">
-            <figcaption className="text-sm font-medium text-stone-600">Sample exchange · {occasion}</figcaption>
-            <blockquote className="mt-3 font-serif text-2xl md:text-3xl leading-tight text-stone-900">“{request}”</blockquote>
-            <p className="mt-4 text-base leading-relaxed text-stone-700"><strong>Roz’s note</strong> · {reply}</p>
-            <div className="mt-4"><KeynotePieces pieces={pieces} square /></div>
-          </figure>
-          <div className="mt-6">{children}</div>
-        </div>
+        <figure className="rounded-[1.25rem] bg-white p-3 shadow-lg">
+          <figcaption className="text-xs font-medium text-stone-600">Sample exchange · {occasion} · Wardrobe Membership</figcaption>
+          <ol aria-label="Sample text conversation" className="mt-2 flex flex-col gap-1.5">
+            {messages.map(({ sender, text }) => (
+              <li key={text} className={`max-w-[92%] rounded-2xl px-3 py-2 text-sm leading-snug ${sender === 'Client'
+                ? 'self-end rounded-br-sm bg-brand text-white'
+                : 'self-start rounded-bl-sm bg-stone-100 text-stone-900'}`}>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-2.5"><KeynotePieces pieces={pieces} /></div>
+        </figure>
       </div>
     </div>
   );

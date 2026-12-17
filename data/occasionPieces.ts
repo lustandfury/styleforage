@@ -56,7 +56,7 @@ export const mensKeynotePieces = [
     href: 'https://www2.hm.com/en_ca/productpage.0527396001.html',
   },
   {
-    name: 'Chocolate wool trousers', retailer: 'Reiss', image: mensImage('chocolate-trousers'),
+    name: 'Dark brown trousers', retailer: 'Style reference', image: mensImage('brown-trousers'),
     href: 'https://www.reiss.com/ca/en/style/su758969/w59029',
   },
 ];
