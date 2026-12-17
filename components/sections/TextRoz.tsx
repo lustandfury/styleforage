@@ -539,12 +539,12 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           </div>
           <button
             type="submit"
-            className={`px-6 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer whitespace-nowrap ${
-              collapsed ? 'h-14 w-full px-3 text-sm sm:px-6 sm:text-base shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
+            className={`px-3 sm:px-6 rounded-full bg-brand text-white text-sm sm:text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer text-balance ${
+              collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
             }`}
           >
             <MessageCircle size={18} />
-            Text Style Forage - Have It Handled
+            <span>Start with one upcoming event ($195)</span>
           </button>
         </div>
       </form>
