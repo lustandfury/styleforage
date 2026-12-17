@@ -4,9 +4,9 @@ import { FadeInOnScroll } from '../FadeInOnScroll';
 import { useCollectAndSpread } from '../useCollectAndSpread';
 import { STEP_TOUCHPOINTS } from './StepTouchpoints';
 const STEPS = [
-  { title: 'Share the date and what you own', body: 'Tell Roz about the room, the dress code and a piece you want to wear.' },
-  { title: 'Get your look from Roz', body: 'Roz builds around your closet and sends a complete look, with options and prices for anything missing.' },
-  { title: 'Approve it by text', body: 'Once you approve, Concierge coordinates the orders, returns and alterations in the same thread.' },
+  { title: 'We plan around your calendar', body: 'We get to know your style and what’s coming up, then plan outfits that look amazing on you and suit the occasion.' },
+  { title: 'We put each look together', body: 'We start with pieces you own and text you the complete look, with options and prices for anything missing.' },
+  { title: 'Concierge handles the details', body: 'Once you approve the look by text, we coordinate orders, returns and alterations in the same thread.' },
 ];
 
 /** "What to expect" (section 01, right after the hero, whose phone shows the example thread): three steps in a row, each on a card with a folder tab, with a piece of the experience (StepTouchpoints) inside the card under the text. */

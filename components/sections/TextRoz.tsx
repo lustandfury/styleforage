@@ -704,7 +704,7 @@ export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
             Just text us.
           </h3>
           <p className={`text-sm md:text-base leading-relaxed ${muted}`}>
-            Tell Roz what’s coming up. She’ll confirm how she can help before you pay.
+            Tell us what’s coming up. We’ll confirm how we can help before you pay.
           </p>
           <AvailabilityNote info={info} dark={dark} />
         </div>

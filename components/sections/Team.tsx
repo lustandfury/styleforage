@@ -57,7 +57,7 @@ export const Team: React.FC = () => (
           <div>
             <EditorialSectionLabel number="04" label="Your team" dark className="mb-8 md:mb-12" />
             <h2 className="font-serif font-bold text-[2.25rem] leading-[1.1] md:text-5xl md:leading-tight max-w-md text-white" style={{ fontWeight: 700 }}>
-              Your own style team
+              Your personal style team working 24/7
             </h2>
             <p className="mt-4 text-white text-base leading-relaxed md:font-light max-w-lg">
               The kind of team people in the spotlight have: a stylist with the taste, and a crew that never misses a detail.
