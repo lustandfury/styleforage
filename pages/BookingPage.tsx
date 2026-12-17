@@ -14,7 +14,6 @@ export const BookingPage: React.FC = () => {
   const pageTitle = `${serviceTitle} | Book Now | Style Forage`;
   const pageDescription = service?.description || `Book your ${serviceTitle} session with Style Forage. Personal styling services in Toronto.`;
   const pageUrl = service ? `https://styleforage.com/book/${service.id}` : 'https://styleforage.com/';
-  const pageImage = service?.image ? `https://styleforage.com${service.image}` : 'https://styleforage.com/images/welcome-split-social.jpg';
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
@@ -25,11 +24,9 @@ export const BookingPage: React.FC = () => {
         <meta property="og:url" content={pageUrl} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
-        <meta property="og:image" content={pageImage} />
         <meta property="twitter:url" content={pageUrl} />
         <meta property="twitter:title" content={pageTitle} />
         <meta property="twitter:description" content={pageDescription} />
-        <meta property="twitter:image" content={pageImage} />
       </Helmet>
       {/* Booking nav — back icon + name only, transparent */}
       <div className="py-2 md:py-2.5">

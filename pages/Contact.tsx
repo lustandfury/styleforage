@@ -48,11 +48,9 @@ export const Contact: React.FC = () => {
         <meta property="og:url" content="https://styleforage.com/contact" />
         <meta property="og:title" content="Contact | Style Forage" />
         <meta property="og:description" content="Get in touch with Style Forage. Personal styling and wardrobe consultation in Toronto." />
-        <meta property="og:image" content="https://styleforage.com/images/welcome-split-social.jpg" />
         <meta property="twitter:url" content="https://styleforage.com/contact" />
         <meta property="twitter:title" content="Contact | Style Forage" />
         <meta property="twitter:description" content="Get in touch with Style Forage. Personal styling and wardrobe consultation in Toronto." />
-        <meta property="twitter:image" content="https://styleforage.com/images/welcome-split-social.jpg" />
       </Helmet>
 
       <section className="bg-sand-50 py-20 md:py-32 border-t border-stone-100">
