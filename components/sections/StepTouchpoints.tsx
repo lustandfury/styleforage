@@ -99,7 +99,7 @@ const Lookbook: React.FC = () => {
               <span className="relative block">
                 <img src={piece.image} alt="" loading="lazy" width={120} height={160} className="w-full aspect-[3/4] object-contain rounded-lg bg-[#F2F2F7]" />
                 {index === 0 && (
-                  <span className="absolute left-1 top-1 rounded-full bg-white/95 px-1.5 py-0.5 text-[9px] font-semibold text-[#1769AA] shadow-sm">
+                  <span className="absolute left-1 bottom-1 rounded-full bg-[#FFFFFF] px-1.5 py-0.5 text-[9px] font-semibold text-[#1769AA] shadow-sm">
                     Already yours
                   </span>
                 )}
