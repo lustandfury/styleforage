@@ -44,7 +44,7 @@ const TIERS: Tier[] = [
       'Concierge coordinates orders, returns and alterations after you approve',
     ],
     note: 'Upgrade to the Executive Membership within 30 days and the full $195 counts toward your annual fee.',
-    cta: { label: 'Start Event Readiness', chat: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } },
+    cta: { label: 'Start with one upcoming event ($195)', chat: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } },
   },
 ];
 
