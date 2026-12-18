@@ -249,6 +249,7 @@ html[data-look='classic'] .wardrobe-card .back {
   -webkit-text-fill-color:transparent;
   text-shadow:none;
 }
+.wardrobe-card .value.name {font-size:3.4cqw;letter-spacing:.09em}
 .wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-50%);gap:.9em}
 .wardrobe-card .value.amount {
   font-size:8.5cqw;
