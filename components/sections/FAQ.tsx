@@ -48,7 +48,7 @@ export const FAQ: React.FC = () => (
     <FadeInOnScroll>
       <div className="container mx-auto max-w-[1400px] px-4">
         <EditorialSectionHeader
-          number="06"
+          number="07"
           label="Questions"
           heading="Good questions"
           description="The things people usually ask before they text. Anything else, just ask me."

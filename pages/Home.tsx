@@ -5,6 +5,7 @@ import { WhoAreYou } from '../components/sections/WhoAreYou';
 import { WhatToExpect } from '../components/sections/WhatToExpect';
 import { About } from '../components/sections/About';
 import { Team } from '../components/sections/Team';
+import { YearAhead } from '../components/sections/YearAhead';
 import { Membership } from '../components/sections/Membership';
 import { Testimonials } from '../components/sections/Testimonials';
 import { FAQ } from '../components/sections/FAQ';
@@ -38,6 +39,7 @@ export const Home: React.FC = () => {
       <div className="relative">
         <About />
         <Team />
+        <YearAhead />
         <Membership />
         <FAQ />
         <section className="bg-sand-50 pb-12 md:pb-32">
