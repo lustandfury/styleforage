@@ -97,7 +97,7 @@ export async function checkRateLimit(
     const store = getStorage('rate-limits', event);
     const key = `${bucket}/${getClientIp(event).replace(/[^\w.:-]/g, '_')}`;
     const now = Date.now();
-    const existing = (await store.get(key, { type: 'json' })) as RateLimitRecord | null;
+    const existing = (await store.get(key, { type: 'json', consistency: 'strong' })) as RateLimitRecord | null;
 
     const record: RateLimitRecord =
       existing && existing.resetAt > now
@@ -157,7 +157,7 @@ export async function checkGuarded(
 
   try {
     store = getStorage('rate-limits', event);
-    const existing = (await store.get(key, { type: 'json' })) as RateLimitRecord | null;
+    const existing = (await store.get(key, { type: 'json', consistency: 'strong' })) as RateLimitRecord | null;
     if (existing && existing.resetAt > now) record = existing;
   } catch (error) {
     console.error('Rate limit read failed:', error);

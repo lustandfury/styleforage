@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
+import { asV2 } from './lib/v2';
 import {
   safeEqual,
   credentialMatches,
@@ -128,4 +129,5 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 };
 
-export { handler };
+// Functions v2, so the guess counter can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);
