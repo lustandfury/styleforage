@@ -30,8 +30,6 @@ export function WardrobeCard() {
   const member = sampleMember(useImagePreference());
   const [savings, setSavings] = useState(SAMPLE_PREVIOUS_SAVINGS);
   const [toast, setToast] = useState(false);
-  /** Set when the update lands: a gold light runs the card's border, then the border keeps a faint gold shimmer. */
-  const [landed, setLanded] = useState(false);
   /** Starts the savings update; called once the card has settled in view. */
   const land = useRef<() => void>(() => {});
 
@@ -42,9 +40,11 @@ export function WardrobeCard() {
     const target = SAMPLE_MEMBER.savingsThisYear;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setSavings(target);
-      setLanded(true);
       return;
     }
+    // The Executive Membership panel waits dimmed, without its border, until the card plugs into it.
+    const feature = element.closest<HTMLElement>('.membership-feature');
+    if (feature) feature.dataset.card = 'waiting';
     let started = false;
     let timer = 0;
     land.current = () => { if (!started) run(); };
@@ -52,10 +52,10 @@ export function WardrobeCard() {
     const counter = { value: SAMPLE_PREVIOUS_SAVINGS };
     const run = () => {
       started = true;
+      if (feature) feature.dataset.card = 'plugged';
       observer.disconnect();
       window.removeEventListener('scroll', check);
       setToast(true);
-      setLanded(true);
       gsap.to(counter, {
         value: target,
         duration: 1.4,
@@ -83,6 +83,7 @@ export function WardrobeCard() {
     observer.observe(element);
     return () => {
       land.current = () => {};
+      if (feature) delete feature.dataset.card;
       observer.disconnect();
       window.removeEventListener('scroll', check);
       window.clearTimeout(timer);
@@ -190,22 +191,13 @@ export function WardrobeCard() {
           <feComposite in="shade" in2="innerEdge" operator="in" result="innerShadow" />
           <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="innerShadow" /></feMerge>
         </filter>
-        {/* The card's gold, for the border ring, and a soft bloom for the light that runs it. */}
-        <linearGradient id="wardrobe-card-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff0b3" />
-          <stop offset=".38" stopColor="#d9ad4d" />
-          <stop offset=".65" stopColor="#8e6826" />
-          <stop offset="1" stopColor="#f6d887" />
-        </linearGradient>
-        <filter id="wardrobe-card-bloom" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation=".8" />
-        </filter>
       </defs>
     </svg>
+    <PanelBeam card={button} />
     <button
       ref={button}
       type="button"
-      className={`wardrobe-card${landed ? ' is-landed' : ''}`}
+      className="wardrobe-card"
       aria-label={flipped
         ? "It's handled. Show card front"
         : `Style Forage Executive Membership card, ${member.name}, ${statusLabel(member.number)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
@@ -230,7 +222,7 @@ export function WardrobeCard() {
     </button>
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
-        <div className={`wardrobe-card${landed ? ' is-landed' : ''}`}><CardFaces member={member} savings={savings} /><SavingsToast shown={toast} /></div>
+        <div className="wardrobe-card"><CardFaces member={member} savings={savings} /><SavingsToast shown={toast} /></div>
       </div>,
       document.body,
     )}
@@ -241,6 +233,54 @@ export function WardrobeCard() {
 function landingInView(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
   return rect.top >= 0 && rect.bottom <= window.innerHeight;
+}
+
+/**
+ * The light that runs around the Executive Membership panel once the card plugs in. Two beams leave the
+ * plug point at the top centre (behind the card), run down either side drawing the gold border, meet at the
+ * bottom, and the border settles into a faint gold shimmer. Drawn at the panel's own size, so the beams keep
+ * one speed along every side; it sits before the card so the card covers the plug point.
+ */
+function PanelBeam({ card }: { card: React.RefObject<HTMLButtonElement | null> }) {
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const panel = card.current?.closest('article');
+    if (!panel) return;
+    const measure = () => setSize({ w: panel.offsetWidth, h: panel.offsetHeight });
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    measure();
+    return () => observer.disconnect();
+  }, [card]);
+  if (!size) return <svg className="panel-beam" aria-hidden="true" />;
+  const { w, h } = size;
+  const s = 0.5;
+  const r = 1.5;
+  const c = w / 2;
+  const right = `M${c} ${s}H${w - s - r}A${r} ${r} 0 0 1 ${w - s} ${s + r}V${h - s - r}A${r} ${r} 0 0 1 ${w - s - r} ${h - s}H${c}`;
+  const left = `M${c} ${s}H${s + r}A${r} ${r} 0 0 0 ${s} ${s + r}V${h - s - r}A${r} ${r} 0 0 0 ${s + r} ${h - s}H${c}`;
+  const loop = `${right}H${s + r}A${r} ${r} 0 0 1 ${s} ${h - s - r}V${s + r}A${r} ${r} 0 0 1 ${s + r} ${s}Z`;
+  const halves = [right, left];
+  return (
+    <svg className="panel-beam" viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true">
+      <defs>
+        <linearGradient id="panel-beam-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={w} y2={h}>
+          <stop offset="0" stopColor="#fff0b3" />
+          <stop offset=".38" stopColor="#d9ad4d" />
+          <stop offset=".65" stopColor="#8e6826" />
+          <stop offset="1" stopColor="#f6d887" />
+        </linearGradient>
+        <filter id="panel-beam-bloom" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+      </defs>
+      <path d={loop} pathLength={100} className="beam-glow" />
+      {halves.map(d => <path key={d} d={d} pathLength={100} className="beam-trail" />)}
+      <path d={loop} pathLength={100} className="beam-glint" />
+      {halves.map(d => <path key={d} d={d} pathLength={100} className="beam-head-bloom" />)}
+      {halves.map(d => <path key={d} d={d} pathLength={100} className="beam-head" />)}
+    </svg>
+  );
 }
 
 /** The change message, as it arrives on a phone when the pass's savings update. */
@@ -315,33 +355,8 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
             </span>
             <span className="terms">Membership card only. No payment value.</span>
           </span>
-          <GoldRing />
-          <GoldRing back />
         </span>
       </span>
-  );
-}
-
-/**
- * The gold border that lights up when the update lands, one per face so it turns with the card. The path
- * length is normalised to 100 so the running light keeps one speed along the long and short sides.
- */
-function GoldRing({ back = false }: { back?: boolean }) {
-  const edge = { x: 0.7, y: 0.7, width: 163.6, height: 98.6, rx: 6.3, pathLength: 100 };
-  return (
-    <span className={`gold-ring${back ? ' ring-back' : ''}`}>
-    <svg viewBox="0 0 165 100" aria-hidden="true">
-      <g className="ring-shimmer">
-        <rect {...edge} className="ring-bloom" />
-        <rect {...edge} className="ring-gold" />
-        <rect {...edge} className="ring-glint" />
-      </g>
-      <g className="ring-flash">
-        <rect {...edge} className="ring-bloom" />
-        <rect {...edge} className="ring-head" />
-      </g>
-    </svg>
-    </span>
   );
 }
 

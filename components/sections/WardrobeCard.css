@@ -356,65 +356,79 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 }
 .wardrobe-card .toast-app span {letter-spacing:.04em;text-transform:none}
 
-/* Gold border ring. When the savings update lands, a gold light runs once around the card's border, the
-   border flares, then settles into a faint breathing shimmer that matches the card's gold. */
-.wardrobe-card .gold-ring {
+/* The Executive Membership panel waits dimmed, with no border, until the card plugs into it. Then the
+   panel lights up and two gold beams run from the plug point around its border, drawing the gold edge,
+   which settles into a faint breathing shimmer. Without motion (or script) the panel keeps its plain gold
+   border. */
+.membership-feature .panel-beam {
   position:absolute;
-  inset:0;
+  top:-1px;
+  left:-1px;
+  overflow:visible;
   pointer-events:none;
-  backface-visibility:hidden;
-  transform:translateZ(1.8px);
-  visibility:hidden;
+  fill:none;
+  display:none;
 }
-.wardrobe-card .gold-ring svg {display:block;width:100%;height:100%;overflow:visible;fill:none}
-.wardrobe-card .gold-ring.ring-back {transform:rotateY(180deg) translateZ(1.8px)}
-.wardrobe-card.is-landed .gold-ring {visibility:visible}
-/* Stroke widths are in viewBox units (165 across), so they scale with the card like its other details. */
-.wardrobe-card .gold-ring rect {stroke-linecap:round}
-.wardrobe-card .ring-gold {stroke:url(#wardrobe-card-gold);stroke-width:.55}
-.wardrobe-card .ring-bloom {stroke:#e3b956;stroke-width:1.6;filter:url(#wardrobe-card-bloom)}
-.wardrobe-card .ring-glint {stroke:#fff3c9;stroke-width:.55;stroke-dasharray:0 100;opacity:0}
-.wardrobe-card .ring-flash .ring-bloom {stroke:#f0c75e;stroke-width:2.4;stroke-dasharray:20 80}
-.wardrobe-card .ring-head {stroke:#fff8e1;stroke-width:.8;stroke-dasharray:11 89}
-.wardrobe-card .ring-flash {opacity:0}
-.wardrobe-card .ring-shimmer {opacity:.45}
-.wardrobe-card .ring-shimmer .ring-bloom {opacity:.35}
+.membership-feature[data-card] .panel-beam {display:block}
+.membership-feature[data-card] article {
+  border-color:transparent;
+  transition:box-shadow 1s ease;
+  box-shadow:0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1), inset 0 0 0 100vmax rgb(3 5 4 / 0);
+}
+.membership-feature[data-card] article::before {opacity:0}
+.membership-feature[data-card] article > :not(.wardrobe-card, .panel-beam) {transition:opacity 1s ease}
+.membership-feature[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(3 5 4 / .55);
+}
+.membership-feature[data-card='waiting'] article > :not(.wardrobe-card, .panel-beam) {opacity:.32}
 
-@media (prefers-reduced-motion: no-preference) {
-  .wardrobe-card.is-landed .ring-flash {animation:ring-flash 1.7s cubic-bezier(.45,.05,.3,1) .2s both}
-  .wardrobe-card.is-landed .ring-flash rect {animation:ring-travel 1.7s cubic-bezier(.45,.05,.3,1) .2s both}
-  .wardrobe-card.is-landed .ring-shimmer {
-    animation:ring-settle 1.4s ease-out 1.55s both, ring-breathe 3.8s ease-in-out 2.95s infinite;
-  }
-  .wardrobe-card.is-landed .ring-glint {
-    stroke-dasharray:16 84;
-    animation:ring-glint 7.5s linear 2.95s infinite;
-  }
-  @keyframes ring-flash {
-    0% {opacity:0}
-    10% {opacity:1}
-    86% {opacity:1}
-    100% {opacity:0}
-  }
-  /* The dash starts just behind the top-left corner and runs clockwise until it has passed it again. */
-  @keyframes ring-travel {
-    from {stroke-dashoffset:11}
-    to {stroke-dashoffset:-102}
-  }
-  @keyframes ring-settle {
-    0% {opacity:0}
-    25% {opacity:1}
-    100% {opacity:.45}
-  }
-  @keyframes ring-breathe {
-    0%, 100% {opacity:.45}
-    50% {opacity:.75}
-  }
-  @keyframes ring-glint {
-    0% {stroke-dashoffset:16;opacity:0}
-    8% {opacity:.55}
-    42% {opacity:.55}
-    50% {stroke-dashoffset:-84;opacity:0}
-    100% {stroke-dashoffset:-84;opacity:0}
-  }
+.panel-beam path {stroke-linecap:round}
+.panel-beam .beam-trail {stroke:url(#panel-beam-gold);stroke-width:1;stroke-dasharray:100 100;stroke-dashoffset:100}
+.panel-beam .beam-glow {stroke:#e3b956;stroke-width:3;filter:url(#panel-beam-bloom);opacity:0}
+.panel-beam .beam-glint {stroke:#fff3c9;stroke-width:1;stroke-dasharray:0 100;opacity:0}
+.panel-beam .beam-head {stroke:#fffaf0;stroke-width:2.2;stroke-dasharray:5 200;opacity:0}
+.panel-beam .beam-head-bloom {stroke:#f5c94f;stroke-width:9;stroke-dasharray:10 200;filter:url(#panel-beam-bloom);opacity:0}
+
+.membership-feature[data-card='plugged'] .panel-beam {
+  --beam-run:1.8s cubic-bezier(.5,.05,.35,1) .25s;
+}
+.membership-feature[data-card='plugged'] .beam-trail {animation:beam-draw var(--beam-run) both}
+.membership-feature[data-card='plugged'] .beam-head {animation:beam-head var(--beam-run) both}
+.membership-feature[data-card='plugged'] .beam-head-bloom {animation:beam-head-bloom var(--beam-run) both}
+.membership-feature[data-card='plugged'] .beam-glow {
+  animation:beam-flare 1.6s ease-out 1.85s both, beam-breathe 4s ease-in-out 3.45s infinite;
+}
+.membership-feature[data-card='plugged'] .beam-glint {
+  stroke-dasharray:6 94;
+  animation:beam-glint 9s linear 3.45s infinite;
+}
+/* The trail is drawn up to the beam's front; the head (5) and its bloom (10) ride just behind that front. */
+@keyframes beam-draw {from {stroke-dashoffset:100} to {stroke-dashoffset:0}}
+@keyframes beam-head {
+  0% {stroke-dashoffset:5;opacity:0}
+  8% {opacity:1}
+  90% {opacity:1}
+  100% {stroke-dashoffset:-95;opacity:0}
+}
+@keyframes beam-head-bloom {
+  0% {stroke-dashoffset:10;opacity:0}
+  8% {opacity:1}
+  90% {opacity:1}
+  100% {stroke-dashoffset:-90;opacity:0}
+}
+@keyframes beam-flare {
+  0% {opacity:0}
+  20% {opacity:.85}
+  100% {opacity:.3}
+}
+@keyframes beam-breathe {
+  0%, 100% {opacity:.3}
+  50% {opacity:.6}
+}
+@keyframes beam-glint {
+  0% {stroke-dashoffset:6;opacity:0}
+  6% {opacity:.5}
+  44% {opacity:.5}
+  50% {stroke-dashoffset:-94;opacity:0}
+  100% {stroke-dashoffset:-94;opacity:0}
 }
