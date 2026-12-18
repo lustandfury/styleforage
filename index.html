@@ -128,22 +128,21 @@
     <meta name="theme-color" content="#1c1917" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     
-    <!-- The visitor's saved look (utils/look.ts), applied before first paint -->
+    <!-- The site theme (utils/look.ts): the visitor's override, else the device setting; applied before first paint -->
     <script>
       try {
         var sfDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var sfLook = sfDark ? 'editorial' : 'classic';
-        // The statement colour comes with the look (utils/look.ts LOOKS)
-        var sfAccent = 'cobalt';
+        var sfSaved = null;
+        try { sfSaved = JSON.parse(localStorage.getItem('sf-theme') || 'null'); } catch (e) {}
+        var sfTheme = sfSaved && (sfSaved.theme === 'light' || sfSaved.theme === 'dark') ? sfSaved.theme : (sfDark ? 'dark' : 'light');
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
         var sfWelcoming = sfMainSite && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) {
-          // The welcome is always in the house style; picking a look dresses the site
+          // The welcome is always in the house style (light): choosing a photo set does not change the theme
           document.documentElement.classList.add('sf-welcoming');
-        } else {
-          document.documentElement.dataset.look = sfLook;
-          document.documentElement.dataset.accent = sfAccent;
+        } else if (sfMainSite) {
+          document.documentElement.dataset.theme = sfTheme;
         }
       } catch (e) {}
     </script>

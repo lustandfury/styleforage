@@ -6,7 +6,7 @@ import { mensKeynotePieces } from '../../data/occasionPieces';
 /**
  * Inside each "What to expect" card, under the step text: a small piece of the real experience at that step.
  * 1 the first chat, 2 a text when something comes up, 3 the lookbook link.
- * Always a white iPhone Messages look, whatever the visitor's look: the client's texts in iMessage blue,
+ * Always a white iPhone Messages look, whatever the visitor's theme: the client's texts in the brand blue,
  * Roz's in Messages grey. So these use fixed hex colours, never the stone / white / sage scales the looks
  * re-dress (and not #e9e9eb, which the editorial look darkens for the hero phone).
  */
@@ -17,7 +17,7 @@ const ios: React.CSSProperties = {
 const surface = 'rounded-[18px] bg-[#FFFFFF] text-[#000000] ring-1 ring-black/[0.07]';
 const label = 'mb-2 pl-1 text-[10.5px] font-medium uppercase tracking-[0.16em] text-stone-400';
 const inBubble = 'self-start max-w-[82%] rounded-[18px] rounded-bl-[6px] bg-[#E9E9EA] px-3 py-1.5 text-[#000000]';
-const outBubble = 'self-end max-w-[82%] rounded-[18px] rounded-br-[6px] bg-[#0A84FF] px-3 py-1.5 text-[#FFFFFF]';
+const outBubble = 'self-end max-w-[82%] rounded-[18px] rounded-br-[6px] bg-[#1F5FD6] px-3 py-1.5 text-[#FFFFFF]';
 const meta = 'text-[11px] text-[#8E8E93]';
 
 const Avatar: React.FC<{ size?: number }> = ({ size = 24 }) => (
@@ -86,7 +86,7 @@ const Lookbook: React.FC = () => {
     <p className={label}>Your lookbook</p>
     <div className={`${surface} p-3`} style={ios}>
       <div className="flex items-center gap-2 mb-2.5">
-        <span className="grid place-items-center w-6 h-6 rounded-full bg-[#E5F0FF] text-[#0A84FF] shrink-0">
+        <span className="grid place-items-center w-6 h-6 rounded-full bg-[#E8EEF9] text-[#1F5FD6] shrink-0">
           <Link2 className="w-3.5 h-3.5" aria-hidden />
         </span>
         <span className="text-[13px] font-medium text-[#000000]">Your {men ? 'presentation' : 'keynote'} look</span>
@@ -99,7 +99,7 @@ const Lookbook: React.FC = () => {
               <span className="relative block">
                 <img src={piece.image} alt="" loading="lazy" width={120} height={160} className="w-full aspect-[3/4] object-contain rounded-lg bg-[#F2F2F7]" />
                 {index === 0 && (
-                  <span className="absolute left-1 bottom-1 rounded-full bg-[#FFFFFF] px-1.5 py-0.5 text-[9px] font-semibold text-[#1769AA] shadow-sm">
+                  <span className="absolute left-1 bottom-1 rounded-full bg-[#FFFFFF] px-1.5 py-0.5 text-[9px] font-semibold text-[#1C1C1E] shadow-sm">
                     Already yours
                   </span>
                 )}

@@ -21,7 +21,7 @@ export interface Visit {
   request?: string;
   /** The three quick answers, by question id (who, when, need) */
   answers?: Record<string, string>;
-  /** The look and colour they picked in the welcome or "Your look" */
+  /** The theme they picked (light or dark), or none if they follow the device */
   look?: string;
   accent?: string;
   /** The page they landed on, the site that sent them (host only), and any campaign tags */

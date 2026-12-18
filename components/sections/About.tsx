@@ -17,7 +17,7 @@ const BIO = [
 const REQUESTS = [
   { client: 'Founder', ask: 'Milan + Lisbon, 9 days. Help me pack light?', role: 'Planner', done: '12 outfits from 6 pieces. Only 2 to buy, both from one shop.', dot: 'bg-orange-700', pos: 'left-0 top-[6%]' },
   { client: 'Speaker', ask: 'Keynote on the 12th. Sharp, not stiff.', role: 'Forager', done: 'The blazer she needs, in stock 5 minutes from her office.', dot: 'bg-emerald-700', pos: '-right-6 top-[30%]' },
-  { client: 'Executive', ask: "Gift for my wife's 40th. She loves green.", role: 'Concierge', done: 'The green silk scarf she saved last spring. Wrapped, arriving Friday.', dot: 'bg-blue-700', pos: 'left-0 top-[55%]' },
+  { client: 'Executive', ask: "Gift for my wife's 40th. She loves green.", role: 'Concierge', done: 'The green silk scarf she saved last spring. Wrapped, arriving Friday.', dot: 'bg-brand', pos: 'left-0 top-[55%]' },
   { client: 'Partner', ask: 'New role Jan 6. My closet feels dated.', role: 'Roz', done: 'Approved. Her first look is on its way.', dot: 'bg-stone-900', pos: '-right-6 bottom-0' },
 ];
 

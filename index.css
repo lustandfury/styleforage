@@ -6,7 +6,7 @@ html, body {
 }
 
 @theme {
-  /* Brand action colour: Roz's cobalt (primary buttons), the same on every look */
+  /* Brand action colour: Roz's cobalt, used for primary buttons only */
   --color-brand: #1F5FD6;
   --color-brand-dark: #174AAE;
   /* Sage (brand green) – full scale interpolated between anchors */
@@ -91,21 +91,16 @@ html, body {
 .site-outline-button:hover {
   border-color: var(--color-stone-900);
 }
-html[data-look='living'] [data-site] .site-outline-button {
-  border: 2px solid var(--ink);
-  background: var(--color-white);
-  color: var(--ink);
-}
-html[data-look='editorial'] [data-site] .site-outline-button {
+html[data-theme='dark'] [data-site] .site-outline-button {
   border-color: #77716B;
   color: #F5F5F6;
 }
-html[data-look] [data-site] .membership-feature .site-outline-button {
+html[data-theme] [data-site] .membership-feature .site-outline-button {
   border: 1px solid rgb(255 255 255 / 0.75);
   background: transparent;
   color: #fff;
 }
-html[data-look] [data-site] .membership-feature .site-outline-button:hover {
+html[data-theme] [data-site] .membership-feature .site-outline-button:hover {
   border-color: #fff;
   background: rgb(255 255 255 / 0.1);
 }
@@ -421,7 +416,7 @@ html[data-look] [data-site] .membership-feature .site-outline-button:hover {
 
 /* Quilted leather vector pattern – diamond grid with dotted stitch lines */
 .services-quilted-bg {
-  background-color: #edf4f8;
+  background-color: #F5F5F4;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cdefs%3E%3Cpattern id='ql' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 20 L20 0 L40 20 L20 40 Z' fill='none' stroke='rgba(92,124,92,0.22)' stroke-width='0.5' stroke-dasharray='1.5 2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23ql)'/%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
@@ -504,127 +499,22 @@ html[data-look] [data-site] .membership-feature .site-outline-button:hover {
 }
 
 /* ---------------------------------------------------------------------------
-   Looks: the visitor's chosen look re-dresses the site (utils/look.ts).
-   data-look sets the base colours and headline font; data-accent is the
-   statement colour, which replaces sage everywhere it's used.
+   Themes: light (the default, no attribute needed) and dark (data-theme='dark').
+   utils/look.ts sets data-theme from the device setting or the visitor's override.
 --------------------------------------------------------------------------- */
-/* Each look's statement colour is fixed (set with the look, utils/look.ts) */
-html[data-accent='cobalt'] { --accent: #1F5FD6; }
-html[data-accent='copper'] { --accent: #E2854A; }
-html[data-accent='emerald'] { --accent: #1F6B4A; }
-html[data-accent='red'] { --accent: #C8202B; }
-html[data-accent='tangerine'] { --accent: #E2552B; }
-html[data-accent] {
-  --color-sage-50: color-mix(in oklab, var(--accent) 8%, white);
-  --color-sage-100: color-mix(in oklab, var(--accent) 16%, white);
-  --color-sage-200: color-mix(in oklab, var(--accent) 32%, white);
-  --color-sage-300: color-mix(in oklab, var(--accent) 52%, white);
-  --color-sage-400: color-mix(in oklab, var(--accent) 76%, white);
-  --color-sage-500: var(--accent);
-  --color-sage-600: color-mix(in oklab, var(--accent) 86%, black);
-  --color-sage-700: color-mix(in oklab, var(--accent) 72%, black);
-  --color-sage-800: color-mix(in oklab, var(--accent) 56%, black);
-  --color-sage-900: color-mix(in oklab, var(--accent) 42%, black);
-}
-html[data-look='classic'] {
-  --font-serif: 'Cormorant Garamond', serif;
+html[data-theme='light'] {
   --color-sand-50: #FFFFFF;
   --color-sand-100: #FFFFFF;
   --color-sand-200: #F5F5F4;
 }
 
-/* ---- The living room: warm and funky. Aubergine ink, peach and cream, tangerine with mustard and pink,
-   wonky soft Fraunces, cards like stickers (ink outline, hard offset shadow), arched photos, polka dots. ---- */
-html[data-look='living'] {
-  --font-serif: 'Fraunces', serif;
-  --ink: #2B1638;
-  --mustard: #F2B43C;
-  --bubblegum: #F7A8C4;
-  --color-brand: #E2552B;
-  --color-brand-dark: #C2421D;
-  --color-white: #FFF8EE;
-  --color-sand-50: #FFF1E4;
-  --color-sand-100: #FFD9C4;
-  --color-sand-200: #FFC3A3;
-  /* Text and lines take the aubergine instead of grey-brown */
-  --color-stone-50: #FBEFE6;
-  --color-stone-100: #F4E1D6;
-  --color-stone-200: #E8CDC2;
-  --color-stone-300: #CDAFB0;
-  --color-stone-400: #A58A97;
-  --color-stone-500: #7E6380;
-  --color-stone-600: #634868;
-  --color-stone-700: #4C3253;
-  --color-stone-800: #3A2343;
-  --color-stone-900: var(--ink);
-  /* The dark sections (team, membership card, footer) go aubergine, not burnt orange */
-  --color-sage-800: #3A2343;
-  --color-sage-900: var(--ink);
-  background-color: #FFF1E4;
-}
-html[data-look='living'] [data-site] .font-serif { font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -0.01em; }
-/* Polka dots on the page's tinted grounds */
-html[data-look='living'] [data-site] .bg-sand-50,
-html[data-look='living'] [data-site] .bg-sand-100 {
-  background-image: radial-gradient(color-mix(in oklab, var(--color-sand-200) 70%, transparent) 2.2px, transparent 2.6px);
-  background-size: 26px 26px;
-}
-/* Cards become stickers: ink outline and a hard offset shadow */
-html[data-look='living'] [data-site] :is(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[22px\], .rounded-\[28px\]):is(.bg-white, .bg-stone-50),
-html[data-look='living'] [data-site] #occasion-panel {
-  border: 2px solid var(--ink) !important;
-  box-shadow: 5px 5px 0 var(--ink) !important;
-}
-/* Buttons: chunky pills with the same hard shadow, that press in on hover */
-html[data-look='living'] [data-site] :is(.bg-brand, .bg-stone-900):is(button, a) {
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
-}
-html[data-look='living'] [data-site] :is(.bg-brand, .bg-stone-900):is(button, a):hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-/* Ink buttons: an ink shadow would just merge into the button, so theirs is mustard (like the dark plan card) */
-html[data-look='living'] [data-site] .bg-stone-900:is(button, a) { box-shadow: 3px 3px 0 var(--mustard); }
-html[data-look='living'] [data-site] .bg-stone-900:is(button, a):hover { box-shadow: 1px 1px 0 var(--mustard); }
-/* Photos get a 70s arch */
-html[data-look='living'] [data-site] .rounded-\[28px\] { border-radius: 999px 999px 28px 28px; }
-html[data-look='living'] [data-site] .wardrobe-tile { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 40%; }
-/* Section labels in mustard, the yellow badge in bubblegum */
-html[data-look='living'] [data-site] .bg-\[\#FDD245\] { background-color: var(--bubblegum) !important; }
-html[data-look='living'] [data-site] .text-\[\#FDD245\] { color: var(--mustard) !important; }
-/* More stickers: the "who are you" cards and the plan cards (step cards stay as in the other looks, Dec 14) (kept straight: tilts read as too playful, Dec 14) */
-html[data-look='living'] [data-site] #who-are-you li > button,
-html[data-look='living'] [data-site] #services article {
-  border: 2px solid var(--ink) !important;
-  box-shadow: 5px 5px 0 var(--ink) !important;
-  border-radius: 22px;
-  background-color: var(--color-white);
-}
-html[data-look='living'] [data-site] #services article.bg-sage-900 { background-color: var(--ink); box-shadow: 6px 6px 0 var(--mustard) !important; }
-/* Who are you cards and the step cards: always plain white, no polka dots, no hover tint (Dec 14) */
-html[data-look='living'] [data-site] #who-are-you li > button,
-html[data-look='living'] [data-site] #who-are-you li > button:hover,
-/* Section labels: the number in a mustard disc (no squiggles, decided Dec 14) */
-html[data-look='living'] [data-site] .section-label > span:first-child {
-  display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px;
-  background: var(--mustard); color: var(--ink); border: 2px solid var(--ink); letter-spacing: 0; font-weight: 600;
-}
-/* The aubergine sections get a scalloped top edge */
-html[data-look='living'] [data-site] :is(section, footer).mobile-menu-leather {
-  --r: 14px;
-  -webkit-mask: radial-gradient(var(--r) at 50% var(--r), #000 98%, #0000) 50% 0 / calc(2 * var(--r)) calc(2 * var(--r)) repeat-x, linear-gradient(#000 0 0) 0 var(--r) / 100% 100% no-repeat;
-          mask: radial-gradient(var(--r) at 50% var(--r), #000 98%, #0000) 50% 0 / calc(2 * var(--r)) calc(2 * var(--r)) repeat-x, linear-gradient(#000 0 0) 0 var(--r) / 100% 100% no-repeat;
-  border-top: 0;
-}
-/* The floating nav pill and other glass bits pick up the cream */
-html[data-look='living'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #FFF8EE 88%, transparent); }
-
 /* Dark theme: neutral black backgrounds with lighter surfaces and borders. */
-html[data-look='editorial'] {
+html[data-theme='dark'] {
   --font-serif: 'Cormorant Garamond', serif;
   font-synthesis-weight: none;
   color-scheme: dark;
   --surface: #101011;
-  /* The floating header pill follows the look (Header.tsx) */
+  /* The floating header pill follows the theme (Header.tsx) */
   --pill-bg: #121213;
   --color-sand-50: #060607;
   --color-sand-100: #080809;
@@ -641,61 +531,61 @@ html[data-look='editorial'] {
   --color-stone-800: #E8E8EA;
   --color-stone-900: #F5F5F6;
   --color-stone-950: #FAFAFB;
-  /* Cobalt actions use white type in both appearances */
+  /* Brand blue is reserved for primary buttons (the only blue on the site) */
   --color-brand: #1F5FD6;
   --color-brand-dark: #174AAE;
   /* The deep shades stay deep for the dark sections; light tints stay light (they're text there) */
-  --color-sage-600: var(--accent);
-  --color-sage-700: color-mix(in oklab, var(--accent) 78%, white);
+  --color-sage-600: var(--color-sage-300);
+  --color-sage-700: var(--color-sage-200);
   --color-sage-800: #121213;
   --color-sage-900: #09090A;
   background-color: #060607;
 }
 
 /* Keep serif display type consistent and light across both system appearances. */
-html[data-look] [data-site] .font-serif { font-family: 'Cormorant Garamond', serif; }
-html[data-look='editorial'] body { background-color: var(--color-sand-50); }
+html[data-theme] [data-site] .font-serif { font-family: 'Cormorant Garamond', serif; }
+html[data-theme='dark'] body { background-color: var(--color-sand-50); }
 /* White surfaces turn charcoal (text-white stays white, for photos and dark panels) */
-html[data-look='editorial'] [data-site] .bg-white,
-html[data-look='editorial'] [data-site] .focus\:bg-white:focus,
-html[data-look='editorial'] [data-site] .hover\:bg-white:hover,
-html[data-look='editorial'] [data-site] .active\:bg-white:active { background-color: var(--surface); }
+html[data-theme='dark'] [data-site] .bg-white,
+html[data-theme='dark'] [data-site] .focus\:bg-white:focus,
+html[data-theme='dark'] [data-site] .hover\:bg-white:hover,
+html[data-theme='dark'] [data-site] .active\:bg-white:active { background-color: var(--surface); }
 /* The get-ready sheet is portalled outside [data-site], so its white option cards need the same charcoal surface */
-html[data-look='editorial'] [role='dialog'] .bg-white,
-html[data-look='editorial'] [role='dialog'] .hover\:bg-white:hover { background-color: var(--surface); }
-html[data-look='editorial'] [data-site] .bg-white\/95 { background-color: color-mix(in oklab, var(--surface) 95%, transparent); }
-html[data-look='editorial'] [data-site] .bg-white\/85 { background-color: color-mix(in oklab, var(--surface) 85%, transparent); }
-html[data-look='editorial'] [data-site] .bg-white\/70 { background-color: color-mix(in oklab, var(--surface) 75%, transparent); }
-html[data-look='editorial'] [data-site] .bg-white\/50 { background-color: color-mix(in oklab, var(--surface) 60%, transparent); }
-@media (min-width: 768px) { html[data-look='editorial'] [data-site] .md\:hover\:bg-white:hover { background-color: var(--surface); } }
-html[data-look='editorial'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #121213 85%, transparent); }
+html[data-theme='dark'] [role='dialog'] .bg-white,
+html[data-theme='dark'] [role='dialog'] .hover\:bg-white:hover { background-color: var(--surface); }
+html[data-theme='dark'] [data-site] .bg-white\/95 { background-color: color-mix(in oklab, var(--surface) 95%, transparent); }
+html[data-theme='dark'] [data-site] .bg-white\/85 { background-color: color-mix(in oklab, var(--surface) 85%, transparent); }
+html[data-theme='dark'] [data-site] .bg-white\/70 { background-color: color-mix(in oklab, var(--surface) 75%, transparent); }
+html[data-theme='dark'] [data-site] .bg-white\/50 { background-color: color-mix(in oklab, var(--surface) 60%, transparent); }
+@media (min-width: 768px) { html[data-theme='dark'] [data-site] .md\:hover\:bg-white:hover { background-color: var(--surface); } }
+html[data-theme='dark'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #121213 85%, transparent); }
 /* Light accent tints used as backgrounds (icon tiles, chips) become dark accent tints */
-html[data-look='editorial'] [data-site] .bg-sage-50 { background-color: color-mix(in oklab, var(--accent) 12%, #121212); }
-html[data-look='editorial'] [data-site] .bg-sage-100 { background-color: color-mix(in oklab, var(--accent) 20%, #121212); }
-html[data-look='editorial'] [data-site] .bg-sage-200 { background-color: color-mix(in oklab, var(--accent) 32%, #121212); }
+html[data-theme='dark'] [data-site] .bg-sage-50 { background-color: color-mix(in oklab, var(--color-sage-500) 12%, #121212); }
+html[data-theme='dark'] [data-site] .bg-sage-100 { background-color: color-mix(in oklab, var(--color-sage-500) 20%, #121212); }
+html[data-theme='dark'] [data-site] .bg-sage-200 { background-color: color-mix(in oklab, var(--color-sage-500) 32%, #121212); }
 /* Pieces that were dark with white type (the "Text us" pill, dark buttons) are now light: give them dark type */
-html[data-look='editorial'] [data-site] :is(.bg-stone-900, .bg-stone-800):is(.text-white, :has(> .text-white)),
-html[data-look='editorial'] [data-site] :is(.bg-stone-900, .bg-stone-800) :is(.text-white, svg) { color: #121212; }
-html[data-look='editorial'] [data-site] .hover\:bg-stone-800:hover,
-html[data-look='editorial'] [data-site] .hover\:bg-stone-700:hover { color: #121212; }
+html[data-theme='dark'] [data-site] :is(.bg-stone-900, .bg-stone-800):is(.text-white, :has(> .text-white)),
+html[data-theme='dark'] [data-site] :is(.bg-stone-900, .bg-stone-800) :is(.text-white, svg) { color: #121212; }
+html[data-theme='dark'] [data-site] .hover\:bg-stone-800:hover,
+html[data-theme='dark'] [data-site] .hover\:bg-stone-700:hover { color: #121212; }
 /* Type on the yellow badge stays dark */
-html[data-look='editorial'] [data-site] .bg-\[\#FDD245\] { color: #121212; }
+html[data-theme='dark'] [data-site] .bg-\[\#FDD245\] { color: #121212; }
 /* Panels that sit on the dark sections keep a visible edge */
-html[data-look='editorial'] [data-site] .mobile-menu-leather { background-color: #09090A; box-shadow: inset 0 1px 0 #2A2826; }
+html[data-theme='dark'] [data-site] .mobile-menu-leather { background-color: #09090A; box-shadow: inset 0 1px 0 #2A2826; }
 /* Hairlines on photos and cards: light, not black, on dark */
-html[data-look='editorial'] [data-site] :is(.ring-black\/\[0\.04\], .ring-black\/\[0\.05\], .ring-black\/\[0\.06\], .ring-black\/10) { --tw-ring-color: rgb(255 255 255 / 0.08); }
+html[data-theme='dark'] [data-site] :is(.ring-black\/\[0\.04\], .ring-black\/\[0\.05\], .ring-black\/\[0\.06\], .ring-black\/10) { --tw-ring-color: rgb(255 255 255 / 0.08); }
 /* Paper texture multiplies to black on a dark ground: soften it instead */
-html[data-look='editorial'] [data-site] .hero-paper { mix-blend-mode: soft-light; opacity: 0.25; }
+html[data-theme='dark'] [data-site] .hero-paper { mix-blend-mode: soft-light; opacity: 0.25; }
 /* Grey chat bubbles in the previews read as dark ones */
-html[data-look='editorial'] [data-site] .bg-\[\#e9e9eb\] { background-color: #2C2B29; color: #F5F5F6; }
-html[data-look='editorial'] .wardrobe-tile { background: #171719; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -12px rgb(0 0 0 / 0.8); }
-html[data-look='editorial'] ::selection { background: #E2854A; color: #121212; }
+html[data-theme='dark'] [data-site] .bg-\[\#e9e9eb\] { background-color: #2C2B29; color: #F5F5F6; }
+html[data-theme='dark'] .wardrobe-tile { background: #171719; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -12px rgb(0 0 0 / 0.8); }
+html[data-theme='dark'] ::selection { background: var(--color-brand); color: #FFFFFF; }
 
-/* A short, gentle fade when the look changes */
-html.look-transition,
-html.look-transition *,
-html.look-transition *::before,
-html.look-transition *::after {
+/* A short, gentle fade when the theme changes */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
   transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
 }
 
@@ -716,9 +606,6 @@ html.sf-welcoming [data-site] { visibility: hidden; }
 @keyframes sf-bubble { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
 .sf-bubble { animation: sf-bubble 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 0 100%; }
 
-/* Picking a look: its colour floods out from where you tapped */
-@keyframes sf-flood { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
-.sf-flood { animation: sf-flood 0.65s cubic-bezier(0.65, 0, 0.25, 1) forwards; }
 
 /* Done: the welcome wipes up and away, and the site rises in beneath it */
 @keyframes sf-wipe-up { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
@@ -732,7 +619,7 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 .sf-toast-down { animation: sf-toast-down 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-rise, .sf-line, .sf-bubble, .sf-flood, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-rise, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
@@ -762,7 +649,7 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
   .sf-tray-down { transition: none; }
 }
 
-/* Roz's look message leaves like an old text scrolling up a long thread */
+/* Roz's message leaves like an old text scrolling up a long thread */
 @keyframes sf-thread-out { 0% { transform: none; opacity: 1; } 65% { opacity: 1; } 100% { transform: translateY(calc(-100% - 7rem)); opacity: 0; } }
 .sf-thread-out { animation: sf-thread-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both; }
 @media (prefers-reduced-motion: reduce) { .sf-thread-out { animation: none; opacity: 0; } }
@@ -772,11 +659,10 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 .hero-hand-in { animation: hero-hand-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
 @media (prefers-reduced-motion: reduce) { .hero-hand-in { animation: none; } }
 
-/* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per look.
+/* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per theme.
    Rules: never black; the whole hand (fingers included) is one colour; the gaps between hand and fruit stay unfilled. */
-:root, html[data-look='classic'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
-html[data-look='living'] { --ill-hand: #1F6B4A; --ill-fruit: #D7262E; --ill-leaf: #E3B23C; }
-html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
+:root, html[data-theme='light'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
+html[data-theme='dark'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
 
 /* Closing headline: each line slides up from behind its own mask, once, when it scrolls into view */
 .closing-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
@@ -847,7 +733,7 @@ html[data-look='editorial'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-l
   --step-surface: var(--color-white);
   --step-outline: var(--color-stone-200);
 }
-html[data-look='editorial'] .step-card {
+html[data-theme='dark'] .step-card {
   --step-surface: var(--surface);
   --step-outline: transparent;
 }

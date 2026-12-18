@@ -4,8 +4,7 @@ import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
-import { LookToast } from './components/look/LookToast';
-import { applyLook, lookForColorScheme } from './utils/look';
+import { applyTheme, getSavedTheme } from './utils/look';
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home').then(module => ({ default: module.Home })));
@@ -54,24 +53,29 @@ const AppLayout = () => {
   // Home page has hero that extends behind the header, so no padding needed
   const isHomePage = location.pathname === '/';
 
-  // The visitor's look dresses the main site only; admin, lookbooks and checkout keep the house style
+  // The visitor's theme dresses the main site only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {
     if (isStandalonePage) {
-      applyLook(null);
+      delete document.documentElement.dataset.theme;
       return;
     }
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const syncLook = () => applyLook(lookForColorScheme(media.matches), false);
-    syncLook();
-    media.addEventListener('change', syncLook);
+    // A saved override wins; otherwise the theme follows the device
+    const syncTheme = () => applyTheme(getSavedTheme(), media.matches, false);
+    syncTheme();
+    media.addEventListener('change', syncTheme);
+    window.addEventListener('sf-theme-change', syncTheme);
     // The welcome stays visually independent of the site theme.
     if (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome()) {
       setWelcoming(true);
     } else {
       document.documentElement.classList.remove('sf-welcoming');
     }
-    return () => media.removeEventListener('change', syncLook);
+    return () => {
+      media.removeEventListener('change', syncTheme);
+      window.removeEventListener('sf-theme-change', syncTheme);
+    };
   }, [isStandalonePage]);
   
   return (
@@ -103,7 +107,6 @@ const AppLayout = () => {
         </ErrorBoundary>
       </main>
       {!isStandalonePage && <Footer />}
-      {!isStandalonePage && <LookToast />}
       {SHOW_AI_CHAT && !isStandalonePage && (
         <Suspense fallback={null}>
           <AiStylist />

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * Texts from Roz that pop in when they scroll into view: typing dots, then her bubble, one message at a time.
  * Used in the empty slot at the end of the "Who are you?" grid, for "How I'm paid" in Membership, and in Testimonials.
  * Pass one string or several (several read like a real run of texts). Colours come from stone-* so it follows the look.
- * `ask`: a client's question that arrives first, on the right in iMessage blue (client texts are always blue), so Roz's texts read as her answer.
+ * `ask`: a client's question that arrives first, on the right in the brand blue (client texts are always blue), so Roz's texts read as her answer.
  * The block is sized to its finished conversation from the first frame, so the page below never moves as the texts arrive.
  */
 export const RozNote: React.FC<{ text: string | string[]; ask?: string; className?: string }> = ({ text, ask, className = '' }) => {
@@ -53,7 +53,7 @@ export const RozNote: React.FC<{ text: string | string[]; ask?: string; classNam
   }, []);
 
   const bubble = 'relative rounded-[20px] px-4 py-2.5 text-base md:text-[17px] leading-snug text-stone-900 bg-stone-100';
-  const askBubble = 'relative self-end max-w-[85%] rounded-[20px] rounded-br-[6px] bg-[#0A84FF] px-4 py-2.5 text-base md:text-[17px] leading-snug text-[#FFFFFF]';
+  const askBubble = 'relative self-end max-w-[85%] rounded-[20px] rounded-br-[6px] bg-[#1F5FD6] px-4 py-2.5 text-base md:text-[17px] leading-snug text-[#FFFFFF]';
 
   // `final` renders the conversation in its finished state. It is drawn invisibly underneath the live one,
   // so the block already has its full height before anything appears.
@@ -117,7 +117,7 @@ const Tail: React.FC<{ side?: 'left' | 'right' }> = ({ side = 'left' }) => (
   <svg
     aria-hidden
     viewBox="0 0 12 16"
-    className={`absolute bottom-0 w-3 h-4 ${side === 'left' ? '-left-[5px] text-stone-100' : '-right-[5px] -scale-x-100 text-[#0A84FF]'}`}
+    className={`absolute bottom-0 w-3 h-4 ${side === 'left' ? '-left-[5px] text-stone-100' : '-right-[5px] -scale-x-100 text-[#1F5FD6]'}`}
     fill="currentColor"
   >
     <path d="M0 16 Q6 15 7 5 L12 5 L12 16 Z" />

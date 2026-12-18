@@ -21,7 +21,7 @@ Beads uses a local Dolt database. A normal Git push does not itself publish its 
 ## Project map and guardrails
 
 - `components/sections/` contains the marketing sections; `Hero.tsx`, `HeroOccasions.tsx`, `Membership.tsx`, and `WardrobeCard.*` own key current work.
-- Global theme tokens and look-specific overrides live in `index.css`; inspect these when changing component colors. `App.tsx` defines routes; Netlify Functions live in `netlify/functions/`.
+- The site has two themes, light and dark (`utils/look.ts` sets `data-theme`; the device setting is the default and the menu can override it). Global tokens and light/dark overrides live in `index.css`, and brand blue (`--color-brand`) is the only blue; inspect these when changing component colors. `App.tsx` defines routes; Netlify Functions live in `netlify/functions/`.
 - Style Forage is the brand; Roz is the stylist behind it. The testimonials in `components/sections/Testimonials.tsx` are fictional placeholders, not client reviews. The owner has chosen to keep them live as an experiment (Dec 17); do not present them as real.
 - Current offers (Dec 17, matching the live site): Event Readiness is $195 for one event, and the full $195 counts toward the first year if the client joins Executive Membership within 30 days. Executive Membership is $2,000 a year. `data/services.ts` holds the booking prices.
 - Concierge is an AI agent role that handles bookings, orders, returns and alterations in the client's thread. It is not a pricing tier; the Concierge tier is paused. The assistant in `netlify/functions/lib/onboarding.ts` only recommends `event-edit` or `membership`.
