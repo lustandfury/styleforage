@@ -94,8 +94,8 @@ const Lookbook: React.FC = () => {
       </div>
       <ul className="grid grid-cols-3 gap-1.5">
         {pieces.map((piece, index) => (
-          <li key={piece.href}>
-            <a href={piece.href} target="_blank" rel="noreferrer" className="block rounded-lg text-xs">
+          <li key={piece.name}>
+            <div className="block rounded-lg text-xs">
               <span className="relative block">
                 <img src={piece.image} alt="" loading="lazy" width={120} height={160} className="w-full aspect-[3/4] object-contain rounded-lg bg-[#F2F2F7]" />
                 {index === 0 && (
@@ -106,7 +106,7 @@ const Lookbook: React.FC = () => {
               </span>
               <span className="mt-1 block font-medium text-[#1C1C1E]">{piece.name}</span>
               <span className="text-[#545459]">{piece.retailer}</span>
-            </a>
+            </div>
           </li>
         ))}
       </ul>
