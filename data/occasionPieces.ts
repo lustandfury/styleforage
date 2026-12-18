@@ -87,7 +87,7 @@ export const mensWorkPieces = [
   },
   {
     name: 'JARED SUN sunglasses', retailer: 'MOSCOT',
-    image: 'https://moscot.com/cdn/shop/files/jared-sun-color-black-pos-2.jpg?v=1766592433&width=900',
+    image: mensImage('jared-sun'),
     href: 'https://moscot.com/products/jared-sun?variant=42326683156542',
   },
 ];
