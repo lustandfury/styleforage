@@ -154,6 +154,13 @@ const INTAKE_LABELS: Record<string, string> = {
   frustration: 'Frustration',
   nextDate: 'Next date',
   scope: 'How much to hand off',
+  sizes: 'Sizes',
+  loves: 'Pieces they love',
+  shops: 'Where they shop',
+  avoids: "What doesn't work",
+  dressCode: 'Dress code',
+  yearAhead: 'Year ahead',
+  companyCovers: 'Company covers it?',
   notes: 'Notes',
 };
 
