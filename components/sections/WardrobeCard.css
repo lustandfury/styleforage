@@ -1,0 +1,357 @@
+@property --card-reflection {
+  syntax: '<percentage>';
+  initial-value: 44%;
+  inherits: true;
+}
+
+.membership-feature {
+  container-type: inline-size;
+}
+.membership-feature article {
+  /* Reserve the exposed card height above the velvet panel. */
+  --overhang: calc(min(100cqw - 3rem - 2px, 25rem) / 1.65 - 2rem);
+  margin-top: var(--overhang);
+  height: auto;
+  padding-top: 0;
+}
+.membership-feature article::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .membership-feature article {
+    --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
+  }
+}
+.membership-feature .wardrobe-card {
+  margin-top: calc(-1 * var(--overhang));
+}
+.wardrobe-card {
+  position: relative;
+  display: block;
+  width: min(100%, 25rem);
+  aspect-ratio: 1.65;
+  margin: .5rem auto 2rem;
+  flex: none;
+  cursor: pointer;
+  container-type: inline-size;
+  border-radius: 1rem;
+  perspective: 1050px;
+  transition: --card-reflection .45s ease-out;
+}
+.wardrobe-card:focus-visible {outline: 2px solid white; outline-offset: 6px}
+.wardrobe-card .plate,
+.wardrobe-card .rotor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.wardrobe-card .rotor {transition: transform .86s cubic-bezier(.22,.71,.22,1)}
+.wardrobe-card[aria-pressed=true] .rotor {transform:rotateY(180deg)}
+.wardrobe-card .face {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.wardrobe-card .line {
+  display:flex;
+  justify-content:space-between;
+  text-transform:uppercase;
+  font-family:var(--card-font);
+  font-weight:600;
+}
+.wardrobe-card {--card-font:'Cormorant Garamond',Georgia,serif}
+.wardrobe-card .back {justify-content:space-between;font-family:var(--card-font)}
+.wardrobe-card .face {
+  padding:5.5cqw;
+  border-radius:4.2cqw;
+  color:#fafafa;
+  background:linear-gradient(119deg,
+    #222b32 calc(var(--card-reflection) - 58%),
+    #35434c calc(var(--card-reflection) - 25%),
+    #2e414b calc(var(--card-reflection) - 13%),
+    #233742 calc(var(--card-reflection) - 5%),
+    #15252e calc(var(--card-reflection) + 4%),
+    #080e13 calc(var(--card-reflection) + 15%),
+    #050507 calc(var(--card-reflection) + 49%),
+    #233a47 calc(var(--card-reflection) + 54%),
+    #d8e2e7 calc(var(--card-reflection) + 61%));
+  box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #7a838b,0 2px 0 #363b3f,0 4px 1px #08090b,0 23px 34px -14px #0009;
+  transform:translateZ(1.6px);
+}
+.wardrobe-card .face::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    repeating-linear-gradient(112deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62 0.12' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23v)' opacity='0.12'/%3E%3C/svg%3E");
+  background-size:auto, 360px 360px;
+  opacity:.65;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button.wardrobe-card .plate {
+    transform:rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition:transform .25s ease-out;
+  }
+  .wardrobe-card .face::after {
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:35%;
+    height:2px;
+    pointer-events:none;
+    opacity:0;
+    background:linear-gradient(90deg, transparent, #fff, transparent);
+    box-shadow:0 0 7px 1px rgb(255 255 255 / .6);
+  }
+  .wardrobe-card:hover .face::after {animation:card-edge-flash .8s ease-out both}
+  @keyframes card-edge-flash {
+    0% {transform:translateX(-100%);opacity:0}
+    15% {opacity:1}
+    85% {opacity:1}
+    100% {transform:translateX(290%);opacity:0}
+  }
+}
+
+.wardrobe-card .line {align-items:flex-end;font-size:2.4cqw;letter-spacing:.1em}
+.wardrobe-card .line:first-child {align-items:flex-start}
+.wardrobe-card .card-brand {display:grid;grid-template-columns:max-content}
+.wardrobe-card .card-brand svg {width:0;min-width:100%;height:auto;letter-spacing:.08em;font-family:var(--card-font);font-weight:600}
+.wardrobe-card .logo {font:700 4.45cqw 'Cormorant Garamond',Georgia,serif;letter-spacing:.03em}
+.wardrobe-card .card-brand, .wardrobe-card .back .message {
+  color:#080a0b;
+  text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);
+}
+.wardrobe-card .medallion {
+  filter:url(#wardrobe-card-inset);
+}
+.wardrobe-card .medallion {
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:9%;
+  margin:auto 0;
+  height:46%;
+  width:14%;
+}
+.wardrobe-card .medallion::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-mask: url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+  mask: url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+}
+.wardrobe-card .medallion img {
+  visibility:hidden;
+}
+.wardrobe-card .back .message {
+  font-weight:600;
+  font-size:7.4cqw;
+  letter-spacing:-.03em;
+  line-height:1;
+}
+.wardrobe-card .back {
+  transform:rotateY(180deg) translateZ(1.6px);
+  background:linear-gradient(119deg,#8998a1 calc(var(--card-reflection) - 60%),#16232e calc(var(--card-reflection) - 30%),#020303 var(--card-reflection),#11161b);
+  gap:2cqw;
+  line-height:1.15;
+}
+
+
+.wardrobe-card .edge {
+ position:absolute;top:50%;left:3%;width:94%;height:3.2px;
+ backface-visibility:hidden;
+ margin-top:-1.6px;background:linear-gradient(90deg,#43474a,#fff 28%,#8197a4 53%,#f7ffff 88%,#333);
+ transform:translateY(var(--side)) rotateX(-90deg);
+}
+.wardrobe-card .edge:first-child {--side:-30.2cqw; transform:translateY(var(--side)) rotateX(90deg)}
+.wardrobe-card .edge:nth-child(2) {--side:30.2cqw}
+
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe-card .rotor {transition:none}
+  .wardrobe-card .face {--card-reflection:44%}
+}
+
+.membership-stage,
+.membership-runway {
+  --membership-ground: 255 255 255;
+}
+html[data-theme='dark'] :is(.membership-stage, .membership-runway) {
+  --membership-ground: 6 6 7;
+}
+.membership-stage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  place-items: center;
+  overflow: hidden;
+}
+.membership-stage .wardrobe-card {
+  margin: 0;
+  pointer-events: none;
+  transition: none;
+}
+.membership-stage .face {
+  box-shadow: inset 0 0 0 1px #ffffff66, 0 12px 36px -12px rgb(0 0 0 / .24);
+}
+.membership-stage .edge {box-shadow: 0 0 0 .5px #666}
+
+/* Keep the rotating metal luminous until it settles into the two-tone front. */
+html[data-theme='light'] .membership-stage .face {
+  --card-reflection: max(44%, var(--sweep));
+  box-shadow: inset 0 0 0 1px #67758247, 0 12px 32px -16px #37485940;
+}
+html[data-theme='light'] .wardrobe-card .back {
+  background: linear-gradient(119deg,
+    #b7c2cc, #f9fbfc var(--sweep, var(--card-reflection)), #c1cbd3, #edf1f4);
+  color: #28333c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .membership-runway {height: 125svh; background: rgb(var(--membership-ground))}
+}
+
+/* Fields keep the original card's engraving: dark letters pressed into the metal, label and value on one
+   line, gold only on the member number. */
+.wardrobe-card .back-fields, .wardrobe-card .terms, .wardrobe-card .back-head {text-align:left}
+.wardrobe-card .field {display:flex;align-items:baseline;gap:.7em;white-space:nowrap}
+.wardrobe-card .label, .wardrobe-card .value {
+  font:600 2.5cqw/1.2 var(--card-font);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-variant-numeric:lining-nums;
+  color:#080a0b;
+  text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);
+}
+.wardrobe-card .gold-text {
+  color:#d9ad4d;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+.wardrobe-card .value.name {font-size:3.4cqw;letter-spacing:.09em}
+.wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-50%);gap:.9em}
+.wardrobe-card .value.amount {
+  font-size:8.5cqw;
+  line-height:1;
+  letter-spacing:.01em;
+  text-transform:none;
+  font-variant-numeric:lining-nums tabular-nums;
+  text-shadow:0 1.5px 0 rgb(255 255 255 / .28), 0 -1.5px 0 rgb(0 0 0 / .6);
+}
+/* Gold figure, set into the metal: a dark edge above and a faint light edge below, like the engraving. */
+.wardrobe-card .value.amount.gold-text {
+  text-shadow:none;
+  filter:drop-shadow(0 -1px 0 rgb(0 0 0 / .6)) drop-shadow(0 1px 0 rgb(255 255 255 / .18));
+}
+
+/* Back: the pass's back fields, a lookbook code and the terms line, gold labels over plain values. */
+.wardrobe-card .back .field {flex-direction:column;align-items:flex-start;gap:.5cqw;white-space:normal}
+.wardrobe-card .back .label {
+  font:700 1.95cqw/1.1 var(--card-font);
+  letter-spacing:.16em;
+  color:#d9ad4d;
+  text-shadow:none;
+}
+.wardrobe-card .back .value {
+  font:600 2.7cqw/1.15 var(--card-font);
+  letter-spacing:.04em;
+  text-transform:none;
+  font-variant-numeric:lining-nums;
+  color:#e9eef1;
+  text-shadow:none;
+}
+.wardrobe-card .back-head {display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+.wardrobe-card .lookbook {display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.wardrobe-card .lookbook .label {font-size:1.6cqw;letter-spacing:.12em}
+.wardrobe-card .qr {width:13cqw;height:13cqw;fill:#0b0f12}
+.wardrobe-card .qr .qr-ground {fill:#f4f1ea}
+.wardrobe-card .back-fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2.6cqw 5cqw;
+  width:100%;
+}
+.wardrobe-card .terms {
+  font:italic 500 2.2cqw/1 var(--card-font);
+  color:rgb(233 238 241 / .62);
+  text-shadow:none;
+  width:100%;
+}
+html[data-theme='light'] .wardrobe-card .back .value {color:#1d262d}
+html[data-theme='light'] .wardrobe-card .back .label {color:#8e6826}
+html[data-theme='light'] .wardrobe-card .back .terms {color:#4b5862}
+
+/* The change message, as it arrives on a phone when savings update. */
+.wardrobe-card .savings-toast {
+  position:absolute;
+  right:-3%;
+  top:-9%;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:2.4cqw;
+  max-width:72%;
+  padding:2.2cqw 3.2cqw 2.2cqw 2.4cqw;
+  border-radius:3.4cqw;
+  text-align:left;
+  font:600 2.9cqw/1.25 var(--card-font);
+  font-variant-numeric:lining-nums;
+  color:#1d262d;
+  background:rgb(250 250 248 / .9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 10px 30px -10px rgb(0 0 0 / .45), 0 0 0 1px rgb(255 255 255 / .35);
+  opacity:0;
+  transform:translateY(-35%) scale(.96);
+  transition:opacity .45s ease, transform .6s cubic-bezier(.22,.71,.22,1);
+  pointer-events:none;
+}
+.wardrobe-card .savings-toast.is-shown {opacity:1;transform:none}
+.wardrobe-card .toast-icon {
+  flex:none;
+  width:7cqw;
+  height:7cqw;
+  border-radius:1.8cqw;
+  background:#15252e;
+  position:relative;
+}
+.wardrobe-card .toast-icon::after {
+  content:'';
+  position:absolute;
+  inset:14%;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-mask:url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+  mask:url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+}
+.wardrobe-card .toast-text {display:flex;flex-direction:column}
+.wardrobe-card .toast-app {
+  display:flex;
+  justify-content:space-between;
+  gap:3cqw;
+  font-size:1.9cqw;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#5d6a73;
+}
+.wardrobe-card .toast-app span {letter-spacing:.04em;text-transform:none}

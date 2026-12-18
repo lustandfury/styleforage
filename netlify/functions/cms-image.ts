@@ -1,13 +1,7 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-
-interface Lookbook {
-  id: string;
-  slug: string;
-  clientName: string;
-  passcode: string;
-  createdAt: string;
-}
+import { checkAdminOrViewer } from './lib/auth';
+import { asV2 } from './lib/v2';
 
 /**
  * CMS Image - Serve an image blob
@@ -46,34 +40,9 @@ const handler: Handler = async (event: HandlerEvent) => {
 
     const store = getStorage('cms-editorial', event);
 
-    // Check admin passcode first
-    const adminPasscode = event.headers['x-admin-passcode'];
-    const envAdminPasscode = process.env.ADMIN_PASSCODE;
-    const isAdminValid = adminPasscode && envAdminPasscode && adminPasscode === envAdminPasscode;
-
-    // If not admin, check view passcode for the specific lookbook
-    if (!isAdminValid) {
-      const viewPasscode = event.headers['x-view-passcode'];
-      
-      if (!viewPasscode || !slug) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
-
-      // Get lookbook to verify passcode
-      const lookbooksData = await store.get('lookbooks', { type: 'json' });
-      const lookbooks: Lookbook[] = lookbooksData || [];
-      const lookbook = lookbooks.find(l => l.slug === slug);
-
-      if (!lookbook || viewPasscode !== lookbook.passcode) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
-    }
+    // Admin passcode, or this lookbook's code or private-link token (wrong guesses are rate limited)
+    const { denied } = await checkAdminOrViewer(event, slug || '');
+    if (denied) return denied;
 
     // Get image with metadata
     const result = await store.getWithMetadata(key, { type: 'arrayBuffer' });
@@ -94,7 +63,8 @@ const handler: Handler = async (event: HandlerEvent) => {
       statusCode: 200,
       headers: {
         'Content-Type': contentType,
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        // private: the response depends on the passcode header, so shared caches must not keep it
+        'Cache-Control': 'private, max-age=31536000, immutable',
       },
       body: buffer.toString('base64'),
       isBase64Encoded: true,
@@ -108,4 +78,5 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 };
 
-export { handler };
+// Functions v2, so guess counters can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);

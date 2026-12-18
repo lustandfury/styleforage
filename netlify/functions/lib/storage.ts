@@ -1,5 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
+// Static import: the Functions v2 bundler only ships packages it can see imported
+import { connectLambda, getStore } from '@netlify/blobs';
 
 // Local storage directory for development
 const LOCAL_STORAGE_DIR = path.join(process.cwd(), '.netlify', 'blobs-data');
@@ -33,7 +35,7 @@ class LocalStore {
     ensureDir(path.join(LOCAL_STORAGE_DIR, storeName));
   }
 
-  async get(key: string, options?: { type?: 'json' | 'text' | 'arrayBuffer' }): Promise<unknown> {
+  async get(key: string, options?: { type?: 'json' | 'text' | 'arrayBuffer'; consistency?: 'strong' | 'eventual' }): Promise<unknown> {
     const filePath = getFilePath(this.storeName, key);
     if (!fs.existsSync(filePath)) {
       return null;
@@ -125,7 +127,11 @@ class LocalStore {
  * Store interface that matches what we need from Netlify Blobs
  */
 export interface Store {
-  get(key: string, options?: { type?: 'json' | 'text' | 'arrayBuffer' }): Promise<unknown>;
+  /**
+   * consistency 'strong' reads the latest write (Functions v2 only); in v1 functions it
+   * falls back to the default eventual read, which can be up to ~60s stale.
+   */
+  get(key: string, options?: { type?: 'json' | 'text' | 'arrayBuffer'; consistency?: 'strong' | 'eventual' }): Promise<unknown>;
   set(key: string, value: string | Buffer | ArrayBuffer): Promise<void>;
   setJSON(key: string, value: unknown): Promise<void>;
   delete(key: string): Promise<void>;
@@ -158,29 +164,38 @@ export function getStorage(storeName: string, lambdaEvent?: unknown): Store {
 
   // Production: use Netlify Blobs. Must call connectLambda(event) before getStore when running in Lambda.
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { connectLambda, getStore } = require('@netlify/blobs');
-    if (lambdaEvent != null) {
-      connectLambda(lambdaEvent);
+    // v1 (Lambda) events carry the Blobs context in event.blobs. Functions v2 set it
+    // globally instead (including the uncached URL that strong reads need).
+    if (lambdaEvent != null && typeof (lambdaEvent as { blobs?: unknown }).blobs === 'string') {
+      connectLambda(lambdaEvent as Parameters<typeof connectLambda>[0]);
     }
-    // NOTE: consistency: 'strong' is NOT usable here. It requires an
-    // 'uncachedEdgeURL' in the environment context, but connectLambda()
-    // never populates that field (confirmed in @netlify/blobs source,
-    // v8 through v11), so every read throws BlobsConsistencyError in
-    // production. Stick with the default 'eventual' consistency and
-    // handle read-after-write staleness at the call site instead
-    // (e.g. use a mutation's response body directly rather than
-    // re-fetching the list right after writing).
+    // NOTE: consistency: 'strong' is NOT usable in v1 (Lambda) functions. It
+    // requires an 'uncachedEdgeURL' in the environment context, but
+    // connectLambda() never populates that field (confirmed in @netlify/blobs
+    // source, v8 through v11), so a strong read throws BlobsConsistencyError.
+    // get() below falls back to an eventual read in that case. Functions v2
+    // get the full context, so strong reads work there. Elsewhere, handle
+    // read-after-write staleness at the call site (e.g. use a mutation's
+    // response body directly rather than re-fetching the list after writing).
     const netlifyStore = getStore(storeName);
 
     console.log(`[Storage] Using Netlify Blobs for "${storeName}"`);
 
     const store: Store = {
-      get: (key, options) => netlifyStore.get(key, options),
+      get: async (key, options) => {
+        if (options?.consistency !== 'strong') return netlifyStore.get(key, options);
+        try {
+          return await netlifyStore.get(key, options);
+        } catch (error) {
+          if ((error as Error)?.name !== 'BlobsConsistencyError') throw error;
+          return netlifyStore.get(key, { ...options, consistency: 'eventual' });
+        }
+      },
       set: (key, value) => netlifyStore.set(key, value as string),
       setJSON: (key, value) => netlifyStore.setJSON(key, value),
       delete: (key) => netlifyStore.delete(key),
-      getWithMetadata: (key, options) => netlifyStore.getWithMetadata(key, options),
+      getWithMetadata: (key, options) =>
+        netlifyStore.getWithMetadata(key, options as { type: 'json' }) as Promise<{ data: unknown; metadata: Record<string, string> } | null>,
       setWithMetadata: (key, value, metadata) => netlifyStore.set(key, value as string, { metadata }),
     };
 

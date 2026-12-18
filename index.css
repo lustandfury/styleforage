@@ -6,6 +6,9 @@ html, body {
 }
 
 @theme {
+  /* Brand action colour: Roz's cobalt, used for primary buttons only */
+  --color-brand: #1F5FD6;
+  --color-brand-dark: #174AAE;
   /* Sage (brand green) – full scale interpolated between anchors */
   --color-sage-50: #e8efe8;
   --color-sage-100: #d1ddd1;
@@ -23,7 +26,7 @@ html, body {
   --color-sand-500: #d5c0a1;
 
   --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-serif: 'Cormorant Garamond', serif;
 
   --animate-fade-in: fadeInUp 0.5s ease-out;
 
@@ -43,7 +46,7 @@ html, body {
 .mobile-menu-leather {
   background-color: var(--color-sage-900);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.17 0 0 0 0.09 0.21 0 0 0 0.12 0.17 0 0 0 0.09 0 0 0 0.6 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.2 0 0 0 0.08 0.2 0 0 0 0.08 0.2 0 0 0 0.08 0 0 0 0.32 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.038' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='0.05'/%3E%3C/svg%3E");
   background-size: 400px 400px, 800px 800px;
   background-repeat: repeat, repeat;
@@ -52,21 +55,80 @@ html, body {
 /* Leather texture overlay only — apply over a custom background-color */
 .leather-texture {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.17 0 0 0 0.09 0.21 0 0 0 0.12 0.17 0 0 0 0.09 0 0 0 0.6 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.2 0 0 0 0.08 0.2 0 0 0 0.08 0.2 0 0 0 0.08 0 0 0 0.32 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.038' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='0.05'/%3E%3C/svg%3E");
   background-size: 400px 400px, 800px 800px;
   background-repeat: repeat, repeat;
 }
 
-/* Scroll-triggered fade up and in: only animates once when element enters viewport */
+/* Soft directional pile for the featured membership card. */
+.velvet-texture {
+  background-color: var(--color-sage-900);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.08), transparent 48%),
+    repeating-linear-gradient(112deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62 0.12' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23v)' opacity='0.12'/%3E%3C/svg%3E");
+  background-size: auto, auto, 360px 360px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+
+.site-outline-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-stone-300);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  color: var(--color-stone-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+.site-outline-button:hover {
+  border-color: var(--color-stone-900);
+}
+html[data-theme='dark'] [data-site] .site-outline-button {
+  border-color: #77716B;
+  color: #F5F5F6;
+}
+html[data-theme] [data-site] .membership-feature .site-outline-button {
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: transparent;
+  color: #fff;
+}
+html[data-theme] [data-site] .membership-feature .site-outline-button:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* Scroll-triggered reveal: a short, calm rise as a section enters the viewport (once).
+   Small distance, one easing, no delay, so content is readable as soon as it's on screen. */
 .scroll-fade-in {
   opacity: 0;
-  transform: translateY(80px);
-  transition: opacity 0.5s ease-out 0.25s, transform 0.5s ease-out 0.5s;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .scroll-fade-in.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade-in { opacity: 1; transform: none; transition: none; }
+}
+/* Children marked data-reveal-item rise one after another once their section is visible */
+.scroll-fade-in [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+.scroll-fade-in.is-visible [data-reveal-item] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade-in [data-reveal-item] { opacity: 1; transform: none; transition: none; }
 }
 
 /* Hero: staggered word reveal (CodePen-style) — words slide up from behind mask */
@@ -97,19 +159,19 @@ html, body {
 @keyframes hero-fade-up-in {
   from {
     opacity: 0;
-    transform: translateY(48px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+/* Pure CSS on load (no JS needed, so the headline can never get stuck hidden) */
 .hero-heading-in {
-  opacity: 0;
-  transform: translateY(48px);
+  animation: hero-fade-up-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
 }
-.hero-heading-in.is-visible {
-  animation: hero-fade-up-in 0.7s cubic-bezier(0.2, 0, 0.2, 1) 0.2s forwards;
+@media (prefers-reduced-motion: reduce) {
+  .hero-heading-in { animation: none; }
 }
 /* Other hero text: opacity transition when typewriter finishes (class added by Hero) */
 .hero-rest-in {
@@ -354,7 +416,7 @@ html, body {
 
 /* Quilted leather vector pattern – diamond grid with dotted stitch lines */
 .services-quilted-bg {
-  background-color: #edf4f8;
+  background-color: #F5F5F4;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cdefs%3E%3Cpattern id='ql' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 20 L20 0 L40 20 L20 40 Z' fill='none' stroke='rgba(92,124,92,0.22)' stroke-width='0.5' stroke-dasharray='1.5 2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23ql)'/%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
@@ -402,3 +464,297 @@ html, body {
 .safe-top {
   padding-top: max(12px, env(safe-area-inset-top));
 }
+
+/* Example conversation in the hero: bubbles pop in one by one */
+@keyframes chat-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.chat-pop {
+  opacity: 0;
+  animation: chat-pop-in 0.45s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-pop { opacity: 1; animation: none; }
+}
+
+/* Light hero: faint paper grain over the cream background */
+.hero-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+/* Instagram link: the gradient drifts slowly left to right, drawing the eye along the call to action */
+.ig-sheen {
+  background-image: linear-gradient(to right, #FFDC80, #F77737, #E1306C, #C13584, #833AB4, #C13584, #E1306C, #F77737, #FFDC80);
+  background-size: 200% 100%;
+  animation: ig-sheen 7s linear infinite;
+}
+@keyframes ig-sheen {
+  from { background-position: 0% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-sheen { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Themes: light (the default, no attribute needed) and dark (data-theme='dark').
+   utils/look.ts sets data-theme from the device setting or the visitor's override.
+--------------------------------------------------------------------------- */
+html[data-theme='light'] {
+  --color-sand-50: #FFFFFF;
+  --color-sand-100: #FFFFFF;
+  --color-sand-200: #F5F5F4;
+}
+
+/* Dark theme: neutral black backgrounds with lighter surfaces and borders. */
+html[data-theme='dark'] {
+  --font-serif: 'Cormorant Garamond', serif;
+  font-synthesis-weight: none;
+  color-scheme: dark;
+  --surface: #101011;
+  /* The floating header pill follows the theme (Header.tsx) */
+  --pill-bg: #121213;
+  --color-sand-50: #060607;
+  --color-sand-100: #080809;
+  --color-sand-200: #171719;
+  --color-sand-500: #303033;
+  --color-stone-50: #111113;
+  --color-stone-100: #1C1C1F;
+  --color-stone-200: #29292D;
+  --color-stone-300: #414146;
+  --color-stone-400: #89898F;
+  --color-stone-500: #A6A6AB;
+  --color-stone-600: #C1C1C6;
+  --color-stone-700: #D7D7DA;
+  --color-stone-800: #E8E8EA;
+  --color-stone-900: #F5F5F6;
+  --color-stone-950: #FAFAFB;
+  /* Brand blue is reserved for primary buttons (the only blue on the site) */
+  --color-brand: #1F5FD6;
+  --color-brand-dark: #174AAE;
+  /* The deep shades stay deep for the dark sections; light tints stay light (they're text there) */
+  --color-sage-600: var(--color-sage-300);
+  --color-sage-700: var(--color-sage-200);
+  --color-sage-800: #121213;
+  --color-sage-900: #09090A;
+  background-color: #060607;
+}
+
+/* Keep serif display type consistent and light across both system appearances. */
+html[data-theme] [data-site] .font-serif { font-family: 'Cormorant Garamond', serif; }
+html[data-theme='dark'] body { background-color: var(--color-sand-50); }
+/* White surfaces turn charcoal (text-white stays white, for photos and dark panels) */
+html[data-theme='dark'] [data-site] .bg-white,
+html[data-theme='dark'] [data-site] .focus\:bg-white:focus,
+html[data-theme='dark'] [data-site] .hover\:bg-white:hover,
+html[data-theme='dark'] [data-site] .active\:bg-white:active { background-color: var(--surface); }
+/* The get-ready sheet is portalled outside [data-site], so its white option cards need the same charcoal surface */
+html[data-theme='dark'] [role='dialog'] .bg-white,
+html[data-theme='dark'] [role='dialog'] .hover\:bg-white:hover { background-color: var(--surface); }
+html[data-theme='dark'] [data-site] .bg-white\/95 { background-color: color-mix(in oklab, var(--surface) 95%, transparent); }
+html[data-theme='dark'] [data-site] .bg-white\/85 { background-color: color-mix(in oklab, var(--surface) 85%, transparent); }
+html[data-theme='dark'] [data-site] .bg-white\/70 { background-color: color-mix(in oklab, var(--surface) 75%, transparent); }
+html[data-theme='dark'] [data-site] .bg-white\/50 { background-color: color-mix(in oklab, var(--surface) 60%, transparent); }
+@media (min-width: 768px) { html[data-theme='dark'] [data-site] .md\:hover\:bg-white:hover { background-color: var(--surface); } }
+html[data-theme='dark'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #121213 85%, transparent); }
+/* Light accent tints used as backgrounds (icon tiles, chips) become dark accent tints */
+html[data-theme='dark'] [data-site] .bg-sage-50 { background-color: color-mix(in oklab, var(--color-sage-500) 12%, #121212); }
+html[data-theme='dark'] [data-site] .bg-sage-100 { background-color: color-mix(in oklab, var(--color-sage-500) 20%, #121212); }
+html[data-theme='dark'] [data-site] .bg-sage-200 { background-color: color-mix(in oklab, var(--color-sage-500) 32%, #121212); }
+/* Pieces that were dark with white type (the "Text us" pill, dark buttons) are now light: give them dark type */
+html[data-theme='dark'] [data-site] :is(.bg-stone-900, .bg-stone-800):is(.text-white, :has(> .text-white)),
+html[data-theme='dark'] [data-site] :is(.bg-stone-900, .bg-stone-800) :is(.text-white, svg) { color: #121212; }
+html[data-theme='dark'] [data-site] .hover\:bg-stone-800:hover,
+html[data-theme='dark'] [data-site] .hover\:bg-stone-700:hover { color: #121212; }
+/* Type on the yellow badge stays dark */
+html[data-theme='dark'] [data-site] .bg-\[\#FDD245\] { color: #121212; }
+/* Panels that sit on the dark sections keep a visible edge */
+html[data-theme='dark'] [data-site] .mobile-menu-leather { background-color: #09090A; box-shadow: inset 0 1px 0 #2A2826; }
+/* Hairlines on photos and cards: light, not black, on dark */
+html[data-theme='dark'] [data-site] :is(.ring-black\/\[0\.04\], .ring-black\/\[0\.05\], .ring-black\/\[0\.06\], .ring-black\/10) { --tw-ring-color: rgb(255 255 255 / 0.08); }
+/* Paper texture multiplies to black on a dark ground: soften it instead */
+html[data-theme='dark'] [data-site] .hero-paper { mix-blend-mode: soft-light; opacity: 0.25; }
+/* Grey chat bubbles in the previews read as dark ones */
+html[data-theme='dark'] [data-site] .bg-\[\#e9e9eb\] { background-color: #2C2B29; color: #F5F5F6; }
+html[data-theme='dark'] .wardrobe-tile { background: #171719; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -12px rgb(0 0 0 / 0.8); }
+html[data-theme='dark'] ::selection { background: var(--color-brand); color: #FFFFFF; }
+
+/* A short, gentle fade when the theme changes */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
+}
+
+/* Welcome screen and Roz's little messages */
+/* While the welcome is up, the site waits underneath, unseen (set before first paint in index.html) */
+html.sf-welcoming body { background-color: #FFFFFF; }
+html.sf-welcoming [data-site] { visibility: hidden; }
+
+/* Entrance: each piece rises into place, one after another (delay set inline) */
+@keyframes sf-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.sf-rise { animation: sf-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* Headline lines slide up from behind a mask */
+@keyframes sf-line-up { from { transform: translateY(105%); } to { transform: none; } }
+.sf-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.sf-line { display: block; animation: sf-line-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Roz's messages pop in like a text arriving */
+@keyframes sf-bubble { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
+.sf-bubble { animation: sf-bubble 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 0 100%; }
+
+
+/* Done: the welcome wipes up and away, and the site rises in beneath it */
+@keyframes sf-wipe-up { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.sf-wipe-up { animation: sf-wipe-up 0.65s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes sf-site-in { from { opacity: 0.4; transform: translateY(40px) scale(0.985); } to { opacity: 1; transform: none; } }
+html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 0; }
+
+@keyframes sf-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+.sf-toast-in { animation: sf-toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom right; }
+@keyframes sf-toast-down { from { opacity: 0; transform: translateY(-12px) scale(0.96); } to { opacity: 1; transform: none; } }
+.sf-toast-down { animation: sf-toast-down 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-rise, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
+}
+
+/* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */
+@keyframes sf-im-pop { 0% { opacity: 0; transform: translateY(10px) scale(0.55); } 60% { opacity: 1; transform: translateY(0) scale(1.03); } 100% { opacity: 1; transform: none; } }
+.sf-im-pop { animation: sf-im-pop 0.42s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 0 100%; }
+.sf-im-pop-out { animation: sf-im-pop 0.42s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: 100% 100%; }
+@keyframes sf-im-dot { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 0.9; transform: translateY(-2px); } }
+.sf-im-dot { animation: sf-im-dot 1.1s ease-in-out infinite; }
+@keyframes sf-tray-up { from { transform: translateY(105%); } to { transform: none; } }
+.sf-tray-up { animation: sf-tray-up 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.sf-tray-down { transform: translateY(105%); transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1); }
+/* Bubble tails, like Messages: only on the last bubble of a run */
+.sf-im { position: relative; }
+/* Welcome chat colours: warm grey for Roz, ink for the visitor (Messages shapes, house colours) */
+.sf-chat { --sf-bg: #F6F4EF; --sf-in: #FFFFFF; --sf-out: #1C1917; }
+/* Norme-style canvas: warm off-white with a faint dot grid */
+.sf-grid { background-color: var(--sf-bg); background-image: radial-gradient(rgb(28 25 23 / 0.07) 1px, transparent 1.3px); background-size: 22px 22px; background-position: 11px 11px; }
+.sf-im.sf-tail-in::before, .sf-im.sf-tail-out::before { content: ""; position: absolute; bottom: 0; height: 20px; width: 20px; }
+.sf-im.sf-tail-in::after, .sf-im.sf-tail-out::after { content: ""; position: absolute; bottom: 0; height: 20px; width: 10px; background: var(--sf-bg); }
+.sf-im.sf-tail-in::before { left: -7px; background: var(--sf-in); border-bottom-right-radius: 15px; }
+.sf-im.sf-tail-in::after { left: -10px; border-bottom-right-radius: 10px; }
+.sf-im.sf-tail-out::before { right: -7px; background: var(--sf-out); border-bottom-left-radius: 15px; }
+.sf-im.sf-tail-out::after { right: -10px; border-bottom-left-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-im-pop, .sf-im-pop-out, .sf-im-dot, .sf-tray-up { animation: none; }
+  .sf-tray-down { transition: none; }
+}
+
+/* Roz's message leaves like an old text scrolling up a long thread */
+@keyframes sf-thread-out { 0% { transform: none; opacity: 1; } 65% { opacity: 1; } 100% { transform: translateY(calc(-100% - 7rem)); opacity: 0; } }
+.sf-thread-out { animation: sf-thread-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@media (prefers-reduced-motion: reduce) { .sf-thread-out { animation: none; opacity: 0; } }
+
+/* Hero illustration: the hand rises in from the bottom edge */
+@keyframes hero-hand-in { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+.hero-hand-in { animation: hero-hand-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+@media (prefers-reduced-motion: reduce) { .hero-hand-in { animation: none; } }
+
+/* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per theme.
+   Rules: never black; the whole hand (fingers included) is one colour; the gaps between hand and fruit stay unfilled. */
+:root, html[data-theme='light'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
+html[data-theme='dark'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
+
+/* Closing headline: each line slides up from behind its own mask, once, when it scrolls into view */
+.closing-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.closing-line > span { display: block; transform: translateY(105%); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.closing-in .closing-line > span { transform: none; }
+.closing-in .closing-line:nth-child(2) > span { transition-delay: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .closing-line > span { transform: none; transition: none; }
+}
+
+/* Hero phone: rises in under the message box */
+@keyframes hero-phone-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.hero-phone-in { animation: hero-phone-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both; }
+@media (prefers-reduced-motion: reduce) { .hero-phone-in { animation: none; } }
+
+/* Hero countdown: the emoji pops into the ring once it has drawn in */
+@keyframes sf-count-pop { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.18); } 100% { opacity: 1; transform: scale(1); } }
+.sf-count-pop { animation: sf-count-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@media (prefers-reduced-motion: reduce) { .sf-count-pop { animation: none; } }
+
+/* Headline wardrobe slots (components/sections/HeadlineWardrobe.tsx): the space is reserved from the first paint so
+   the headline never reflows; a tile pops into it, then garments swap with a soft blur and scale */
+/* The tile is centred a little above the middle of the lowercase letters (0.3em up from the baseline), which reads as centred
+   on the words; centring on the ascenders (h, t) looked high */
+/* An empty inline-block's baseline is its bottom edge in every browser (Safari places an inline-flex holding a button
+   differently from Chrome), so the slot's bottom sits exactly on the baseline and the tile is centred inside it */
+.wardrobe-slot { display: inline-block; position: relative; vertical-align: -0.13em; width: 1.15em; height: 0.86em; }
+.wardrobe-slot > .wardrobe-tile { position: absolute; inset: 0; margin: auto; }
+/* Phones: fixed breaks ("Never wonder / what [tile] to / wear again."); a tile no taller than the letters,
+   centred like on desktop, so it never pushes the lines apart */
+@media (max-width: 767px) { .wardrobe-slot { width: 1.05em; height: 0.8em; vertical-align: -0.1em; } .wardrobe-slot .wardrobe-tile { width: 0.8em; height: 0.8em; } }
+.wardrobe-tile { position: relative; flex: none; padding: 0; border: 0; width: 0.86em; height: 0.86em; border-radius: 28%; background: #fff; cursor: pointer;
+  overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.05), 0 10px 24px -12px rgb(0 0 0 / 0.3);
+  animation: wardrobe-pop 0.5s cubic-bezier(0.25, 1.4, 0.4, 1) both; }
+@keyframes wardrobe-pop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Product photos fill the tile edge to edge */
+.wardrobe-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.wardrobe-in { animation: wardrobe-in 0.45s ease-out both; }
+.wardrobe-out { animation: wardrobe-out 0.45s ease-in both; }
+@keyframes wardrobe-in { from { opacity: 0; filter: blur(7px); transform: scale(0.78); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes wardrobe-out { from { opacity: 1; } to { opacity: 0; filter: blur(7px); transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe-tile, .wardrobe-in, .wardrobe-out { animation: none; }
+  .wardrobe-out { display: none; }
+}
+
+/* Hero occasions slideshow: shortlist rows arrive one by one; the active tab fills while it plays */
+@keyframes occ-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.occ-row { animation: occ-row-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* Hero card tab timer: the outline draws itself around the active tab (the rect has pathLength=100) */
+@keyframes occ-tab-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.occ-tab-progress { stroke-dasharray: 100; animation: occ-tab-trace linear both; opacity: 0.7; }
+.occasion-showcase:focus-within .occ-tab-progress { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .occasion-showcase .occ-tab-progress { animation: none; stroke-dashoffset: 0; }
+}
+/* Hero card tabs: the highlight glides between tabs; the card's screen slides in from the side you switched towards */
+.occ-pill { transition: transform 0.35s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.35s cubic-bezier(0.3, 1.25, 0.4, 1); }
+@keyframes occ-screen-next { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes occ-screen-prev { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+.occ-screen-next { display: block; animation: occ-screen-next 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.occ-screen-prev { display: block; animation: occ-screen-prev 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#occasion-panel { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .occ-row, .occ-screen-next, .occ-screen-prev { animation: none; } .occ-pill { transition: none; } }
+
+/* The tab and its inward curve share the card's surface and outline. */
+.step-card {
+  --step-surface: var(--color-white);
+  --step-outline: var(--color-stone-200);
+}
+html[data-theme='dark'] .step-card {
+  --step-surface: var(--surface);
+  --step-outline: transparent;
+}
+.step-card-tab,
+.step-card-body {
+  background-color: var(--step-surface);
+  border-color: var(--step-outline);
+}
+.step-card-tab {
+  top: 1px;
+}
+.step-tab-curve {
+  background: radial-gradient(circle at 100% 0, transparent 15px, var(--step-outline) 15.5px 16px, var(--step-surface) 16.5px);
+}
+
+/* Occasion photos crossfade between examples while the recommendation card remains readable. */
+@keyframes occasion-photo-in { from { opacity: 0; } to { opacity: 1; } }
+.occasion-photo-in { animation: occasion-photo-in 0.65s ease both; }
+@keyframes occasion-exchange-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.occasion-exchange-in { animation: occasion-exchange-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+@media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in { animation: none; } }

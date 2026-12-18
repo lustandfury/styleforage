@@ -2,7 +2,8 @@ import type { Handler, HandlerEvent } from '@netlify/functions';
 import sharp from 'sharp';
 import { getStorage } from './lib/storage';
 import { normalizePastedText } from './lib/text';
-import { generateId, isAdminValid } from './lib/auth';
+import { generateId, requireAdmin } from './lib/auth';
+import { asV2 } from './lib/v2';
 
 /** Max length of the longest side after resize (keeps aspect ratio). */
 const MAX_IMAGE_DIMENSION = 2400;
@@ -114,13 +115,9 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 
   try {
-    // Validate admin passcode
-    if (!isAdminValid(event)) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ error: 'Unauthorized' }),
-      };
-    }
+    // Validate admin passcode (wrong guesses are rate limited)
+    const denied = await requireAdmin(event);
+    if (denied) return denied;
 
     // Parse content type to get boundary
     const contentType = event.headers['content-type'] || '';
@@ -330,4 +327,5 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 };
 
-export { handler };
+// Functions v2, so guess counters can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);
