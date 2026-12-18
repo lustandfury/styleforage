@@ -3,13 +3,31 @@ import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import './WardrobeCard.css';
 import {
-  SAMPLE_MEMBER, SAMPLE_PREVIOUS_SAVINGS, changeMessage, dollars, memberNumber, statusLabel,
+  SAMPLE_MEMBER, SAMPLE_PREVIOUS_SAVINGS, changeMessage, dollars, memberNumber, sampleMember, statusLabel,
+  type ImagePreference, type MemberCardData,
 } from './memberCard';
+
+const IMAGE_PREF_KEY = 'sf-image-preference';
+const IMAGE_PREF_EVENT = 'sf-image-preference-change';
+
+/** The visitor's Women / Men imagery choice, kept in step with the toggle. */
+function useImagePreference(): ImagePreference {
+  const [preference, setPreference] = useState<ImagePreference>(() => {
+    try { return localStorage.getItem(IMAGE_PREF_KEY) === 'men' ? 'men' : 'women'; } catch { return 'women'; }
+  });
+  useEffect(() => {
+    const update = (event: Event) => setPreference((event as CustomEvent<ImagePreference>).detail === 'men' ? 'men' : 'women');
+    window.addEventListener(IMAGE_PREF_EVENT, update);
+    return () => window.removeEventListener(IMAGE_PREF_EVENT, update);
+  }, []);
+  return preference;
+}
 
 export function WardrobeCard() {
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [flipped, setFlipped] = useState(false);
+  const member = sampleMember(useImagePreference());
   const [savings, setSavings] = useState(SAMPLE_PREVIOUS_SAVINGS);
   const [toast, setToast] = useState(false);
   /** Starts the savings update; called once the card has settled in view. */
@@ -176,7 +194,7 @@ export function WardrobeCard() {
       className="wardrobe-card"
       aria-label={flipped
         ? "It's handled. Show card front"
-        : `Style Forage Executive Membership card, ${statusLabel(SAMPLE_MEMBER.number)} ${memberNumber(SAMPLE_MEMBER.number)}, ${changeMessage(SAMPLE_MEMBER.savingsThisYear)}. Turn the card over`}
+        : `Style Forage Executive Membership card, ${member.name}, ${statusLabel(member.number)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
@@ -193,12 +211,12 @@ export function WardrobeCard() {
       onClick={() => setFlipped(value => !value)}
       onKeyDown={event => { if (event.key === 'Escape') setFlipped(false); }}
     >
-      <CardFaces savings={savings} />
+      <CardFaces member={member} savings={savings} />
       <SavingsToast shown={toast} />
     </button>
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
-        <div className="wardrobe-card"><CardFaces savings={savings} /><SavingsToast shown={toast} /></div>
+        <div className="wardrobe-card"><CardFaces member={member} savings={savings} /><SavingsToast shown={toast} /></div>
       </div>,
       document.body,
     )}
@@ -224,8 +242,7 @@ function SavingsToast({ shown }: { shown: boolean }) {
   );
 }
 
-function CardFaces({ savings }: { savings: number }) {
-  const member = SAMPLE_MEMBER;
+function CardFaces({ member, savings }: { member: MemberCardData; savings: number }) {
   return (
       <span className="plate" aria-hidden="true">
         <span className="rotor">

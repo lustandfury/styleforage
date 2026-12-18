@@ -32,6 +32,19 @@ export const SAMPLE_MEMBER: MemberCardData = {
   renews: 'Jan 2028',
 };
 
+/** The men's sample, shown when the visitor picks men's imagery (the site's Women / Men toggle). */
+export const SAMPLE_MEMBER_MEN: MemberCardData = {
+  ...SAMPLE_MEMBER,
+  name: 'Bertrand K.',
+  number: 1,
+};
+
+export type ImagePreference = 'women' | 'men';
+
+export function sampleMember(preference: ImagePreference): MemberCardData {
+  return preference === 'men' ? SAMPLE_MEMBER_MEN : SAMPLE_MEMBER;
+}
+
 /** Where the site card's savings figure starts before the "update" lands (an eligible purchase). */
 export const SAMPLE_PREVIOUS_SAVINGS = 860;
 
