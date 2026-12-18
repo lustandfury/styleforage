@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
@@ -27,6 +27,49 @@ export function shouldWelcome(): boolean {
   if (params.has('welcome')) return true;
   if (navigator.webdriver) return false;
   try { return !localStorage.getItem(IMAGE_PREF_KEY); } catch { return true; }
+}
+
+const WELCOME_SLOGAN = 'Private wardrobe management';
+
+/**
+ * The "Style Forage" wordmark, scaled so it is exactly as wide as the slogan under it.
+ * Both spans are sized to their own text (w-max), so the slogan sets the width and the
+ * wordmark's font size is fitted to match, at every screen width and once fonts load.
+ */
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName }: {
+  wrapperClassName: string;
+  wordmarkClassName: string;
+  wordmarkStyle?: React.CSSProperties;
+  taglineClassName: string;
+}) {
+  const wordmarkRef = useRef<HTMLSpanElement>(null);
+  const sloganRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const word = wordmarkRef.current;
+    const slogan = sloganRef.current;
+    if (!word || !slogan) return;
+    // Scale from the current size: letter-spacing is fixed in px, so run twice to settle
+    const fit = () => {
+      const size = parseFloat(window.getComputedStyle(word).fontSize);
+      const natural = word.getBoundingClientRect().width;
+      const target = slogan.getBoundingClientRect().width;
+      if (size > 0 && natural > 0 && target > 0) word.style.fontSize = `${(size * target) / natural}px`;
+    };
+    const refit = () => { fit(); fit(); };
+    refit();
+    const observer = new ResizeObserver(refit);
+    observer.observe(slogan);
+    document.fonts?.ready.then(refit);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className={wrapperClassName}>
+      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}>Style Forage</span>
+      <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
+    </div>
+  );
 }
 
 export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
@@ -90,8 +133,12 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   return (
     <div className="fixed inset-0 z-[80]" style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
-        <span className="text-xl font-bold uppercase tracking-[2px] lg:text-2xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</span>
-        <span className="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]">Personal wardrobe management</span>
+        <WelcomeWordmark
+          wrapperClassName="flex flex-col items-start"
+          wordmarkClassName="text-xl font-bold uppercase tracking-[2px] lg:text-2xl"
+          wordmarkStyle={{ fontFamily: "'Cormorant Garamond', serif" }}
+          taglineClassName="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]"
+        />
       </div>
       <main className="relative grid h-full grid-cols-2 grid-rows-1 overflow-hidden" aria-labelledby="welcome-title">
         <h1 id="welcome-title" className="sr-only">Who are we dressing?</h1>
@@ -127,8 +174,12 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         ))}
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }}>
           <div className="px-6">
-            <p className="text-[clamp(2.5rem,7vw,6rem)] leading-none font-bold uppercase tracking-[0.035em]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Style Forage</p>
-            <p className={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}>Personal wardrobe management</p>
+            <WelcomeWordmark
+              wrapperClassName="flex flex-col items-center"
+              wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-bold uppercase tracking-[0.035em]"
+              wordmarkStyle={{ fontFamily: "'Cormorant Garamond', serif" }}
+              taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}
+            />
           </div>
         </div>
       </main>

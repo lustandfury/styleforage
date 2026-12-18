@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
         <div className="pt-6 md:pt-8 border-t border-sage-800 text-sage-400 text-xs grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-0 items-center">
           <span className="text-left">© {new Date().getFullYear()} Style Forage. All rights reserved.</span>
           <a href="/sitemap.xml" className="hover:text-sage-200 transition-colors md:text-center order-last md:order-none">Sitemap</a>
-          <span className="md:text-right">Style Forage. Private wardrobe operations. Toronto &amp; worldwide.</span>
+          <span className="md:text-right">Style Forage. Private wardrobe management. Toronto &amp; worldwide.</span>
         </div>
       </div>
     </footer>

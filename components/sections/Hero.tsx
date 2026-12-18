@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
           <div className="mb-4">
             <OccasionCountdown onOccasion={(o) => setLeadOccasion(o.phrase)} />
           </div>
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-sage-600">Private wardrobe operations <span aria-hidden="true">|</span> Toronto &amp; Worldwide</p>
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-sage-600">Private wardrobe management <span aria-hidden="true">|</span> Toronto &amp; Worldwide</p>
           <WardrobeHeadline
             className="hero-heading-in w-full font-serif font-black text-stone-900 leading-[1.02] tracking-tight text-[clamp(2.6rem,12.5vw,4.4rem)] md:text-[5cqw] lg:text-[clamp(3.25rem,5.4cqw,4.75rem)]"
             style={{ fontWeight: 900 }}
