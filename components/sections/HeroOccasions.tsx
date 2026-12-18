@@ -4,6 +4,7 @@ import {
   mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
 } from '../../data/occasionPieces';
 import { KeynotePieces, keynotePieces } from './KeynotePieces';
+import { HeroBubble, type BubbleKind } from './HeroBubble';
 
 const examples = [
   {
@@ -73,7 +74,8 @@ const examples = [
   },
 ];
 
-export function HeroOccasions() {
+/** `overlay`: the full sample thread under the photo (live), or one text from Roz over it (`bubble`, preview). */
+export function HeroOccasions({ overlay = 'thread' }: { overlay?: 'thread' | 'bubble' } = {}) {
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [motion, setMotion] = useState(true);
@@ -132,20 +134,7 @@ export function HeroOccasions() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <div ref={container} className="occasion-showcase relative mt-7 grid border-t border-stone-200 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:mt-0 lg:min-w-0 lg:grid-cols-1 lg:border-0 lg:pt-0">
-      {/* Keep the frame sized while React swaps photos so WebKit preserves the scroll position. */}
-      <div
-        className="relative min-w-0 h-[clamp(22rem,108vw,32rem)] md:h-[clamp(40rem,54vw,50rem)] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] overflow-hidden rounded-3xl md:col-start-1 md:row-start-1"
-        style={imagePreference === 'men' && example.menPhotoLift
-          ? { clipPath: `inset(0 0 ${example.menPhotoLift} round 1.5rem)` }
-          : undefined}
-      >
-        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
-        <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
-          className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
-      </div>
-      <div className="relative -top-6 z-[1] mx-3 -mt-16 grid min-w-0 gap-2 md:col-start-2 md:row-start-1 md:mx-0 md:mt-0 md:-ml-12 lg:col-start-1 lg:row-start-2 lg:mx-4 lg:w-[calc(100%-2rem)] lg:max-w-[38.88rem] lg:justify-self-center lg:-mt-[clamp(9rem,20vw,18rem)]">
+  const tabs = (
         <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full grid-cols-4 rounded-full bg-stone-100 p-1">
           <div aria-hidden className="pointer-events-none absolute inset-1">
             <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
@@ -163,6 +152,48 @@ export function HeroOccasions() {
             </button>
           ))}
         </div>
+  );
+
+  if (overlay === 'bubble') {
+    const men = imagePreference === 'men';
+    return (
+      <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 border-t border-stone-200 pt-5 md:mx-auto md:max-w-xl lg:mt-0 lg:max-w-none lg:border-0 lg:pt-0">
+        <div
+          className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] overflow-hidden rounded-3xl"
+          style={men && example.menPhotoLift ? { clipPath: `inset(0 0 ${example.menPhotoLift} round 1.5rem)` } : undefined}
+        >
+          {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
+          <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
+            className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+          <HeroBubble
+            kind={example.name as BubbleKind}
+            men={men}
+            pieces={men ? example.menPieces : example.pieces}
+            occasion={men ? example.menOccasion : example.occasion}
+            className="left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4 lg:[zoom:1.1765]"
+            style={{ bottom: `calc(0.75rem + ${men && example.menPhotoLift ? example.menPhotoLift : '0px'})` }}
+          />
+        </div>
+        <div className="mx-auto w-full max-w-[38.88rem]">{tabs}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={container} className="occasion-showcase relative mt-7 grid border-t border-stone-200 pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:mt-0 lg:min-w-0 lg:grid-cols-1 lg:border-0 lg:pt-0">
+      {/* Keep the frame sized while React swaps photos so WebKit preserves the scroll position. */}
+      <div
+        className="relative min-w-0 h-[clamp(22rem,108vw,32rem)] md:h-[clamp(40rem,54vw,50rem)] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] overflow-hidden rounded-3xl md:col-start-1 md:row-start-1"
+        style={imagePreference === 'men' && example.menPhotoLift
+          ? { clipPath: `inset(0 0 ${example.menPhotoLift} round 1.5rem)` }
+          : undefined}
+      >
+        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
+        <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
+          className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+      </div>
+      <div className="relative -top-6 z-[1] mx-3 -mt-16 grid min-w-0 gap-2 md:col-start-2 md:row-start-1 md:mx-0 md:mt-0 md:-ml-12 lg:col-start-1 lg:row-start-2 lg:mx-4 lg:w-[calc(100%-2rem)] lg:max-w-[38.88rem] lg:justify-self-center lg:-mt-[clamp(9rem,20vw,18rem)]">
+        {tabs}
         <figure className="grid rounded-[1.25rem] bg-white p-3 shadow-lg">
           {examples.map((item, i) => {
             const men = imagePreference === 'men';
