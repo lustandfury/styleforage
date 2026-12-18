@@ -16,6 +16,7 @@ import {
   rozPhone,
   saveConversation,
 } from './lib/onboarding';
+import { asV2 } from './lib/v2';
 
 const json = (statusCode: number, body: unknown) => ({
   statusCode,
@@ -89,4 +90,5 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 };
 
-export { handler };
+// Functions v2, so guess counters can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);

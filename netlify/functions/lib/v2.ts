@@ -25,7 +25,15 @@ export function asV2(handler: Handler) {
       queryStringParameters[key] = value;
     });
 
+    // Text bodies are passed as-is; anything else (e.g. multipart photo uploads)
+    // is passed base64-encoded, as Netlify does for v1 functions, so bytes survive.
     const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+    const contentType = headers['content-type'] || '';
+    const isText = !contentType || /^text\/|json|x-www-form-urlencoded|xml/i.test(contentType);
+    let body: string | null = null;
+    if (hasBody) {
+      body = isText ? await req.text() : Buffer.from(await req.arrayBuffer()).toString('base64');
+    }
     const event = {
       httpMethod: req.method,
       path: url.pathname,
@@ -35,14 +43,14 @@ export function asV2(handler: Handler) {
       multiValueHeaders: {},
       queryStringParameters,
       multiValueQueryStringParameters: {},
-      body: hasBody ? await req.text() : null,
-      isBase64Encoded: false,
+      body,
+      isBase64Encoded: hasBody && !isText,
     } as HandlerEvent;
 
     const result: HandlerResponse = (await handler(event, {} as HandlerContext, () => {})) || { statusCode: 204 };
-    const body = result.body ?? '';
+    const out = result.body ?? '';
     return new Response(
-      result.isBase64Encoded ? Buffer.from(body, 'base64') : body || null,
+      result.isBase64Encoded ? Buffer.from(out, 'base64') : out || null,
       {
         status: result.statusCode,
         headers: Object.fromEntries(Object.entries(result.headers ?? {}).map(([k, v]) => [k, String(v)])),

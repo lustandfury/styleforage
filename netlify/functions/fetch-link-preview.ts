@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { requireAdmin } from './lib/auth';
+import { asV2 } from './lib/v2';
 
 interface LinkPreview {
   url: string;
@@ -214,4 +215,5 @@ function decodeHtmlEntities(text: string): string {
     .replace(/&#x([a-fA-F0-9]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
 }
 
-export { handler };
+// Functions v2, so guess counters can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);

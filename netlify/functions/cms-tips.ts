@@ -2,6 +2,7 @@ import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
 import { normalizePastedText } from './lib/text';
 import { generateId, checkAdminOrViewer, requireAdmin } from './lib/auth';
+import { asV2 } from './lib/v2';
 
 export interface Tip {
   id: string;
@@ -199,4 +200,5 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 };
 
-export { handler };
+// Functions v2, so guess counters can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);
