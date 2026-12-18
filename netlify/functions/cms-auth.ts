@@ -8,6 +8,7 @@ import {
   checkRateLimit,
   checkGuarded,
   RATE_LIMITED_RESPONSE,
+  guardDebug,
   type LookbookAccess,
 } from './lib/auth';
 
@@ -130,4 +131,15 @@ const handler: Handler = async (event: HandlerEvent) => {
 };
 
 // Functions v2, so the guess counter can use strong-consistency reads (see lib/v2.ts)
-export default asV2(handler);
+const v2 = asV2(handler);
+// TEMPORARY diagnostics for the deploy-preview test; remove after.
+export default async (req: Request, context: unknown) => {
+  guardDebug.length = 0;
+  (globalThis as { __strongFallback?: boolean }).__strongFallback = false;
+  const res = await v2(req, context as never);
+  const ctx = (globalThis as { netlifyBlobsContext?: string }).netlifyBlobsContext;
+  let keys = 'none';
+  try { keys = ctx ? Object.keys(JSON.parse(Buffer.from(ctx, 'base64').toString())).join('+') : 'none'; } catch { keys = 'unparsable'; }
+  res.headers.set('x-guard-debug', [...guardDebug, `fallback:${(globalThis as { __strongFallback?: boolean }).__strongFallback}`, `ctx:${keys}`, `env:${!!process.env.NETLIFY_BLOBS_CONTEXT}`].join(' | '));
+  return res;
+};

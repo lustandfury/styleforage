@@ -188,6 +188,7 @@ export function getStorage(storeName: string, lambdaEvent?: unknown): Store {
           return await netlifyStore.get(key, options);
         } catch (error) {
           if ((error as Error)?.name !== 'BlobsConsistencyError') throw error;
+          (globalThis as { __strongFallback?: boolean }).__strongFallback = true; // TEMPORARY diagnostics
           return netlifyStore.get(key, { ...options, consistency: 'eventual' });
         }
       },
