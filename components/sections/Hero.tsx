@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { HeroOccasions } from './HeroOccasions';
 import { WardrobeHeadline } from './HeadlineWardrobe';
 import { HeroComposer } from './TextRoz';
@@ -7,8 +6,6 @@ import { OccasionCountdown } from './OccasionCountdown';
 
 export const Hero: React.FC = () => {
   const [leadOccasion, setLeadOccasion] = useState<string | undefined>();
-  // Preview: /?hero=bubble shows one text from Roz over the photo instead of the full sample thread
-  const overlay = new URLSearchParams(useLocation().search).get('hero') === 'bubble' ? 'bubble' : 'thread';
 
   return (
     <section
@@ -42,7 +39,7 @@ export const Hero: React.FC = () => {
           </div>
         </div>
         <div className="min-w-0 lg:w-[117.647%] lg:[zoom:0.85]">
-          <HeroOccasions overlay={overlay} />
+          <HeroOccasions />
         </div>
       </div>
     </section>

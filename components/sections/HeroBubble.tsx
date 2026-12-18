@@ -58,7 +58,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
       };
     case 'New role':
       return {
-        text: 'Your first-day look starts with the suit you own. Two pieces to add:',
+        text: men ? 'Your first-day look starts with the overcoat you own. Two pieces to add:' : 'Your first-day look starts with the suit you own. Two pieces to add:',
         attachment: (
           <span className="flex items-center gap-3">
             <Thumbs pieces={pieces.slice(1, 3)} className="shrink-0" />
