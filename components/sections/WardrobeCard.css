@@ -259,6 +259,11 @@ html[data-look='classic'] .wardrobe-card .back {
   font-variant-numeric:lining-nums tabular-nums;
   text-shadow:0 1.5px 0 rgb(255 255 255 / .28), 0 -1.5px 0 rgb(0 0 0 / .6);
 }
+/* Gold figure, set into the metal: a dark edge above and a faint light edge below, like the engraving. */
+.wardrobe-card .value.amount.gold-text {
+  text-shadow:none;
+  filter:drop-shadow(0 -1px 0 rgb(0 0 0 / .6)) drop-shadow(0 1px 0 rgb(255 255 255 / .18));
+}
 
 /* Back: the pass's back fields, a lookbook code and the terms line, gold labels over plain values. */
 .wardrobe-card .back .field {flex-direction:column;align-items:flex-start;gap:.5cqw;white-space:normal}
