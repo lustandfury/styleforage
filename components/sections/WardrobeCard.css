@@ -284,8 +284,7 @@ html[data-theme='light'] .wardrobe-card .back {
 .wardrobe-card .back-head {display:flex;justify-content:space-between;align-items:flex-start;width:100%}
 .wardrobe-card .lookbook {display:flex;flex-direction:column;align-items:center;gap:1cqw}
 .wardrobe-card .lookbook .label {font-size:1.6cqw;letter-spacing:.12em}
-.wardrobe-card .qr {width:13cqw;height:13cqw;fill:#0b0f12}
-.wardrobe-card .qr .qr-ground {fill:#f4f1ea}
+.wardrobe-card .qr {width:13cqw;height:13cqw;fill:#d9ad4d}
 .wardrobe-card .back-fields {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -301,6 +300,7 @@ html[data-theme='light'] .wardrobe-card .back {
 html[data-theme='light'] .wardrobe-card .back .value {color:#1d262d}
 html[data-theme='light'] .wardrobe-card .back .label {color:#8e6826}
 html[data-theme='light'] .wardrobe-card .back .terms {color:#4b5862}
+html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 
 /* The change message, as it arrives on a phone when savings update. */
 .wardrobe-card .savings-toast {

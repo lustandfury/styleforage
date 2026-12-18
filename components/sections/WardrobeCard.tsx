@@ -306,7 +306,7 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
   );
 }
 
-/** A sample QR mark (finder squares and a fixed scatter), standing in for the pass's lookbook code. */
+/** A sample QR mark in gold, with no ground or quiet zone (finder squares and a fixed scatter), standing in for the pass's lookbook code. */
 const QR_SIZE = 21;
 const QR_CELLS = (() => {
   const finder = (x: number, y: number) =>
@@ -326,12 +326,10 @@ const QR_CELLS = (() => {
 function QrMark() {
   const finders = [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]];
   return (
-    <svg className="qr" viewBox={`-1 -1 ${QR_SIZE + 2} ${QR_SIZE + 2}`} shapeRendering="crispEdges">
-      <rect x="-1" y="-1" width={QR_SIZE + 2} height={QR_SIZE + 2} rx="1.2" className="qr-ground" />
+    <svg className="qr" viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} shapeRendering="crispEdges" aria-hidden="true">
       {finders.map(([x, y]) => (
         <g key={`${x}-${y}`}>
-          <rect x={x} y={y} width="7" height="7" />
-          <rect x={x + 1} y={y + 1} width="5" height="5" className="qr-ground" />
+          <path fillRule="evenodd" d={`M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z`} />
           <rect x={x + 2} y={y + 2} width="3" height="3" />
         </g>
       ))}
