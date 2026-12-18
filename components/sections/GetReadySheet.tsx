@@ -18,19 +18,19 @@ interface Question {
 export const QUESTIONS: Question[] = [
   {
     id: 'who',
-    title: 'Which sounds most like you?',
+    title: 'Which of these is closest to your life right now?',
     options: [
-      { id: 'stage', label: "I'm on stage or on camera", phrase: "I'm often on stage or on camera" },
-      { id: 'new-role', label: "I'm starting a new role", phrase: "I'm starting a new role" },
-      { id: 'travel', label: 'I travel a lot for work', phrase: 'I travel a lot for work' },
-      { id: 'changed', label: 'My body or life has changed', phrase: 'my body and life have changed lately' },
-      { id: 'handled', label: "I'd rather not think about it", phrase: "I'd rather someone else just handled it" },
-      { id: 'other', label: 'Something else', phrase: '' },
+      { id: 'new-role', label: 'Stepping into a bigger role or room', phrase: "I'm stepping into a bigger role or room" },
+      { id: 'stage', label: 'I’m in front of people: on stage, on camera, or presenting', phrase: "I'm often on stage, on camera, or presenting" },
+      { id: 'travel', label: "I'm on planes and in hotels more than at home", phrase: "I'm on planes and in hotels more than at home" },
+      { id: 'changed', label: 'My body or routine has changed and my clothes don’t fit', phrase: 'my body and routine have changed and my clothes don’t fit' },
+      { id: 'handled', label: "I'm busy enough that I'd happily hand it off", phrase: "I'm busy enough that I'd happily hand it off" },
+      { id: 'other', label: 'None of these', phrase: '' },
     ],
   },
   {
     id: 'when',
-    title: "When's the next date that matters?",
+    title: 'When do you need to look sharp?',
     options: [
       { id: 'week', label: 'This week', phrase: 'the date is this week' },
       { id: 'month', label: 'Within a month', phrase: 'the date is within a month' },
@@ -40,12 +40,12 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'need',
-    title: 'What do you need most?',
+    title: 'What would make this a win?',
     options: [
-      { id: 'occasion', label: 'One occasion or trip', phrase: '' },
-      { id: 'fit', label: 'Pieces that actually fit', phrase: 'I need pieces that actually fit' },
-      { id: 'everyday', label: 'A wardrobe that works every day', phrase: 'I need a wardrobe that works every day' },
-      { id: 'year', label: 'Someone to keep me ready all year', phrase: 'I want someone to keep me ready all year' },
+      { id: 'occasion', label: 'Walking in and knowing I look right', phrase: 'I want to walk in knowing I look right' },
+      { id: 'everyday', label: 'Less decision-making every morning', phrase: 'I want less decision-making every morning' },
+      { id: 'fit', label: 'Clothes that fit the way I do now', phrase: 'I need clothes that fit the way I do now' },
+      { id: 'year', label: 'Being ready without scrambling', phrase: 'I want to be ready without scrambling' },
     ],
   },
 ];

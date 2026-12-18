@@ -8,7 +8,7 @@ import { startChat, type StartChat } from './TextRoz';
 /**
  * "Who are you?": one line per client moment (Spotlight, Step-Up, In-Between, Road Warrior, Delegator,
  * from the personas doc), right under the hero so visitors find themselves first. Each line is a button:
- * it starts the chat with a request in their words and the "Which sounds most like you?" answer already
+ * it starts the chat with a request in their words and the "Which of these is closest to your life right now?" answer already
  * given, so the visit records which persona they picked (the cheapest persona test we have).
  */
 // Unsplash photo credits are in public/images/who-are-you/SOURCES.md.
