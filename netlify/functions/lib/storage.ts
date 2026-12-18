@@ -1,5 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
+// Static import: the Functions v2 bundler only ships packages it can see imported
+import { connectLambda, getStore } from '@netlify/blobs';
 
 // Local storage directory for development
 const LOCAL_STORAGE_DIR = path.join(process.cwd(), '.netlify', 'blobs-data');
@@ -162,12 +164,10 @@ export function getStorage(storeName: string, lambdaEvent?: unknown): Store {
 
   // Production: use Netlify Blobs. Must call connectLambda(event) before getStore when running in Lambda.
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { connectLambda, getStore } = require('@netlify/blobs');
     // v1 (Lambda) events carry the Blobs context in event.blobs. Functions v2 set it
     // globally instead (including the uncached URL that strong reads need).
     if (lambdaEvent != null && typeof (lambdaEvent as { blobs?: unknown }).blobs === 'string') {
-      connectLambda(lambdaEvent);
+      connectLambda(lambdaEvent as Parameters<typeof connectLambda>[0]);
     }
     // NOTE: consistency: 'strong' is NOT usable in v1 (Lambda) functions. It
     // requires an 'uncachedEdgeURL' in the environment context, but
@@ -194,7 +194,8 @@ export function getStorage(storeName: string, lambdaEvent?: unknown): Store {
       set: (key, value) => netlifyStore.set(key, value as string),
       setJSON: (key, value) => netlifyStore.setJSON(key, value),
       delete: (key) => netlifyStore.delete(key),
-      getWithMetadata: (key, options) => netlifyStore.getWithMetadata(key, options),
+      getWithMetadata: (key, options) =>
+        netlifyStore.getWithMetadata(key, options as { type: 'json' }) as Promise<{ data: unknown; metadata: Record<string, string> } | null>,
       setWithMetadata: (key, value, metadata) => netlifyStore.set(key, value as string, { metadata }),
     };
 
