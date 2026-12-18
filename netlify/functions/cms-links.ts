@@ -1,6 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-import { generateId, isAdminValid, isViewValid } from './lib/auth';
+import { generateId, checkAdminOrViewer, requireAdmin } from './lib/auth';
 
 export interface LinkPreview {
   url: string;
@@ -45,15 +45,8 @@ const handler: Handler = async (event: HandlerEvent) => {
 
     // GET - List shopping links (admin or view access)
     if (event.httpMethod === 'GET') {
-      const isAdmin = isAdminValid(event);
-      const isViewer = await isViewValid(event, slug);
-
-      if (!isAdmin && !isViewer) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
+      const { denied } = await checkAdminOrViewer(event, slug);
+      if (denied) return denied;
 
       const linksData = await store.get(`links/${slug}`, { type: 'json' });
       const links: ShoppingLink[] = Array.isArray(linksData) ? linksData as ShoppingLink[] : [];
@@ -74,15 +67,8 @@ const handler: Handler = async (event: HandlerEvent) => {
       const { id, checked } = body;
 
       // Check if this is a viewer-allowed update (only checked field)
-      const isAdmin = isAdminValid(event);
-      const isViewer = await isViewValid(event, slug);
-
-      if (!isAdmin && !isViewer) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
+      const { isAdmin, denied } = await checkAdminOrViewer(event, slug);
+      if (denied) return denied;
 
       if (!id || typeof id !== 'string') {
         return {
@@ -153,12 +139,8 @@ const handler: Handler = async (event: HandlerEvent) => {
     }
 
     // All other operations require admin
-    if (!isAdminValid(event)) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ error: 'Unauthorized' }),
-      };
-    }
+    const denied = await requireAdmin(event);
+    if (denied) return denied;
 
     // POST - Create new link
     if (event.httpMethod === 'POST') {

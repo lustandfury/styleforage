@@ -1,6 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-import { isAdminValid } from './lib/auth';
+import { requireAdmin } from './lib/auth';
 import { forageKeys, type Candidate, type CandidateStatus, type ClientProfile, type ForageRun } from './lib/forage';
 
 const json = (statusCode: number, body: unknown) => ({
@@ -18,7 +18,8 @@ const clean = (v: unknown, max = 1000) => (typeof v === 'string' ? v.trim().slic
  * PATCH { slug, id, status }                   → approve or dismiss a candidate
  */
 const handler: Handler = async (event: HandlerEvent) => {
-  if (!isAdminValid(event)) return json(401, { error: 'Unauthorized' });
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
   const store = getStorage('cms-editorial', event);
 
   try {

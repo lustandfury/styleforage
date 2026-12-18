@@ -1,4 +1,5 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
+import { requireAdmin } from './lib/auth';
 
 interface LinkPreview {
   url: string;
@@ -23,16 +24,9 @@ const handler: Handler = async (event: HandlerEvent) => {
     };
   }
 
-  // Validate admin passcode
-  const adminPasscode = event.headers['x-admin-passcode'];
-  const envAdminPasscode = process.env.ADMIN_PASSCODE;
-
-  if (!adminPasscode || !envAdminPasscode || adminPasscode !== envAdminPasscode) {
-    return {
-      statusCode: 401,
-      body: JSON.stringify({ error: 'Unauthorized' }),
-    };
-  }
+  // Validate admin passcode (wrong guesses are rate limited)
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
 
   const url = event.queryStringParameters?.url;
 

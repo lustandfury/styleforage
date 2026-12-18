@@ -1,5 +1,5 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
-import { isAdminValid } from './lib/auth';
+import { requireAdmin } from './lib/auth';
 import {
   draftNextReply,
   getConversation,
@@ -23,7 +23,9 @@ import {
  * - Drafts Roz asks for from the Inbox ("manual") always wait for her.
  */
 const handler: Handler = async (event: HandlerEvent) => {
-  if (event.httpMethod !== 'POST' || !isAdminValid(event)) return { statusCode: 401 };
+  if (event.httpMethod !== 'POST') return { statusCode: 405 };
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
   const { phone: rawPhone, manual } = JSON.parse(event.body || '{}');
   const phone = normalizePhone(rawPhone || '');
   if (!phone) return { statusCode: 400 };

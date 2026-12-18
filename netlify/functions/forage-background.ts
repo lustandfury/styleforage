@@ -1,6 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-import { generateId, isAdminValid } from './lib/auth';
+import { generateId, requireAdmin } from './lib/auth';
 import {
   forageKeys,
   planQueries,
@@ -20,7 +20,9 @@ import {
  * Progress and results are written to storage; the admin polls /api/forage.
  */
 const handler: Handler = async (event: HandlerEvent) => {
-  if (event.httpMethod !== 'POST' || !isAdminValid(event)) return { statusCode: 401 };
+  if (event.httpMethod !== 'POST') return { statusCode: 405 };
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
 
   const body = JSON.parse(event.body || '{}');
   const slug = typeof body.slug === 'string' ? body.slug : '';

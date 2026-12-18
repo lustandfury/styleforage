@@ -1,7 +1,7 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
 import { normalizePastedText } from './lib/text';
-import { generateId, isAdminValid, isViewValid } from './lib/auth';
+import { generateId, checkAdminOrViewer, requireAdmin } from './lib/auth';
 
 export interface Tip {
   id: string;
@@ -32,15 +32,8 @@ const handler: Handler = async (event: HandlerEvent) => {
     }
 
     if (event.httpMethod === 'GET') {
-      const isAdmin = isAdminValid(event);
-      const isViewer = await isViewValid(event, slug);
-
-      if (!isAdmin && !isViewer) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
+      const { denied } = await checkAdminOrViewer(event, slug);
+      if (denied) return denied;
 
       const tipsData = await store.get(`tips/${slug}`, { type: 'json' });
       const tips: Tip[] = Array.isArray(tipsData) ? tipsData as Tip[] : [];
@@ -53,12 +46,8 @@ const handler: Handler = async (event: HandlerEvent) => {
       };
     }
 
-    if (!isAdminValid(event)) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ error: 'Unauthorized' }),
-      };
-    }
+    const denied = await requireAdmin(event);
+    if (denied) return denied;
 
     if (event.httpMethod === 'POST') {
       const body = JSON.parse(event.body || '{}');

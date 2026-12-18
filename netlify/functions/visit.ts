@@ -1,5 +1,5 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
-import { checkRateLimit, isAdminValid, RATE_LIMITED_RESPONSE } from './lib/auth';
+import { checkRateLimit, requireAdmin, RATE_LIMITED_RESPONSE } from './lib/auth';
 import { cleanVisit, getVisit, saveVisit } from './lib/visit';
 
 const json = (statusCode: number, body: unknown) => ({
@@ -15,7 +15,8 @@ const json = (statusCode: number, body: unknown) => ({
  */
 const handler: Handler = async (event: HandlerEvent) => {
   if (event.httpMethod === 'GET') {
-    if (!isAdminValid(event)) return json(401, { error: 'Unauthorized' });
+    const denied = await requireAdmin(event);
+    if (denied) return denied;
     const visit = await getVisit(event, event.queryStringParameters?.ref || '');
     return visit ? json(200, visit) : json(404, { error: 'No visit with that reference' });
   }

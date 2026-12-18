@@ -1,7 +1,7 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
 import { normalizePastedText } from './lib/text';
-import { isAdminValid } from './lib/auth';
+import { requireAdmin } from './lib/auth';
 
 type Season = 'spring' | 'summer' | 'fall' | 'winter';
 
@@ -31,13 +31,9 @@ const handler: Handler = async (event: HandlerEvent) => {
   }
 
   try {
-    // Validate admin passcode
-    if (!isAdminValid(event)) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ error: 'Unauthorized' }),
-      };
-    }
+    // Validate admin passcode (wrong guesses are rate limited)
+    const denied = await requireAdmin(event);
+    if (denied) return denied;
 
     const body = JSON.parse(event.body || '{}');
     const { slug, id, title, caption, order, season } = body;

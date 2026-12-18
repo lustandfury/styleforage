@@ -1,6 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-import { generateId, isAdminValid, isViewValid } from './lib/auth';
+import { generateId, checkAdminOrViewer, requireAdmin } from './lib/auth';
 
 export interface LinkPreview {
   url: string;
@@ -61,15 +61,8 @@ const handler: Handler = async (event: HandlerEvent) => {
 
     // GET - List shopping items (admin or view access)
     if (event.httpMethod === 'GET') {
-      const isAdmin = isAdminValid(event);
-      const isViewer = await isViewValid(event, slug);
-
-      if (!isAdmin && !isViewer) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
+      const { denied } = await checkAdminOrViewer(event, slug);
+      if (denied) return denied;
 
       const itemsData = await store.get(`shopping/${slug}`, { type: 'json' });
       const items: ShoppingItem[] = Array.isArray(itemsData) ? itemsData as ShoppingItem[] : [];
@@ -90,15 +83,8 @@ const handler: Handler = async (event: HandlerEvent) => {
       const { id, checked } = body;
 
       // Check if this is a viewer-allowed update (only checked field)
-      const isAdmin = isAdminValid(event);
-      const isViewer = await isViewValid(event, slug);
-
-      if (!isAdmin && !isViewer) {
-        return {
-          statusCode: 401,
-          body: JSON.stringify({ error: 'Unauthorized' }),
-        };
-      }
+      const { isAdmin, denied } = await checkAdminOrViewer(event, slug);
+      if (denied) return denied;
 
       if (!id || typeof id !== 'string') {
         return {
@@ -186,12 +172,8 @@ const handler: Handler = async (event: HandlerEvent) => {
     }
 
     // All other operations require admin
-    if (!isAdminValid(event)) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ error: 'Unauthorized' }),
-      };
-    }
+    const denied = await requireAdmin(event);
+    if (denied) return denied;
 
     // POST - Create new item
     if (event.httpMethod === 'POST') {

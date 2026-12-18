@@ -30,9 +30,10 @@ export function safeEqual(a: string, b: string): boolean {
 }
 
 /**
- * Validate admin passcode
+ * Compare the X-Admin-Passcode header with ADMIN_PASSCODE. No rate limiting:
+ * endpoints must use requireAdmin() or checkAdmin(), which count wrong guesses.
  */
-export function isAdminValid(event: HandlerEvent): boolean {
+function isAdminValid(event: HandlerEvent): boolean {
   const adminPasscode = event.headers['x-admin-passcode'];
   const envAdminPasscode = process.env.ADMIN_PASSCODE;
   return !!(adminPasscode && envAdminPasscode && safeEqual(adminPasscode, envAdminPasscode));
@@ -65,21 +66,6 @@ export function credentialMatches(lookbook: LookbookAccess, credential: string):
   return !!lookbook.passcode && safeEqual(credential, lookbook.passcode);
 }
 
-/**
- * Validate view credential for a specific lookbook.
- * The X-View-Passcode header may hold the lookbook's 4-digit code or its private-link token.
- */
-export async function isViewValid(event: HandlerEvent, slug: string): Promise<boolean> {
-  const viewPasscode = event.headers['x-view-passcode'];
-  if (!viewPasscode) return false;
-
-  const store = getStorage('cms-editorial', event);
-  const data = await store.get('lookbooks', { type: 'json' });
-  const lookbooks: LookbookAccess[] = Array.isArray(data) ? data : [];
-  const lookbook = lookbooks.find(l => l.slug === slug);
-
-  return !!(lookbook && credentialMatches(lookbook, viewPasscode));
-}
 
 /** Best-effort client IP for rate limiting. */
 function getClientIp(event: HandlerEvent): string {
@@ -132,3 +118,110 @@ export const RATE_LIMITED_RESPONSE = {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ error: 'Too many attempts. Please wait a few minutes and try again.' }),
 };
+
+export const UNAUTHORIZED_RESPONSE = {
+  statusCode: 401,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ error: 'Unauthorized' }),
+};
+
+/** Wrong guesses allowed per client IP and bucket within the window. */
+const MAX_FAILED_GUESSES = 10;
+const FAILED_GUESS_WINDOW_MS = 15 * 60 * 1000;
+
+/**
+ * 'ok': the credential is right. 'missing': none was sent (not counted).
+ * 'invalid': wrong, and counted. 'limited': too many wrong guesses from this IP.
+ */
+export type CredentialCheck = 'ok' | 'missing' | 'invalid' | 'limited';
+
+/**
+ * Check a secret while limiting wrong guesses per client IP.
+ *
+ * The lockout is checked before the secret is compared, so a locked-out client
+ * is refused even when its guess is right. Otherwise the lockout would answer
+ * "wrong" for every guess but the correct one and guessing could carry on.
+ * Only wrong guesses are counted, so normal use is never slowed down.
+ * If Blobs is unavailable the check still runs, unlimited, rather than locking
+ * everyone out.
+ */
+export async function checkGuarded(
+  event: HandlerEvent,
+  bucket: string,
+  isValid: () => boolean | Promise<boolean>
+): Promise<Exclude<CredentialCheck, 'missing'>> {
+  const now = Date.now();
+  const key = `${bucket}/${getClientIp(event).replace(/[^\w.:-]/g, '_')}`;
+  let store: ReturnType<typeof getStorage> | null = null;
+  let record: RateLimitRecord | null = null;
+
+  try {
+    store = getStorage('rate-limits', event);
+    const existing = (await store.get(key, { type: 'json' })) as RateLimitRecord | null;
+    if (existing && existing.resetAt > now) record = existing;
+  } catch (error) {
+    console.error('Rate limit read failed:', error);
+    store = null;
+  }
+
+  if (record && record.count >= MAX_FAILED_GUESSES) return 'limited';
+  if (await isValid()) return 'ok';
+
+  if (store) {
+    const next: RateLimitRecord = record
+      ? { count: record.count + 1, resetAt: record.resetAt }
+      : { count: 1, resetAt: now + FAILED_GUESS_WINDOW_MS };
+    try {
+      await store.setJSON(key, next);
+    } catch (error) {
+      console.error('Rate limit write failed:', error);
+    }
+  }
+  return 'invalid';
+}
+
+/**
+ * Check the X-Admin-Passcode header. Wrong passcodes on every admin endpoint,
+ * and on the admin login, share one 'admin' guess budget per IP.
+ */
+export async function checkAdmin(event: HandlerEvent): Promise<CredentialCheck> {
+  if (!event.headers['x-admin-passcode']) return 'missing';
+  return checkGuarded(event, 'admin', () => isAdminValid(event));
+}
+
+/** null when the request has the right admin passcode, otherwise the 401 or 429 to return. */
+export async function requireAdmin(event: HandlerEvent) {
+  const result = await checkAdmin(event);
+  if (result === 'ok') return null;
+  return result === 'limited' ? RATE_LIMITED_RESPONSE : UNAUTHORIZED_RESPONSE;
+}
+
+/**
+ * Check the X-View-Passcode header (a lookbook's 4-digit code or its private-link
+ * token) against one lookbook. Shares the 'view' guess budget with the lookbook
+ * code screen.
+ */
+export async function checkView(event: HandlerEvent, slug: string): Promise<CredentialCheck> {
+  const credential = event.headers['x-view-passcode'];
+  if (!credential) return 'missing';
+  return checkGuarded(event, 'view', async () => {
+    const store = getStorage('cms-editorial', event);
+    const data = await store.get('lookbooks', { type: 'json' });
+    const lookbooks: LookbookAccess[] = Array.isArray(data) ? data : [];
+    const lookbook = lookbooks.find(l => l.slug === slug);
+    return !!(lookbook && credentialMatches(lookbook, credential));
+  });
+}
+
+/**
+ * For endpoints open to both the admin and the lookbook's client. `denied` is
+ * null when either credential is right, otherwise the 401 or 429 to return.
+ */
+export async function checkAdminOrViewer(event: HandlerEvent, slug: string) {
+  const admin = await checkAdmin(event);
+  if (admin === 'ok') return { isAdmin: true, denied: null };
+  const view = await checkView(event, slug);
+  if (view === 'ok') return { isAdmin: false, denied: null };
+  const denied = admin === 'limited' || view === 'limited' ? RATE_LIMITED_RESPONSE : UNAUTHORIZED_RESPONSE;
+  return { isAdmin: false, denied };
+}

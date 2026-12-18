@@ -492,7 +492,7 @@ export const Admin: React.FC = () => {
         setPasscode(code);
         setIsAuthenticated(true);
       } else if (!silent) {
-        setAuthError('Invalid code');
+        setAuthError(res.status === 429 ? 'Too many attempts. Please wait 15 minutes and try again.' : 'Invalid code');
       }
     } catch {
       if (!silent) {
@@ -526,24 +526,24 @@ export const Admin: React.FC = () => {
               <Lock size={32} />
             </div>
             <h1 className="font-serif text-2xl text-stone-900 mb-2">Admin Access</h1>
-            <p className="text-stone-500 text-sm">Enter your 4-digit code to manage lookbooks</p>
+            <p className="text-stone-500 text-sm">Enter your admin code to manage lookbooks</p>
           </div>
 
           <form onSubmit={handleAuthSubmit} className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm">
             <div className="mb-4">
               <label htmlFor="passcode" className="block text-xs font-bold text-stone-500 uppercase tracking-widest mb-2">
-                4-digit code
+                Admin code
               </label>
               <input
                 id="passcode"
                 type="password"
-                inputMode="numeric"
-                autoComplete="one-time-code"
+                autoComplete="current-password"
+                autoCapitalize="off"
+                spellCheck={false}
                 value={passcode}
-                onChange={(e) => setPasscode(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                className="w-full h-11 px-4 rounded-lg border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-center tracking-[0.4em] font-mono text-lg"
-                placeholder="0000"
-                maxLength={4}
+                onChange={(e) => setPasscode(e.target.value.trim().slice(0, 64))}
+                className="w-full h-11 px-4 rounded-lg border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-center tracking-[0.2em] font-mono text-lg"
+                maxLength={64}
                 autoFocus
               />
             </div>

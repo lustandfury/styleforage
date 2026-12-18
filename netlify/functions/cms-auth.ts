@@ -5,6 +5,7 @@ import {
   credentialMatches,
   isTokenActive,
   checkRateLimit,
+  checkGuarded,
   RATE_LIMITED_RESPONSE,
   type LookbookAccess,
 } from './lib/auth';
@@ -46,8 +47,6 @@ const handler: Handler = async (event: HandlerEvent) => {
 
     // Admin authentication
     if (body.type === 'admin') {
-      if (!(await checkRateLimit(event, 'admin-login'))) return RATE_LIMITED_RESPONSE;
-
       const passcode = body.passcode?.trim();
       const envAdminPasscode = process.env.ADMIN_PASSCODE;
 
@@ -56,9 +55,10 @@ const handler: Handler = async (event: HandlerEvent) => {
         console.error('ADMIN_PASSCODE environment variable not set');
         return json(500, { error: 'Server configuration error' });
       }
-      return safeEqual(passcode, envAdminPasscode)
-        ? json(200, { success: true })
-        : json(401, { error: 'Invalid code' });
+      // Shares the 'admin' guess budget with every admin endpoint
+      const result = await checkGuarded(event, 'admin', () => safeEqual(passcode, envAdminPasscode));
+      if (result === 'limited') return RATE_LIMITED_RESPONSE;
+      return result === 'ok' ? json(200, { success: true }) : json(401, { error: 'Invalid code' });
     }
 
     const store = getStorage('cms-editorial', event);
@@ -88,11 +88,11 @@ const handler: Handler = async (event: HandlerEvent) => {
       if (!slug || !credential) return json(400, { error: 'Code is required' });
 
       const lookbook = lookbooks.find(l => l.slug === slug);
-      if (!lookbook || !credentialMatches(lookbook, credential)) {
-        // Only count failures toward the limit, so returning clients aren't slowed down
-        if (!(await checkRateLimit(event, 'view'))) return RATE_LIMITED_RESPONSE;
-        return json(401, { error: 'Invalid code' });
-      }
+      // Only wrong guesses count, and a locked-out client is refused even with the
+      // right code, so the lockout can't be used to confirm a guess
+      const result = await checkGuarded(event, 'view', () => !!lookbook && credentialMatches(lookbook, credential));
+      if (result === 'limited') return RATE_LIMITED_RESPONSE;
+      if (result !== 'ok' || !lookbook) return json(401, { error: 'Invalid code' });
 
       const relatedLookbooks = lookbooks
         .filter(l => l.clientName.trim().toLowerCase() === lookbook.clientName.trim().toLowerCase())

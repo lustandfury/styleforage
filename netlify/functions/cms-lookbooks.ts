@@ -1,6 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
-import { generateId, generateAccessToken, isAdminValid } from './lib/auth';
+import { generateId, generateAccessToken, requireAdmin } from './lib/auth';
 
 export type Season = 'spring' | 'summer' | 'fall' | 'winter';
 
@@ -46,13 +46,9 @@ function slugify(name: string): string {
  * DELETE /api/cms-lookbooks?slug=xxx - Delete a lookbook (admin only)
  */
 const handler: Handler = async (event: HandlerEvent) => {
-  // Validate admin passcode for all operations
-  if (!isAdminValid(event)) {
-    return {
-      statusCode: 401,
-      body: JSON.stringify({ error: 'Unauthorized' }),
-    };
-  }
+  // Validate admin passcode for all operations (wrong guesses are rate limited)
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
 
   const store = getStorage('cms-editorial', event);
 

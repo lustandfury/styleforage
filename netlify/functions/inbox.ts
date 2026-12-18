@@ -1,5 +1,5 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
-import { isAdminValid } from './lib/auth';
+import { requireAdmin } from './lib/auth';
 import { activeProvider, isMessagingConfigured, sendMessage } from './lib/messaging';
 import {
   addEvent,
@@ -39,7 +39,8 @@ const FUNNEL: FunnelEventType[] = ['started', 'replied', 'intake_complete', 'fir
  * POST { phone, action, … } → send | discard | regenerate | message | stage | link-lookbook | delete
  */
 const handler: Handler = async (event: HandlerEvent) => {
-  if (!isAdminValid(event)) return json(401, { error: 'Unauthorized' });
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
 
   try {
     if (event.httpMethod === 'GET') {
