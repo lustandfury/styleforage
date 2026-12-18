@@ -73,7 +73,7 @@
   font-family:var(--card-font);
   font-weight:600;
 }
-.wardrobe-card {--card-font:'Cormorant Garamond',Georgia,serif; --card-gold:#d9ad4d; --card-value:#e9eef1}
+.wardrobe-card {--card-font:'Cormorant Garamond',Georgia,serif}
 .wardrobe-card .back {justify-content:space-between;font-family:var(--card-font)}
 .wardrobe-card .face {
   padding:5.5cqw;
@@ -133,9 +133,8 @@
 .wardrobe-card .line:first-child {align-items:flex-start}
 .wardrobe-card .card-brand {display:grid;grid-template-columns:max-content}
 .wardrobe-card .card-brand svg {width:0;min-width:100%;height:auto;letter-spacing:.08em;font-family:var(--card-font);font-weight:600}
-.wardrobe-card .card-brand {color:var(--card-value);text-shadow:0 -1px 0 rgb(0 0 0 / .5)}
 .wardrobe-card .logo {font:700 4.45cqw 'Cormorant Garamond',Georgia,serif;letter-spacing:.03em}
-.wardrobe-card .back .message {
+.wardrobe-card .card-brand, .wardrobe-card .back .message {
   color:#080a0b;
   text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);
 }
@@ -230,35 +229,52 @@ html[data-look='classic'] .wardrobe-card .back {
   .membership-runway {height: 125svh; background: rgb(var(--membership-ground))}
 }
 
-/* Pass fields: gold label over a light value, as the wallet pass sets them (label and foreground colours). */
+/* Fields keep the original card's engraving: dark letters pressed into the metal, label and value on one
+   line, gold only on the member number. */
 .wardrobe-card .back-fields, .wardrobe-card .terms, .wardrobe-card .back-head {text-align:left}
-.wardrobe-card .field {display:flex;flex-direction:column;gap:.5cqw;text-transform:none;letter-spacing:0}
-.wardrobe-card .field.end {align-items:flex-end;text-align:right}
-.wardrobe-card .label {
-  font:700 1.95cqw/1.1 var(--card-font);
-  letter-spacing:.16em;
+.wardrobe-card .field {display:flex;align-items:baseline;gap:.7em;white-space:nowrap}
+.wardrobe-card .label, .wardrobe-card .value {
+  font:600 2.5cqw/1.2 var(--card-font);
+  letter-spacing:.1em;
   text-transform:uppercase;
-  color:var(--card-gold);
-}
-.wardrobe-card .value {
-  font:600 2.9cqw/1.15 var(--card-font);
-  letter-spacing:.04em;
   font-variant-numeric:lining-nums;
-  color:var(--card-value);
-  text-shadow:0 -1px 0 rgb(0 0 0 / .5);
+  color:#080a0b;
+  text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);
 }
-.wardrobe-card .line .value {text-transform:uppercase;letter-spacing:.1em}
-.wardrobe-card .value.number {font-size:3.6cqw;letter-spacing:.08em}
-.wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-46%)}
+.wardrobe-card .gold-text {
+  color:#d9ad4d;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+.wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-50%);gap:.9em}
 .wardrobe-card .value.amount {
-  font-size:12.5cqw;
-  font-weight:600;
-  line-height:.95;
-  letter-spacing:-.01em;
+  font-size:8.5cqw;
+  line-height:1;
+  letter-spacing:.01em;
+  text-transform:none;
   font-variant-numeric:lining-nums tabular-nums;
+  text-shadow:0 1.5px 0 rgb(255 255 255 / .28), 0 -1.5px 0 rgb(0 0 0 / .6);
 }
 
-/* Back: the pass's back fields, a lookbook code and the terms line. */
+/* Back: the pass's back fields, a lookbook code and the terms line, gold labels over plain values. */
+.wardrobe-card .back .field {flex-direction:column;align-items:flex-start;gap:.5cqw;white-space:normal}
+.wardrobe-card .back .label {
+  font:700 1.95cqw/1.1 var(--card-font);
+  letter-spacing:.16em;
+  color:#d9ad4d;
+  text-shadow:none;
+}
+.wardrobe-card .back .value {
+  font:600 2.7cqw/1.15 var(--card-font);
+  letter-spacing:.04em;
+  text-transform:none;
+  font-variant-numeric:lining-nums;
+  color:#e9eef1;
+  text-shadow:none;
+}
 .wardrobe-card .back-head {display:flex;justify-content:space-between;align-items:flex-start;width:100%}
 .wardrobe-card .lookbook {display:flex;flex-direction:column;align-items:center;gap:1cqw}
 .wardrobe-card .lookbook .label {font-size:1.6cqw;letter-spacing:.12em}
@@ -270,13 +286,13 @@ html[data-look='classic'] .wardrobe-card .back {
   gap:2.6cqw 5cqw;
   width:100%;
 }
-.wardrobe-card .back .value {font-size:2.7cqw;text-shadow:none}
 .wardrobe-card .terms {
   font:italic 500 2.2cqw/1 var(--card-font);
   color:rgb(233 238 241 / .62);
+  text-shadow:none;
   width:100%;
 }
-html[data-look='classic'] .wardrobe-card .back {--card-value:#1d262d}
+html[data-look='classic'] .wardrobe-card .back .value {color:#1d262d}
 html[data-look='classic'] .wardrobe-card .back .label {color:#8e6826}
 html[data-look='classic'] .wardrobe-card .back .terms {color:#4b5862}
 

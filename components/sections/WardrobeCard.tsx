@@ -240,7 +240,7 @@ function CardFaces({ savings }: { savings: number }) {
               </span>
               <span className="field end">
                 <span className="label">{statusLabel(member.number)}</span>
-                <span className="value number">{memberNumber(member.number)}</span>
+                <span className="value number gold-text">{memberNumber(member.number)}</span>
               </span>
             </span>
             <span className="field savings">
