@@ -15,6 +15,9 @@ const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default
 const LookbookLogin = lazy(() => import('./pages/LookbookLogin').then(module => ({ default: module.LookbookLogin })));
 const AdminInbox = lazy(() => import('./pages/AdminInbox').then(module => ({ default: module.AdminInbox })));
 const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({ default: module.LookbookLink })));
+// Design variants for the GTM test (not indexed): /a refines the current system, /b is a bold redesign
+const VariantA = lazy(() => import('./pages/VariantA').then(module => ({ default: module.VariantA })));
+const VariantB = lazy(() => import('./pages/VariantB').then(module => ({ default: module.VariantB })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
 /** Set to true to show the AI Stylist chat on non-booking pages */
@@ -52,6 +55,8 @@ const AppLayout = () => {
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
   // Home page has hero that extends behind the header, so no padding needed
   const isHomePage = location.pathname === '/';
+  // The design variants bring their own header and footer, and skip the welcome screen
+  const isVariant = /^\/(a|b)\/?$/.test(location.pathname);
 
   // The visitor's theme dresses the main site only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
@@ -67,7 +72,7 @@ const AppLayout = () => {
     media.addEventListener('change', syncTheme);
     window.addEventListener('sf-theme-change', syncTheme);
     // The welcome stays visually independent of the site theme.
-    if (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome()) {
+    if (!isVariant && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
       setWelcoming(true);
     } else {
       document.documentElement.classList.remove('sf-welcoming');
@@ -76,23 +81,25 @@ const AppLayout = () => {
       media.removeEventListener('change', syncTheme);
       window.removeEventListener('sf-theme-change', syncTheme);
     };
-  }, [isStandalonePage]);
+  }, [isStandalonePage, isVariant]);
   
   return (
     <>
     {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
     <div className="min-h-screen flex flex-col font-sans text-stone-900" data-site>
-      {!isStandalonePage && <Header />}
+      {!isStandalonePage && !isVariant && <Header />}
       {/* pt-20 added to offset the fixed header height, except on home page where hero overlays header */}
       <main
         id="main-content"
-        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isHomePage ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
+        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isHomePage && !isVariant ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
         tabIndex={-1}
       >
         <ErrorBoundary>
           <Suspense fallback={<div className="min-h-[50vh]" aria-hidden="true" />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/a" element={<VariantA />} />
+              <Route path="/b" element={<VariantB />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/book/:serviceId" element={<BookingPage />} />
               <Route path="/admin" element={<Admin />} />
@@ -106,7 +113,7 @@ const AppLayout = () => {
           </Suspense>
         </ErrorBoundary>
       </main>
-      {!isStandalonePage && <Footer />}
+      {!isStandalonePage && !isVariant && <Footer />}
       {SHOW_AI_CHAT && !isStandalonePage && (
         <Suspense fallback={null}>
           <AiStylist />

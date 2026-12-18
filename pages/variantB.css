@@ -1,0 +1,112 @@
+/*
+ * Variant B (/b): a bold, editorial redesign. Bone, ink and one vermilion accent; Instrument Serif for display,
+ * Inter Tight for text. Applied as html.vb-on while the page is mounted so the shared message box and the
+ * get-ready sheet (portalled outside the page) wear the same palette. Light and dark follow data-theme.
+ */
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource-variable/inter-tight/wght.css';
+
+html.vb-on {
+  --vb-bg: #EFE8DD;
+  --vb-surface: #FAF6EF;
+  --vb-ink: #1A1611;
+  --vb-muted: #5C5248;
+  --vb-line: #D3C7B6;
+  --vb-accent: #B23A22;
+  --vb-accent-hover: #962F1A;
+  --vb-on-accent: #FFFFFF;
+  --vb-deep: #1C1713;
+  --vb-on-deep: #EFE8DD;
+  --vb-on-deep-muted: #B4A898;
+  --vb-deep-line: #3A322A;
+  --vb-accent-on-deep: #EE6A48;
+
+  /* The shared components (message box, sheet) use the site tokens: point them at this palette */
+  --font-sans: 'Inter Tight Variable', 'Inter', sans-serif;
+  --color-brand: var(--vb-accent);
+  --color-brand-dark: var(--vb-accent-hover);
+  --color-stone-50: #F6F1E8;
+  --color-stone-100: #EDE5D8;
+  --color-stone-200: #DDD2C2;
+  --color-stone-300: #C6B9A6;
+  --color-stone-400: #8F8272;
+  --color-stone-500: #6E6356;
+  --color-stone-600: #5C5248;
+  --color-stone-700: #433B33;
+  --color-stone-800: #2C2620;
+  --color-stone-900: #1A1611;
+  --color-stone-950: #110E0B;
+  --color-sand-50: var(--vb-bg);
+  --color-sand-100: var(--vb-bg);
+  --color-sage-100: #F3DDD5;
+  --color-sage-300: #E39A84;
+  --color-sage-500: var(--vb-accent);
+  --color-sage-600: var(--vb-accent);
+  --color-sage-700: var(--vb-accent-hover);
+  --color-sage-900: var(--vb-deep);
+  --surface: var(--vb-surface);
+  background-color: var(--vb-bg);
+}
+
+html.vb-on[data-theme='dark'] {
+  --vb-bg: #14110D;
+  --vb-surface: #1F1A15;
+  --vb-ink: #EFE8DD;
+  --vb-muted: #A99D8E;
+  --vb-line: #3A322A;
+  --vb-accent: #EE6A48;
+  --vb-accent-hover: #F4846A;
+  --vb-on-accent: #14110D;
+  --vb-deep: #0A0806;
+  --vb-on-deep: #EFE8DD;
+  --vb-on-deep-muted: #A99D8E;
+  --vb-deep-line: #2C251F;
+  --vb-accent-on-deep: #EE6A48;
+
+  --color-stone-50: #1A1612;
+  --color-stone-100: #231E19;
+  --color-stone-200: #332B24;
+  --color-stone-300: #4A4037;
+  --color-stone-400: #8A7E70;
+  --color-stone-500: #A99D8E;
+  --color-stone-600: #C2B7A9;
+  --color-stone-700: #D8CFC3;
+  --color-stone-800: #E7E0D5;
+  --color-stone-900: #EFE8DD;
+  --color-stone-950: #F7F2EA;
+  --color-sage-100: #3A1E16;
+  background-color: var(--vb-bg);
+}
+html.vb-on body { background-color: var(--vb-bg); }
+
+/* White surfaces become the warm paper surface, in both themes and in the portalled sheet */
+html.vb-on .bg-white,
+html.vb-on[data-theme] [data-site] .bg-white,
+html.vb-on[data-theme] [role='dialog'] .bg-white { background-color: var(--vb-surface); }
+html.vb-on[data-theme] [data-site] .bg-white\/95 { background-color: color-mix(in oklab, var(--vb-surface) 95%, transparent); }
+/* Buttons on the accent: their text follows the accent's pair (white in light, ink in dark) */
+html.vb-on .bg-brand { color: var(--vb-on-accent); }
+
+/* Display type: Instrument Serif wherever the shared components ask for the serif */
+html.vb-on .font-serif,
+html.vb-on[data-theme] [data-site] .font-serif { font-family: 'Instrument Serif', serif; font-weight: 400 !important; }
+
+.vb { font-family: 'Inter Tight Variable', 'Inter', sans-serif; color: var(--vb-ink); background: var(--vb-bg); }
+.vb-display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.015em; }
+.vb-label { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.vb :focus-visible { outline: 2px solid var(--vb-accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Hide the horizontal scrollbar on swipe rows */
+.vb-noscroll { scrollbar-width: none; }
+.vb-noscroll::-webkit-scrollbar { display: none; }
+
+/* A very light paper grain on the deep sections */
+.vb-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-swap { animation: vb-swap 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes vb-swap { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
+}
