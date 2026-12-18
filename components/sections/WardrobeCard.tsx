@@ -30,6 +30,8 @@ export function WardrobeCard() {
   const member = sampleMember(useImagePreference());
   const [savings, setSavings] = useState(SAMPLE_PREVIOUS_SAVINGS);
   const [toast, setToast] = useState(false);
+  /** Set when the update lands: a gold light runs the card's border, then the border keeps a faint gold shimmer. */
+  const [landed, setLanded] = useState(false);
   /** Starts the savings update; called once the card has settled in view. */
   const land = useRef<() => void>(() => {});
 
@@ -40,6 +42,7 @@ export function WardrobeCard() {
     const target = SAMPLE_MEMBER.savingsThisYear;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setSavings(target);
+      setLanded(true);
       return;
     }
     let started = false;
@@ -52,6 +55,7 @@ export function WardrobeCard() {
       observer.disconnect();
       window.removeEventListener('scroll', check);
       setToast(true);
+      setLanded(true);
       gsap.to(counter, {
         value: target,
         duration: 1.4,
@@ -186,12 +190,22 @@ export function WardrobeCard() {
           <feComposite in="shade" in2="innerEdge" operator="in" result="innerShadow" />
           <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="innerShadow" /></feMerge>
         </filter>
+        {/* The card's gold, for the border ring, and a soft bloom for the light that runs it. */}
+        <linearGradient id="wardrobe-card-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff0b3" />
+          <stop offset=".38" stopColor="#d9ad4d" />
+          <stop offset=".65" stopColor="#8e6826" />
+          <stop offset="1" stopColor="#f6d887" />
+        </linearGradient>
+        <filter id="wardrobe-card-bloom" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation=".8" />
+        </filter>
       </defs>
     </svg>
     <button
       ref={button}
       type="button"
-      className="wardrobe-card"
+      className={`wardrobe-card${landed ? ' is-landed' : ''}`}
       aria-label={flipped
         ? "It's handled. Show card front"
         : `Style Forage Executive Membership card, ${member.name}, ${statusLabel(member.number)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
@@ -216,7 +230,7 @@ export function WardrobeCard() {
     </button>
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
-        <div className="wardrobe-card"><CardFaces member={member} savings={savings} /><SavingsToast shown={toast} /></div>
+        <div className={`wardrobe-card${landed ? ' is-landed' : ''}`}><CardFaces member={member} savings={savings} /><SavingsToast shown={toast} /></div>
       </div>,
       document.body,
     )}
@@ -301,8 +315,33 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
             </span>
             <span className="terms">Membership card only. No payment value.</span>
           </span>
+          <GoldRing />
+          <GoldRing back />
         </span>
       </span>
+  );
+}
+
+/**
+ * The gold border that lights up when the update lands, one per face so it turns with the card. The path
+ * length is normalised to 100 so the running light keeps one speed along the long and short sides.
+ */
+function GoldRing({ back = false }: { back?: boolean }) {
+  const edge = { x: 0.7, y: 0.7, width: 163.6, height: 98.6, rx: 6.3, pathLength: 100 };
+  return (
+    <span className={`gold-ring${back ? ' ring-back' : ''}`}>
+    <svg viewBox="0 0 165 100" aria-hidden="true">
+      <g className="ring-shimmer">
+        <rect {...edge} className="ring-bloom" />
+        <rect {...edge} className="ring-gold" />
+        <rect {...edge} className="ring-glint" />
+      </g>
+      <g className="ring-flash">
+        <rect {...edge} className="ring-bloom" />
+        <rect {...edge} className="ring-head" />
+      </g>
+    </svg>
+    </span>
   );
 }
 
