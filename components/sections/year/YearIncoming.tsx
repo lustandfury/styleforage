@@ -5,20 +5,21 @@ import { YearHeading, Replay } from './YearHeading';
 import './year.css';
 
 /**
- * Variant 1, "Incoming": the dates arrive one by one, like texts in the thread. Each lands with Roz
+ * "The membership, in practice" (section 05, right before Pricing): a sample year whose dates arrive one
+ * by one, like texts in the thread. Each lands with Roz
  * planning (typing dots, placeholder lines), then resolves into the call she made and how far out.
  * Rows keep their height throughout, so nothing on the page jumps.
  */
 export const YearIncoming: React.FC = () => {
   const [ref, inView] = useInView<HTMLOListElement>(0.3);
   // Step 2i+1: date i arrives and Roz is planning. Step 2i+2: the look is ready.
-  const { step, replay, done } = useSequence(YEAR.length * 2, inView, (s) => (s === 0 ? 250 : s % 2 ? 1150 : 380));
+  const { step, replay, done, reduced } = useSequence(YEAR.length * 2, inView, (s) => (s === 0 ? 250 : s % 2 ? 1150 : 380));
 
   return (
-    <section className="bg-sand-200 py-16 md:py-24 border-t border-stone-100" aria-labelledby="year-incoming-title">
+    <section id="year" className="bg-sand-200 py-16 md:py-24 scroll-mt-24 border-t border-stone-100" aria-labelledby="year-incoming-title">
       <div className="container mx-auto max-w-[1400px] px-4 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 lg:gap-20">
         <YearHeading id="year-incoming-title" className="md:sticky md:top-28 md:self-start">
-          <Replay onClick={replay} show={done} className="mt-6 hidden md:inline-flex" />
+          <div className="mt-6 hidden md:block"><Replay onClick={replay} show={done && !reduced} /></div>
         </YearHeading>
 
         <ol ref={ref} className="mt-10 md:mt-0 space-y-3" aria-label="A sample year">
@@ -32,7 +33,7 @@ export const YearIncoming: React.FC = () => {
                   arrived ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                 }`}
               >
-                <div className={`w-12 md:w-14 shrink-0 rounded-xl text-center py-2 transition-colors duration-500 ${ready ? 'bg-sage-50' : 'bg-stone-100'}`}>
+                <div className={`w-12 md:w-14 shrink-0 self-start rounded-xl text-center py-2 transition-colors duration-500 ${ready ? 'bg-sage-50' : 'bg-stone-100'}`}>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-500">{d.month}</p>
                   <p className="font-serif text-2xl font-semibold leading-none text-stone-900 mt-1">{d.day}</p>
                 </div>
@@ -64,7 +65,7 @@ export const YearIncoming: React.FC = () => {
             );
           })}
         </ol>
-        <Replay onClick={replay} show={done} className="mt-5 md:hidden" />
+        <div className="mt-5 md:hidden"><Replay onClick={replay} show={done && !reduced} /></div>
       </div>
     </section>
   );

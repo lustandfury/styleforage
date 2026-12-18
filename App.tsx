@@ -17,7 +17,6 @@ const AdminInbox = lazy(() => import('./pages/AdminInbox').then(module => ({ def
 const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({ default: module.LookbookLink })));
 // Design variants for the GTM test (not indexed): /a refines the current system, /b is a bold redesign
 const VariantA = lazy(() => import('./pages/VariantA').then(module => ({ default: module.VariantA })));
-const YearLab = lazy(() => import('./pages/YearLab').then(module => ({ default: module.YearLab })));
 const VariantB = lazy(() => import('./pages/VariantB').then(module => ({ default: module.VariantB })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
@@ -101,7 +100,6 @@ const AppLayout = () => {
               <Route path="/" element={<Home />} />
               <Route path="/a" element={<VariantA />} />
               <Route path="/b" element={<VariantB />} />
-              <Route path="/lab/year" element={<YearLab />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/book/:serviceId" element={<BookingPage />} />
               <Route path="/admin" element={<Admin />} />

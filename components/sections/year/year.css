@@ -25,27 +25,8 @@
 .year-dots i:nth-child(3) { animation-delay: .3s }
 @keyframes year-dot { 0%, 100% { opacity: .25; transform: translateY(0) } 40% { opacity: .9; transform: translateY(-2px) } }
 
-/* A soft ring that pulses once when something becomes active */
-.year-ping { position: relative }
-.year-ping::after {
-  content: ''; position: absolute; inset: -4px; border-radius: inherit;
-  border: 1.5px solid var(--color-sage-500); opacity: 0;
-  animation: year-ping 1.2s ease-out 1;
-}
-@keyframes year-ping { 0% { opacity: .7; transform: scale(.92) } 100% { opacity: 0; transform: scale(1.25) } }
 
-/* Text being written in */
-.year-caret::after {
-  content: ''; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -.15em;
-  background: currentColor; animation: year-caret .9s steps(1) infinite;
-}
-@keyframes year-caret { 50% { opacity: 0 } }
 
 @media (prefers-reduced-motion: reduce) {
-  .year-skeleton, .year-dots i, .year-ping::after, .year-caret::after { animation: none }
+  .year-skeleton, .year-dots i { animation: none }
 }
-
-/* A bar that fills over the time a date is shown */
-.year-fill { transform-origin: left; animation: year-fill var(--year-dwell, 6s) linear 1 both }
-@keyframes year-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
-@media (prefers-reduced-motion: reduce) { .year-fill { animation: none; transform: scaleX(0) } }

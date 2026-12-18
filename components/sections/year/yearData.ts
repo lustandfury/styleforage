@@ -14,8 +14,6 @@ export const YEAR = [
 ];
 export type YearEvent = (typeof YEAR)[number];
 
-export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 export const pieces = (d: YearEvent) =>
   d.buy ? `${d.own} pieces you own, ${d.buy} to buy` : `${d.own} pieces you own, nothing to buy`;
 
