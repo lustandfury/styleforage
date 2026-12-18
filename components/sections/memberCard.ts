@@ -66,7 +66,7 @@ export function dollars(amount: number): string {
 
 /** The iPhone change message when savings update (PRD R7). One line, no exclamation marks. */
 export function changeMessage(amount: number): string {
-  return `Trade savings this year: ${dollars(amount)}`;
+  return `Savings this year: ${dollars(amount)}`;
 }
 
 /** Pass colours: the flat values a wallet pass accepts, taken from the site card's metal and gold. */

@@ -261,8 +261,8 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
               </span>
             </span>
             <span className="field savings">
-              <span className="label">Trade savings this year</span>
-              <span className="value amount">{dollars(savings)}</span>
+              <span className="label">Savings this year</span>
+              <span className="value amount gold-text">{dollars(savings)}</span>
             </span>
             <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" /></span>
             <span className="line">
