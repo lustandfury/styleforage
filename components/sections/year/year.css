@@ -1,0 +1,51 @@
+/* Shared motion for the sample-year variants. Everything here is decoration: with reduced motion the
+   components render their finished state and these never run. */
+
+/* A placeholder line while Roz is "planning" */
+.year-skeleton {
+  display: block;
+  height: .7em;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    color-mix(in oklab, currentColor 10%, transparent) 0%,
+    color-mix(in oklab, currentColor 18%, transparent) 50%,
+    color-mix(in oklab, currentColor 10%, transparent) 100%);
+  background-size: 200% 100%;
+  animation: year-shimmer 1.4s linear infinite;
+}
+@keyframes year-shimmer { from { background-position: 100% 0 } to { background-position: -100% 0 } }
+
+/* Three dots, like a reply being typed */
+.year-dots { display: inline-flex; gap: 3px; align-items: center }
+.year-dots i {
+  width: 4px; height: 4px; border-radius: 999px; background: currentColor; opacity: .35;
+  animation: year-dot 1s ease-in-out infinite;
+}
+.year-dots i:nth-child(2) { animation-delay: .15s }
+.year-dots i:nth-child(3) { animation-delay: .3s }
+@keyframes year-dot { 0%, 100% { opacity: .25; transform: translateY(0) } 40% { opacity: .9; transform: translateY(-2px) } }
+
+/* A soft ring that pulses once when something becomes active */
+.year-ping { position: relative }
+.year-ping::after {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit;
+  border: 1.5px solid var(--color-sage-500); opacity: 0;
+  animation: year-ping 1.2s ease-out 1;
+}
+@keyframes year-ping { 0% { opacity: .7; transform: scale(.92) } 100% { opacity: 0; transform: scale(1.25) } }
+
+/* Text being written in */
+.year-caret::after {
+  content: ''; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -.15em;
+  background: currentColor; animation: year-caret .9s steps(1) infinite;
+}
+@keyframes year-caret { 50% { opacity: 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+  .year-skeleton, .year-dots i, .year-ping::after, .year-caret::after { animation: none }
+}
+
+/* A bar that fills over the time a date is shown */
+.year-fill { transform-origin: left; animation: year-fill var(--year-dwell, 6s) linear 1 both }
+@keyframes year-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) { .year-fill { animation: none; transform: scaleX(0) } }
