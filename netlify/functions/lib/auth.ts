@@ -145,9 +145,6 @@ export type CredentialCheck = 'ok' | 'missing' | 'invalid' | 'limited';
  * If Blobs is unavailable the check still runs, unlimited, rather than locking
  * everyone out.
  */
-/** TEMPORARY diagnostics for the deploy-preview test; remove after. */
-export const guardDebug: string[] = [];
-
 export async function checkGuarded(
   event: HandlerEvent,
   bucket: string,
@@ -164,10 +161,8 @@ export async function checkGuarded(
     if (existing && existing.resetAt > now) record = existing;
   } catch (error) {
     console.error('Rate limit read failed:', error);
-    guardDebug.push(`read-error:${(error as Error)?.name}:${String((error as Error)?.message).slice(0, 80)}`);
     store = null;
   }
-  guardDebug.push(`count:${record?.count ?? 0}`);
 
   if (record && record.count >= MAX_FAILED_GUESSES) return 'limited';
   if (await isValid()) return 'ok';
@@ -178,10 +173,8 @@ export async function checkGuarded(
       : { count: 1, resetAt: now + FAILED_GUESS_WINDOW_MS };
     try {
       await store.setJSON(key, next);
-      guardDebug.push(`wrote:${next.count}`);
     } catch (error) {
       console.error('Rate limit write failed:', error);
-      guardDebug.push(`write-error:${(error as Error)?.name}`);
     }
   }
   return 'invalid';
