@@ -29,7 +29,7 @@ export function shouldWelcome(): boolean {
   try { return !localStorage.getItem(IMAGE_PREF_KEY); } catch { return true; }
 }
 
-export const LookWelcome: React.FC<{ onDone: () => void; onSelect?: () => void }> = ({ onDone, onSelect }) => {
+export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
   const [darkMode, setDarkMode] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
@@ -74,7 +74,6 @@ export const LookWelcome: React.FC<{ onDone: () => void; onSelect?: () => void }
   const choosePreference = (choice: 'women' | 'men') => {
     if (picked) return;
     setPicked(choice);
-    onSelect?.();
     try { localStorage.setItem(IMAGE_PREF_KEY, choice); } catch { /* keep the choice for this visit */ }
     window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
     const html = document.documentElement;
