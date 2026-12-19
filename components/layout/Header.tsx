@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
+import React, { useCallback, useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { Button } from '../ui/Button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ROZ_NUMBER, useTextStart } from '../sections/TextRoz';
 import { Menu, X } from 'lucide-react';
 import { ImagePreferenceToggle } from '../look/LookMenu';
+import { MenuOverlay } from './MenuOverlay';
 
 type NavItemBase = {
   id: string;
@@ -57,7 +58,7 @@ export const Header: React.FC = () => {
   // Desktop: white text only over a dark section while the bar is still flat (the floating pill is always light)
   const lightText = isNavDark && !isScrolledDown;
 
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
   const handleNavAction = (item: NavItem) => {
     closeMobileMenu();
@@ -291,87 +292,19 @@ export const Header: React.FC = () => {
       </header>
 
       {/* Mobile menu: full-screen overlay */}
-      <div
-        className={`fixed inset-0 z-50 lg:hidden flex flex-col overflow-y-auto mobile-menu-leather transition-[opacity,visibility] duration-500 ease-in-out motion-reduce:transition-none ${
-          isMobileMenuOpen ? 'visible opacity-100 pointer-events-auto' : 'invisible opacity-0 pointer-events-none'
-        }`}
-        role="dialog"
-        aria-modal
-        aria-label="Navigation menu"
-        aria-hidden={!isMobileMenuOpen}
-      >
-        {/* Menu header row: logo + close */}
-        <div className="flex items-center justify-between gap-2 px-4 h-20 shrink-0">
-          <span className={`inline-block min-w-0 ${hasScrolledOnce ? 'px-3 py-2' : ''}`}>
-          <Link
-            to="/"
-            onClick={closeMobileMenu}
-            className="font-serif text-xl font-bold tracking-[2px] text-white uppercase cursor-pointer"
-            style={{ fontWeight: 700 }}
-          >
-            STYLE FORAGE
-          </Link>
-          </span>
-          <button
-            type="button"
-            onClick={closeMobileMenu}
-            className="px-3 py-1.5 rounded-full text-white hover:bg-sage-800 cursor-pointer transition-colors"
-            aria-label="Close menu"
-          >
-            <X size={24} aria-hidden />
-          </button>
-        </div>
-
-        {/* Nav items — vertically centered, staggered animation */}
-        <nav className="flex flex-col px-4 pt-5 md:px-10" aria-label="Main navigation">
-          <div className={`transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}>
-            <ImagePreferenceToggle dark />
-          </div>
-          {NAV_ITEMS.map((item, i) => {
-            const isActive = 'path' in item ? location.pathname === item.path : activeNav === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavAction(item)}
-                className={`group w-full flex items-center justify-between py-3 border-b border-sage-700/50 text-left cursor-pointer touch-manipulation transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-                  isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
-                }`}
-                style={{ transitionDelay: isMobileMenuOpen ? `${i * 45 + 60}ms` : '0ms' }}
-              >
-                <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-sage-400 shrink-0 tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <span className={`font-serif block leading-none transition-colors duration-200 ${isActive ? 'text-white' : 'text-white/80 group-hover:text-white'}`}
-                      style={{ fontSize: 'clamp(1.6rem, 6vw, 2.4rem)', fontWeight: 700 }}
-                    >{item.label}</span>
-                    <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-sage-400 block mt-1">{item.description}</span>
-                  </div>
-                </div>
-                <span className="text-sage-400 text-xl transition-transform duration-300 group-hover:translate-x-1 shrink-0 ml-4" aria-hidden>→</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Text us — animates in last */}
-        <div
-          className={`px-4 pb-8 pt-5 shrink-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 50}ms` : '0ms' }}
-        >
-          <a
-            href={textHref}
-            className="block text-center w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-sage-900 transition-colors cursor-pointer"
-            onClick={closeMobileMenu}
-          >
-            Text us
-          </a>
-        </div>
-      </div>
+      <MenuOverlay
+        open={isMobileMenuOpen}
+        onClose={closeMobileMenu}
+        brand={<Link to="/" onClick={closeMobileMenu} className="cursor-pointer font-serif text-xl font-bold uppercase tracking-[2px] text-white">STYLE FORAGE</Link>}
+        items={NAV_ITEMS.map((item) => ({
+          id: item.id,
+          label: item.label,
+          description: item.description,
+          active: 'path' in item ? location.pathname === item.path : activeNav === item.id,
+          onSelect: () => handleNavAction(item),
+        }))}
+        cta={{ label: 'Text us', href: textHref }}
+      />
     </>
   );
 };

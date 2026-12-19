@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { useReducedMotion } from '../components/sections/year/yearData';
 import '../components/sections/year/year.css';
@@ -9,6 +9,7 @@ import { BehindStory } from '../components/variants/BehindStory';
 import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
+import { MenuOverlay } from '../components/layout/MenuOverlay';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
 import { srcSetFor } from '../utils/srcSet';
@@ -78,21 +79,16 @@ const FAQS = [
 ];
 
 const NAV = [
-  { href: '#how', label: 'How it works' },
-  { href: '#services', label: 'Retainer' },
-  { href: '#questions', label: 'Questions' },
+  { href: '#how', label: 'How it works', description: 'Fewer clothes, better mornings' },
+  { href: '#services', label: 'Retainer', description: 'Ways to work together' },
+  { href: '#questions', label: 'Questions', description: 'Good to know' },
 ];
 
-/** Top bar. On phones the links and the Women / Men switch fold into a menu; Text Style Forage stays in view. */
+/** Top bar. On phones the links and the Women / Men switch fold into the full-screen menu (MenuOverlay). */
 const TopBar: React.FC = () => {
   const [open, setOpen] = useState(false);
   const menuId = useId();
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
   return (
     <div className="absolute inset-x-0 top-0 z-30">
       <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
@@ -126,25 +122,20 @@ const TopBar: React.FC = () => {
           </button>
         </nav>
       </div>
-      <div
+      <MenuOverlay
         id={menuId}
-        hidden={!open}
-        className="mx-4 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl md:hidden"
-      >
-        <ul>
-          {NAV.map((n) => (
-            <li key={n.href}>
-              <a href={n.href} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-4 text-[16px] font-medium text-stone-900 hover:bg-stone-50">
-                {n.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-1 border-t border-stone-100 px-4 pt-4 pb-2">
-          <p className="mb-2 text-[13px] text-stone-500">Show photos of</p>
-          <ImagePreferenceToggle className="" />
-        </div>
-      </div>
+        open={open}
+        onClose={close}
+        brand={<a href="/" onClick={close} className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] sm:text-[1.35rem]"><Wordmark tone="ink" /></a>}
+        items={NAV.map((n) => ({
+          id: n.href,
+          label: n.label,
+          description: n.description,
+          // After the menu has closed and the page can scroll again
+          onSelect: () => requestAnimationFrame(() => document.querySelector(n.href)?.scrollIntoView({ behavior: 'smooth' })),
+        }))}
+        cta={{ label: 'Text Style Forage', onClick: () => startChat(CHAT_RETAINER.general) }}
+      />
     </div>
   );
 };

@@ -105,6 +105,8 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
 
   /** Which way the last swipe went, so the incoming photo slides in from that side (tabs and autoplay just crossfade) */
   const [swipeDirection, setSwipeDirection] = useState<'next' | 'prev' | null>(null);
+  /** Once someone swipes, they're choosing for themselves: the slideshow stops advancing on its own */
+  const [autoplay, setAutoplay] = useState(true);
   const select = (next: number, direction: 'next' | 'prev' | null = null) => {
     if (next === index) return;
     setSwipeDirection(direction);
@@ -142,6 +144,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
       const velocity = Math.abs(dx) / Math.max(1, e.timeStamp - d.t);
       if (d.horizontal && (Math.abs(dx) > 50 || (Math.abs(dx) > 20 && velocity > 0.4))) {
         const n = examples.length;
+        setAutoplay(false);
         if (dx < 0) select((index + 1) % n, 'next');
         else select((index - 1 + n) % n, 'prev');
       }
@@ -162,11 +165,11 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
         <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full grid-cols-4 rounded-full bg-stone-100 p-1">
           <div aria-hidden className="pointer-events-none absolute inset-1">
             <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
-              <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
+              {autoplay && <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
                   style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible && !dragging ? undefined : 'paused' }}
                   onAnimationEnd={() => select((index + 1) % examples.length)} />
-              </svg>
+              </svg>}
             </div>
           </div>
           {examples.map((item, i) => (
