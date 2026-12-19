@@ -127,7 +127,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           </div>
           {examples.map((item, i) => (
             <button key={item.name} type="button" aria-pressed={i === index} onClick={() => select(i)}
-              className={'relative rounded-full px-2 py-2 text-sm font-medium cursor-pointer ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
+              className={'relative rounded-full px-2 py-2 text-sm font-medium cursor-pointer lg:py-1.5 lg:text-[12px] ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
               {item.name}
             </button>
           ))}
@@ -139,7 +139,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 border-t border-stone-200 pt-5 md:mx-auto md:max-w-xl lg:mt-0 lg:max-w-none lg:border-0 lg:pt-0">
       <div
         // One fixed frame for every photo, so switching situations (or women / men) never shifts the layout
-        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] overflow-hidden rounded-3xl"
+        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc((clamp(28rem,43vw,38rem)+6rem)*0.85)] overflow-hidden rounded-3xl"
       >
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
@@ -149,11 +149,11 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           men={men}
           pieces={men ? example.menPieces : example.pieces}
           occasion={men ? example.menOccasion : example.occasion}
-          className="left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4 lg:[zoom:1.1765]"
+          className="left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4"
           style={{ bottom: '0.75rem' }}
         />
       </div>
-      <div className="mx-auto w-full max-w-[38.88rem]">{tabs}</div>
+      <div className="mx-auto w-full max-w-[38.88rem] lg:max-w-[33rem]">{tabs}</div>
     </div>
   );
 }

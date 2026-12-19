@@ -163,7 +163,7 @@ export const BehindStory: React.FC = () => {
           </p>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[1180px] xl:max-w-[1340px] 2xl:max-w-[1420px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-14">
+        <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-14">
           <h2 className="mx-auto max-w-[12ch] text-center font-serif text-[2.4rem] font-semibold leading-[1] tracking-[-0.02em] text-stone-900 md:text-[3.25rem] lg:mx-0 lg:text-left">
             Someone who knows your style.
           </h2>

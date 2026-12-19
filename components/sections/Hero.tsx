@@ -38,7 +38,7 @@ export const Hero: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="min-w-0 lg:w-[117.647%] lg:[zoom:0.85]">
+        <div className="min-w-0">
           <HeroOccasions />
         </div>
       </div>

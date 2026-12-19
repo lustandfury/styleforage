@@ -165,7 +165,7 @@ const Hero: React.FC = () => (
         </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
-      <div className="min-w-0 lg:w-[117.647%] lg:[zoom:0.85]">
+      <div className="min-w-0">
         <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} slideSeconds={4.55} />
       </div>
     </div>
