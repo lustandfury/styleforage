@@ -61,8 +61,10 @@ const AppLayout = () => {
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
-  // The home page and /c bring their own header and footer, and skip the welcome screen
+  // The home page and /c bring their own header and footer
   const isVariant = /^\/(c|d)?\/?$/.test(location.pathname);
+  // The /c test page skips the first-visit welcome (as index.html's pre-paint script does)
+  const skipWelcome = /^\/c\/?$/.test(location.pathname);
   // The home page and /c stay light whatever the device says: light mode reads warmer, less like software
   const forceLight = /^\/(c|d)?\/?$/.test(location.pathname);
 
@@ -80,7 +82,8 @@ const AppLayout = () => {
     media.addEventListener('change', syncTheme);
     window.addEventListener('sf-theme-change', syncTheme);
     // The welcome stays visually independent of the site theme.
-    if (!isVariant && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
+    // First visit: the women / men welcome, on every main-site page including the home page (not the /c test page)
+    if (!skipWelcome && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
       setWelcoming(true);
     } else {
       document.documentElement.classList.remove('sf-welcoming');
@@ -89,7 +92,7 @@ const AppLayout = () => {
       media.removeEventListener('change', syncTheme);
       window.removeEventListener('sf-theme-change', syncTheme);
     };
-  }, [isStandalonePage, isVariant, forceLight]);
+  }, [isStandalonePage, skipWelcome, forceLight]);
   
   return (
     <>

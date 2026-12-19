@@ -138,7 +138,7 @@
         var sfTheme = sfSaved && (sfSaved.theme === 'light' || sfSaved.theme === 'dark') ? sfSaved.theme : (sfDark ? 'dark' : 'light');
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/(a|b)\/?$/.test(sfPath);
+        var sfVariant = /^\/c\/?$/.test(sfPath); // the /c test page skips the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) {
           // The welcome is always in the house style (light): choosing a photo set does not change the theme
