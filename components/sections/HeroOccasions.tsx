@@ -56,7 +56,8 @@ type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
  * Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble).
  * `order` sets which situations show and in what order (default: Keynote, Trip, New role, Gifts).
  */
-export function HeroOccasions({ order }: { order?: ExampleName[] } = {}) {
+/** `slideSeconds`: how long each situation shows before the next (6.5s on the home page). */
+export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleName[]; slideSeconds?: number } = {}) {
   const examples = order ? order.map((name) => ALL_EXAMPLES.find((e) => e.name === name)!) : ALL_EXAMPLES;
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
@@ -122,7 +123,7 @@ export function HeroOccasions({ order }: { order?: ExampleName[] } = {}) {
             <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
-                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: '6.5s', animationPlayState: visible ? undefined : 'paused' }}
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible ? undefined : 'paused' }}
                   onAnimationEnd={() => select((index + 1) % examples.length)} />
               </svg>
             </div>
