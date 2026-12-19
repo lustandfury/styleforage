@@ -6,8 +6,9 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
  * The Forager / Planner / Concierge cards in /d's Roz section. Each card shows a small mock of that agent's work
  * (finds, a calendar, an order tracker) above a live status line that changes every few seconds: a quiet hint that
  * the crew is AI, always at work. Everything ends with Roz: each vignette closes on what waits for her say.
- * On wider screens (768px+) the cards start as a loose, tilted pile and deal out into place as the row scrolls into
- * view, the same motion as the testimonials (useCollectAndSpread); scrolling back up gathers them again.
+ * On wider screens (768px+) the cards start as a layered stack, squared up with each card's top edge showing above the
+ * one in front, and deal out into place front card first as the row scrolls into view (useCollectAndSpread's
+ * 'layered' stack); scrolling back up gathers them again.
  */
 
 const gold = '#b58a3a';
@@ -116,8 +117,8 @@ const CREW = [
 
 export const RozCrew: React.FC = () => {
   const reduced = useReducedMotion();
-  // Like the testimonials: the cards start as a loose pile and deal out into the row as it scrolls into view
-  const listRef = useCollectAndSpread<HTMLUListElement>();
+  // A layered stack (Forager in front) that deals out into the row as it scrolls into view
+  const listRef = useCollectAndSpread<HTMLUListElement>('layered');
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (reduced) return;
@@ -139,7 +140,7 @@ export const RozCrew: React.FC = () => {
               key={role}
               data-spread-card
               className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform"
-              style={{ transformOrigin: '50% 60%' }}
+              style={{ transformOrigin: '50% 0%' }}
             >
               <div className="mb-3 px-1">
                 <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900">{role}</h3>
