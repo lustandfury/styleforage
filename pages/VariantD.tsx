@@ -355,7 +355,27 @@ const Roz: React.FC = () => (
 
 // The card flies in through the runway and plugs into the retainer panel (WardrobeCard needs #services,
 // the runway just before it, and the panel wrapped in .membership-feature).
-const Pricing: React.FC = () => (
+// How the card marks its arrival, in place of the gold trace: three options to choose between, on /d with
+// ?land=glint|polish|settle (default glint). A small picker under the panel flips between them. Remove once chosen.
+const LANDINGS = { glint: 'Glint', polish: 'Polish', settle: 'Settle' } as const;
+type Landing = keyof typeof LANDINGS;
+const useLanding = () => {
+  const [land, setLand] = useState<Landing>(() => {
+    const q = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('land');
+    return q && q in LANDINGS ? (q as Landing) : 'glint';
+  });
+  const choose = (k: Landing) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('land', k);
+    // Reload so the card flies in again with the new landing
+    window.location.replace(url.toString());
+  };
+  return [land, choose, typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('land')] as const;
+};
+
+const Pricing: React.FC = () => {
+  const [land, choose, picking] = useLanding();
+  return (
   <>
   <div className="membership-runway" aria-hidden="true" />
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
@@ -368,7 +388,7 @@ const Pricing: React.FC = () => (
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
-        <div className="membership-feature platinum flex">
+        <div className={`membership-feature platinum quiet land-${land} flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
           <WardrobeCard program="retainer" finish="platinum" />
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Roz, on retainer</h3>
@@ -438,10 +458,24 @@ const Pricing: React.FC = () => (
       <p className="mt-6 max-w-[60ch] text-[14px] leading-[1.55] text-stone-500">
         Clothing and alterations are separate. Roz texts you every cost for approval first.
       </p>
+      {picking && (
+        <div className="mt-8 flex justify-center">
+          <div className="flex gap-1 rounded-full border border-stone-200 bg-white p-1 shadow-lg">
+            <span className="px-3 py-1.5 text-[12px] text-stone-500">Card landing</span>
+            {(Object.keys(LANDINGS) as Landing[]).map((k) => (
+              <button key={k} type="button" onClick={() => choose(k)} aria-pressed={land === k}
+                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${land === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                {LANDINGS[k]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </section>
   </>
-);
+  );
+};
 
 const Questions: React.FC = () => (
   <section id="questions" className={`${section} scroll-mt-4 bg-sand-50`}>
