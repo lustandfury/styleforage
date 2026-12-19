@@ -19,8 +19,7 @@ const ALL_EXAMPLES = [
   },
   {
     name: 'Trip', occasion: 'A resort weekend with friends', photo: '/images/trip-woman.webp',
-    photoPosition: '50% 30%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5,
-    menPhotoLift: '3.75rem',
+    photoPosition: '50% 30%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5, // zoomed from the bottom-right corner, so it always fills the frame
     alt: 'A woman in a camel coat pulling a black carry-on along a wet path',
     menPhoto: '/images/hero-mens/resort.webp',
     menAlt: 'A man in a dark coat with a suitcase, travelling through the city',
@@ -82,12 +81,10 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     const item = examples[itemIndex];
     const position = imagePreference === 'men' ? item.menPhotoPosition : item.photoPosition;
     const scale = imagePreference === 'men' ? item.menPhotoScale : undefined;
-    const lift = imagePreference === 'men' ? item.menPhotoLift : undefined;
     return {
       objectPosition: position,
       scale,
       transformOrigin: scale ? '90% 100%' : undefined,
-      translate: lift ? `0 calc(-1 * ${lift})` : undefined,
     };
   };
   const altFor = imagePreference === 'men' ? example.menAlt : example.alt;
@@ -141,8 +138,8 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   return (
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 border-t border-stone-200 pt-5 md:mx-auto md:max-w-xl lg:mt-0 lg:max-w-none lg:border-0 lg:pt-0">
       <div
+        // One fixed frame for every photo, so switching situations (or women / men) never shifts the layout
         className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] overflow-hidden rounded-3xl"
-        style={men && example.menPhotoLift ? { clipPath: `inset(0 0 ${example.menPhotoLift} round 1.5rem)`, marginBottom: `calc(-1 * ${example.menPhotoLift})` } : undefined}
       >
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
@@ -153,7 +150,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           pieces={men ? example.menPieces : example.pieces}
           occasion={men ? example.menOccasion : example.occasion}
           className="left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4 lg:[zoom:1.1765]"
-          style={{ bottom: `calc(0.75rem + ${men && example.menPhotoLift ? example.menPhotoLift : '0px'})` }}
+          style={{ bottom: '0.75rem' }}
         />
       </div>
       <div className="mx-auto w-full max-w-[38.88rem]">{tabs}</div>
