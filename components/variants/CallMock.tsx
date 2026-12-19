@@ -5,7 +5,8 @@ import { mensKeynotePieces } from '../../data/occasionPieces';
 import { useReducedMotion } from '../sections/year/yearData';
 
 /**
- * A mock video call with Roz (/d), shown as two people on a phone video call (always portrait): a still with a play button; tapping plays a short sequence of frames,
+ * A mock video call with Roz (/d), shown as two people on a phone video call (always portrait; the client's own
+ * camera bottom right): a still with a play button; tapping plays a short sequence of frames,
  * like a video. Still images stand in for real footage for now: swap FRAMES' images (or the whole tile for
  * a <video>) once it's filmed. Follows the site's Women / Men image switch.
  */
@@ -24,20 +25,22 @@ function useImagePreference(): Pref {
   return pref;
 }
 
-/** What the camera shows on Roz's side */
-const ROZ_TALKING = { src: '/images/roz.webp', position: '50% 30%' };
-const ROZ_AT_THE_RAIL = { src: '/images/gallary/Roz-closet.avif', position: '50% 35%' };
+/** What the camera shows on Roz's side: her selfie-camera still, framed a little differently per beat so the
+ *  sequence feels like moving video. */
+const ROZ_SELFIE = '/images/call/roz-selfie.webp';
+const ROZ_TALKING = { src: ROZ_SELFIE, position: '50% 30%' };
+const ROZ_LEANING_IN = { src: ROZ_SELFIE, position: '46% 22%' };
 
 const CLIENT = {
-  women: '/images/who-are-you/02-stepped-up.webp',
+  women: '/images/call/client-rack.webp',
   men: '/images/who-are-you/02-stepped-up-men-thumb.webp',
 };
 
 /** One frame per beat of the call. `pieces`: how many of the look's pieces are on screen; `ordered`: the preorder has gone in. */
 const FRAMES = [
   { clock: '00:12', roz: ROZ_TALKING, caption: 'Saturday’s the gala? Show me the blazer you mentioned.', pieces: 0 },
-  { clock: '01:48', roz: ROZ_TALKING, caption: 'That works beautifully. Let’s build around it.', pieces: 1 },
-  { clock: '04:05', roz: ROZ_AT_THE_RAIL, caption: 'Add this top and a wide trouser, and you’re set.', pieces: 3 },
+  { clock: '01:48', roz: ROZ_LEANING_IN, caption: 'That works beautifully. Let’s build around it.', pieces: 1 },
+  { clock: '04:05', roz: ROZ_TALKING, caption: 'Add this top and a wide trouser, and you’re set.', pieces: 3 },
   { clock: '06:40', roz: ROZ_TALKING, caption: 'I’ll order both now. They’ll be with you Thursday.', pieces: 3, ordered: true },
 ];
 const FRAME_MS = 3400;
@@ -131,14 +134,14 @@ export const CallMock: React.FC = () => {
             )}
           </span>
 
-          {/* The client's own camera, small in the corner */}
-          <span className="absolute right-3 top-[17%] w-[31%] overflow-hidden rounded-2xl shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] ring-1 ring-white/25">
-            <img src={CLIENT[pref]} alt="" className="aspect-[3/4] w-full object-cover" />
+          {/* The client's own camera, small in the bottom corner, above the controls */}
+          <span className="absolute bottom-[88px] right-3 w-[31%] overflow-hidden rounded-2xl shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] ring-1 ring-white/25">
+            <img src={CLIENT[pref]} alt="" className="aspect-[3/4] w-full object-cover object-[50%_30%]" />
           </span>
 
           {/* The look as it comes together, shared on screen */}
           {live && f.pieces > 0 && (
-            <span className="occasion-exchange-in absolute left-3 top-[44%] w-[64%] rounded-2xl bg-white/95 p-2.5 shadow-lg backdrop-blur">
+            <span className="occasion-exchange-in absolute left-3 top-[49%] w-[60%] rounded-2xl bg-white/95 p-2.5 shadow-lg backdrop-blur">
               <span className="block text-[11px] font-semibold text-stone-900">Saturday’s look</span>
               <span className="mt-1.5 grid grid-cols-3 gap-1">
                 {pieces.map((p, i) => (
@@ -158,8 +161,8 @@ export const CallMock: React.FC = () => {
 
           {/* Captions */}
           {live && (
-            <span className="absolute inset-x-3 bottom-[92px] flex justify-center" aria-live="polite">
-              <span key={frame} className="occasion-exchange-in rounded-xl bg-black/65 px-3 py-2 text-center text-[12.5px] leading-snug text-white backdrop-blur">
+            <span className="absolute left-3 right-[calc(31%+1.25rem)] bottom-[88px] flex justify-start" aria-live="polite">
+              <span key={frame} className="occasion-exchange-in rounded-xl bg-black/65 px-3 py-2 text-left text-[12px] leading-snug text-white backdrop-blur">
                 {f.caption}
               </span>
             </span>
