@@ -154,7 +154,7 @@ const Hero: React.FC = () => (
     <TopBar />
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
-        <p className={eyebrow}>Personal wardrobe care · Toronto</p>
+        <p className={eyebrow}>Personal wardrobe care</p>
         <h1 className="mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
           Your life is full by design.
         </h1>
