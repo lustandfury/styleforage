@@ -332,7 +332,7 @@ const How: React.FC = () => {
                     <span className="text-[11px] text-stone-400">7:12 AM</span>
                   </span>
                   <span className="mt-0.5 block">
-                    Brunch at 11: the cream knit and your white trainers. Rain later, so bring the trench.
+                    Brunch at 11: the cream knit and your white trainers. Rain later, so bring the new trench we picked last week.
                   </span>
                 </span>
               </span>
