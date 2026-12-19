@@ -147,25 +147,26 @@ const TopBar: React.FC = () => {
 const Hero: React.FC = () => (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
+    {/* The headline fades up on its own first, then everything else (index.css: hero-headline, hero-after) */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
-        <p className={eyebrow}>Personal wardrobe care · Toronto</p>
-        <h1 className="mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+        <p className={`${eyebrow} hero-after`}>Personal wardrobe care · Toronto</p>
+        <h1 className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
           Your life is full by design.
         </h1>
-        <p className="mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
+        <p className="hero-after mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
           Style Forage keeps your wardrobe in step with your calendar, so the right outfit is ready before you need it.
         </p>
-        <div className="mt-8 max-w-xl">
+        <div className="hero-after mt-8 max-w-xl">
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
         </div>
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
+        <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Every message read by a real stylist</li>
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
         </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
-      <div className="min-w-0">
+      <div className="hero-after min-w-0">
         <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} slideSeconds={4.55} />
       </div>
     </div>

@@ -55,6 +55,12 @@ type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
  * Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble).
  * `order` sets which situations show and in what order (default: Keynote, Trip, New role, Gifts).
  */
+/** True while the welcome (or its reveal) is on screen; index.html and LookWelcome set these classes. */
+const isWelcoming = () => {
+  const list = document.documentElement.classList;
+  return list.contains('sf-welcoming') || list.contains('sf-reveal');
+};
+
 /** `slideSeconds`: how long each situation shows before the next (6.5s on the home page). */
 export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleName[]; slideSeconds?: number } = {}) {
   const examples = order ? order.map((name) => ALL_EXAMPLES.find((e) => e.name === name)!) : ALL_EXAMPLES;
@@ -64,6 +70,8 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const example = examples[index];
   const container = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  // The first-visit welcome covers the page: hold the slideshow on its first photo until the welcome has gone
+  const [welcoming, setWelcoming] = useState(() => typeof document !== 'undefined' && isWelcoming());
   const [imagePreference, setImagePreference] = useState<'women' | 'men'>(() => {
     try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
   });
@@ -107,6 +115,15 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   };
 
   useEffect(() => {
+    const html = document.documentElement;
+    const sync = () => setWelcoming(isWelcoming());
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(html, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const element = container.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
@@ -120,7 +137,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
             <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
-                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible ? undefined : 'paused' }}
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible && !welcoming ? undefined : 'paused' }}
                   onAnimationEnd={() => select((index + 1) % examples.length)} />
               </svg>
             </div>
@@ -144,7 +161,9 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
           className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+        {/* Remounted when the welcome leaves, so Roz's first text types in where the visitor can see it */}
         <HeroBubble
+          key={welcoming ? 'behind-welcome' : 'shown'}
           kind={example.name as BubbleKind}
           men={men}
           pieces={men ? example.menPieces : example.pieces}
