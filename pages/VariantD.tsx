@@ -114,7 +114,7 @@ const Hero: React.FC = () => (
           Getting dressed shouldn’t take any of it. Roz keeps your wardrobe in step with your calendar, so the right outfit is ready before you need it.
         </p>
         <div className="mt-8 max-w-xl">
-          <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Roz" />
+          <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Roz" leadOccasion="a new role in finance" />
         </div>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />You’re texting Roz herself</li>
@@ -123,7 +123,7 @@ const Hero: React.FC = () => (
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="min-w-0 lg:w-[117.647%] lg:[zoom:0.85]">
-        <HeroOccasions />
+        <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} />
       </div>
     </div>
   </section>

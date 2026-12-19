@@ -6,7 +6,7 @@ import {
 import { keynotePieces } from './KeynotePieces';
 import { HeroBubble, type BubbleKind } from './HeroBubble';
 
-const examples = [
+const ALL_EXAMPLES = [
   {
     name: 'Keynote', occasion: 'A keynote in Toronto', photo: '/images/keynote/outfit.webp',
     photoPosition: '64% 18%', menPhotoPosition: '45% 49%',
@@ -50,8 +50,14 @@ const examples = [
   },
 ];
 
-/** Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble). */
-export function HeroOccasions() {
+type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
+
+/**
+ * Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble).
+ * `order` sets which situations show and in what order (default: Keynote, Trip, New role, Gifts).
+ */
+export function HeroOccasions({ order }: { order?: ExampleName[] } = {}) {
+  const examples = order ? order.map((name) => ALL_EXAMPLES.find((e) => e.name === name)!) : ALL_EXAMPLES;
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [motion, setMotion] = useState(true);
