@@ -163,11 +163,9 @@ const TopBar: React.FC = () => {
           <button
             type="button"
             onClick={() => startChat(CHAT_RETAINER.general)}
-            className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border px-4 transition-colors md:ml-1 md:inline-flex ${
-              floating ? 'border-brand bg-brand text-white hover:bg-brand-dark' : 'border-stone-300 text-stone-900 hover:border-stone-900'
-            }`}
+            className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}
           >
-            {/* Desktop only: on phones the hero's composer and the floating button carry the text-us */}
+            {/* At the top of the page only, from tablet width up: once you scroll, the floating button (StickyCta) takes over */}
             <MessageCircle size={15} aria-hidden />
             Text Style Forage
           </button>
@@ -642,15 +640,13 @@ const Foot: React.FC = () => (
   </footer>
 );
 
-/** Phone-only bar once the hero is gone: one tap into the same text flow. */
-/** Phones only (from tablet width up, the floating top bar carries Text Style Forage).
- *  The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
+/** The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
  *  scrolled away, and steps aside while another way to text (pricing, the closing box, the footer) is on screen. */
 const StickyCta: React.FC = () => {
   const show = useStickyCta('d-hero');
   return (
     <div
-      className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] md:hidden transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+      className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
         show ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
       }`}
       aria-hidden={!show || undefined}
