@@ -1,4 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
+import { requireAdmin } from './lib/auth';
+import { asV2 } from './lib/v2';
 
 interface LinkPreview {
   url: string;
@@ -23,16 +25,9 @@ const handler: Handler = async (event: HandlerEvent) => {
     };
   }
 
-  // Validate admin passcode
-  const adminPasscode = event.headers['x-admin-passcode'];
-  const envAdminPasscode = process.env.ADMIN_PASSCODE;
-
-  if (!adminPasscode || !envAdminPasscode || adminPasscode !== envAdminPasscode) {
-    return {
-      statusCode: 401,
-      body: JSON.stringify({ error: 'Unauthorized' }),
-    };
-  }
+  // Validate admin passcode (wrong guesses are rate limited)
+  const denied = await requireAdmin(event);
+  if (denied) return denied;
 
   const url = event.queryStringParameters?.url;
 
@@ -220,4 +215,5 @@ function decodeHtmlEntities(text: string): string {
     .replace(/&#x([a-fA-F0-9]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
 }
 
-export { handler };
+// Functions v2, so guess counters can use strong-consistency reads (see lib/v2.ts)
+export default asV2(handler);

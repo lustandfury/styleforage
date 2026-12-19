@@ -9,15 +9,15 @@ interface Props {
 }
 
 export const EditorialSectionLabel: React.FC<Props> = ({ number, label, dark = false, className = '' }) => {
-  const numColor = dark ? 'text-sage-400' : 'text-stone-400';
+  const numColor = dark ? 'text-sage-400' : 'text-stone-500';
   const lineColor = dark ? 'bg-sage-700' : 'bg-stone-300';
-  const labelColor = dark ? 'text-sage-400' : 'text-stone-400';
+  const labelColor = dark ? 'text-sage-400' : 'text-stone-500';
 
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <span className={`font-sans text-xs uppercase tracking-[0.3em] ${numColor}`}>{number}</span>
+    <div className={`section-label flex items-center gap-3 ${className}`}>
+      <span className={`font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] ${numColor}`}>{number}</span>
       <div className={`h-px w-8 shrink-0 ${lineColor}`} />
-      <span className={`font-sans text-xs uppercase tracking-[0.3em] ${labelColor}`}>{label}</span>
+      <span className={`font-sans text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] ${labelColor}`}>{label}</span>
     </div>
   );
 };

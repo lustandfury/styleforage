@@ -1,0 +1,28 @@
+Men's sample exchange product thumbnails. Product imagery is downloaded from
+retailer listings for the local preview. The photography remains the property
+of each retailer; sample cards link to the product pages.
+
+Reiss (images delivered by cdn.platform.next):
+camel-blazer.jpg       https://www.reiss.com/ca/en/style/su860680/v04976
+chocolate-trousers.jpg https://www.reiss.com/ca/en/style/su758969/w59029
+
+Quince Canada:
+brown-turtleneck.jpg https://www.quince.com/ca/men/cashmere/cashmere-turtleneck-sweater?color=brown
+black-turtleneck.jpg https://www.quince.com/ca/men/cashmere/cashmere-turtleneck-sweater?color=black
+navy-overcoat.jpg    https://www.quince.com/ca/men/wool-cashmere-overcoat?color=melange-atlas-navy
+grey-overcoat.jpg    https://www.quince.com/ca/men/wool-cashmere-overcoat?color=heather-grey
+
+H&M Canada:
+rust-turtleneck.jpg https://www2.hm.com/en_ca/productpage.0527396001.html
+black-shirt.jpg   https://www2.hm.com/en_ca/productpage.1296209001.html
+beige-mohair.jpg  https://www2.hm.com/en_ca/productpage.1371618001.html
+brown-trousers.jpg https://www2.hm.com/en_ca/productpage.1316752002.html
+
+Other retailers:
+brandy-loafers.jpg    https://www.quince.com/ca/men/calfskin-leather-penny-loafer?color=brandy
+jared-sun.jpg        MOSCOT JARED SUN, Black / 50
+https://moscot.com/products/jared-sun?variant=42326683156542
+Image: https://moscot.com/cdn/shop/files/jared-sun-color-black-pos-2.jpg?v=1766592433&width=1780
+whisky.jpg           https://qualityliquorstore.com/cdn/shop/files/glenmorangie_12.jpg?v=1770423819&width=800
+                      Product listing corresponding to the LCBO item linked on the card:
+                      https://www.lcbo.com/en/glenmorangie-original-highland-single-malt-scotch-38971

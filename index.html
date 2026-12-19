@@ -22,7 +22,7 @@
       font-src 'self' https://fonts.gstatic.com;
       img-src 'self' data: blob: https:;
       connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.stripe.com https://*.stripe.com;
-      frame-src https://js.stripe.com https://*.stripe.com;
+      frame-src https://js.stripe.com https://*.stripe.com https://app.netlify.com;
       object-src 'none';
       base-uri 'self';
       form-action 'self';
@@ -33,10 +33,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     
     <!-- Primary Meta Tags -->
-    <title>Style Forage | Personal Styling & Wardrobe Consultation</title>
-    <meta name="title" content="Style Forage | Personal Styling & Wardrobe Consultation" />
-    <meta name="description" content="Curating confidence in every detail. Personal styling services including closet edits, wardrobe consultations, and personal shopping for those who want to feel intentional, current, and completely themselves." />
-    <meta name="keywords" content="personal stylist, wardrobe consultation, closet edit, personal shopping, fashion consultant, Toronto stylist" />
+    <title>Style Forage | Your wardrobe handled</title>
+    <meta name="title" content="Style Forage | Your wardrobe handled" />
+    <meta name="description" content="Your wardrobe, handled. Style Forage proactively plans, sources, and manages what you wear for the talks, trips, and milestones ahead—so you can focus on what’s next." />
+    <meta name="keywords" content="personal wardrobe management, wardrobe concierge, executive wardrobe, personal styling, Toronto stylist" />
     <meta name="author" content="Roslyn Costanzo" />
     <meta name="robots" content="index, follow" />
     <!-- Route-specific canonical/og:url/og:title/og:description/twitter:* are set per-page via react-helmet-async -->
@@ -44,11 +44,17 @@
 
     <!-- Open Graph / Facebook (safe defaults only; og:url/title/description overridden per route) -->
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://styleforage.com/images/meta-image.webp" />
+    <meta property="og:image" content="https://styleforage.com/images/welcome-split-social.jpg?v=2" />
+    <meta property="og:image:alt" content="Style Forage — a woman in a cream blazer speaking on stage and a man in a tan suit presenting to an audience." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Style Forage" />
 
-    <!-- Twitter (card type only; url/title/description/image overridden per route) -->
+    <!-- Default social card for clients that do not render JavaScript -->
+    <meta property="twitter:image" content="https://styleforage.com/images/welcome-split-social.jpg?v=2" />
+    <meta property="twitter:image:alt" content="Style Forage — a woman in a cream blazer speaking on stage and a man in a tan suit presenting to an audience." />
     <meta property="twitter:card" content="summary_large_image" />
 
     <!-- App icons (favicon + Apple touch icon) -->
@@ -122,10 +128,29 @@
     <meta name="theme-color" content="#1c1917" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     
+    <!-- The site theme (utils/look.ts): the visitor's override, else the device setting; applied before first paint -->
+    <script>
+      try {
+        var sfDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var sfSaved = null;
+        try { sfSaved = JSON.parse(localStorage.getItem('sf-theme') || 'null'); } catch (e) {}
+        var sfTheme = sfSaved && (sfSaved.theme === 'light' || sfSaved.theme === 'dark') ? sfSaved.theme : (sfDark ? 'dark' : 'light');
+        var sfPath = location.pathname;
+        var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
+        var sfVariant = /^\/(a|b)\/?$/.test(sfPath);
+        var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
+        if (sfWelcoming) {
+          // The welcome is always in the house style (light): choosing a photo set does not change the theme
+          document.documentElement.classList.add('sf-welcoming');
+        } else if (sfMainSite) {
+          document.documentElement.dataset.theme = sfTheme;
+        }
+      } catch (e) {}
+    </script>
     <!-- Preconnect for fonts (performance optimization) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Libre+Baskerville:wght@400;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=DM+Serif+Display&family=Cormorant+Garamond:wght@300..700&display=swap" rel="stylesheet" />
 
     <!-- Preload the Hero's likely LCP image (desktop only, matches Hero.tsx's `hidden md:block`) -->
     <link rel="preload" as="image" href="/images/styleforage-black-winter1.webp" media="(min-width: 768px)" />

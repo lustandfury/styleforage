@@ -1,316 +1,229 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Quote, ArrowLeft, ArrowRight } from 'lucide-react';
 import { FadeInOnScroll } from '../FadeInOnScroll';
 import { EditorialSectionHeader } from '../EditorialSectionHeader';
+import { RozNote } from './RozNote';
+import { useCollectAndSpread } from '../useCollectAndSpread';
 
-// Match CodePen stacked cards: items = 3 visible, elementsMargin = 10, stackedOptions = 'Top'
-const ITEMS = 3;
-const ELEMENTS_MARGIN = 10;
-const EL_TRANS_TOP = ELEMENTS_MARGIN * (ITEMS - 1); // 20px – front card offset in Top mode
-
+// Fictional draft testimonials for visual review. Replace with approved client quotes before publishing.
 const originalTestimonials = [
   {
     id: 1,
-    name: "Christine Kwok",
-    role: "Wardrobe Edit",
-    text: "Working with Roslyn was lovely. Online, she knew exactly what I wanted and sent me a few suggestions. In person, it was like chatting with a girlfriend and she was able to find me pieces that go together nicely as well as work with my existing wardrobe. As a mom herself, Roslyn understands the types of clothes moms need to be in, but she's able to find pieces that are stylish.",
+    name: "Maya C.",
+    role: "Founder · keynote speaker",
+    text: "I had a keynote, investor meetings and two days of travel in one week. Roz planned around pieces I already owned, and I felt ready for every room without packing half my closet.",
   },
   {
     id: 2,
-    name: "Ellen Bayley",
-    role: "Full Consultation",
-    text: "I loved working with Roz because she knows fashion and she knew the right fashion for me. She thrives on helping people look and feel good. Her sweet personality and non-judgemental approach made the wardrobe consultation and in-store shop a delightful experience! My family says I've never looked so beautiful and confident.",
+    name: "Daniel B.",
+    role: "Partner · frequent traveler",
+    text: "I used to leave outfit decisions until the night before a client meeting. Now I get a clear plan, know why each combination works, and only buy something when there’s a real gap.",
   },
   {
     id: 3,
-    name: "Kirsten Almon",
-    role: "Virtual Styling",
-    text: "Just had a chance to look at everything and you've totally nailed it! Thank you for all of the info and suggestions – I love that you also noted what would be best buys to begin with. I want it all!!",
+    name: "Priya S.",
+    role: "Executive · new role",
+    text: "Starting a new role meant being on camera and meeting clients every day. The plan helped me use what I had, fill a few gaps thoughtfully, and still feel like myself.",
   },
-  {
-    id: 4,
-    name: "Lisa Ketchmark",
-    role: "Personal Shopping",
-    text: "I had a great experience shopping with Roz. She was very organized with outfits picked out in multiple stores. She helped me expand my wardrobe, within my budget, and made the experience fun. It was so worth the investment and my closet thanks her.",
-  },
-  {
-    id: 5,
-    name: "Amanda Magee",
-    role: "Corporate Style Talk",
-    text: "Roslyn came and talked to my team about their professional image and they were very receptive. I have noticed that they have uplevelled their style in the days since her visit. Roslyn is professional, engaging, and truly knows how to connect with a brand's vision.",
-  }
 ];
 
+type T = (typeof originalTestimonials)[number];
 const N = originalTestimonials.length;
 
-const AUTO_CYCLE_MS = 5000;
-const RESUME_DELAY_MS = 5000;
-const CYCLE_TICK_MS = 50;
+// A slightly messy pile: each card's tilt and nudge while stacked (all land straight once dealt out)
+const PILE = [
+  { r: -3, x: -6, y: 4 },
+  { r: 5, x: 10, y: -6 },
+  { r: -7, x: -14, y: 10 },
+  { r: 8, x: 16, y: 2 },
+  { r: -2, x: 2, y: -10 },
+];
 
-function getStackStyle(
-  cardIndex: number,
-  currentPosition: number
-): { scale: number; translateY: number; zIndex: number; opacity: number; visible: boolean } {
-  const inWindow =
-    cardIndex === currentPosition ||
-    cardIndex === (currentPosition + 1) % N ||
-    cardIndex === (currentPosition + 2) % N;
-
-  if (!inWindow) {
-    return {
-      scale: 1 - ITEMS * 0.04,
-      translateY: EL_TRANS_TOP,
-      zIndex: 0,
-      opacity: 0,
-      visible: false,
-    };
-  }
-
-  // Which of the 3 visible slots (0=front, 1=middle, 2=back)
-  let pos = 0;
-  if (cardIndex === currentPosition) pos = 0;
-  else if (cardIndex === (currentPosition + 1) % N) pos = 1;
-  else pos = 2;
-
-  // CodePen updateUi() for Top: elTrans = elTransInc * elTransTop, then elTransTop--
-  // pos 0 (front): scale 1,    translateY(20), z 5, opacity 1
-  // pos 1 (mid):   scale 0.96, translateY(10), z 4, opacity ~0.67
-  // pos 2 (back):  scale 0.92, translateY(0),  z 3, opacity ~0.33
-  const elScale = 1 - pos * 0.04;
-  const elTrans = ELEMENTS_MARGIN * (ITEMS - 1 - pos);
-  const elZindex = 5 - pos;
-  const elOpac = 1 - (pos / ITEMS);
-
-  return {
-    scale: elScale,
-    translateY: elTrans,
-    zIndex: elZindex,
-    opacity: elOpac,
-    visible: true,
-  };
-}
-
-export const Testimonials: React.FC = () => {
-  const autoScrollTimer = useRef<number | null>(null);
-  const resumeTimeoutRef = useRef<number | null>(null);
-  const cycleStartRef = useRef(Date.now());
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isUserInteracting, setIsUserInteracting] = useState(false);
-  const [cycleProgress, setCycleProgress] = useState(0);
-
-  const clearResumeTimeout = useCallback(() => {
-    if (resumeTimeoutRef.current != null) {
-      clearTimeout(resumeTimeoutRef.current);
-      resumeTimeoutRef.current = null;
-    }
-  }, []);
-
-  const scheduleResume = useCallback(() => {
-    clearResumeTimeout();
-    resumeTimeoutRef.current = window.setTimeout(() => {
-      resumeTimeoutRef.current = null;
-      setIsUserInteracting(false);
-    }, RESUME_DELAY_MS);
-  }, [clearResumeTimeout]);
-
-  const goTo = useCallback((index: number) => {
-    setIsTransitioning(true);
-    setCurrentIndex((index + N) % N);
-    setTimeout(() => setIsTransitioning(false), 400);
-  }, []);
-
-  const scrollPrev = useCallback(() => {
-    if (isTransitioning) return;
-    setIsUserInteracting(true);
-    scheduleResume();
-    goTo(currentIndex - 1);
-  }, [isTransitioning, currentIndex, goTo, scheduleResume]);
-
-  const scrollNext = useCallback(() => {
-    if (isTransitioning) return;
-    goTo(currentIndex + 1);
-  }, [currentIndex, isTransitioning, goTo]);
-
-  const handleNextClick = useCallback(() => {
-    setIsUserInteracting(true);
-    scheduleResume();
-    scrollNext();
-  }, [scrollNext, scheduleResume]);
-
-  const handleMouseEnter = useCallback(() => {
-    clearResumeTimeout();
-    setIsUserInteracting(true);
-  }, [clearResumeTimeout]);
-
-  const handleMouseLeave = useCallback(() => {
-    clearResumeTimeout();
-    setIsUserInteracting(false);
-  }, [clearResumeTimeout]);
-
-  const handleTouchStart = useCallback(() => {
-    clearResumeTimeout();
-    setIsUserInteracting(true);
-  }, [clearResumeTimeout]);
-
-  const handleTouchEnd = useCallback(() => {
-    scheduleResume();
-  }, [scheduleResume]);
-
-  const handleDotClick = useCallback((index: number) => {
-    if (isTransitioning) return;
-    setIsUserInteracting(true);
-    scheduleResume();
-    goTo(index);
-  }, [goTo, scheduleResume, isTransitioning]);
-
+const useMedia = (q: string) => {
+  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
   useEffect(() => {
-    if (!isUserInteracting) {
-      autoScrollTimer.current = window.setInterval(() => scrollNext(), AUTO_CYCLE_MS);
-    }
-    return () => {
-      if (autoScrollTimer.current) {
-        clearInterval(autoScrollTimer.current);
-        autoScrollTimer.current = null;
-      }
-    };
-  }, [isUserInteracting, scrollNext]);
+    const mq = window.matchMedia(q);
+    const on = () => setM(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, [q]);
+  return m;
+};
 
-  useEffect(() => () => clearResumeTimeout(), [clearResumeTimeout]);
+const Card: React.FC<{ t: T; className?: string }> = ({ t, className = '' }) => (
+  <figure className={`relative h-full bg-white rounded-2xl md:rounded-3xl border border-stone-200 p-6 md:p-8 flex flex-col shadow-[0_10px_30px_-12px_rgba(0,0,0,0.18)] ${className}`}>
+    <Quote className="text-sage-500/40 mb-3" size={28} aria-hidden />
+    <blockquote className="font-sans text-stone-700 leading-relaxed md:font-light italic text-base md:text-lg flex-grow">
+      "{t.text}"
+    </blockquote>
+    <figcaption className="pt-5 mt-5 border-t border-stone-100">
+      <span className="block font-serif font-bold text-lg text-stone-900 leading-tight">{t.name}</span>
+      <span className="text-xs text-sage-600 uppercase tracking-[0.2em] font-semibold mt-1 block">{t.role}</span>
+    </figcaption>
+  </figure>
+);
 
-  useEffect(() => {
-    cycleStartRef.current = Date.now();
-    setCycleProgress(0);
-  }, [currentIndex]);
-
-  useEffect(() => {
-    if (!isUserInteracting) {
-      cycleStartRef.current = Date.now();
-      setCycleProgress(0);
-    }
-  }, [isUserInteracting]);
-
-  useEffect(() => {
-    if (isUserInteracting) return;
-    const tick = () => {
-      setCycleProgress(Math.min(1, (Date.now() - cycleStartRef.current) / AUTO_CYCLE_MS));
-    };
-    const id = window.setInterval(tick, CYCLE_TICK_MS);
-    return () => clearInterval(id);
-  }, [isUserInteracting]);
+/**
+ * Desktop: the quotes start as a messy pile and deal out into the masonry grid as the section scrolls up.
+ * Tied to scroll position (no pinning, no scroll-jacking); scrolling back up gathers them again.
+ * The end state is every quote readable at once, as before.
+ */
+const FanGrid: React.FC = () => {
+  const listRef = useCollectAndSpread<HTMLUListElement>();
 
   return (
-    <section id="testimonials" className="pt-16 md:pt-24 pb-4 relative">
-      <FadeInOnScroll>
-        <div className="container mx-auto px-4 relative z-10">
+    <ul ref={listRef} className="relative columns-2 lg:columns-3 gap-6" aria-label="Client testimonials">
+      {originalTestimonials.map((t) => (
+        <li
+          key={t.id}
+          data-spread-card
+          className="relative break-inside-avoid mb-6 will-change-transform"
+          style={{ transformOrigin: '50% 60%' }}
+        >
+          <Card t={t} />
+        </li>
+      ))}
+      <li className="relative break-inside-avoid mb-6 p-2 md:p-4 flex items-center min-h-[12rem]">
+        <RozNoteRotor />
+      </li>
+    </ul>
+  );
+};
+
+/**
+ * Phones: a deck. Swipe the top card away (or tap the arrows) and it tucks under the pile.
+ * All cards share one grid cell, so the deck is as tall as the longest quote and nothing is clipped.
+ */
+const Deck: React.FC = () => {
+  const [front, setFront] = useState(0);
+  const [drag, setDrag] = useState(0);
+  const [flying, setFlying] = useState<0 | 1 | -1>(0);
+  const startX = useRef<number | null>(null);
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
+
+  const go = useCallback(
+    (dir: 1 | -1) => {
+      if (reduced) {
+        setFront((f) => (f + dir + N) % N);
+        return;
+      }
+      setFlying(dir);
+      window.setTimeout(() => {
+        setFront((f) => (f + dir + N) % N);
+        setFlying(0);
+        setDrag(0);
+      }, 260);
+    },
+    [reduced],
+  );
+
+  const onDown = (e: React.PointerEvent) => {
+    startX.current = e.clientX;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (startX.current !== null) setDrag(e.clientX - startX.current);
+  };
+  const onUp = () => {
+    if (startX.current === null) return;
+    startX.current = null;
+    if (Math.abs(drag) > 70) go(drag < 0 ? 1 : -1);
+    else setDrag(0);
+  };
+
+  return (
+    <div>
+      <ul className="grid pt-2 pb-6" aria-label="Client testimonials" aria-live="polite">
+        {originalTestimonials.map((t, i) => {
+          const depth = (i - front + N) % N;
+          const isTop = depth === 0;
+          const pile = PILE[i % PILE.length];
+          let transform = `translateY(${depth * 14}px) scale(${1 - depth * 0.05}) rotate(${depth === 0 ? 0 : pile.r * 0.8}deg)`;
+          if (isTop && flying) transform = `translateX(${flying === 1 ? -120 : 120}%) rotate(${flying === 1 ? -12 : 12}deg)`;
+          else if (isTop && drag) transform = `translateX(${drag}px) rotate(${drag / 18}deg)`;
+          return (
+            <li
+              key={t.id}
+              aria-hidden={!isTop}
+              className={`[grid-area:1/1] select-none ${isTop ? 'cursor-grab active:cursor-grabbing touch-pan-y' : 'pointer-events-none'}`}
+              style={{
+                transform,
+                zIndex: N - depth,
+                opacity: depth > 2 ? 0 : 1,
+                transition: (isTop && drag && !flying) || reduced ? 'none' : 'transform 300ms cubic-bezier(.2,.8,.2,1), opacity 300ms',
+              }}
+              onPointerDown={isTop ? onDown : undefined}
+              onPointerMove={isTop ? onMove : undefined}
+              onPointerUp={isTop ? onUp : undefined}
+              onPointerCancel={isTop ? onUp : undefined}
+            >
+              <Card t={t} />
+            </li>
+          );
+        })}
+      </ul>
+      <div className="flex items-center justify-between mt-2">
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          className="cursor-pointer w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-stone-700"
+          aria-label="Previous testimonial"
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <div className="flex gap-1.5" aria-hidden>
+          {originalTestimonials.map((t, i) => (
+            <span key={t.id} className={`h-1.5 rounded-full transition-all ${i === front ? 'w-5 bg-sage-500' : 'w-1.5 bg-stone-300'}`} />
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => go(1)}
+          className="cursor-pointer w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-stone-700"
+          aria-label="Next testimonial"
+        >
+          <ArrowRight size={18} />
+        </button>
+      </div>
+      <p className="text-xs text-stone-500 mt-3 text-center" aria-hidden>Swipe the card for the next story</p>
+    </div>
+  );
+};
+
+// Short texts from Roz, one at a time in the gap. Roz's own voice, not client quotes.
+const rozMessages = [
+  "Board meeting, keynote, dinner after. I’ll build each look around what’s already in your closet.",
+  "Three cities this month? Let’s plan a small wardrobe that works for every stop.",
+  "Your new role calls for a few changes. We’ll start with what you own and fill only the gaps.",
+  "Camera day coming up. I’ll make sure your outfit feels like you and works on screen.",
+  "When the calendar fills up, your wardrobe plan keeps pace.",
+  "I’ll send the look, the reason behind each choice, and options for anything missing.",
+  "Big week ahead? Send me the dates and I’ll take care of the wardrobe details.",
+];
+
+// One note, picked at random on each page load (no rotation). Same texting animation as "How I'm paid".
+const RozNoteRotor: React.FC = () => {
+  const [text] = useState(() => rozMessages[Math.floor(Math.random() * rozMessages.length)]);
+  return <RozNote text={text} className="max-w-none" />;
+};
+
+export const Testimonials: React.FC = () => {
+  const desktop = useMedia('(min-width: 768px)');
+  return (
+    <section id="testimonials" className="pt-16 md:pt-24 pb-4 relative scroll-mt-20">
+      <div className="container mx-auto max-w-[1400px] px-4 relative z-10">
+        <FadeInOnScroll>
           <EditorialSectionHeader
-            number="04"
+            number="08"
             label="Testimonials"
-            heading="Client Love"
+            heading="In our clients’ words"
             description="Real stories from real wardrobes."
           />
-
-          <div className="relative max-w-2xl mx-auto">
-            <button
-              onClick={scrollPrev}
-              className="absolute -left-4 md:-left-16 top-1/2 -translate-y-1/2 z-20 p-2 text-stone-500 hover:text-sage-600 transition-colors hidden sm:flex items-center justify-center cursor-pointer"
-              aria-label="Previous testimonial"
-            >
-              <ChevronLeft size={40} strokeWidth={1.5} />
-            </button>
-            <button
-              onClick={handleNextClick}
-              className="absolute -right-4 md:-right-16 top-1/2 -translate-y-1/2 z-20 p-2 text-stone-500 hover:text-sage-600 transition-colors hidden sm:flex items-center justify-center cursor-pointer"
-              aria-label="Next testimonial"
-            >
-              <ChevronRight size={40} strokeWidth={1.5} />
-            </button>
-
-            {/* CodePen structure: stackedcards > stackedcards-container > card-items; first card position relative */}
-            <div
-              className="stackedcards stackedcards--animatable relative select-none"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div
-                className="stackedcards-container relative w-full"
-                style={{ marginBottom: `${ELEMENTS_MARGIN * (ITEMS - 1)}px` }}
-              >
-                {originalTestimonials.map((t, i) => {
-                  const stack = getStackStyle(i, currentIndex);
-                  const isFirst = i === 0;
-
-                  return (
-                    <div
-                      key={t.id}
-                      className={[
-                        'stackedcards-top stackedcards--animatable stackedcards-origin-top card-item',
-                        isFirst ? 'relative block' : 'absolute left-0 right-0 top-0',
-                      ].join(' ')}
-                      style={{
-                        width: '100%',
-                        height: isFirst ? undefined : '100%',
-                        minHeight: '300px',
-                        willChange: 'transform, opacity',
-                        borderRadius: '10px',
-                        transform: `scale(${stack.scale}) translateX(0) translateY(${stack.translateY}px) translateZ(0)`,
-                        zIndex: stack.zIndex,
-                        opacity: stack.opacity,
-                        pointerEvents: stack.visible && stack.zIndex === 5 ? 'auto' : 'none',
-                      }}
-                    >
-                      <div className="h-full min-h-[300px] bg-white rounded-2xl md:rounded-3xl border border-stone-200 flex flex-col shadow-lg overflow-hidden p-6 md:p-10 relative">
-                        <div
-                          className="absolute inset-0 opacity-[0.06] pointer-events-none rounded-2xl md:rounded-3xl"
-                          style={{
-                            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23757575' stroke-width='0.5'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='1' fill='%23757575'/%3E%3Ccircle cx='0' cy='30' r='1' fill='%23757575'/%3E%3Ccircle cx='60' cy='30' r='1' fill='%23757575'/%3E%3Ccircle cx='30' cy='0' r='1' fill='%23757575'/%3E%3Ccircle cx='30' cy='60' r='1' fill='%23757575'/%3E%3C/g%3E%3C/svg%3E")`,
-                            backgroundSize: '60px 60px',
-                          }}
-                          aria-hidden
-                        />
-                        <Quote className="absolute top-6 left-6 md:top-8 md:left-8 text-sage-500/10" size={48} aria-hidden />
-                        <div className="relative z-10 flex-grow pt-4 md:pt-6 flex flex-col">
-                          <p className="font-sans text-stone-700 leading-relaxed mb-6 md:mb-8 font-light italic text-lg md:text-xl text-center flex-grow">
-                            "{t.text}"
-                          </p>
-                        </div>
-                        <div className="flex flex-col items-center pt-6 md:pt-8 border-t border-stone-200 mt-auto">
-                          <h4 className="font-serif font-bold text-xl text-stone-900 leading-tight">{t.name}</h4>
-                          <span className="text-xs text-stone-400 uppercase tracking-[0.2em] font-semibold mt-1 block">{t.role}</span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="flex justify-center gap-3 mt-8 md:mt-10 items-center">
-              {originalTestimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleDotClick(idx)}
-                  className={`h-1.5 rounded-full cursor-pointer overflow-hidden flex-shrink-0 ${currentIndex === idx ? 'w-10' : 'w-2'} transition-[width] duration-300`}
-                  aria-label={`Go to testimonial ${idx + 1}`}
-                >
-                  {currentIndex === idx ? (
-                    <span className="block h-full w-full rounded-full bg-stone-400">
-                      <span
-                        className="block h-full rounded-full bg-sage-500 transition-none"
-                        style={{ width: `${cycleProgress * 100}%` }}
-                      />
-                    </span>
-                  ) : (
-                    <span className="block h-full w-full rounded-full bg-stone-400 hover:bg-stone-500 transition-colors" />
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </FadeInOnScroll>
+        </FadeInOnScroll>
+        {desktop ? <FanGrid /> : <Deck />}
+        {!desktop && <div className="mt-10"><RozNoteRotor /></div>}
+      </div>
     </section>
   );
 };

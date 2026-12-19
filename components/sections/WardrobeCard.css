@@ -1,0 +1,528 @@
+@property --card-reflection {
+  syntax: '<percentage>';
+  initial-value: 44%;
+  inherits: true;
+}
+
+.membership-feature {
+  container-type: inline-size;
+}
+.membership-feature article {
+  /* Reserve the exposed card height above the velvet panel. */
+  --overhang: calc(min(100cqw - 3rem - 2px, 25rem) / 1.65 - 2rem);
+  margin-top: var(--overhang);
+  height: auto;
+  padding-top: 0;
+}
+.membership-feature article::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .membership-feature article {
+    --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
+  }
+}
+.membership-feature .wardrobe-card {
+  margin-top: calc(-1 * var(--overhang));
+}
+.wardrobe-card {
+  position: relative;
+  display: block;
+  width: min(100%, 25rem);
+  aspect-ratio: 1.65;
+  margin: .5rem auto 2rem;
+  flex: none;
+  cursor: pointer;
+  container-type: inline-size;
+  border-radius: 1rem;
+  perspective: 1050px;
+  transition: --card-reflection .45s ease-out;
+}
+.wardrobe-card:focus-visible {outline: 2px solid white; outline-offset: 6px}
+.wardrobe-card .plate,
+.wardrobe-card .rotor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.wardrobe-card .rotor {transition: transform .86s cubic-bezier(.22,.71,.22,1)}
+.wardrobe-card[aria-pressed=true] .rotor {transform:rotateY(180deg)}
+.wardrobe-card .face {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.wardrobe-card .line {
+  display:flex;
+  justify-content:space-between;
+  text-transform:uppercase;
+  font-family:var(--card-font);
+  font-weight:600;
+}
+.wardrobe-card {--card-font:'Cormorant Garamond',Georgia,serif}
+.wardrobe-card .back {justify-content:space-between;font-family:var(--card-font)}
+.wardrobe-card .face {
+  padding:5.5cqw;
+  border-radius:4.2cqw;
+  color:#fafafa;
+  background:linear-gradient(119deg,
+    #222b32 calc(var(--card-reflection) - 58%),
+    #35434c calc(var(--card-reflection) - 25%),
+    #2e414b calc(var(--card-reflection) - 13%),
+    #233742 calc(var(--card-reflection) - 5%),
+    #15252e calc(var(--card-reflection) + 4%),
+    #080e13 calc(var(--card-reflection) + 15%),
+    #050507 calc(var(--card-reflection) + 49%),
+    #233a47 calc(var(--card-reflection) + 54%),
+    #d8e2e7 calc(var(--card-reflection) + 61%));
+  box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #7a838b,0 2px 0 #363b3f,0 4px 1px #08090b,0 23px 34px -14px #0009;
+  transform:translateZ(1.6px);
+}
+.wardrobe-card .face::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    repeating-linear-gradient(112deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62 0.12' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23v)' opacity='0.12'/%3E%3C/svg%3E");
+  background-size:auto, 360px 360px;
+  opacity:.65;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button.wardrobe-card .plate {
+    transform:rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition:transform .25s ease-out;
+  }
+  .wardrobe-card .face::after {
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:35%;
+    height:2px;
+    pointer-events:none;
+    opacity:0;
+    background:linear-gradient(90deg, transparent, #fff, transparent);
+    box-shadow:0 0 7px 1px rgb(255 255 255 / .6);
+  }
+  .wardrobe-card:hover .face::after {animation:card-edge-flash .8s ease-out both}
+  @keyframes card-edge-flash {
+    0% {transform:translateX(-100%);opacity:0}
+    15% {opacity:1}
+    85% {opacity:1}
+    100% {transform:translateX(290%);opacity:0}
+  }
+}
+
+.wardrobe-card .line {align-items:flex-end;font-size:2.4cqw;letter-spacing:.1em}
+.wardrobe-card .line:first-child {align-items:flex-start}
+.wardrobe-card .card-brand {display:grid;grid-template-columns:max-content}
+.wardrobe-card .card-brand svg {width:0;min-width:100%;height:auto;letter-spacing:.08em;font-family:var(--card-font);font-weight:600}
+.wardrobe-card .logo {font:700 4.45cqw 'Cormorant Garamond',Georgia,serif;letter-spacing:.03em}
+.wardrobe-card .card-brand, .wardrobe-card .back .message {
+  color:#080a0b;
+  text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);
+}
+.wardrobe-card .medallion {
+  filter:url(#wardrobe-card-inset);
+}
+.wardrobe-card .medallion {
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:9%;
+  margin:auto 0;
+  height:46%;
+  width:14%;
+}
+.wardrobe-card .medallion::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-mask: url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+  mask: url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+}
+.wardrobe-card .medallion img {
+  visibility:hidden;
+}
+.wardrobe-card .back .message {
+  font-weight:600;
+  font-size:7.4cqw;
+  letter-spacing:-.03em;
+  line-height:1;
+}
+.wardrobe-card .back {
+  transform:rotateY(180deg) translateZ(1.6px);
+  background:linear-gradient(119deg,#8998a1 calc(var(--card-reflection) - 60%),#16232e calc(var(--card-reflection) - 30%),#020303 var(--card-reflection),#11161b);
+  gap:2cqw;
+  line-height:1.15;
+}
+
+
+.wardrobe-card .edge {
+ position:absolute;top:50%;left:3%;width:94%;height:3.2px;
+ backface-visibility:hidden;
+ margin-top:-1.6px;background:linear-gradient(90deg,#43474a,#fff 28%,#8197a4 53%,#f7ffff 88%,#333);
+ transform:translateY(var(--side)) rotateX(-90deg);
+}
+.wardrobe-card .edge:first-child {--side:-30.2cqw; transform:translateY(var(--side)) rotateX(90deg)}
+.wardrobe-card .edge:nth-child(2) {--side:30.2cqw}
+
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe-card .rotor {transition:none}
+  .wardrobe-card .face {--card-reflection:44%}
+}
+
+.membership-stage,
+.membership-runway {
+  --membership-ground: 255 255 255;
+}
+html[data-theme='dark'] :is(.membership-stage, .membership-runway) {
+  --membership-ground: 6 6 7;
+}
+.membership-stage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  place-items: center;
+  overflow: hidden;
+}
+.membership-stage .wardrobe-card {
+  margin: 0;
+  pointer-events: none;
+  transition: none;
+}
+.membership-stage .face {
+  box-shadow: inset 0 0 0 1px #ffffff66, 0 12px 36px -12px rgb(0 0 0 / .24);
+}
+.membership-stage .edge {box-shadow: 0 0 0 .5px #666}
+
+/* Keep the rotating metal luminous until it settles into the two-tone front. */
+html[data-theme='light'] .membership-stage .face {
+  --card-reflection: max(44%, var(--sweep));
+  box-shadow: inset 0 0 0 1px #67758247, 0 12px 32px -16px #37485940;
+}
+html[data-theme='light'] .wardrobe-card .back {
+  background: linear-gradient(119deg,
+    #b7c2cc, #f9fbfc var(--sweep, var(--card-reflection)), #c1cbd3, #edf1f4);
+  color: #28333c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .membership-runway {height: 125svh; background: rgb(var(--membership-ground))}
+}
+
+/* Fields keep the original card's engraving: dark letters pressed into the metal, label and value on one
+   line, gold only on the member number. */
+.wardrobe-card .back-fields, .wardrobe-card .terms, .wardrobe-card .back-head {text-align:left}
+.wardrobe-card .field {display:flex;align-items:baseline;gap:.7em;white-space:nowrap}
+.wardrobe-card .label, .wardrobe-card .value {
+  font:600 2.5cqw/1.2 var(--card-font);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-variant-numeric:lining-nums;
+  color:#080a0b;
+  text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);
+}
+.wardrobe-card .gold-text {
+  color:#d9ad4d;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+.wardrobe-card .value.name {font-size:3.4cqw;letter-spacing:.09em}
+.wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-50%);gap:.9em}
+.wardrobe-card .value.amount {
+  font-size:8.5cqw;
+  line-height:1;
+  letter-spacing:.01em;
+  text-transform:none;
+  font-variant-numeric:lining-nums tabular-nums;
+  text-shadow:0 1.5px 0 rgb(255 255 255 / .28), 0 -1.5px 0 rgb(0 0 0 / .6);
+}
+/* Gold figure, set into the metal: a dark edge above and a faint light edge below, like the engraving. */
+.wardrobe-card .value.amount.gold-text {
+  text-shadow:none;
+  filter:drop-shadow(0 -1px 0 rgb(0 0 0 / .6)) drop-shadow(0 1px 0 rgb(255 255 255 / .18));
+}
+
+/* Back: the pass's back fields, a lookbook code and the terms line, gold labels over plain values. */
+.wardrobe-card .back .field {flex-direction:column;align-items:flex-start;gap:.5cqw;white-space:normal}
+.wardrobe-card .back .label {
+  font:700 1.95cqw/1.1 var(--card-font);
+  letter-spacing:.16em;
+  color:#d9ad4d;
+  text-shadow:none;
+}
+.wardrobe-card .back .value {
+  font:600 2.7cqw/1.15 var(--card-font);
+  letter-spacing:.04em;
+  text-transform:none;
+  font-variant-numeric:lining-nums;
+  color:#e9eef1;
+  text-shadow:none;
+}
+.wardrobe-card .back-head {display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+.wardrobe-card .lookbook {display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.wardrobe-card .lookbook .label {font-size:1.6cqw;letter-spacing:.12em}
+.wardrobe-card .qr {width:13cqw;height:13cqw;fill:#d9ad4d}
+.wardrobe-card .back-fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2.6cqw 5cqw;
+  width:100%;
+}
+.wardrobe-card .terms {
+  font:italic 500 2.2cqw/1 var(--card-font);
+  color:rgb(233 238 241 / .62);
+  text-shadow:none;
+  width:100%;
+}
+html[data-theme='light'] .wardrobe-card .back .value {color:#1d262d}
+html[data-theme='light'] .wardrobe-card .back .label {color:#8e6826}
+html[data-theme='light'] .wardrobe-card .back .terms {color:#4b5862}
+html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
+
+/* The change message, as it arrives on a phone when savings update. */
+.wardrobe-card .savings-toast {
+  position:absolute;
+  right:-3%;
+  top:-9%;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:2.4cqw;
+  max-width:72%;
+  padding:2.2cqw 3.2cqw 2.2cqw 2.4cqw;
+  border-radius:3.4cqw;
+  text-align:left;
+  font:600 2.9cqw/1.25 var(--card-font);
+  font-variant-numeric:lining-nums;
+  color:#1d262d;
+  background:rgb(250 250 248 / .9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 10px 30px -10px rgb(0 0 0 / .45), 0 0 0 1px rgb(255 255 255 / .35);
+  opacity:0;
+  transform:translateY(-35%) scale(.96);
+  transition:opacity .45s ease, transform .6s cubic-bezier(.22,.71,.22,1);
+  pointer-events:none;
+}
+.wardrobe-card .savings-toast.is-shown {opacity:1;transform:none}
+.wardrobe-card .toast-icon {
+  flex:none;
+  width:7cqw;
+  height:7cqw;
+  border-radius:1.8cqw;
+  background:#15252e;
+  position:relative;
+}
+.wardrobe-card .toast-icon::after {
+  content:'';
+  position:absolute;
+  inset:14%;
+  background:linear-gradient(135deg, #fff0b3 0%, #d9ad4d 38%, #8e6826 65%, #f6d887 100%);
+  -webkit-mask:url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+  mask:url('/images/illustrations/pick-the-ripe-apple.svg') center / contain no-repeat;
+}
+.wardrobe-card .toast-text {display:flex;flex-direction:column}
+.wardrobe-card .toast-app {
+  display:flex;
+  justify-content:space-between;
+  gap:3cqw;
+  font-size:1.9cqw;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#5d6a73;
+}
+.wardrobe-card .toast-app span {letter-spacing:.04em;text-transform:none}
+
+/* The Executive Membership panel waits dimmed, with no border, until the card plugs into it. Then the
+   panel lights up and two gold beams run from the plug point around its border, drawing the gold edge,
+   which settles into a faint breathing shimmer. Without motion (or script) the panel keeps its plain gold
+   border. */
+.membership-feature .panel-beam {
+  position:absolute;
+  top:-1px;
+  left:-1px;
+  overflow:visible;
+  pointer-events:none;
+  fill:none;
+  display:none;
+}
+.membership-feature[data-card] .panel-beam {display:block}
+.membership-feature[data-card] article {
+  border-color:transparent;
+  transition:box-shadow 1s ease;
+  box-shadow:0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1), inset 0 0 0 100vmax rgb(3 5 4 / 0);
+}
+.membership-feature[data-card] article::before {opacity:0}
+.membership-feature[data-card] article > :not(.wardrobe-card, .panel-beam) {transition:opacity 1s ease}
+.membership-feature[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(3 5 4 / .55);
+}
+.membership-feature[data-card='waiting'] article > :not(.wardrobe-card, .panel-beam) {opacity:.32}
+
+.panel-beam path {stroke-linecap:round}
+.panel-beam .beam-trail {stroke:url(#panel-beam-gold);stroke-width:1;stroke-dasharray:100 100;stroke-dashoffset:100}
+.panel-beam .beam-glow {stroke:#e3b956;stroke-width:3;filter:url(#panel-beam-bloom);opacity:0}
+.panel-beam .beam-glint {stroke:#fff3c9;stroke-width:1;stroke-dasharray:0 100;opacity:0}
+.panel-beam .beam-head {stroke:#fffaf0;stroke-width:2.2;stroke-dasharray:5 200;opacity:0}
+.panel-beam .beam-head-bloom {stroke:#f5c94f;stroke-width:9;stroke-dasharray:10 200;filter:url(#panel-beam-bloom);opacity:0}
+
+.membership-feature[data-card='plugged'] .panel-beam {
+  --beam-run:1.8s cubic-bezier(.5,.05,.35,1) .25s;
+}
+.membership-feature[data-card='plugged'] .beam-trail {animation:beam-draw var(--beam-run) both}
+.membership-feature[data-card='plugged'] .beam-head {animation:beam-head var(--beam-run) both}
+.membership-feature[data-card='plugged'] .beam-head-bloom {animation:beam-head-bloom var(--beam-run) both}
+.membership-feature[data-card='plugged'] .beam-glow {
+  animation:beam-flare 1.6s ease-out 1.85s both, beam-breathe 4s ease-in-out 3.45s infinite;
+}
+.membership-feature[data-card='plugged'] .beam-glint {
+  stroke-dasharray:6 94;
+  animation:beam-glint 9s linear 3.45s infinite;
+}
+/* The trail is drawn up to the beam's front; the head (5) and its bloom (10) ride just behind that front. */
+@keyframes beam-draw {from {stroke-dashoffset:100} to {stroke-dashoffset:0}}
+@keyframes beam-head {
+  0% {stroke-dashoffset:5;opacity:0}
+  8% {opacity:1}
+  90% {opacity:1}
+  100% {stroke-dashoffset:-95;opacity:0}
+}
+@keyframes beam-head-bloom {
+  0% {stroke-dashoffset:10;opacity:0}
+  8% {opacity:1}
+  90% {opacity:1}
+  100% {stroke-dashoffset:-90;opacity:0}
+}
+@keyframes beam-flare {
+  0% {opacity:0}
+  20% {opacity:.85}
+  100% {opacity:.3}
+}
+@keyframes beam-breathe {
+  0%, 100% {opacity:.3}
+  50% {opacity:.6}
+}
+@keyframes beam-glint {
+  0% {stroke-dashoffset:6;opacity:0}
+  6% {opacity:.5}
+  44% {opacity:.5}
+  50% {stroke-dashoffset:-94;opacity:0}
+  100% {stroke-dashoffset:-94;opacity:0}
+}
+
+/* Platinum finish (/d): brushed light metal with dark engraving and a deeper gold, so the card reads on a
+   white page. The back is already platinum in the light theme. */
+.wardrobe-card.platinum .face:not(.back) {
+  color:#1d262d;
+  background:linear-gradient(119deg,
+    #aeb9c2 calc(var(--card-reflection) - 58%),
+    #dfe5ea calc(var(--card-reflection) - 20%),
+    #f9fbfc var(--card-reflection),
+    #cdd5dc calc(var(--card-reflection) + 22%),
+    #eef2f5 calc(var(--card-reflection) + 50%));
+  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 2px 0 #b9c2c9,0 4px 1px #8b959d,0 23px 34px -14px #0004;
+}
+.wardrobe-card.platinum .face::before {opacity:.35}
+.wardrobe-card.platinum .card-brand,
+.wardrobe-card.platinum .label,
+.wardrobe-card.platinum .value {color:#1d262d;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
+.wardrobe-card.platinum .gold-text,
+.wardrobe-card.platinum .medallion::before {
+  background:linear-gradient(135deg, #c9a04a 0%, #9a7228 40%, #6b4c14 70%, #b8892f 100%);
+}
+.wardrobe-card.platinum .gold-text {-webkit-background-clip:text;background-clip:text}
+.wardrobe-card.platinum .value.amount.gold-text {filter:drop-shadow(0 1px 0 rgb(255 255 255 / .8))}
+.wardrobe-card.platinum .edge {background:linear-gradient(90deg,#9aa6b0,#fff 28%,#c9d3da 53%,#fff 88%,#8d979f)}
+.membership-stage .wardrobe-card.platinum .face {box-shadow:inset 0 0 0 1px #8d979f55, 0 12px 32px -16px #37485940}
+/* A white panel waits pale, not dimmed with a dark veil, until the card plugs in. */
+.membership-feature.platinum[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / .4);
+}
+/* The small member number needs a solid gold to read on platinum; both faces get the light metal edge. */
+.wardrobe-card.platinum .value.number.gold-text {background:none;-webkit-text-fill-color:#7d5a1c;color:#7d5a1c;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
+.wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 2px 0 #b9c2c9,0 4px 1px #8b959d,0 23px 34px -14px #0004}
+
+/* Subtle plug-in (/d): no beam head, glow or glint. One thin gold line draws around the panel, slower and
+   softer, and stays as a still hairline. The panel barely dims while it waits. */
+.membership-feature.subtle[data-card='waiting'] article > :not(.wardrobe-card, .panel-beam) {opacity:.8}
+.membership-feature.subtle[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / 0);
+}
+.membership-feature.subtle :is(.beam-head, .beam-head-bloom, .beam-glow, .beam-glint) {display:none}
+.membership-feature.subtle .beam-trail {opacity:.7}
+.membership-feature.subtle[data-card='plugged'] .panel-beam {--beam-run:2.6s cubic-bezier(.45,0,.25,1) .15s}
+
+/* The clean retainer card (/c, /d): the hand medallion back in the centre, with nothing between brand and name */
+.wardrobe-card.clean .medallion {inset:0;margin:auto;height:56%;width:17%}
+
+/* Quiet plug-ins (/d), in place of the gold trace: no beam. The panel's edge fades in as a still platinum hairline,
+   and one of three small moments marks the card's arrival (.land-glint, .land-polish or .land-settle). */
+.membership-feature.quiet .panel-beam {display:none !important}
+.membership-feature.quiet[data-card] article::before {
+  background:linear-gradient(135deg,#ffffff 0%,#c4ccd3 35%,#8d979f 65%,#e9edf0 100%);
+  opacity:0;
+  transition:opacity 1.4s ease .3s;
+}
+.membership-feature.quiet[data-card='plugged'] article::before {opacity:1}
+.membership-feature.quiet[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / .55);
+}
+
+/* Glint: light catches the metal and runs across the card once. */
+@keyframes card-glint {0% {--card-reflection:44%} 55% {--card-reflection:150%} 56% {--card-reflection:-70%} 100% {--card-reflection:44%}}
+.membership-feature.land-glint[data-card='plugged'] .wardrobe-card {animation:card-glint 2.2s cubic-bezier(.45,0,.3,1) .15s}
+
+/* Polish: a band of light rises through the gold hand, as if it were being engraved. */
+@keyframes medallion-polish {from {background-position:0 120%, 0 0} to {background-position:0 -20%, 0 0}}
+.membership-feature.land-polish .wardrobe-card .medallion::before {
+  background-image:
+    linear-gradient(0deg, transparent 42%, rgb(255 246 214 / .95) 50%, transparent 58%),
+    linear-gradient(135deg, #c9a04a 0%, #9a7228 40%, #6b4c14 70%, #b8892f 100%);
+  background-size:100% 320%, 100% 100%;
+  background-position:0 120%, 0 0;
+  background-repeat:no-repeat;
+}
+.membership-feature.land-polish[data-card='plugged'] .wardrobe-card .medallion::before {animation:medallion-polish 1.9s cubic-bezier(.45,0,.3,1) .2s both}
+@keyframes medallion-glow {
+  0%,100% {filter:url(#wardrobe-card-inset) drop-shadow(0 0 0 rgb(217 173 77 / 0))}
+  45% {filter:url(#wardrobe-card-inset) drop-shadow(0 0 7px rgb(217 173 77 / .75))}
+}
+.membership-feature.land-polish[data-card='plugged'] .wardrobe-card .medallion {animation:medallion-glow 2.2s ease-in-out .2s}
+
+/* Settle: the card sinks the last few pixels into place and the panel's contents come up in order, top to bottom. */
+@keyframes card-settle {from {translate:0 -10px} to {translate:0 0}}
+.membership-feature.land-settle[data-card='plugged'] .wardrobe-card {animation:card-settle .9s cubic-bezier(.2,.8,.2,1)}
+.membership-feature.land-settle[data-card] article > :not(.wardrobe-card, .panel-beam) {transition:opacity .8s ease, translate .8s cubic-bezier(.2,.8,.2,1)}
+.membership-feature.land-settle[data-card='waiting'] article > :not(.wardrobe-card, .panel-beam) {opacity:0;translate:0 8px}
+.membership-feature.land-settle[data-card='plugged'] article > :nth-child(4) {transition-delay:.15s}
+.membership-feature.land-settle[data-card='plugged'] article > :nth-child(5) {transition-delay:.25s}
+.membership-feature.land-settle[data-card='plugged'] article > :nth-child(6) {transition-delay:.35s}
+.membership-feature.land-settle[data-card='plugged'] article > :nth-child(7) {transition-delay:.45s}
+.membership-feature.land-settle[data-card='plugged'] article > :nth-child(n+8) {transition-delay:.55s}
+
+@media (prefers-reduced-motion: reduce) {
+  .membership-feature.quiet .wardrobe-card, .membership-feature.quiet .medallion, .membership-feature.quiet .medallion::before {animation:none !important}
+}

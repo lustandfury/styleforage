@@ -1,0 +1,162 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  resortPieces, workPieces, giftPieces,
+  mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
+} from '../../data/occasionPieces';
+import { keynotePieces } from './KeynotePieces';
+import { HeroBubble, type BubbleKind } from './HeroBubble';
+
+const ALL_EXAMPLES = [
+  {
+    name: 'Keynote', occasion: 'A keynote in Toronto', photo: '/images/keynote/outfit.webp',
+    photoPosition: '64% 18%', menPhotoPosition: '45% 49%',
+    alt: 'A keynote speaker in an ivory blazer and chocolate trousers on a blue stage',
+    menPhoto: '/images/keynote/outfit-mens.webp',
+    menAlt: 'A man speaking at an event in a camel blazer',
+    menOccasion: 'A keynote in Toronto',
+    pieces: keynotePieces,
+    menPieces: mensKeynotePieces,
+  },
+  {
+    name: 'Trip', occasion: 'A resort weekend with friends', photo: '/images/trip-woman.webp',
+    photoPosition: '50% 30%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5,
+    menPhotoLift: '3.75rem',
+    alt: 'A woman in a camel coat pulling a black carry-on along a wet path',
+    menPhoto: '/images/hero-mens/resort.webp',
+    menAlt: 'A man in a dark coat with a suitcase, travelling through the city',
+    menOccasion: 'A city trip with one carry-on',
+    pieces: resortPieces,
+    menPieces: mensTripPieces,
+  },
+  {
+    name: 'New role', occasion: 'The first day at a new job', photo: '/images/new-role-laptop.webp',
+    photoPosition: '48% top', menPhotoPosition: '48% 66%',
+    alt: 'A woman holding a laptop in a taupe suit, white top and rust neck scarf',
+    menPhoto: '/images/hero-mens/new-role.webp',
+    menAlt: 'A man in a gray coat and sunglasses',
+    menOccasion: 'The first day at a new job',
+    pieces: workPieces,
+    menPieces: mensWorkPieces,
+  },
+  {
+    name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-exchange.webp',
+    photoPosition: '50% 70%', menPhotoPosition: '80% top',
+    alt: 'A couple in patterned holiday sweaters share a red gift box tied with a gold ribbon',
+    menPhoto: '/images/hero-mens/gift.webp',
+    menAlt: 'A man holding a wrapped bottle as a holiday gift',
+    menOccasion: 'Holiday gifts for three',
+    pieces: giftPieces,
+    menPieces: mensGiftPieces,
+  },
+];
+
+type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
+
+/**
+ * Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble).
+ * `order` sets which situations show and in what order (default: Keynote, Trip, New role, Gifts).
+ */
+/** `slideSeconds`: how long each situation shows before the next (6.5s on the home page). */
+export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleName[]; slideSeconds?: number } = {}) {
+  const examples = order ? order.map((name) => ALL_EXAMPLES.find((e) => e.name === name)!) : ALL_EXAMPLES;
+  const [index, setIndex] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [motion, setMotion] = useState(true);
+  const example = examples[index];
+  const container = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [imagePreference, setImagePreference] = useState<'women' | 'men'>(() => {
+    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
+  });
+
+  useEffect(() => {
+    const update = (event: Event) => setImagePreference((event as CustomEvent<'women' | 'men'>).detail);
+    window.addEventListener('sf-image-preference-change', update);
+    return () => window.removeEventListener('sf-image-preference-change', update);
+  }, []);
+  const photoFor = (itemIndex: number, preference: 'women' | 'men') => {
+    const item = examples[itemIndex];
+    return preference === 'men' ? item.menPhoto : item.photo;
+  };
+  const photoStyle = (itemIndex: number): React.CSSProperties => {
+    const item = examples[itemIndex];
+    const position = imagePreference === 'men' ? item.menPhotoPosition : item.photoPosition;
+    const scale = imagePreference === 'men' ? item.menPhotoScale : undefined;
+    const lift = imagePreference === 'men' ? item.menPhotoLift : undefined;
+    return {
+      objectPosition: position,
+      scale,
+      transformOrigin: scale ? '90% 100%' : undefined,
+      translate: lift ? `0 calc(-1 * ${lift})` : undefined,
+    };
+  };
+  const altFor = imagePreference === 'men' ? example.menAlt : example.alt;
+  const activePhoto = photoFor(index, imagePreference);
+
+  useEffect(() => {
+    setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
+  useEffect(() => {
+    if (previousIndex === null) return;
+    const timeout = window.setTimeout(() => setPreviousIndex(null), 650);
+    return () => window.clearTimeout(timeout);
+  }, [index, previousIndex]);
+
+  const select = (next: number) => {
+    if (next === index) return;
+    setPreviousIndex(index);
+    setIndex(next);
+  };
+
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const tabs = (
+        <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full grid-cols-4 rounded-full bg-stone-100 p-1">
+          <div aria-hidden className="pointer-events-none absolute inset-1">
+            <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
+              <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
+                <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible ? undefined : 'paused' }}
+                  onAnimationEnd={() => select((index + 1) % examples.length)} />
+              </svg>
+            </div>
+          </div>
+          {examples.map((item, i) => (
+            <button key={item.name} type="button" aria-pressed={i === index} onClick={() => select(i)}
+              className={'relative rounded-full px-2 py-2 text-sm font-medium cursor-pointer ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
+              {item.name}
+            </button>
+          ))}
+        </div>
+  );
+
+  const men = imagePreference === 'men';
+  return (
+    <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 border-t border-stone-200 pt-5 md:mx-auto md:max-w-xl lg:mt-0 lg:max-w-none lg:border-0 lg:pt-0">
+      <div
+        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc(clamp(28rem,43vw,38rem)+6rem)] overflow-hidden rounded-3xl"
+        style={men && example.menPhotoLift ? { clipPath: `inset(0 0 ${example.menPhotoLift} round 1.5rem)`, marginBottom: `calc(-1 * ${example.menPhotoLift})` } : undefined}
+      >
+        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
+        <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
+          className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+        <HeroBubble
+          kind={example.name as BubbleKind}
+          men={men}
+          pieces={men ? example.menPieces : example.pieces}
+          occasion={men ? example.menOccasion : example.occasion}
+          className="left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4 lg:[zoom:1.1765]"
+          style={{ bottom: `calc(0.75rem + ${men && example.menPhotoLift ? example.menPhotoLift : '0px'})` }}
+        />
+      </div>
+      <div className="mx-auto w-full max-w-[38.88rem]">{tabs}</div>
+    </div>
+  );
+}

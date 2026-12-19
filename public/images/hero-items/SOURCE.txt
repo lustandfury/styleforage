@@ -1,0 +1,30 @@
+Hero card product thumbnails (components/sections/HeroOccasions.tsx).
+All from Unsplash, free tier only (no Unsplash+), under the Unsplash License: free commercial use, no attribution required.
+https://unsplash.com/license
+Downloaded Dec 14, 2026 at 160x160, WebP. Blazer, blouse, sheath dress, coat and wrap dress are cropped in on the garment (Unsplash focal-point crop).
+
+navy-blazer.webp  https://unsplash.com/photos/elegant-woman-posing-in-a-navy-pinstripe-suit-L9DZdvIr-10
+silk-blouse.webp  https://unsplash.com/photos/a-woman-in-a-dark-teal-blouse-and-black-pants-KQ8DbpsQfOo
+ankle-boots.webp  https://unsplash.com/photos/black-leather-boot-on-white-table-KKsB-eOAjVo
+black-sheath-dress.webp  https://unsplash.com/photos/young-woman-in-black-dress-posing-with-a-stool-t8mL4zHwSJw
+camel-coat.webp  https://unsplash.com/photos/woman-wearing-brown-single-breasted-coat-standing-in-front-of-gray-brick-wall-zkHv9pvrE9U
+block-heels.webp  https://unsplash.com/photos/black-high-heel-with-geometric-pattern-Hgt-pfNS49k
+straw-hat.webp  https://unsplash.com/photos/a-straw-hat-sitting-on-top-of-a-bed-6Tiy9BBCRKM
+cashmere-knit.webp  https://unsplash.com/photos/a-stack-of-sweaters-sitting-on-top-of-each-other-9cxiJMMUJZ4
+silk-scarf.webp  https://unsplash.com/photos/a-white-bust-with-a-colorful-scarf-draped-around-it-XJJRjzkYTiY
+wrap-dress.webp  https://unsplash.com/photos/a-woman-in-a-blue-dress-posing-for-a-picture-aQvjIk1bR-4
+green-midi.webp  https://unsplash.com/photos/person-wearing-green-dress-with-belt-iIN_YplJMuE
+
+Slide photo (hero card, Keynote tab):
+keynote-speaker.webp  https://www.pexels.com/photo/man-in-brown-suit-jacket-talking-in-the-microphone-8349232/
+  Pexels License: free commercial use, no attribution required (https://www.pexels.com/license/). 1600px wide, WebP.
+
+Slide photos (hero card, New role and Gifts tabs), Pexels License as above:
+new-role-laptop.webp  https://www.pexels.com/photo/a-woman-carrying-a-laptop-8067897/
+gifts-holiday.webp    https://www.pexels.com/photo/a-boy-in-plaid-shirt-kissing-a-woman-in-white-top-holding-a-gift-box-6210191/
+trip-resort.webp      https://www.pexels.com/photo/models-posing-in-sunglasses-and-dresses-12723174/  (Trip tab, 1000px wide: it loads first, so kept light)
+
+Menswear (headline tiles), Unsplash License as above:
+oxford-shoes.webp  https://unsplash.com/photos/brown-leather-wingtip-oxford-shoes-on-wooden-surface-2jQ6YwDbiGI
+suit-jacket.webp   https://unsplash.com/photos/a-suit-on-a-swinger-LkR6zTayf-o
+(ankle-boots.webp cropped locally, centred on the boot, from the 800px original)
