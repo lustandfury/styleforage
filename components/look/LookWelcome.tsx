@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Wordmark } from '../variants/FoilMark';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
 const SLIDE_MS = 4200;
@@ -29,10 +30,11 @@ export function shouldWelcome(): boolean {
   try { return !localStorage.getItem(IMAGE_PREF_KEY); } catch { return true; }
 }
 
-const WELCOME_SLOGAN = 'Private wardrobe management';
+const WELCOME_SLOGAN = 'Personal wardrobe care';
 
 /**
- * The "Style Forage" wordmark, scaled so it is exactly as wide as the slogan under it.
+ * The Style Forage lockup (the wordmark with the apple sprig in the centre, as in the site header), scaled so it
+ * is exactly as wide as the slogan under it.
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
@@ -66,7 +68,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}>Style Forage</span>
+      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -135,7 +137,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
         <WelcomeWordmark
           wrapperClassName="flex flex-col items-start"
-          wordmarkClassName="text-xl font-bold uppercase tracking-[2px] lg:text-2xl"
+          wordmarkClassName="text-xl font-semibold uppercase tracking-[0.14em] lg:text-2xl"
           wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
           taglineClassName="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]"
         />
@@ -176,7 +178,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           <div className="px-6">
             <WelcomeWordmark
               wrapperClassName="flex flex-col items-center"
-              wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-bold uppercase tracking-[0.035em]"
+              wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"
               wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
               taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}
             />
