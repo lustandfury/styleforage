@@ -279,11 +279,10 @@ const OnACall: React.FC = () => (
   </section>
 );
 
-/** The "better morning" photo, by the Women / Men switch. The women's one is a stand-in until a proper
- *  coffee-and-phone morning shot is in. */
+/** The "better morning" photo, by the Women / Men switch: a client at ease at home, phone in hand. */
 const MORNING = {
-  women: { src: '/images/who-are-you/02-stepped-up.webp', position: '50% 30%' },
-  men: { src: '/images/who-are-you/05-handled.webp', position: '50% 35%' },
+  women: { src: '/images/morning-women.webp', position: '76% 35%' },
+  men: { src: '/images/morning-men.webp', position: '68% 40%' },
 };
 const useImagePref = (): 'women' | 'men' => {
   const [pref, setPref] = useState<'women' | 'men'>(() => {
@@ -318,7 +317,7 @@ const How: React.FC = () => {
             <div className="overflow-hidden rounded-[24px] bg-stone-100">
               <img
                 src={morning.src}
-                alt="A Style Forage client on a calm morning, getting ready for the day."
+                alt="A Style Forage client at home on a relaxed morning, checking their phone."
                 style={{ objectPosition: morning.position }}
                 className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]"
                 loading="lazy"
