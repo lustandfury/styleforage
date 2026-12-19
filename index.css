@@ -696,6 +696,11 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 /* Occasion photos crossfade between examples while the recommendation card remains readable. */
 @keyframes occasion-photo-in { from { opacity: 0; } to { opacity: 1; } }
 .occasion-photo-in { animation: occasion-photo-in 0.65s ease both; }
+/* After a swipe, the next photo arrives from the side the finger moved away from (transform, so it never fights the drag's inline translate) */
+@keyframes occasion-photo-next { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes occasion-photo-prev { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+.occasion-photo-in.occasion-photo-next { animation: occasion-photo-next 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.occasion-photo-in.occasion-photo-prev { animation: occasion-photo-prev 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes occasion-exchange-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }

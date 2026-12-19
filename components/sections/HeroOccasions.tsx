@@ -103,10 +103,51 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     return () => window.clearTimeout(timeout);
   }, [index, previousIndex]);
 
-  const select = (next: number) => {
+  /** Which way the last swipe went, so the incoming photo slides in from that side (tabs and autoplay just crossfade) */
+  const [swipeDirection, setSwipeDirection] = useState<'next' | 'prev' | null>(null);
+  const select = (next: number, direction: 'next' | 'prev' | null = null) => {
     if (next === index) return;
+    setSwipeDirection(direction);
     setPreviousIndex(index);
     setIndex(next);
+  };
+
+  // Swipe the photo sideways on touch screens to step through the situations (wrapping at either end).
+  // `touch-action: pan-y` leaves vertical scrolling to the browser, which cancels the pointer if the page scrolls.
+  const drag = useRef<{ id: number; x: number; y: number; t: number; horizontal: boolean | null } | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const endDrag = () => { drag.current = null; setDragging(false); setDragOffset(0); };
+  const swipeHandlers = {
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse' || examples.length < 2) return;
+      drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, horizontal: null };
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      if (d.horizontal === null && Math.hypot(dx, dy) > 8) {
+        d.horizontal = Math.abs(dx) > Math.abs(dy);
+        if (d.horizontal) setDragging(true);
+      }
+      // The photo follows the finger a little, with resistance, so the gesture feels attached
+      if (d.horizontal && motion) setDragOffset(Math.max(-48, Math.min(48, dx * 0.35)));
+    },
+    onPointerUp: (e: React.PointerEvent) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      const dx = e.clientX - d.x;
+      const velocity = Math.abs(dx) / Math.max(1, e.timeStamp - d.t);
+      if (d.horizontal && (Math.abs(dx) > 50 || (Math.abs(dx) > 20 && velocity > 0.4))) {
+        const n = examples.length;
+        if (dx < 0) select((index + 1) % n, 'next');
+        else select((index - 1 + n) % n, 'prev');
+      }
+      endDrag();
+    },
+    onPointerCancel: endDrag,
   };
 
   useEffect(() => {
@@ -123,7 +164,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
             <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
-                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible ? undefined : 'paused' }}
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible && !dragging ? undefined : 'paused' }}
                   onAnimationEnd={() => select((index + 1) % examples.length)} />
               </svg>
             </div>
@@ -142,13 +183,15 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 border-t border-stone-200 pt-5 md:mx-auto md:max-w-xl lg:mt-0 lg:max-w-none lg:border-0 lg:pt-0">
       <div
         // One fixed frame for every photo, so switching situations (or women / men) never shifts the layout
-        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc((clamp(28rem,43vw,38rem)+6rem)*0.85)] overflow-hidden rounded-3xl"
+        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc((clamp(28rem,43vw,38rem)+6rem)*0.85)] overflow-hidden rounded-3xl bg-stone-100 touch-pan-y select-none"
+        {...swipeHandlers}
       >
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
         {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
-        <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
+        <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} width={480} height={560} draggable={false}
+          style={{ ...photoStyle(index), translate: dragOffset ? `${dragOffset}px 0` : undefined, transition: dragging ? 'none' : 'translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)' }}
           {...(previousIndex === null ? { fetchpriority: 'high' } : {})}
-          className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+          className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? (swipeDirection ? `occasion-photo-in occasion-photo-${swipeDirection}` : 'occasion-photo-in') : ''}`} />
         <HeroBubble
           kind={example.name as BubbleKind}
           men={men}
