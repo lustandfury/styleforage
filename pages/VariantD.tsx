@@ -81,6 +81,7 @@ const NAV = [
   { href: '#how', label: 'How it works' },
   { href: '#services', label: 'Retainer' },
   { href: '#questions', label: 'Questions' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 /** Top bar. On phones the links and the Women / Men switch fold into a menu; Text Style Forage stays in view. */
@@ -573,6 +574,7 @@ const Foot: React.FC = () => (
       <FoilMark className="h-[96px]" />
       <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
       <p className="mt-2">Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
+      <a href="/contact" className="mt-3 underline underline-offset-4 hover:text-stone-900">Contact</a>
     </div>
   </footer>
 );
