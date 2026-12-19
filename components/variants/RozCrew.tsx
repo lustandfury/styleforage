@@ -132,7 +132,7 @@ export const RozCrew: React.FC = () => {
       <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] leading-snug text-stone-700 md:text-[1.6rem]">
         A small AI crew takes care of the legwork. The decisions stay with Roz.
       </p>
-      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-4rem))] lg:max-w-none lg:grid-cols-3 lg:gap-5">
+      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-4rem))] xl:w-[min(1240px,calc(100vw-4rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:max-w-none lg:grid-cols-3 lg:gap-5">
         {CREW.map(({ role, job, Mock, live }, i) => {
           const line = live[(tick + i) % live.length];
           return (

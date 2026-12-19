@@ -23,7 +23,7 @@ import { CHAT_RETAINER, RETAINER, startChat, useStickyCta } from '../components/
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
  */
 
-const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10';
+const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
 const section = 'py-20 md:py-28';
 const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
 const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
