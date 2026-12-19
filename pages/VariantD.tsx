@@ -42,12 +42,6 @@ const RITUALS = [
   { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
 ];
 
-const PIECES = [
-  { src: '/images/keynote/reiss.webp', name: 'Cream blazer', note: 'Already yours' },
-  { src: '/images/keynote/hm.webp', name: 'Cowl-neck top', note: 'H&M' },
-  { src: '/images/keynote/mango.webp', name: 'Pleated trousers', note: 'Mango' },
-];
-
 const FAQS = [
   {
     q: 'How much of my time does this take?',
@@ -285,52 +279,85 @@ const OnACall: React.FC = () => (
   </section>
 );
 
-const How: React.FC = () => (
-  <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-50`}>
-    <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20`}>
-      <div>
-        <p className={eyebrow}>How it works</p>
-        <h2 className={`${h2} mt-4 max-w-[14ch]`}>Fewer clothes, better mornings.</h2>
-        <ol className="mt-10 space-y-8 md:mt-14">
-          {RITUALS.map((r, i) => (
-            <li key={r.title} className="grid grid-cols-[2.5rem_1fr] gap-4">
-              <span className="font-serif text-[1.75rem] font-semibold leading-none text-sage-600" aria-hidden>{i + 1}</span>
-              <div>
-                <h3 className="text-[18px] font-semibold text-stone-900">{r.title}</h3>
-                <p className="mt-1.5 text-[16px] leading-[1.6] text-stone-600">{r.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+/** The "better morning" photo, by the Women / Men switch. The women's one is a stand-in until a proper
+ *  coffee-and-phone morning shot is in. */
+const MORNING = {
+  women: { src: '/images/who-are-you/02-stepped-up.webp', position: '50% 30%' },
+  men: { src: '/images/who-are-you/05-handled.webp', position: '50% 35%' },
+};
+const useImagePref = (): 'women' | 'men' => {
+  const [pref, setPref] = useState<'women' | 'men'>(() => {
+    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
+  });
+  useEffect(() => {
+    const update = (e: Event) => setPref((e as CustomEvent).detail === 'men' ? 'men' : 'women');
+    window.addEventListener('sf-image-preference-change', update);
+    return () => window.removeEventListener('sf-image-preference-change', update);
+  }, []);
+  return pref;
+};
 
-      {/* A look, as it arrives in the thread */}
-      <div className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0 lg:self-center">
-        <div className="flex items-baseline justify-between">
-          <p className="text-[15px] font-semibold text-stone-900">Your keynote look</p>
-          <p className="text-[13px] text-stone-500">3 pieces</p>
+const How: React.FC = () => {
+  const morning = MORNING[useImagePref()];
+  return (
+    <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200`}>
+      <div className={wrap}>
+        <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
+          <div>
+            <p className={eyebrow}>How it works</p>
+            <h2 className={`${h2} mt-4 max-w-[14ch]`}>Fewer clothes, better mornings.</h2>
+          </div>
+          <p className={`${lede} mt-6 md:mt-0`}>
+            The thinking happens before you wake up. By the time you&rsquo;ve poured the coffee, today is already decided.
+          </p>
         </div>
-        <ul className="mt-4 grid grid-cols-3 gap-2.5">
-          {PIECES.map((p) => (
-            <li key={p.name}>
-              <div className="overflow-hidden rounded-xl bg-stone-100">
-                <img src={p.src} alt="" className="aspect-[3/4] w-full object-cover" loading="lazy" />
-              </div>
-              <p className="mt-2 text-[13px] font-semibold leading-tight text-stone-900">{p.name}</p>
-              <p className="text-[12px] text-stone-500">{p.note}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 border-t border-stone-100 pt-4 text-[14px] leading-[1.55] text-stone-700">
-          <span className="font-semibold text-stone-900">Stylist’s note:</span> wear the blazer open so the neckline shows. Try the trousers with your stage shoes before we hem them.
-        </p>
-        <div className="mt-4 flex justify-end">
-          <span className="rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] text-white">Yes to all three. Book the hem.</span>
+
+        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+          {/* A client's morning, with today's note from Style Forage landing on their phone */}
+          <figure className="relative">
+            <div className="overflow-hidden rounded-[24px] bg-stone-100">
+              <img
+                src={morning.src}
+                alt="A Style Forage client on a calm morning, getting ready for the day."
+                style={{ objectPosition: morning.position }}
+                className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="absolute inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[20rem]">
+              <span className="flex gap-3 rounded-2xl border border-white/60 bg-white/85 p-3.5 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)] backdrop-blur-md">
+                <img src="/images/roz-avatar.jpg" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+                <span className="min-w-0 text-[13px] leading-snug text-stone-700">
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="font-semibold text-stone-900">Style Forage</span>
+                    <span className="text-[11px] text-stone-400">7:12 AM</span>
+                  </span>
+                  <span className="mt-0.5 block">
+                    Today: the camel coat over your grey knit. Board meeting at ten, so loafers, not boots.
+                  </span>
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <ol className="divide-y divide-stone-200 border-y border-stone-200">
+            {RITUALS.map((r, i) => (
+              <li key={r.title} className="grid grid-cols-[3rem_1fr] gap-4 py-6">
+                <span className="font-serif text-[1.5rem] font-semibold leading-none text-[#9a7228]" aria-hidden>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{r.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-[1.6] text-stone-600">{r.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 const Roz: React.FC = () => (
   <section className={`${section} bg-sand-50`}>
