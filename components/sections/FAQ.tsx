@@ -13,7 +13,7 @@ import { EditorialSectionHeader } from '../EditorialSectionHeader';
  */
 const FAQS: { q: string; a: string }[] = [
   {
-    q: 'What does Event Readiness cover?',
+    q: 'What does Event Styling cover?',
     a: 'For $195, I plan a look for one event using what you own, source any missing pieces and send the look for approval. Concierge coordinates orders, returns and alterations in the same thread. We confirm any separate costs before you approve.',
   },
   {
@@ -22,7 +22,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What if I already paid for one event?',
-    a: 'Join within 30 days of paying for Event Readiness and we’ll take the full $195 off your first year of Executive Membership. You’ll pay $1,805.',
+    a: 'Join within 30 days of paying for Event Styling and we’ll take the full $195 off your first year of Executive Membership. You’ll pay $1,805.',
   },
   {
     q: 'Do members get discounts on clothes?',

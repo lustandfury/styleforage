@@ -43,12 +43,12 @@ const FAQS = [
     a: 'A few texts. You tell Roz what’s coming, approve a look, and the team handles orders, returns and alterations. No store visits required.',
   },
   {
-    q: 'What does Event Readiness cover?',
+    q: 'What does Event Styling cover?',
     a: `For $${PRICE.event}, Roz plans a look for one event using what you own, sources any missing pieces and sends the look for approval. Concierge coordinates orders, returns and alterations in the same thread. We confirm any separate costs before you approve.`,
   },
   {
     q: 'What if I already paid for one event?',
-    a: `Join within 30 days of paying for Event Readiness and the full $${PRICE.event} comes off your first year of Executive Membership. You pay $${PRICE.afterCredit.toLocaleString()}.`,
+    a: `Join within 30 days of paying for Event Styling and the full $${PRICE.event} comes off your first year of Executive Membership. You pay $${PRICE.afterCredit.toLocaleString()}.`,
   },
   {
     q: 'Is clothing included?',
@@ -290,7 +290,7 @@ const Pricing: React.FC = () => (
 
         <article className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Start here</p>
-          <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Event Readiness</h3>
+          <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Event Styling</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">One finished look for a date that matters.</p>
           <p className="mt-8 flex items-baseline gap-2 text-stone-900">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${PRICE.event}</span>

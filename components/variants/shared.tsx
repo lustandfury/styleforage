@@ -4,7 +4,7 @@ import { startChat, type StartChat } from '../sections/TextRoz';
 
 /**
  * Shared pieces for the design variants at /a and /b (GTM test, Dec 2026). Both keep the live offers:
- * Event Readiness $195 for one event (credited in full toward the first year within 30 days) and
+ * Event Styling $195 for one event (credited in full toward the first year within 30 days) and
  * Executive Membership $2,000 a year. Both send every call to action into the same text flow as the
  * home page (HeroComposer + GetReadySheet), so a visit from either variant reaches Roz the same way.
  */
@@ -19,7 +19,7 @@ export const PRICE = {
 export const CHAT = {
   general: { request: 'Help me get ready for what’s coming up.', scroll: 'after' } satisfies StartChat,
   membership: { request: 'I’m interested in the annual Executive Membership.', answers: { need: 'year' } } satisfies StartChat,
-  event: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } satisfies StartChat,
+  event: { request: 'I’d like Event Styling for an upcoming event.', answers: { need: 'occasion' } } satisfies StartChat,
 };
 
 /** Variants are a test, not pages to rank: keep them out of search and point canonical at the home page. */

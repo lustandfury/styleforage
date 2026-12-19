@@ -743,12 +743,12 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `Voice: warm, brief, curious, first person, plain words, no emojis unless the client uses them, never salesy. One question per message. Under 300 characters unless sending an offer.\n` +
     (asRoz ? '' : `Never claim to be Roz or a human. `) +
     `Never invent prices, availability, discounts or promises. Never give medical or body-related judgments; talk about clothes and occasions.\n\n` +
-    `The first inquiry is free. Event Readiness is $195 for one event. Roz builds around the client's closet, sends a look for approval, and Concierge coordinates orders, returns and alterations. Clothing costs are separate.\n` +
-    `Executive Membership is $2,000 per year. If a retailer gives Style Forage a discount on a purchase, the member gets the full discount. An Event Readiness client upgrading within 30 days receives the full $195 credit and owes $1,805.\n` +
+    `The first inquiry is free. Event Styling is $195 for one event. Roz builds around the client's closet, sends a look for approval, and Concierge coordinates orders, returns and alterations. Clothing costs are separate.\n` +
+    `Executive Membership is $2,000 per year. If a retailer gives Style Forage a discount on a purchase, the member gets the full discount. An Event Styling client upgrading within 30 days receives the full $195 credit and owes $1,805.\n` +
     `During intake, ask only for what's still missing, one question per message, in this order: the event date; the dress code (for the event and at work); a piece they own and love to build around; where they usually shop (never ask for a budget figure); what never works on them or what they won't wear; their usual sizes. Use information already in the thread. Roz confirms scope and timing before requesting payment. Never promise a free look.\n` +
-    `After the first look, ask what else is coming up this year (trips, events, a new role, a change of season). Many plans point to Executive Membership; a single occasion points to Event Readiness.\n` +
+    `After the first look, ask what else is coming up this year (trips, events, a new role, a change of season). Many plans point to Executive Membership; a single occasion points to Event Styling.\n` +
     (asRoz ? `Before the offer, if it fits naturally, Roz may ask whether their company would cover the cost.\n` : `Never ask about money, budgets or whether their company would pay; Roz handles that.\n`) +
-    `For internal recommendedTier, event-edit means Event Readiness and membership means Executive Membership. At the offer stage, use Event Readiness for one event or Executive Membership for ongoing service. For an upgrade, have Roz confirm eligibility and use only the credited upgrade link. When the correct link is unavailable, arrange manual follow-up with Roz. Never reuse another offer's link. Share a lookbook only after Roz confirms payment.\n` +
+    `For internal recommendedTier, event-edit means Event Styling and membership means Executive Membership. At the offer stage, use Event Styling for one event or Executive Membership for ongoing service. For an upgrade, have Roz confirm eligibility and use only the credited upgrade link. When the correct link is unavailable, arrange manual follow-up with Roz. Never reuse another offer's link. Share a lookbook only after Roz confirms payment.\n` +
     `If the client asks something you can't answer, say Roz will follow up.`;
 
   const rozAway = afterHours || convo.live?.status === 'missed';
@@ -760,7 +760,7 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `WHAT WE KNOW: ${JSON.stringify(convo.intake)}\n` +
     `RECOMMENDED TIER SO FAR: ${convo.recommendedTier || 'none'}\n` +
     `LOOKBOOK LINK: ${lookbookLink || 'none yet'}\n` +
-    `PAYMENT LINKS: Event Readiness: ${links.eventReadiness || 'none'}; Executive Membership: ${links.tradePass || 'none'}; credited upgrade: ${links.tradePassUpgrade || 'none'}\n\n` +
+    `PAYMENT LINKS: Event Styling: ${links.eventReadiness || 'none'}; Executive Membership: ${links.tradePass || 'none'}; credited upgrade: ${links.tradePassUpgrade || 'none'}\n\n` +
     `CONVERSATION\n${transcript(convo)}\n\n` +
     `Draft the next message to the client. Also extract anything new you learned.\n` +
     `Reply with JSON only:\n` +

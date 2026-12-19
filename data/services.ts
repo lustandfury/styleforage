@@ -123,7 +123,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'event-edit',
-    title: 'Event Readiness',
+    title: 'Event Styling',
     unlisted: true,
     noAppointment: true,
     description:

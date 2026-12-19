@@ -753,7 +753,7 @@ export const AdminInbox: React.FC = () => {
             <div className="space-y-3">
               <p className={labelClass}>Payment links (Stripe), used in offers</p>
               {([
-                ['eventReadiness', 'Event Readiness ($195)'],
+                ['eventReadiness', 'Event Styling ($195)'],
                 ['tradePassUpgrade', 'Credited Executive Membership upgrade ($1,805)'],
                 ['tradePass', 'Annual Executive Membership ($2,000)'],
               ] as const).map(([key, label]) => (

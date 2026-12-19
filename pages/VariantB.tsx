@@ -8,7 +8,7 @@ import './variantB.css';
  * Variant B: a bold editorial redesign aimed at the two switch-moment sub-ICPs from the Dec 10 call:
  * executives whose bodies have changed (after weight loss) and women going back to work after leave.
  * One idea carries the page, and the pricing: don't rebuild everything at once. Start with the next date
- * ($195 Event Readiness), then rebuild in stages across the year (Executive Membership, $2,000).
+ * ($195 Event Styling), then rebuild in stages across the year (Executive Membership, $2,000).
  *
  * Palette, type and spacing live in variantB.css (html.vb-on) and the classes below. The message box and the
  * get-ready sheet are the live ones, re-dressed by the palette.
@@ -52,7 +52,7 @@ const STAGES = [
     when: 'Now',
     title: 'One look that fits today.',
     body: 'For the date that’s coming: built around what still works, with only the gaps to buy.',
-    tag: `Event Readiness · $${PRICE.event}`,
+    tag: `Event Styling · $${PRICE.event}`,
   },
   {
     n: '02',
@@ -80,12 +80,12 @@ const FAQS = [
     a: 'No. Roz sends the look by text and the team coordinates orders, returns and alterations. You approve every piece and every cost first.',
   },
   {
-    q: 'What does Event Readiness cover?',
+    q: 'What does Event Styling cover?',
     a: `For $${PRICE.event}, Roz plans a look for one event using what you own, sources any missing pieces and sends the look for approval. Orders, returns and alterations are coordinated in the same thread.`,
   },
   {
     q: 'What if I already paid for one event?',
-    a: `Join within 30 days of paying for Event Readiness and the full $${PRICE.event} comes off your first year of Executive Membership. You pay $${PRICE.afterCredit.toLocaleString()}.`,
+    a: `Join within 30 days of paying for Event Styling and the full $${PRICE.event} comes off your first year of Executive Membership. You pay $${PRICE.afterCredit.toLocaleString()}.`,
   },
   {
     q: 'Is clothing included?',
@@ -301,7 +301,7 @@ const Pricing: React.FC = () => (
       <div className="mt-12 grid items-stretch gap-4 md:mt-16 md:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)] md:gap-0">
         <article className="flex flex-col rounded-[4px] border border-[var(--vb-line)] bg-[var(--vb-surface)] p-6 md:p-10">
           <p className="vb-label text-[var(--vb-accent)]">01 · Now</p>
-          <h3 className="vb-display mt-4 text-[2.25rem] leading-none">Event Readiness</h3>
+          <h3 className="vb-display mt-4 text-[2.25rem] leading-none">Event Styling</h3>
           <p className={`mt-3 text-[16px] leading-[1.55] ${muted}`}>One finished look for the date that’s coming.</p>
           <p className="vb-display mt-8 text-[4.5rem] leading-none">${PRICE.event}</p>
           <p className={`mt-1 text-[14px] ${muted}`}>one event</p>

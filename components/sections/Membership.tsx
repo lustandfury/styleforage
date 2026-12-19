@@ -31,12 +31,12 @@ const TIERS: Tier[] = [
       'Roz’s team finds any pieces you need and handles orders, returns and alterations',
     ],
     tradePricing: true,
-    note: 'Already paid $195 for Event Readiness? Join within 30 days and pay $1,805 for your first year.',
+    note: 'Already paid $195 for Event Styling? Join within 30 days and pay $1,805 for your first year.',
     cta: { label: 'Ask about the Executive Membership', chat: { request: 'I’m interested in the annual Executive Membership.', answers: { need: 'year' } } },
     featured: true,
   },
   {
-    id: 'event-readiness', name: 'Event Readiness', price: '$195',
+    id: 'event-readiness', name: 'Event Styling', price: '$195',
     tagline: 'One look for a date that matters.', priceNote: 'per event',
     includes: [
       'A look Roz builds around pieces you already own',
@@ -44,7 +44,7 @@ const TIERS: Tier[] = [
       'Concierge coordinates orders, returns and alterations after you approve',
     ],
     note: 'Upgrade to the Executive Membership within 30 days and the full $195 counts toward your annual fee.',
-    cta: { label: 'Start with one upcoming event ($195)', chat: { request: 'I’d like Event Readiness for an upcoming event.', answers: { need: 'occasion' } } },
+    cta: { label: 'Start with one upcoming event ($195)', chat: { request: 'I’d like Event Styling for an upcoming event.', answers: { need: 'occasion' } } },
   },
 ];
 
@@ -168,7 +168,7 @@ export const Membership: React.FC = () => (
           number="06"
           label="Pricing"
           heading="Wardrobe help for the year"
-          description="With an Executive Membership, Roz plans outfits for the dates on your calendar all year. Event Readiness covers one event."
+          description="With an Executive Membership, Roz plans outfits for the dates on your calendar all year. Event Styling covers one event."
         />
 
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-8 md:pt-4">
@@ -190,7 +190,7 @@ export const Membership: React.FC = () => (
             ask="So how do you get paid?"
             text={[
               "With Executive Membership, you pay $2,000 a year for me to plan your outfits and manage your wardrobe with my team.",
-              "For a single event, Event Readiness covers my styling fee of $195.",
+              "For a single event, Event Styling covers my styling fee of $195.",
               "Clothing and alterations are separate. We’ll text you the costs for approval first.",
             ]}
           />
