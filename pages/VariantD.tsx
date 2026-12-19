@@ -307,7 +307,7 @@ const How: React.FC = () => {
             <h2 className="mt-4 max-w-[14ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">Fewer clothes, better mornings.</h2>
           </div>
           <p className={`${lede} mt-6 md:mt-0`}>
-            The thinking happens before you wake up. By the time you&rsquo;ve poured the coffee, today is already decided.
+            The thinking happens before you wake up. By the time you&rsquo;ve poured the coffee, today is already sorted.
           </p>
         </div>
 
