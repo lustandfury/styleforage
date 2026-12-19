@@ -38,8 +38,10 @@ const WELCOME_SLOGAN = 'Personal wardrobe care';
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
-function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName }: {
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand = false }: {
   wrapperClassName: string;
+  tone?: 'foil' | 'ink';
+  hand?: boolean;
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
   taglineClassName: string;
@@ -68,7 +70,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone="ink" /></span>
+      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone={tone} hand={hand} /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -76,6 +78,8 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
 export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
+  // The transition screen: once the gold lockup is up, the hand rises to pick the apples, then the site appears
+  const [handUp, setHandUp] = useState(false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
   // Each visit starts on a random pair, so returning visitors don't always see the same first photo
   const [slides, setSlides] = useState(() => {
@@ -115,13 +119,14 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => setBrandFade(true), reduced ? 0 : 2300);
+    if (!reduced) window.setTimeout(() => setHandUp(true), 1500);
+    window.setTimeout(() => setBrandFade(true), reduced ? 0 : 3300);
     window.setTimeout(() => {
       html.classList.remove('sf-welcoming');
       html.classList.add('sf-reveal');
       onDone();
       window.setTimeout(() => html.classList.remove('sf-reveal'), 300);
-    }, reduced ? 0 : 2800);
+    }, reduced ? 0 : 3800);
   };
 
   return (
@@ -169,10 +174,13 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
           <div className="px-6">
             <WelcomeWordmark
+              tone="foil"
+              hand={handUp}
               wrapperClassName="flex flex-col items-center"
               wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"
               wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
-              taglineClassName="mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] text-stone-600"
+              // The hand rises through where the slogan sits: the slogan gives way as it comes up
+              taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] text-stone-600 transition-opacity duration-500 ${handUp ? 'opacity-0' : 'opacity-100'}`}
             />
           </div>
         </div>

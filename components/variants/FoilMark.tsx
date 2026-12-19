@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 /**
  * The hand-and-apple mark in the card's gold foil, for use on the page (/d). The line art is thin, so keep it at
@@ -48,8 +49,11 @@ const foil = (art: string, grain: number): React.CSSProperties => ({
   WebkitMask: `${art} center / contain no-repeat`,
   mask: `${art} center / contain no-repeat`,
 });
-/** `tone="ink"` draws the sprig (and hand) in the text colour instead of foil, e.g. white over photos. */
-export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink' }> = ({ className = '', tone = 'foil' }) => (
+/**
+ * `tone="ink"` draws the sprig (and hand) in the text colour instead of foil, e.g. white over photos.
+ * `hand` raises the hand to pick the apples without a hover (the welcome's transition plays it once).
+ */
+export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink'; hand?: boolean }> = ({ className = '', tone = 'foil', hand = false }) => (
   <span className={`group inline-flex items-center whitespace-nowrap ${className}`}>
     <span className="mr-[-0.14em]">Style</span>
     {/* A space for screen readers and copied text ("Style Forage"); the mark between the words does the spacing */}
@@ -60,7 +64,10 @@ export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink' }> =
     >
       <span className="absolute inset-0" style={tone === 'ink' ? ink(SPRIG) : foil(SPRIG, 60)} />
       <span
-        className="pointer-events-none absolute left-[2.04%] top-[1.52%] h-[210.6%] w-[134.3%] translate-y-[38%] opacity-0 blur-[2px] transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:duration-300 [a:focus-visible_&]:translate-y-0 [a:focus-visible_&]:opacity-100 [a:focus-visible_&]:blur-0"
+        className={cn(
+          'pointer-events-none absolute left-[2.04%] top-[1.52%] h-[210.6%] w-[134.3%] translate-y-[38%] opacity-0 blur-[2px] transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:duration-300 [a:focus-visible_&]:translate-y-0 [a:focus-visible_&]:opacity-100 [a:focus-visible_&]:blur-0',
+          hand && 'translate-y-0 opacity-100 blur-0 duration-[1100ms]',
+        )}
         style={tone === 'ink' ? ink(HAND) : foil(HAND, 60)}
       />
     </span>
