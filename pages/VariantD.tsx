@@ -525,12 +525,14 @@ const Foot: React.FC = () => (
 );
 
 /** Phone-only bar once the hero is gone: one tap into the same text flow. */
+/** The floating "Text us" button, like the home page's: just the pill, no bar behind it. Shows once the hero has
+ *  scrolled away, and steps aside while another way to text (pricing, the closing box, the footer) is on screen. */
 const StickyCta: React.FC = () => {
   const show = useStickyCta('d-hero');
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur transition-[opacity,transform] duration-300 motion-reduce:transition-none md:hidden ${
-        show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'
+      className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+        show ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
       }`}
       aria-hidden={!show || undefined}
     >
@@ -538,10 +540,10 @@ const StickyCta: React.FC = () => {
         type="button"
         tabIndex={show ? 0 : -1}
         onClick={() => startChat(CHAT_RETAINER.general)}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-semibold text-white"
+        className={`flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] transition-transform hover:-translate-y-0.5 ${show ? 'pointer-events-auto' : ''}`}
       >
-        <MessageCircle size={17} aria-hidden />
-        Text Style Forage
+        <MessageCircle size={18} aria-hidden />
+        Text us to get started
       </button>
     </div>
   );
