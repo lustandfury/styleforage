@@ -458,7 +458,7 @@ const useLanding = () => {
 };
 
 /**
- * Roz's section: the cut-out photo (live) or, on /d?behind=reel|split|band|arch, one of the video layouts being
+ * Roz's section: the cut-out photo (live) or, on /d?behind=reel|band|centre|card, one of the video layouts being
  * considered, with a picker to flip between them. Remove once one is chosen.
  */
 const Behind: React.FC = () => {
