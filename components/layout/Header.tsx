@@ -187,7 +187,7 @@ export const Header: React.FC = () => {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-stone-900 focus:text-white focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-stone-900 focus:text-white focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
       >
         Skip to main content
       </a>
@@ -210,7 +210,7 @@ export const Header: React.FC = () => {
           </span>
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
+            className={`px-3 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 cursor-pointer transition-colors duration-300 touch-manipulation ${
               isNavDark && !showPillBg ? 'text-white hover:bg-white/10' : 'text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
             }`}
             style={showPillBg ? { backgroundColor: `color-mix(in oklab, var(--pill-bg, #ffffff) ${pillBgOpacity * 95}%, transparent)` } : undefined}
@@ -279,7 +279,7 @@ export const Header: React.FC = () => {
               <ImagePreferenceToggle small dark={lightText} className="mr-1" />
               <a
                 href={textHref}
-                className={`ml-1 inline-flex items-center whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ${
+                className={`ml-1 inline-flex items-center whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${
                   lightText ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-brand text-white hover:bg-brand-dark'
                 }`}
               >
@@ -315,7 +315,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={closeMobileMenu}
-            className="px-3 py-1.5 rounded-full text-white hover:bg-sage-800 cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-full text-white hover:bg-brand-800 cursor-pointer transition-colors"
             aria-label="Close menu"
           >
             <X size={24} aria-hidden />
@@ -334,23 +334,23 @@ export const Header: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavAction(item)}
-                className={`group w-full flex items-center justify-between py-3 border-b border-sage-700/50 text-left cursor-pointer touch-manipulation transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
+                className={`group w-full flex items-center justify-between py-3 border-b border-brand-700/50 text-left cursor-pointer touch-manipulation transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
                   isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
                 }`}
                 style={{ transitionDelay: isMobileMenuOpen ? `${i * 45 + 60}ms` : '0ms' }}
               >
                 <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-sage-400 shrink-0 tabular-nums">
+                  <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-brand-400 shrink-0 tabular-nums">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
                     <span className={`font-serif block leading-none transition-colors duration-200 ${isActive ? 'text-white' : 'text-white/80 group-hover:text-white'}`}
                       style={{ fontSize: 'clamp(1.6rem, 6vw, 2.4rem)', fontWeight: 700 }}
                     >{item.label}</span>
-                    <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-sage-400 block mt-1">{item.description}</span>
+                    <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-brand-400 block mt-1">{item.description}</span>
                   </div>
                 </div>
-                <span className="text-sage-400 text-xl transition-transform duration-300 group-hover:translate-x-1 shrink-0 ml-4" aria-hidden>→</span>
+                <span className="text-brand-400 text-xl transition-transform duration-300 group-hover:translate-x-1 shrink-0 ml-4" aria-hidden>→</span>
               </button>
             );
           })}
@@ -365,7 +365,7 @@ export const Header: React.FC = () => {
         >
           <a
             href={textHref}
-            className="block text-center w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-sage-900 transition-colors cursor-pointer"
+            className="block text-center w-full py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium border border-white/20 text-white hover:bg-white hover:text-brand-900 transition-colors cursor-pointer"
             onClick={closeMobileMenu}
           >
             Text us

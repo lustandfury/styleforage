@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
   return (
     <footer
       data-nav-theme="dark"
-      className="relative z-30 velvet-texture text-white pt-10 md:pt-12 pb-[max(6rem,calc(5rem+env(safe-area-inset-bottom)))] md:pb-12 border-t border-sage-800"
+      className="relative z-30 velvet-texture text-white pt-10 md:pt-12 pb-[max(6rem,calc(5rem+env(safe-area-inset-bottom)))] md:pb-12 border-t border-brand-800"
       role="contentinfo"
     >
       <div className="container mx-auto max-w-[1400px] px-4">
@@ -27,18 +27,18 @@ export const Footer: React.FC = () => {
           <div className="col-span-1 md:col-span-2">
             <Link
               to="/"
-              className="font-serif text-xl md:text-2xl text-white block mb-3 md:mb-4 hover:text-sage-300 transition-colors focus:outline-none"
+              className="font-serif text-xl md:text-2xl text-white block mb-3 md:mb-4 hover:text-brand-300 transition-colors focus:outline-none"
             >
               Style Forage
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-sage-300">
+            <p className="max-w-xs text-sm leading-relaxed text-brand-300">
               Roz and her team. Text us what's coming up, and we'll take it from there.
             </p>
           </div>
 
           {/* Nav links */}
           <nav aria-label="Footer navigation">
-            <h2 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Links</h2>
+            <h2 className="text-brand-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Links</h2>
             <ul className="space-y-3 md:space-y-2 text-[15px] md:text-sm">
               {[
                 { to: '/',             label: 'Home' },
@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
                 <li key={to}>
                   <Link
                     to={to}
-                    className="text-sage-300 hover:text-white transition-colors focus:text-white focus:outline-none"
+                    className="text-brand-300 hover:text-white transition-colors focus:text-white focus:outline-none"
                   >
                     {label}
                   </Link>
@@ -61,10 +61,10 @@ export const Footer: React.FC = () => {
 
           {/* Get in touch: Instagram, and a text (no email while it's text-first) */}
           <div className="flex flex-col items-start">
-            <h2 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Get in touch</h2>
+            <h2 className="text-brand-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Get in touch</h2>
             <a
               href="https://instagram.com/styleforage"
-              className="group inline-flex items-center gap-2 text-sm text-sage-300 hover:text-white mb-5 transition-colors focus:outline-none"
+              className="group inline-flex items-center gap-2 text-sm text-brand-300 hover:text-white mb-5 transition-colors focus:outline-none"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -110,9 +110,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 md:pt-8 border-t border-sage-800 text-sage-400 text-xs grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-0 items-center">
+        <div className="pt-6 md:pt-8 border-t border-brand-800 text-brand-400 text-xs grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-0 items-center">
           <span className="text-left">© {new Date().getFullYear()} Style Forage. All rights reserved.</span>
-          <a href="/sitemap.xml" className="hover:text-sage-200 transition-colors md:text-center order-last md:order-none">Sitemap</a>
+          <a href="/sitemap.xml" className="hover:text-brand-200 transition-colors md:text-center order-last md:order-none">Sitemap</a>
           <span className="md:text-right">Style Forage. Private wardrobe management. Toronto &amp; worldwide.</span>
         </div>
       </div>

@@ -13,7 +13,7 @@ const DESCRIPTION = 'Contact Style Forage, personal wardrobe care in Toronto and
 const caption = 'block text-xs uppercase tracking-[0.15em] text-stone-600';
 const card = 'rounded-sm border border-stone-100 bg-white';
 const fieldClass =
-  'w-full rounded-sm border-2 border-stone-50 bg-stone-50 px-4 py-3 text-stone-900 transition-all placeholder:text-stone-400 focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500';
+  'w-full rounded-sm border-2 border-stone-50 bg-stone-50 px-4 py-3 text-stone-900 transition-all placeholder:text-stone-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500';
 
 type FieldProps = {
   name: 'name' | 'email' | 'phone' | 'message';
@@ -103,7 +103,7 @@ export const Contact: React.FC = () => {
                 rel="noopener noreferrer"
                 className={`group flex items-center gap-4 p-6 transition-all hover:border-stone-300 hover:shadow-lg ${card}`}
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-stone-200 text-stone-500 transition-colors group-hover:border-sage-400 group-hover:text-sage-600">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-stone-200 text-stone-500 transition-colors group-hover:border-brand-400 group-hover:text-brand-600">
                   <Instagram size={20} aria-hidden />
                 </span>
                 <span>
@@ -152,7 +152,7 @@ export const Contact: React.FC = () => {
                 {/* The live region is always present, so screen readers announce the result when it appears */}
                 <div aria-live="polite" className="empty:hidden">
                   {status === 'success' && (
-                    <p className="mt-4 text-sm font-medium text-sage-700">Thanks! Your message has been sent. I'll get back to you soon.</p>
+                    <p className="mt-4 text-sm font-medium text-brand-700">Thanks! Your message has been sent. I'll get back to you soon.</p>
                   )}
                   {status === 'error' && (
                     <p className="mt-4 text-sm font-medium text-red-700" role="alert">Something went wrong. Please try again.</p>

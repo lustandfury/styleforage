@@ -3,15 +3,15 @@ import React from 'react';
 interface Props {
   number: string;
   label: string;
-  /** Use dark (sage) palette when section background is dark */
+  /** Use dark (brand blue) palette when section background is dark */
   dark?: boolean;
   className?: string;
 }
 
 export const EditorialSectionLabel: React.FC<Props> = ({ number, label, dark = false, className = '' }) => {
-  const numColor = dark ? 'text-sage-400' : 'text-stone-500';
-  const lineColor = dark ? 'bg-sage-700' : 'bg-stone-300';
-  const labelColor = dark ? 'text-sage-400' : 'text-stone-500';
+  const numColor = dark ? 'text-brand-400' : 'text-stone-500';
+  const lineColor = dark ? 'bg-brand-700' : 'bg-stone-300';
+  const labelColor = dark ? 'text-brand-400' : 'text-stone-500';
 
   return (
     <div className={`section-label flex items-center gap-3 ${className}`}>

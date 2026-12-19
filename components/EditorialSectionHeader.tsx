@@ -6,7 +6,7 @@ interface Props {
   label: string;
   heading: React.ReactNode;
   description?: React.ReactNode;
-  /** Use dark (sage) palette when section background is dark */
+  /** Use dark (brand blue) palette when section background is dark */
   dark?: boolean;
   className?: string;
   /** Heading tag to render (default h2). Use h1 for a page's single primary heading. */
@@ -23,7 +23,7 @@ export const EditorialSectionHeader: React.FC<Props> = ({
   level = 'h2',
 }) => {
   const headingColor = dark ? 'text-white' : 'text-stone-900';
-  const descColor = dark ? 'text-sage-200 md:text-sage-300' : 'text-stone-600 md:text-stone-500';
+  const descColor = dark ? 'text-brand-200 md:text-brand-300' : 'text-stone-600 md:text-stone-500';
   const HeadingTag = level;
 
   return (

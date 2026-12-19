@@ -30,7 +30,7 @@ const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').th
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
 const section = 'py-20 md:py-28';
-const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
+const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
@@ -229,8 +229,8 @@ const Hero: React.FC = () => (
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
         </div>
         <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Every message read by a real stylist</li>
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
         </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
@@ -337,7 +337,7 @@ const CheckIn: React.FC = () => {
           <ul className="divide-y divide-stone-100">
             {CHECKIN_PLAN.map((n, i) => (
               <li key={n.when} className={`grid grid-cols-[5.5rem_1fr] gap-3 py-3.5 ${show(4 + i)}`}>
-                <span className="text-[13px] font-semibold text-sage-700">{n.when}</span>
+                <span className="text-[13px] font-semibold text-brand-700">{n.when}</span>
                 <span>
                   <span className="block text-[15px] font-semibold text-stone-900">{n.what}</span>
                   <span className="block text-[14px] leading-snug text-stone-600">{n.note}</span>
@@ -576,7 +576,7 @@ const Pricing: React.FC = () => {
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {['A look built around pieces you own', 'Options for any gaps, priced for your approval', 'Orders, returns and alterations handled'].map((item) => (
               <li key={item} className="flex gap-3">
-                <Check size={17} className="mt-0.5 shrink-0 text-sage-600" aria-hidden />
+                <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}

@@ -152,13 +152,13 @@ export const FirstBookingSale: React.FC<FirstBookingSaleProps> = ({ onStateChang
   if (isActive && variant === 'banner') {
     return (
       <div
-        className="mb-6 sm:mb-8 rounded-2xl md:rounded-3xl border border-sage-200 bg-gradient-to-br from-sage-50 to-white p-4 sm:p-6 shadow-sm"
+        className="mb-6 sm:mb-8 rounded-2xl md:rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-4 sm:p-6 shadow-sm"
         role="status"
         aria-live="polite"
       >
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-          <div className="flex items-center gap-2 text-sage-700">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sage-200/80">
+          <div className="flex items-center gap-2 text-brand-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-200/80">
               <Tag size={20} aria-hidden />
             </span>
             <div>
@@ -184,7 +184,7 @@ export const FirstBookingSale: React.FC<FirstBookingSaleProps> = ({ onStateChang
           type="button"
           variant="outline"
           size="lg"
-          className="w-full sm:w-auto rounded-full border-sage-300 text-sage-800 hover:bg-sage-50 hover:border-sage-400"
+          className="w-full sm:w-auto rounded-full border-brand-300 text-brand-800 hover:bg-brand-50 hover:border-brand-400"
           onClick={claimSecondChance}
         >
           <Tag size={18} className="mr-2" aria-hidden />

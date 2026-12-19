@@ -66,7 +66,7 @@ export const LookbookLink: React.FC = () => {
             <p className="text-stone-800 font-medium mb-2">{error}</p>
             <p className="text-stone-500 text-sm">
               Ask Roz for a new link, or{' '}
-              <a href="/contact" className="text-sage-600 hover:text-sage-700 underline underline-offset-2 cursor-pointer">
+              <a href="/contact" className="text-brand-600 hover:text-brand-700 underline underline-offset-2 cursor-pointer">
                 get in touch
               </a>
               .

@@ -56,11 +56,11 @@ function smsHref(number: string): string {
 /** One line setting expectations: who answers, and when. */
 export const AvailabilityNote: React.FC<{ info: TextStartInfo; dark?: boolean }> = ({ info, dark }) => {
   if (info.open === null) return null;
-  const muted = dark ? 'text-sage-300' : 'text-stone-500';
+  const muted = dark ? 'text-brand-300' : 'text-stone-500';
   return (
     <p className={`flex items-start gap-2 text-sm ${muted}`}>
       <span
-        className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${info.open ? 'bg-[#7fd18a] animate-pulse motion-reduce:animate-none' : dark ? 'bg-sage-500' : 'bg-stone-400'}`}
+        className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${info.open ? 'bg-[var(--color-brand-300)] animate-pulse motion-reduce:animate-none' : dark ? 'bg-brand-500' : 'bg-stone-400'}`}
         aria-hidden
       />
       <span>
@@ -110,17 +110,17 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
   };
 
   const text = dark ? 'text-white' : 'text-stone-900';
-  const muted = dark ? 'text-sage-300' : 'text-stone-500';
-  const primary = dark ? 'bg-white text-stone-900 hover:bg-sage-100' : 'bg-brand text-white hover:bg-brand-dark';
+  const muted = dark ? 'text-brand-300' : 'text-stone-500';
+  const primary = dark ? 'bg-white text-stone-900 hover:bg-brand-100' : 'bg-brand text-white hover:bg-brand-dark';
   const secondary = 'site-outline-button';
   const field = `w-full h-12 px-5 rounded-full border text-base focus:outline-none focus:ring-2 focus:ring-[#FDD245] ${
-    dark ? 'bg-white/10 border-sage-700 text-white placeholder-sage-300' : 'bg-white border-stone-200 text-stone-900 placeholder-stone-400'
+    dark ? 'bg-white/10 border-brand-700 text-white placeholder-brand-300' : 'bg-white border-stone-200 text-stone-900 placeholder-stone-400'
   }`;
 
   if (status === 'sent') {
     return (
       <div className={`flex items-start gap-3 ${text}`} role="status">
-        <Check className="text-[#7fd18a] flex-shrink-0 mt-1" size={20} />
+        <Check className="text-[var(--color-brand-300)] flex-shrink-0 mt-1" size={20} />
         <div>
           <p className="font-medium">Check your phone.</p>
           <p className={`text-sm mt-1 ${muted}`}>We just texted you. Reply whenever it suits you.</p>
@@ -411,12 +411,12 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   };
 
   const field =
-    'w-full h-12 px-5 rounded-full border border-stone-200 bg-white text-base text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500';
+    'w-full h-12 px-5 rounded-full border border-stone-200 bg-white text-base text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500';
 
   if (step === 'sent') {
     return (
       <div {...marker} className="flex items-start gap-3 rounded-3xl bg-white border border-stone-200 p-5 shadow-lg" role="status">
-        <Check className="text-sage-600 flex-shrink-0 mt-0.5" size={22} />
+        <Check className="text-brand-600 flex-shrink-0 mt-0.5" size={22} />
         <div>
           <p className="font-medium text-stone-900">Check your phone.</p>
           <p className="text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
@@ -433,7 +433,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <p className="font-medium text-stone-900">Text Style Forage at {ROZ_NUMBER_LABEL}</p>
             <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
           </div>
-          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
+          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
             Edit
           </button>
         </div>
@@ -467,7 +467,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <p className="font-medium text-stone-900">Where should Roz text you?</p>
             <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
           </div>
-          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-sage-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
+          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
             Edit
           </button>
         </div>
@@ -476,7 +476,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
           <input aria-label="Mobile number" className={field} type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} required autoFocus />
         </div>
         <label className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-500 cursor-pointer">
-          <input type="checkbox" className="mt-0.5 cursor-pointer accent-[#5c7c5c]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <input type="checkbox" className="mt-0.5 cursor-pointer accent-brand" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>
             Text me about my request. Style Forage uses an AI assistant, and Roz reviews its replies. Message and data rates may
             apply. Reply STOP to opt out anytime.
@@ -535,7 +535,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
                 <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
                   {PREFIX}
                   <span className="font-semibold text-stone-900">{typed}</span>
-                  <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-sage-600 animate-pulse motion-reduce:animate-none" />
+                  <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-brand-600 animate-pulse motion-reduce:animate-none" />
                 </div>
               )}
             </div>
@@ -697,9 +697,9 @@ export const TextRoz: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   if (!info?.enabled) return null;
 
   const text = dark ? 'text-white' : 'text-stone-900';
-  const muted = dark ? 'text-sage-300' : 'text-stone-500';
+  const muted = dark ? 'text-brand-300' : 'text-stone-500';
   return (
-    <div id="text-roz" data-text-start className={`rounded-sm p-6 md:p-10 border ${dark ? 'bg-sage-900 leather-texture border-sage-700' : 'bg-white border-stone-100'}`}>
+    <div id="text-roz" data-text-start className={`rounded-sm p-6 md:p-10 border ${dark ? 'bg-brand-900 leather-texture border-brand-700' : 'bg-white border-stone-100'}`}>
       <div className="md:grid md:grid-cols-[1fr_1.1fr] md:gap-12 md:items-center">
         <div className="mb-6 md:mb-0 space-y-3">
           <span className={`font-sans text-xs uppercase tracking-[0.3em] ${muted}`}>The easiest way to start</span>

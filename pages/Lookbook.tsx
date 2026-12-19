@@ -59,7 +59,7 @@ const AddToHomeScreenCTA: React.FC = () => {
     switch (deviceType) {
       case 'ios':
         return {
-          icon: <Share size={18} className="text-sage-600" />,
+          icon: <Share size={18} className="text-brand-600" />,
           title: 'Add to your iPhone',
           steps: [
             { icon: <Share size={16} />, text: 'Tap the Share button in Safari' },
@@ -69,7 +69,7 @@ const AddToHomeScreenCTA: React.FC = () => {
         };
       case 'android':
         return {
-          icon: <MoreVertical size={18} className="text-sage-600" />,
+          icon: <MoreVertical size={18} className="text-brand-600" />,
           title: 'Add to your Android',
           steps: [
             { icon: <MoreVertical size={16} />, text: 'Tap the menu (⋮) in Chrome' },
@@ -79,7 +79,7 @@ const AddToHomeScreenCTA: React.FC = () => {
         };
       default:
         return {
-          icon: <Smartphone size={18} className="text-sage-600" />,
+          icon: <Smartphone size={18} className="text-brand-600" />,
           title: 'Add as an app',
           steps: [
             { icon: <Plus size={16} />, text: 'Look for the install icon (⊕) in your browser\'s address bar' },
@@ -93,11 +93,11 @@ const AddToHomeScreenCTA: React.FC = () => {
   const instructions = getInstructions();
 
   return (
-    <div className="mt-6 bg-sage-50 rounded-2xl border border-sage-100 overflow-hidden">
+    <div className="mt-6 bg-brand-50 rounded-2xl border border-brand-100 overflow-hidden">
       <Button
         onClick={() => setIsExpanded(!isExpanded)}
         variant="ghost"
-        className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-sage-100/50 h-auto"
+        className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-brand-100/50 h-auto"
       >
         <div className="flex items-center gap-3">
           {instructions.icon}
@@ -117,7 +117,7 @@ const AddToHomeScreenCTA: React.FC = () => {
           <ol className="space-y-2">
             {instructions.steps.map((step, index) => (
               <li key={index} className="flex items-start gap-2 text-sm text-stone-600">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 flex items-center justify-center text-sage-600">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-brand-100 flex items-center justify-center text-brand-600">
                   {index + 1}
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -521,7 +521,7 @@ export const Lookbook: React.FC = () => {
         <div className="text-center">
           <h1 className="font-serif text-2xl text-stone-900 mb-4">Lookbook Not Found</h1>
           <p className="text-stone-500 mb-6">Please check the link you were given.</p>
-          <Link to="/" className="text-sage-600 hover:text-sage-700">
+          <Link to="/" className="text-brand-600 hover:text-brand-700">
             ← Back to Style Forage
           </Link>
         </div>
@@ -535,7 +535,7 @@ export const Lookbook: React.FC = () => {
       <div className="min-h-screen bg-sand-50 flex items-center justify-center p-4">
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-sage-100 text-sage-700 mb-4">
+            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand-100 text-brand-700 mb-4">
               <Lock size={32} />
             </div>
             <h1 className="font-serif text-2xl md:text-3xl text-stone-900 mb-2">Style Lookbook</h1>
@@ -554,7 +554,7 @@ export const Lookbook: React.FC = () => {
                 autoComplete="one-time-code"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                className="w-full h-11 px-4 rounded-lg border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-center tracking-[0.4em] font-mono text-lg"
+                className="w-full h-11 px-4 rounded-lg border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-center tracking-[0.4em] font-mono text-lg"
                 placeholder="0000"
                 maxLength={4}
                 autoFocus
@@ -575,7 +575,7 @@ export const Lookbook: React.FC = () => {
           <AddToHomeScreenCTA />
 
           <div className="text-center mt-6">
-            <Link to="/" className="text-sm text-stone-500 hover:text-sage-600 transition-colors">
+            <Link to="/" className="text-sm text-stone-500 hover:text-brand-600 transition-colors">
               ← Back to Style Forage
             </Link>
           </div>
@@ -618,7 +618,7 @@ export const Lookbook: React.FC = () => {
           <ImageIcon size={64} className="mx-auto text-stone-300 mb-4" />
           <p className="text-stone-500 text-lg">Your lookbook is being curated…</p>
           <p className="text-stone-400 text-sm mt-2">Check back soon for your personalized style selections.</p>
-          <Link to="/" className="inline-block mt-6 text-sage-600 hover:text-sage-700">
+          <Link to="/" className="inline-block mt-6 text-brand-600 hover:text-brand-700">
             ← Back to Style Forage
           </Link>
         </div>
@@ -684,7 +684,7 @@ export const Lookbook: React.FC = () => {
                 key={tip.id}
                 className="bg-stone-50 rounded-xl border border-stone-100 p-4 flex items-start gap-3"
               >
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold flex items-center justify-center">
+                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-700 text-sm font-semibold flex items-center justify-center">
                   {index + 1}
                 </span>
                 <p className="text-stone-700 text-sm md:text-base leading-relaxed flex-1">{normalizePastedText(tip.text)}</p>
@@ -718,7 +718,7 @@ export const Lookbook: React.FC = () => {
                       key={tip.id}
                       className="bg-stone-50 rounded-xl border border-stone-100 p-4 flex items-start gap-3"
                     >
-                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold flex items-center justify-center">
+                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-700 text-sm font-semibold flex items-center justify-center">
                         {index + 1}
                       </span>
                       <p className="text-stone-700 text-sm md:text-base leading-relaxed flex-1">{normalizePastedText(tip.text)}</p>
@@ -1034,14 +1034,14 @@ const StoryView: React.FC<StoryViewProps> = ({ entries, slug, passcode, clientNa
       onTouchEnd={onTouchEnd}
       onClick={handleTap}
     >
-      {/* Progress indicators: same on mobile + desktop — track stone, current sage, past stone */}
+      {/* Progress indicators: same on mobile + desktop — track stone, current brand blue, past stone */}
       <div className="absolute top-0 left-0 right-0 z-20 p-3 safe-top">
         <div className="flex gap-1">
           {filteredEntries.map((_, index) => {
             const isPast = index < currentIndex;
             const isCurrent = index === currentIndex;
             const fillWidth = isPast || isCurrent ? 'w-full' : 'w-0';
-            const fillColor = isCurrent ? 'bg-sage-500' : isPast ? 'bg-stone-300' : '';
+            const fillColor = isCurrent ? 'bg-brand-500' : isPast ? 'bg-stone-300' : '';
             return (
               <div
                 key={index}
@@ -1072,7 +1072,7 @@ const StoryView: React.FC<StoryViewProps> = ({ entries, slug, passcode, clientNa
                     to={`/lookbook/${lookbook.slug}`}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                       lookbook.slug === slug
-                        ? 'bg-sage-500 text-white'
+                        ? 'bg-brand-500 text-white'
                         : 'text-stone-600 hover:bg-stone-100'
                     }`}
                   >
@@ -1126,7 +1126,7 @@ const StoryView: React.FC<StoryViewProps> = ({ entries, slug, passcode, clientNa
               <ShoppingBag size={16} />
               Shopping List
               {shoppingItemsCount > 0 && (
-                <span className="rounded-full bg-sage-500 px-2 py-0.5 text-xs font-medium text-white">
+                <span className="rounded-full bg-brand-500 px-2 py-0.5 text-xs font-medium text-white">
                   {shoppingItemsCount}
                 </span>
               )}
@@ -1260,7 +1260,7 @@ const StoryView: React.FC<StoryViewProps> = ({ entries, slug, passcode, clientNa
               onClick={() => setSelectedSeason('all')}
               variant="ghost"
               size="md"
-              className="text-sage-600 hover:text-sage-700"
+              className="text-brand-600 hover:text-brand-700"
             >
               View all outfits
             </Button>
@@ -1608,7 +1608,7 @@ const ShoppingListView: React.FC<ShoppingListViewProps> = ({ items, clientName, 
             variant="ghost"
             size="icon"
             className={`mt-1 flex-shrink-0 h-auto w-auto p-0 ${
-              item.checked ? 'text-sage-500' : 'text-stone-300 hover:text-sage-500'
+              item.checked ? 'text-brand-500' : 'text-stone-300 hover:text-brand-500'
             }`}
             aria-label={item.checked ? 'Mark as not purchased' : 'Mark as purchased'}
           >
@@ -1672,7 +1672,7 @@ const ShoppingListView: React.FC<ShoppingListViewProps> = ({ items, clientName, 
                     className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-full border-2 transition-colors ${
                       item.checked
                         ? 'border-stone-200 text-stone-400'
-                        : 'border-sage-500 text-sage-600 hover:bg-sage-50'
+                        : 'border-brand-500 text-brand-600 hover:bg-brand-50'
                     }`}
                   >
                     <ExternalLink size={14} />
@@ -1723,7 +1723,7 @@ const ShoppingListView: React.FC<ShoppingListViewProps> = ({ items, clientName, 
                   className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-full border-2 transition-colors ${
                     item.checked
                       ? 'border-stone-200 text-stone-400'
-                      : 'border-sage-500 text-sage-600 hover:bg-sage-50'
+                      : 'border-brand-500 text-brand-600 hover:bg-brand-50'
                   }`}
                 >
                   <ExternalLink size={14} />
@@ -1750,7 +1750,7 @@ const ShoppingListView: React.FC<ShoppingListViewProps> = ({ items, clientName, 
       <header className="bg-white border-b border-stone-100 flex-shrink-0 z-10">
         <div className="px-4 py-4 flex items-center justify-between max-w-2xl mx-auto">
           <div className="flex items-center gap-3">
-            <ShoppingBag size={20} className="text-sage-600" />
+            <ShoppingBag size={20} className="text-brand-600" />
             <div>
               <h1 className="font-serif text-lg text-stone-900">Shopping List</h1>
               {clientName && (
@@ -1826,7 +1826,7 @@ const ShoppingListView: React.FC<ShoppingListViewProps> = ({ items, clientName, 
             onClick={onBack}
             variant="ghost"
             size="md"
-            className="text-sage-600 hover:text-sage-700"
+            className="text-brand-600 hover:text-brand-700"
           >
             ← Back to Lookbook
           </Button>
@@ -1872,7 +1872,7 @@ const ShoppingListContent: React.FC<ShoppingListContentProps> = ({ items, onTogg
             variant="ghost"
             size="icon"
             className={`mt-0.5 flex-shrink-0 h-auto w-auto p-0 ${
-              item.checked ? 'text-sage-500' : 'text-stone-300 hover:text-sage-500'
+              item.checked ? 'text-brand-500' : 'text-stone-300 hover:text-brand-500'
             }`}
           >
             {item.checked ? <CheckSquare size={20} /> : <Square size={20} />}
@@ -1912,13 +1912,13 @@ const ShoppingListContent: React.FC<ShoppingListContentProps> = ({ items, onTogg
                             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                           />
                         )}
-                        <span className={`truncate text-sm font-medium ${item.checked ? '' : 'group-hover:text-sage-700'}`}>
+                        <span className={`truncate text-sm font-medium ${item.checked ? '' : 'group-hover:text-brand-700'}`}>
                           {link.linkPreview?.siteName || (() => {
                             try { return new URL(link.url).hostname.replace('www.', ''); } catch { return 'Shop'; }
                           })()}
                         </span>
                       </span>
-                      <ExternalLink size={14} className={`flex-shrink-0 ${item.checked ? 'text-stone-300' : 'text-stone-400 group-hover:text-sage-600'}`} />
+                      <ExternalLink size={14} className={`flex-shrink-0 ${item.checked ? 'text-stone-300' : 'text-stone-400 group-hover:text-brand-600'}`} />
                     </div>
                     {/* Link description */}
                     {link.description && (
@@ -1956,13 +1956,13 @@ const ShoppingListContent: React.FC<ShoppingListContentProps> = ({ items, onTogg
                           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                         />
                       )}
-                      <span className={`truncate text-sm font-medium ${item.checked ? '' : 'group-hover:text-sage-700'}`}>
+                      <span className={`truncate text-sm font-medium ${item.checked ? '' : 'group-hover:text-brand-700'}`}>
                         {item.linkPreview?.siteName || (() => {
                           try { return new URL(item.link).hostname.replace('www.', ''); } catch { return 'Shop'; }
                         })()}
                       </span>
                     </span>
-                    <ExternalLink size={14} className={`flex-shrink-0 ${item.checked ? 'text-stone-300' : 'text-stone-400 group-hover:text-sage-600'}`} />
+                    <ExternalLink size={14} className={`flex-shrink-0 ${item.checked ? 'text-stone-300' : 'text-stone-400 group-hover:text-brand-600'}`} />
                   </div>
                   {/* URL display, truncated to one line */}
                   <p className="text-xs text-stone-400 truncate">
