@@ -136,8 +136,51 @@ export const BehindLayered: React.FC = () => (
   </section>
 );
 
-export const BEHIND_OPTIONS = { a: BehindFullBleed, b: BehindCutout, c: BehindDiptych, d: BehindEditorial, e: BehindLayered } as const;
+/** F · Wrap: Roz cut out and floated, with the story set in an editorial serif that flows around her outline
+ *  (CSS shape-outside reads the cut-out's transparency), opening on a drop cap, like a magazine profile. */
+export const BehindWrap: React.FC = () => (
+  <section className="border-t border-stone-200 py-20 md:py-28">
+    <div className="mx-auto w-full max-w-[780px] px-5 sm:px-8">
+      <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
+      <h2 className="mt-4 text-center font-serif text-[2.6rem] font-semibold leading-[1] tracking-[-0.02em] text-stone-900 md:text-[4.25rem]">
+        Someone who knows your style.
+      </h2>
+      <div className="mx-auto mt-4 h-px w-16 bg-[#c9ab72]" aria-hidden />
+
+      <div className="mt-10 font-serif text-[1.2rem] leading-[1.5] text-stone-800 md:mt-14 md:text-[1.6rem] md:leading-[1.45]">
+        <img
+          src={MIRROR_CUT}
+          alt={ALT}
+          className="float-right ml-2 h-[440px] w-auto md:h-[560px]"
+          style={{
+            shapeOutside: `url(${MIRROR_CUT})`, shapeImageThreshold: 0.25, shapeMargin: '14px',
+            // The original photo cropped her arm with a straight edge: let it fade out rather than stop
+            WebkitMaskImage: 'linear-gradient(to left, transparent, #000 12%)', maskImage: 'linear-gradient(to left, transparent, #000 12%)',
+          }}
+          loading="lazy"
+        />
+        <p className="first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-[4.2rem] first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-[#9a7228] md:first-letter:text-[5.4rem]">
+          Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is today.
+          The stylist behind it is Roz.
+        </p>
+        <p className="mt-4">
+          She styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. Now she
+          looks after a small circle of clients: she learns what suits you, remembers what’s coming up, and is honest
+          about what works.
+        </p>
+        <p className="mt-4 italic text-stone-600">
+          A small AI crew takes care of the legwork. The decisions stay with Roz.
+        </p>
+      </div>
+      <div className="clear-both pt-2">
+        <RozCrew />
+      </div>
+    </div>
+  </section>
+);
+
+export const BEHIND_OPTIONS = { a: BehindFullBleed, b: BehindCutout, c: BehindDiptych, d: BehindEditorial, e: BehindLayered, f: BehindWrap } as const;
 export type BehindOption = keyof typeof BEHIND_OPTIONS;
 export const BEHIND_LABELS: Record<BehindOption | 'now', string> = {
-  now: 'Now', a: 'A · Full bleed', b: 'B · Cut-out', c: 'C · Diptych', d: 'D · Editorial', e: 'E · Layered',
+  now: 'Now', a: 'A · Full bleed', b: 'B · Cut-out', c: 'C · Diptych', d: 'D · Editorial', e: 'E · Layered', f: 'F · Wrap',
 };
