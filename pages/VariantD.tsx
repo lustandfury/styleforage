@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
@@ -79,30 +79,76 @@ const FAQS = [
   },
 ];
 
-const TopBar: React.FC = () => (
-  <div className="absolute inset-x-0 top-0 z-20">
-    <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-      <a href="/d" className="font-serif text-[1.35rem] font-semibold uppercase tracking-[0.14em] text-stone-900">
-        Style Forage
-      </a>
-      <nav className="flex items-center gap-6 text-sm font-medium text-stone-700" aria-label="Page">
-        <a href="#how" className="hidden hover:text-stone-900 md:inline">How Roz works</a>
-        <a href="#services" className="hidden hover:text-stone-900 md:inline">Retainer</a>
-        <a href="#questions" className="hidden hover:text-stone-900 md:inline">Questions</a>
-        {/* Women / Men imagery (the site's own switch, shared with the home page). On phones it sits under the hero's message box. */}
-        <ImagePreferenceToggle className="hidden md:grid" small />
-        <button
-          type="button"
-          onClick={() => startChat(CHAT_RETAINER.general)}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900"
-        >
-          <MessageCircle size={15} aria-hidden />
-          Text Roz
-        </button>
-      </nav>
+const NAV = [
+  { href: '#how', label: 'How Roz works' },
+  { href: '#services', label: 'Retainer' },
+  { href: '#questions', label: 'Questions' },
+];
+
+/** Top bar. On phones the links and the Women / Men switch fold into a menu; Text Roz stays in view. */
+const TopBar: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [open]);
+  return (
+    <div className="absolute inset-x-0 top-0 z-30">
+      <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
+        <a href="/d" className="whitespace-nowrap font-serif text-[1.15rem] font-semibold uppercase tracking-[0.12em] text-stone-900 sm:text-[1.35rem] sm:tracking-[0.14em]">
+          Style Forage
+        </a>
+        <nav className="flex items-center gap-2 text-sm font-medium text-stone-700 md:gap-6" aria-label="Page">
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} className="hidden hover:text-stone-900 md:inline">{n.label}</a>
+          ))}
+          {/* Women / Men imagery: the site's own switch, shared with the home page */}
+          <ImagePreferenceToggle className="hidden md:grid" small />
+          <button
+            type="button"
+            onClick={() => startChat(CHAT_RETAINER.general)}
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-3.5 text-stone-900 transition-colors hover:border-stone-900 sm:px-4"
+          >
+            <MessageCircle size={15} aria-hidden />
+            Text Roz
+          </button>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-stone-900 md:hidden"
+          >
+            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+          </button>
+        </nav>
+      </div>
+      <div
+        id={menuId}
+        hidden={!open}
+        className="mx-4 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl md:hidden"
+      >
+        <ul>
+          {NAV.map((n) => (
+            <li key={n.href}>
+              <a href={n.href} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-4 text-[16px] font-medium text-stone-900 hover:bg-stone-50">
+                {n.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-1 border-t border-stone-100 px-4 pt-4 pb-2">
+          <p className="mb-2 text-[13px] text-stone-500">Show photos of</p>
+          <ImagePreferenceToggle className="" />
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Hero: React.FC = () => (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
@@ -123,10 +169,6 @@ const Hero: React.FC = () => (
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />You’re texting Roz herself</li>
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until she confirms the plan</li>
         </ul>
-        <div className="mt-6 flex items-center gap-3 md:hidden">
-          <span className="text-[13px] text-stone-500">Show photos of</span>
-          <ImagePreferenceToggle className="" small />
-        </div>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="min-w-0 lg:w-[117.647%] lg:[zoom:0.85]">
