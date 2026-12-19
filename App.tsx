@@ -20,6 +20,8 @@ const VariantA = lazy(() => import('./pages/VariantA').then(module => ({ default
 const VariantB = lazy(() => import('./pages/VariantB').then(module => ({ default: module.VariantB })));
 // /c: the retainer for long-hours professionals (Dec 18 field research, strategy/icp-long-hours-professionals.md)
 const VariantC = lazy(() => import('./pages/VariantC').then(module => ({ default: module.VariantC })));
+// /d: A's layout with C's positioning, and the live hero's cycling situations
+const VariantD = lazy(() => import('./pages/VariantD').then(module => ({ default: module.VariantD })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
 /** Set to true to show the AI Stylist chat on non-booking pages */
@@ -58,9 +60,9 @@ const AppLayout = () => {
   // Home page has hero that extends behind the header, so no padding needed
   const isHomePage = location.pathname === '/';
   // The design variants bring their own header and footer, and skip the welcome screen
-  const isVariant = /^\/(a|b|c)\/?$/.test(location.pathname);
-  // /c stays light whatever the device says: light mode reads warmer, less like software
-  const forceLight = /^\/c\/?$/.test(location.pathname);
+  const isVariant = /^\/(a|b|c|d)\/?$/.test(location.pathname);
+  // /c and /d stay light whatever the device says: light mode reads warmer, less like software
+  const forceLight = /^\/(c|d)\/?$/.test(location.pathname);
 
   // The visitor's theme dresses the main site only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
@@ -105,6 +107,7 @@ const AppLayout = () => {
               <Route path="/a" element={<VariantA />} />
               <Route path="/b" element={<VariantB />} />
               <Route path="/c" element={<VariantC />} />
+              <Route path="/d" element={<VariantD />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/book/:serviceId" element={<BookingPage />} />
               <Route path="/admin" element={<Admin />} />

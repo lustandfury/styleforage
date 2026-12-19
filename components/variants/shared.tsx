@@ -22,6 +22,18 @@ export const CHAT = {
   event: { request: 'I’d like Event Styling for an upcoming event.', answers: { need: 'occasion' } } satisfies StartChat,
 };
 
+/**
+ * The retainer (/c and /d): test pricing from Bertrand's field research (Dec 18,
+ * strategy/icp-long-hours-professionals.md). A market test; the response sets the price.
+ */
+export const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
+
+export const CHAT_RETAINER = {
+  general: { request: 'Here’s what my next 90 days look like.', scroll: 'after' } satisfies StartChat,
+  retainer: { request: 'I’d like to have you on retainer.', answers: { need: 'year' } } satisfies StartChat,
+  event: { request: 'I’d like help with one upcoming event first.', answers: { need: 'occasion' } } satisfies StartChat,
+};
+
 /** Variants are a test, not pages to rank: keep them out of search and point canonical at the home page. */
 export const VariantHead: React.FC<{ title: string; description: string }> = ({ title, description }) => (
   <Helmet>

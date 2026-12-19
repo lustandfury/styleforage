@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
-import { HeroComposer, ClosingComposer, type StartChat } from '../components/sections/TextRoz';
-import { VariantHead, startChat, useStickyCta } from '../components/variants/shared';
+import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
+import { CHAT_RETAINER as CHAT_C, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
+import { WardrobeCard } from '../components/sections/WardrobeCard';
 
 /**
  * Variant C: the retainer for long-hours professionals (Bertrand's in-person pitch, Dec 18; see
@@ -11,17 +12,9 @@ import { VariantHead, startChat, useStickyCta } from '../components/variants/sha
  *  - the service as four rituals: capsule, 90-day check-ins, seasonal alterations, pooled shopping
  *  - test pricing: from $1,500 a quarter, with the $195 single event as the way in. This is a market
  *    test; the response sets the price. The live offers ($2,000/year) are unchanged elsewhere.
+ *  - the member card flies in and plugs into the retainer panel, printed as a client card, not a membership
  *  - always light: in Bert's words, light mode "seems to un-SaaSify it" (App.tsx forces it on /c)
  */
-
-/** Test pricing for /c only. Kept in one place so a new price is one edit. */
-const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
-
-const CHAT_C = {
-  general: { request: 'Here’s what my next 90 days look like.', scroll: 'after' } satisfies StartChat,
-  retainer: { request: 'I’d like to have you on retainer.', answers: { need: 'year' } } satisfies StartChat,
-  event: { request: 'I’d like help with one upcoming event first.', answers: { need: 'occasion' } } satisfies StartChat,
-};
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10';
 const section = 'py-20 md:py-28';
@@ -99,7 +92,7 @@ const TopBar: React.FC = () => (
       </a>
       <nav className="flex items-center gap-6 text-sm font-medium text-stone-700" aria-label="Page">
         <a href="#how" className="hidden hover:text-stone-900 md:inline">How Roz works</a>
-        <a href="#retainer" className="hidden hover:text-stone-900 md:inline">Retainer</a>
+        <a href="#services" className="hidden hover:text-stone-900 md:inline">Retainer</a>
         <a href="#questions" className="hidden hover:text-stone-900 md:inline">Questions</a>
         <button
           type="button"
@@ -266,8 +259,12 @@ const Roz: React.FC = () => (
   </section>
 );
 
+// The card flies in through the runway and plugs into the retainer panel (WardrobeCard needs #services,
+// the runway just before it, and the panel wrapped in .membership-feature).
 const Retainer: React.FC = () => (
-  <section id="retainer" data-variant-pricing className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+  <>
+  <div className="membership-runway" aria-hidden="true" />
+  <section id="services" data-variant-pricing className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>The retainer</p>
       <h2 className={`${h2} mt-4 max-w-[18ch]`}>Keep Roz on retainer.</h2>
@@ -276,7 +273,9 @@ const Retainer: React.FC = () => (
       </p>
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
-        <article className="flex flex-col rounded-[20px] border border-sage-700 bg-sage-900 velvet-texture p-6 text-white shadow-xl md:p-10">
+        <div className="membership-feature flex">
+        <article className="relative flex w-full flex-col rounded-[20px] border border-sage-700 bg-sage-900 velvet-texture p-6 text-white shadow-xl md:p-10">
+          <WardrobeCard program="retainer" />
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Roz, on retainer</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-white/80">Your wardrobe, looked after every season.</p>
           <p className="mt-8 flex items-baseline gap-2">
@@ -312,6 +311,7 @@ const Retainer: React.FC = () => (
             Ask Roz about a retainer <ArrowRight size={16} aria-hidden />
           </button>
         </article>
+        </div>
 
         <article className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Start here</p>
@@ -345,6 +345,7 @@ const Retainer: React.FC = () => (
       </p>
     </div>
   </section>
+  </>
 );
 
 const Questions: React.FC = () => (

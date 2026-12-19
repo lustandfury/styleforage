@@ -23,7 +23,17 @@ function useImagePreference(): ImagePreference {
   return preference;
 }
 
-export function WardrobeCard() {
+/** The words printed on the card. The retainer pages (/c, /d) avoid "membership": it fell flat in the field (Dec 18). */
+type Program = 'membership' | 'retainer';
+const WORDS: Record<Program, { program: string; founding: string; member: string; since: string; card: string }> = {
+  membership: { program: 'Executive Membership', founding: 'Founding Member', member: 'Member', since: 'Member since', card: 'Membership card only' },
+  retainer: { program: 'Wardrobe Retainer', founding: 'Founding Client', member: 'Client', since: 'Client since', card: 'Client card only' },
+};
+type Words = (typeof WORDS)[Program];
+const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
+
+export function WardrobeCard({ program = 'membership' }: { program?: Program } = {}) {
+  const words = WORDS[program];
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [flipped, setFlipped] = useState(false);
@@ -200,7 +210,7 @@ export function WardrobeCard() {
       className="wardrobe-card"
       aria-label={flipped
         ? "It's handled. Show card front"
-        : `Style Forage Executive Membership card, ${member.name}, ${statusLabel(member.number)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
+        : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
@@ -217,12 +227,12 @@ export function WardrobeCard() {
       onClick={() => setFlipped(value => !value)}
       onKeyDown={event => { if (event.key === 'Escape') setFlipped(false); }}
     >
-      <CardFaces member={member} savings={savings} />
+      <CardFaces member={member} savings={savings} words={words} />
       <SavingsToast shown={toast} />
     </button>
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
-        <div className="wardrobe-card"><CardFaces member={member} savings={savings} /><SavingsToast shown={toast} /></div>
+        <div className="wardrobe-card"><CardFaces member={member} savings={savings} words={words} /><SavingsToast shown={toast} /></div>
       </div>,
       document.body,
     )}
@@ -296,7 +306,7 @@ function SavingsToast({ shown }: { shown: boolean }) {
   );
 }
 
-function CardFaces({ member, savings }: { member: MemberCardData; savings: number }) {
+function CardFaces({ member, savings, words }: { member: MemberCardData; savings: number; words: Words }) {
   return (
       <span className="plate" aria-hidden="true">
         <span className="rotor">
@@ -306,11 +316,11 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
               <span className="card-brand">
                 <span className="logo">Style Forage</span>
                 <svg viewBox="0 0 160 16" fill="currentColor">
-                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">Executive Membership</text>
+                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">{words.program}</text>
                 </svg>
               </span>
               <span className="field end">
-                <span className="label">{statusLabel(member.number)}</span>
+                <span className="label">{status(member.number, words)}</span>
                 <span className="value number gold-text">{memberNumber(member.number)}</span>
               </span>
             </span>
@@ -322,7 +332,7 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
             <span className="line">
               <span className="value name">{member.name}</span>
               <span className="field end">
-                <span className="label">Member since</span>
+                <span className="label">{words.since}</span>
                 <span className="value">{member.memberSince}</span>
               </span>
             </span>
@@ -353,7 +363,7 @@ function CardFaces({ member, savings }: { member: MemberCardData; savings: numbe
                 <span className="value">Text the Style Forage thread</span>
               </span>
             </span>
-            <span className="terms">Membership card only. No payment value.</span>
+            <span className="terms">{words.card}. No payment value.</span>
           </span>
         </span>
       </span>
