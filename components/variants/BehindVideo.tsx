@@ -6,8 +6,8 @@ import { FoilMark } from './FoilMark';
 
 /**
  * /d's "Behind Style Forage" with Roz's clip (vertical, with sound and its own burned-in caption) in place of the
- * cut-out photo. The clip always sits in an iPhone (393×852 screen, rounded, bezel and Dynamic Island) at every
- * screen size; the layouts differ only in how the story sits around it. Four to choose between, on /d with
+ * cut-out photo. The clip always keeps iPhone proportions (393×852, rounded, no phone body) at every screen
+ * size; the layouts differ only in how the story sits around it. Four to choose between, on /d with
  * ?behind=reel|band|centre|card; a small picker under the section flips between them. Remove the losers once
  * one is chosen.
  *
@@ -91,7 +91,7 @@ const RozClip: React.FC<{
     }
   };
   const btn =
-    'flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/65';
+    'flex h-8 w-8 items-center justify-center rounded-full bg-black/25 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/45';
 
   return (
     <div className={`relative overflow-hidden bg-black ${className}`} style={style}>
@@ -105,15 +105,15 @@ const RozClip: React.FC<{
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className={`h-full w-full object-contain ${videoClassName}`}
+        className={`h-full w-full ${videoClassName || 'object-cover'}`}
         aria-label="Roz on the four pairs of shoes every woman should own."
       />
-      <div className={`absolute flex gap-2 ${controlsClassName}`}>
+      <div className={`absolute flex gap-1.5 ${controlsClassName}`}>
         <button type="button" onClick={toggle} className={btn} aria-label={playing ? 'Pause video' : 'Play video'}>
-          {playing ? <Pause size={15} /> : <Play size={15} className="translate-x-px" />}
+          {playing ? <Pause size={13} /> : <Play size={13} className="translate-x-px" />}
         </button>
         <button type="button" onClick={() => setMuted((m) => !m)} className={btn} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
-          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+          {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
         </button>
       </div>
     </div>
@@ -121,31 +121,25 @@ const RozClip: React.FC<{
 };
 
 /**
- * The iPhone: a 393×852 body (bezel included) with iPhone corner radii and a Dynamic Island, the clip shown whole
- * (9:16 on the taller screen leaves thin black bars top and bottom, as a Reel does on an iPhone). Its width is
- * capped by the viewport height too, so the whole phone always fits on screen.
+ * The frame: iPhone proportions (393×852) at every screen size, as a plain rounded frame (no phone body). The
+ * 9:16 clip fills it, trimmed a little at the sides; the crop leans left because Roz stands at the left edge. Its
+ * width is capped by the viewport height too, so the whole frame always fits on screen.
  */
 const IPHONE = 393 / 852;
-const Phone: React.FC<{ width?: string; className?: string }> = ({ width = '17rem', className = '' }) => (
+const Frame: React.FC<{ width?: string; className?: string }> = ({ width = '17rem', className = '' }) => (
   <div className={`relative shrink-0 ${className}`} style={{ width: `min(${width}, calc((100svh - 7rem) * ${IPHONE.toFixed(4)}))` }}>
-    {/* side buttons */}
-    <span className="absolute -left-[1.4%] top-[18%] h-[4%] w-[1.6%] rounded-l-sm bg-[#2a2a2c]" aria-hidden />
-    <span className="absolute -left-[1.4%] top-[25%] h-[7%] w-[1.6%] rounded-l-sm bg-[#2a2a2c]" aria-hidden />
-    <span className="absolute -left-[1.4%] top-[33.5%] h-[7%] w-[1.6%] rounded-l-sm bg-[#2a2a2c]" aria-hidden />
-    <span className="absolute -right-[1.4%] top-[27%] h-[10%] w-[1.6%] rounded-r-sm bg-[#2a2a2c]" aria-hidden />
-    <div
-      className="relative bg-[#111113] p-[3.2%] shadow-[0_40px_80px_-36px_rgba(28,25,23,0.65)] ring-1 ring-[#3a3a3d]"
-      style={{ aspectRatio: '393 / 852', borderRadius: '14% / 6.45%' }}
-    >
-      <RozClip className="h-full w-full" style={{ borderRadius: '11.5% / 5.3%' }} controlsClassName="bottom-[4.5%] right-[6%]" />
-      <span className="absolute left-1/2 top-[2.9%] h-[3.6%] w-[30%] -translate-x-1/2 rounded-full bg-black" aria-hidden />
-    </div>
+    <RozClip
+      className="w-full shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
+      style={{ aspectRatio: '393 / 852', borderRadius: '9% / 4.15%' }}
+      videoClassName="object-cover object-[30%_50%]"
+      controlsClassName="bottom-[3.5%] right-[5%]"
+    />
   </div>
 );
 
-/* ---- The four layouts: the phone is the same in each, only the story around it changes ---- */
+/* ---- The four layouts: the frame is the same in each, only the story around it changes ---- */
 
-/** Reel: the story on the left, the phone on the right. */
+/** Reel: the story on the left, the video on the right. */
 const Reel = () => (
   <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8">
     <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-20">
@@ -155,12 +149,12 @@ const Reel = () => (
         <Ornament className="mt-6" />
         <Story className="mt-8" />
       </div>
-      <Phone width="18rem" className="mx-auto" />
+      <Frame width="18rem" className="mx-auto" />
     </div>
   </div>
 );
 
-/** Band: a full-width dark band, a blurred still behind, the phone beside the headline; the story follows. */
+/** Band: a full-width dark band, a blurred still behind, the video beside the headline; the story follows. */
 const Band = () => (
   <>
     <div className="relative overflow-hidden bg-stone-900">
@@ -173,7 +167,7 @@ const Band = () => (
             Someone who knows your style.
           </h2>
         </div>
-        <Phone width="17rem" className="mx-auto" />
+        <Frame width="17rem" className="mx-auto" />
       </div>
     </div>
     <div className="mx-auto w-full max-w-[780px] px-5 pt-14 sm:px-8 md:pt-20">
@@ -183,7 +177,7 @@ const Band = () => (
   </>
 );
 
-/** Centre: the headline centred, the phone between the two paragraphs (stacked on phones). */
+/** Centre: the headline centred, the video between the two paragraphs (stacked on phones). */
 const Centre = () => (
   <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8">
     <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
@@ -194,7 +188,7 @@ const Centre = () => (
         Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is today.
         The stylist behind it is Roz.
       </p>
-      <Phone width="17rem" className="order-first mx-auto lg:order-none" />
+      <Frame width="17rem" className="order-first mx-auto lg:order-none" />
       <p>
         She styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. Now she
         looks after a small circle of clients: she learns what suits you, remembers what’s coming up, and is honest
@@ -204,7 +198,7 @@ const Centre = () => (
   </div>
 );
 
-/** Card: the story in a soft tinted card, the phone breaking out of its right edge (overlapping its foot on phones). */
+/** Card: the story in a soft tinted card, the video breaking out of its right edge (overlapping its foot on phones). */
 const Card = () => (
   <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8">
     <div className="relative md:pr-[11rem] lg:pr-[13rem]">
@@ -214,9 +208,9 @@ const Card = () => (
         <Story className="mt-8 max-w-[34rem]" />
         <Ornament className="mt-8" />
       </div>
-      <Phone
+      <Frame
         width="18rem"
-        className="mx-auto -mt-6 md:absolute md:right-0 md:top-1/2 md:mt-0 md:-translate-y-1/2 md:rotate-[2deg]"
+        className="mx-auto -mt-6 md:absolute md:right-0 md:top-1/2 md:mt-0 md:-translate-y-1/2"
       />
     </div>
   </div>
