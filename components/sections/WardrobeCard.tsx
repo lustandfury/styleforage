@@ -32,8 +32,10 @@ const WORDS: Record<Program, { program: string; founding: string; member: string
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
 
-export function WardrobeCard({ program = 'membership' }: { program?: Program } = {}) {
+/** `finish`: the card's metal. Gunmetal is the original; platinum is the light card for the all-light /d. */
+export function WardrobeCard({ program = 'membership', finish = 'gunmetal' }: { program?: Program; finish?: 'gunmetal' | 'platinum' } = {}) {
   const words = WORDS[program];
+  const cardClass = finish === 'platinum' ? 'wardrobe-card platinum' : 'wardrobe-card';
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [flipped, setFlipped] = useState(false);
@@ -207,7 +209,7 @@ export function WardrobeCard({ program = 'membership' }: { program?: Program } =
     <button
       ref={button}
       type="button"
-      className="wardrobe-card"
+      className={cardClass}
       aria-label={flipped
         ? "It's handled. Show card front"
         : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
@@ -232,7 +234,7 @@ export function WardrobeCard({ program = 'membership' }: { program?: Program } =
     </button>
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
-        <div className="wardrobe-card"><CardFaces member={member} savings={savings} words={words} /><SavingsToast shown={toast} /></div>
+        <div className={cardClass}><CardFaces member={member} savings={savings} words={words} /><SavingsToast shown={toast} /></div>
       </div>,
       document.body,
     )}

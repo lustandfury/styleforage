@@ -432,3 +432,35 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
   50% {stroke-dashoffset:-94;opacity:0}
   100% {stroke-dashoffset:-94;opacity:0}
 }
+
+/* Platinum finish (/d): brushed light metal with dark engraving and a deeper gold, so the card reads on a
+   white page. The back is already platinum in the light theme. */
+.wardrobe-card.platinum .face:not(.back) {
+  color:#1d262d;
+  background:linear-gradient(119deg,
+    #aeb9c2 calc(var(--card-reflection) - 58%),
+    #dfe5ea calc(var(--card-reflection) - 20%),
+    #f9fbfc var(--card-reflection),
+    #cdd5dc calc(var(--card-reflection) + 22%),
+    #eef2f5 calc(var(--card-reflection) + 50%));
+  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 2px 0 #b9c2c9,0 4px 1px #8b959d,0 23px 34px -14px #0004;
+}
+.wardrobe-card.platinum .face::before {opacity:.35}
+.wardrobe-card.platinum .card-brand,
+.wardrobe-card.platinum .label,
+.wardrobe-card.platinum .value {color:#1d262d;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
+.wardrobe-card.platinum .gold-text,
+.wardrobe-card.platinum .medallion::before {
+  background:linear-gradient(135deg, #c9a04a 0%, #9a7228 40%, #6b4c14 70%, #b8892f 100%);
+}
+.wardrobe-card.platinum .gold-text {-webkit-background-clip:text;background-clip:text}
+.wardrobe-card.platinum .value.amount.gold-text {filter:drop-shadow(0 1px 0 rgb(255 255 255 / .8))}
+.wardrobe-card.platinum .edge {background:linear-gradient(90deg,#9aa6b0,#fff 28%,#c9d3da 53%,#fff 88%,#8d979f)}
+.membership-stage .wardrobe-card.platinum .face {box-shadow:inset 0 0 0 1px #8d979f55, 0 12px 32px -16px #37485940}
+/* A white panel waits pale, not dimmed with a dark veil, until the card plugs in. */
+.membership-feature.platinum[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / .4);
+}
+/* The small member number needs a solid gold to read on platinum; both faces get the light metal edge. */
+.wardrobe-card.platinum .value.number.gold-text {background:none;-webkit-text-fill-color:#7d5a1c;color:#7d5a1c;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
+.wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 2px 0 #b9c2c9,0 4px 1px #8b959d,0 23px 34px -14px #0004}

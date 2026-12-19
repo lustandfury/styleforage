@@ -324,18 +324,19 @@ const Pricing: React.FC = () => (
       </p>
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
-        <div className="membership-feature flex">
-        <article className="relative flex w-full flex-col rounded-[20px] border border-sage-700 bg-sage-900 velvet-texture p-6 text-white shadow-xl md:p-10">
-          <WardrobeCard program="retainer" />
+        {/* The white retainer panel with a platinum card: the all-light look for this audience */}
+        <div className="membership-feature platinum flex">
+        <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
+          <WardrobeCard program="retainer" finish="platinum" />
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Roz, on retainer</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-white/80">Your wardrobe, looked after every season.</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your wardrobe, looked after every season.</p>
           <p className="mt-8 flex items-baseline gap-2">
-            <span className="text-[15px] text-white/75">from</span>
+            <span className="text-[15px] text-stone-500">from</span>
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
-            <span className="text-[15px] text-white/75">a quarter</span>
+            <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
-          <p className="mt-2 text-[14px] text-white/70">About ${RETAINER.monthly} a month, billed each season.</p>
-          <ul className="mt-8 space-y-3 border-t border-white/15 pt-6 text-[15px] leading-[1.5]">
+          <p className="mt-2 text-[14px] text-stone-500">About ${RETAINER.monthly} a month, billed each season.</p>
+          <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'Your capsule, built in the first season from what you own',
               'A monthly check-in on your next 90 days, with outfits planned ahead',
@@ -344,20 +345,20 @@ const Pricing: React.FC = () => (
               'Any retailer discount we get on your purchases is passed on in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
-                <Check size={17} className="mt-0.5 shrink-0 text-[#FDD245]" aria-hidden />
+                <Check size={17} className="mt-0.5 shrink-0 text-[#9a7228]" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-xl border border-white/20 bg-white/10 p-4 text-[14px] leading-[1.55] text-white/90">
-            <span className="block font-semibold text-white">Founding clients</span>
+          <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
+            <span className="block font-semibold text-stone-900">Founding clients</span>
             Style Forage is Roz’s own business. Founding clients help shape how it works, and keep their first rate for as long as they stay.
           </p>
           <div className="flex-1" />
           <button
             type="button"
             onClick={() => startChat(CHAT_RETAINER.retainer)}
-            className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-6 text-[15px] font-semibold text-[#111113] transition-colors hover:bg-[#ECEFEA]"
+            className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-stone-700"
           >
             Ask Roz about a retainer <ArrowRight size={16} aria-hidden />
           </button>
