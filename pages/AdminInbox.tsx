@@ -115,7 +115,7 @@ interface Settings {
   welcomeCheck: string;
   busyText: string;
   bookingLink?: string;
-  paymentLinks: { eventReadiness?: string; tradePassUpgrade?: string; tradePass?: string };
+  paymentLinks: { eventReadiness?: string; retainerUpgrade?: string; retainer?: string };
 }
 
 interface Overview {
@@ -521,7 +521,7 @@ export const AdminInbox: React.FC = () => {
                       <p className="text-xs text-stone-500">
                         {displayPhone(convo.phone)} · {convo.consent.source === 'web' ? 'Signed up on the website' : 'Texted in'}
                         {convo.status === 'stopped' && <span className="text-red-600"> · Opted out</span>}
-                        {convo.recommendedTier && <> · Suggested: {convo.recommendedTier.replace('-', ' ')}</>}
+                        {convo.recommendedTier && <> · Suggested: {convo.recommendedTier === 'membership' ? 'retainer' : convo.recommendedTier === 'event-edit' ? 'event styling' : convo.recommendedTier.replace('-', ' ')}</>}
                       </p>
                     </div>
                     <select
@@ -754,8 +754,8 @@ export const AdminInbox: React.FC = () => {
               <p className={labelClass}>Payment links (Stripe), used in offers</p>
               {([
                 ['eventReadiness', 'Event Styling ($195)'],
-                ['tradePassUpgrade', 'Credited Executive Membership upgrade ($1,805)'],
-                ['tradePass', 'Annual Executive Membership ($2,000)'],
+                ['retainerUpgrade', 'Wardrobe Retainer, first quarter after Event Styling ($1,305)'],
+                ['retainer', 'Wardrobe Retainer, quarterly ($1,500)'],
               ] as const).map(([key, label]) => (
                 <div key={key}>
                   <label htmlFor={`s-${key}`} className="text-xs text-stone-500">{label}</label>

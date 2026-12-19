@@ -23,8 +23,9 @@ export const CHAT = {
 };
 
 /**
- * The retainer (/c and /d): test pricing from Bertrand's field research (Dec 18,
- * strategy/icp-long-hours-professionals.md). A market test; the response sets the price.
+ * The live offers (home page and /c): the Wardrobe Retainer, $1,500 a quarter, and Event Styling, $195 for one event
+ * (credited in full toward the first quarter within 30 days). The text assistant quotes the same figures
+ * (netlify/functions/lib/onboarding.ts): change both together.
  */
 export const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
 

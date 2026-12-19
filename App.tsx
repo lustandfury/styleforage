@@ -7,23 +7,21 @@ import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
 import { applyTheme, getSavedTheme } from './utils/look';
 
 // Lazy load pages for code splitting
-const Home = lazy(() => import('./pages/Home').then(module => ({ default: module.Home })));
 const Contact = lazy(() => import('./pages/Contact').then(module => ({ default: module.Contact })));
-const BookingPage = lazy(() => import('./pages/BookingPage').then(module => ({ default: module.BookingPage })));
+// The booking pages (pages/BookingPage) are retired for now: every enquiry starts as a text to Roz from the home page.
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
 const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default: module.Lookbook })));
 const LookbookLogin = lazy(() => import('./pages/LookbookLogin').then(module => ({ default: module.LookbookLogin })));
 const AdminInbox = lazy(() => import('./pages/AdminInbox').then(module => ({ default: module.AdminInbox })));
 const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({ default: module.LookbookLink })));
 // Design variants for the GTM test (not indexed): /a refines the current system, /b is a bold redesign
-const VariantA = lazy(() => import('./pages/VariantA').then(module => ({ default: module.VariantA })));
-const VariantB = lazy(() => import('./pages/VariantB').then(module => ({ default: module.VariantB })));
 // /c: the retainer for long-hours professionals (Dec 18 field research, strategy/icp-long-hours-professionals.md)
 const VariantC = lazy(() => import('./pages/VariantC').then(module => ({ default: module.VariantC })));
 // /d: A's layout with C's positioning, and the live hero's cycling situations
 const VariantD = lazy(() => import('./pages/VariantD').then(module => ({ default: module.VariantD })));
 
-/** /d was the home page's working address: send it (and its links' query and anchor) to the home page */
+/** Retired addresses (/d, the home page's working address, and the old pages below): send them, with any query and
+ *  anchor, to the home page */
 const ToHome: React.FC = () => {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/', search, hash }} replace />;
@@ -63,10 +61,8 @@ const AppLayout = () => {
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
-  // The previous home page, kept at /classic: its hero extends behind the header, so no padding needed
-  const isHomePage = location.pathname === '/classic';
-  // The home page (/d's design) and the design variants bring their own header and footer, and skip the welcome screen
-  const isVariant = /^\/(a|b|c|d)?\/?$/.test(location.pathname);
+  // The home page and /c bring their own header and footer, and skip the welcome screen
+  const isVariant = /^\/(c|d)?\/?$/.test(location.pathname);
   // The home page and /c stay light whatever the device says: light mode reads warmer, less like software
   const forceLight = /^\/(c|d)?\/?$/.test(location.pathname);
 
@@ -103,20 +99,21 @@ const AppLayout = () => {
       {/* pt-20 added to offset the fixed header height, except on home page where hero overlays header */}
       <main
         id="main-content"
-        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isHomePage && !isVariant ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
+        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isVariant ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
         tabIndex={-1}
       >
         <ErrorBoundary>
           <Suspense fallback={<div className="min-h-[50vh]" aria-hidden="true" />}>
             <Routes>
               <Route path="/" element={<VariantD />} />
-              <Route path="/classic" element={<Home />} />
-              <Route path="/a" element={<VariantA />} />
-              <Route path="/b" element={<VariantB />} />
+              <Route path="/classic" element={<ToHome />} />
+              {/* Retired: the old home page, the /a and /b tests (Executive Membership) and the booking pages */}
+              <Route path="/a" element={<ToHome />} />
+              <Route path="/b" element={<ToHome />} />
               <Route path="/c" element={<VariantC />} />
               <Route path="/d" element={<ToHome />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/book/:serviceId" element={<BookingPage />} />
+              <Route path="/book/*" element={<ToHome />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/inbox" element={<AdminInbox />} />
               <Route path="/admin/:slug" element={<Admin />} />

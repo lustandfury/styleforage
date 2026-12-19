@@ -105,8 +105,8 @@ const handler: Handler = async (event: HandlerEvent) => {
         bookingLink: link(incoming.bookingLink) ?? current.bookingLink,
         paymentLinks: {
           eventReadiness: link(incoming.paymentLinks?.eventReadiness),
-          tradePassUpgrade: link(incoming.paymentLinks?.tradePassUpgrade),
-          tradePass: link(incoming.paymentLinks?.tradePass),
+          retainerUpgrade: link(incoming.paymentLinks?.retainerUpgrade),
+          retainer: link(incoming.paymentLinks?.retainer),
         },
       };
       await saveSettings(event, next);
