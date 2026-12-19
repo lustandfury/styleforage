@@ -172,10 +172,13 @@ const Hero: React.FC = () => (
 );
 
 /**
- * The monthly check-in (from /c), played as a conversation once it scrolls into view: the client's message
- * lands, Roz types, her plan fills in line by line, and the client says yes. Everything keeps its place
- * from the start, so nothing jumps; reduced motion shows the finished exchange.
+ * The monthly check-in (from /c), played by scrolling: as the card rises through the viewport the client's message
+ * lands, Roz types, her plan fills in line by line, and the client says yes. Scrolling back up rewinds it. It
+ * finishes once the whole card is on screen (or, on phones where the card is taller, once its top nears the top),
+ * so nobody has to scroll far to see the end. Everything keeps its place from the start, so nothing jumps; reduced
+ * motion shows the finished exchange.
  */
+const CHECKIN_STEPS = 8;
 const CheckIn: React.FC = () => {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -183,26 +186,35 @@ const CheckIn: React.FC = () => {
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (reduced) {
-      setStep(8);
+      setStep(CHECKIN_STEPS);
       return;
     }
     const el = ref.current;
     if (!el) return;
-    const timers: number[] = [];
-    const checkInObserver = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      checkInObserver.disconnect();
-      const at = [0, 700, 1900, 2400, 2750, 3100, 3450, 4200];
-      at.forEach((ms, i) => timers.push(window.setTimeout(() => setStep(i + 1), ms)));
-    }, { threshold: 0.45 });
-    checkInObserver.observe(el);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const { top, height } = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.88; // the card's top edge is just into view
+      const end = Math.max(vh * 0.95 - height, vh * 0.12); // the whole card is in view, or its top nears the top
+      const progress = Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
+      setStep(Math.round(progress * CHECKIN_STEPS));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      checkInObserver.disconnect();
-      timers.forEach(window.clearTimeout);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [reduced]);
   const show = (from: number) =>
-    `transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
+    `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
 
   return (
     <section id="checkin" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
