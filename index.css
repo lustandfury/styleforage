@@ -97,10 +97,6 @@ html, body {
 .site-outline-button:hover {
   border-color: var(--color-stone-900);
 }
-html[data-theme='dark'] [data-site] .site-outline-button {
-  border-color: #77716B;
-  color: #F5F5F6;
-}
 html[data-theme] [data-site] .membership-feature .site-outline-button {
   border: 1px solid rgb(255 255 255 / 0.75);
   background: transparent;
@@ -117,9 +113,6 @@ html[data-theme] [data-site] .membership-feature .site-outline-button:hover {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
-html[data-theme='dark'] :where(a, button, summary, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
-  outline-color: #9DBBF2;
-}
 
 /* Blue outline: the secondary partner to the solid brand button */
 .brand-outline-button {
@@ -131,13 +124,6 @@ html[data-theme='dark'] :where(a, button, summary, [role='button'], [tabindex]:n
 }
 .brand-outline-button:hover {
   background-color: color-mix(in oklab, var(--color-brand) 8%, transparent);
-}
-html[data-theme='dark'] [data-site] .brand-outline-button {
-  border-color: #6F9BEB;
-  color: #9DBBF2;
-}
-html[data-theme='dark'] [data-site] .brand-outline-button:hover {
-  background-color: rgb(111 155 235 / 0.12);
 }
 
 /* Scroll-triggered reveal: a short, calm rise as a section enters the viewport (once).
@@ -534,8 +520,8 @@ html[data-theme='dark'] [data-site] .brand-outline-button:hover {
 }
 
 /* ---------------------------------------------------------------------------
-   Themes: light (the default, no attribute needed) and dark (data-theme='dark').
-   utils/look.ts sets data-theme from the device setting or the visitor's override.
+   The site is light only (Dec 19: dark mode removed). App.tsx and index.html set data-theme='light' on the
+   main site; admin, lookbooks and checkout keep the house style without it.
 --------------------------------------------------------------------------- */
 html[data-theme='light'] {
   --color-sand-50: #FFFFFF;
@@ -543,77 +529,6 @@ html[data-theme='light'] {
   --color-sand-200: #F5F5F4;
 }
 
-/* Dark theme: neutral black backgrounds with lighter surfaces and borders. */
-html[data-theme='dark'] {
-  font-synthesis-weight: none;
-  color-scheme: dark;
-  --surface: #101011;
-  /* The floating header pill follows the theme (Header.tsx) */
-  --pill-bg: #121213;
-  --color-sand-50: #060607;
-  --color-sand-100: #080809;
-  --color-sand-200: #171719;
-  --color-sand-500: #303033;
-  --color-stone-50: #111113;
-  --color-stone-100: #1C1C1F;
-  --color-stone-200: #29292D;
-  --color-stone-300: #414146;
-  --color-stone-400: #89898F;
-  --color-stone-500: #A6A6AB;
-  --color-stone-600: #C1C1C6;
-  --color-stone-700: #D7D7DA;
-  --color-stone-800: #E8E8EA;
-  --color-stone-900: #F5F5F6;
-  --color-stone-950: #FAFAFB;
-  /* Brand blue is reserved for primary buttons (the only blue on the site) */
-  --color-brand: #1F5FD6;
-  --color-brand-dark: #174AAE;
-  /* The deep shades stay deep for the dark sections; light tints stay light (they're text there) */
-  --color-sage-600: var(--color-sage-300);
-  --color-sage-700: var(--color-sage-200);
-  --color-sage-800: #121213;
-  --color-sage-900: #09090A;
-  background-color: #060607;
-}
-
-/* Keep serif display type consistent and light across both system appearances. */
-html[data-theme] [data-site] .font-serif { font-family: var(--font-serif); }
-html[data-theme='dark'] body { background-color: var(--color-sand-50); }
-/* White surfaces turn charcoal (text-white stays white, for photos and dark panels) */
-html[data-theme='dark'] [data-site] .bg-white,
-html[data-theme='dark'] [data-site] .focus\:bg-white:focus,
-html[data-theme='dark'] [data-site] .hover\:bg-white:hover,
-html[data-theme='dark'] [data-site] .active\:bg-white:active { background-color: var(--surface); }
-/* The get-ready sheet is portalled outside [data-site], so its white option cards need the same charcoal surface */
-html[data-theme='dark'] [role='dialog'] .bg-white,
-html[data-theme='dark'] [role='dialog'] .hover\:bg-white:hover { background-color: var(--surface); }
-html[data-theme='dark'] [data-site] .bg-white\/95 { background-color: color-mix(in oklab, var(--surface) 95%, transparent); }
-html[data-theme='dark'] [data-site] .bg-white\/85 { background-color: color-mix(in oklab, var(--surface) 85%, transparent); }
-html[data-theme='dark'] [data-site] .bg-white\/70 { background-color: color-mix(in oklab, var(--surface) 75%, transparent); }
-html[data-theme='dark'] [data-site] .bg-white\/50 { background-color: color-mix(in oklab, var(--surface) 60%, transparent); }
-@media (min-width: 768px) { html[data-theme='dark'] [data-site] .md\:hover\:bg-white:hover { background-color: var(--surface); } }
-html[data-theme='dark'] [data-site] .bg-\[\#FBF9F5\]\/85 { background-color: color-mix(in oklab, #121213 85%, transparent); }
-/* Light accent tints used as backgrounds (icon tiles, chips) become dark accent tints */
-html[data-theme='dark'] [data-site] .bg-sage-50 { background-color: color-mix(in oklab, var(--color-sage-500) 12%, #121212); }
-html[data-theme='dark'] [data-site] .bg-sage-100 { background-color: color-mix(in oklab, var(--color-sage-500) 20%, #121212); }
-html[data-theme='dark'] [data-site] .bg-sage-200 { background-color: color-mix(in oklab, var(--color-sage-500) 32%, #121212); }
-/* Pieces that were dark with white type (the "Text us" pill, dark buttons) are now light: give them dark type */
-html[data-theme='dark'] [data-site] :is(.bg-stone-900, .bg-stone-800):is(.text-white, :has(> .text-white)),
-html[data-theme='dark'] [data-site] :is(.bg-stone-900, .bg-stone-800) :is(.text-white, svg) { color: #121212; }
-html[data-theme='dark'] [data-site] .hover\:bg-stone-800:hover,
-html[data-theme='dark'] [data-site] .hover\:bg-stone-700:hover { color: #121212; }
-/* Type on the yellow badge stays dark */
-html[data-theme='dark'] [data-site] .bg-\[\#FDD245\] { color: #121212; }
-/* Panels that sit on the dark sections keep a visible edge */
-html[data-theme='dark'] [data-site] .mobile-menu-leather { background-color: #09090A; box-shadow: inset 0 1px 0 #2A2826; }
-/* Hairlines on photos and cards: light, not black, on dark */
-html[data-theme='dark'] [data-site] :is(.ring-black\/\[0\.04\], .ring-black\/\[0\.05\], .ring-black\/\[0\.06\], .ring-black\/10) { --tw-ring-color: rgb(255 255 255 / 0.08); }
-/* Paper texture multiplies to black on a dark ground: soften it instead */
-html[data-theme='dark'] [data-site] .hero-paper { mix-blend-mode: soft-light; opacity: 0.25; }
-/* Grey chat bubbles in the previews read as dark ones */
-html[data-theme='dark'] [data-site] .bg-\[\#e9e9eb\] { background-color: #2C2B29; color: #F5F5F6; }
-html[data-theme='dark'] .wardrobe-tile { background: #171719; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -12px rgb(0 0 0 / 0.8); }
-html[data-theme='dark'] ::selection { background: var(--color-brand); color: #FFFFFF; }
 
 /* A short, gentle fade when the theme changes */
 html.theme-transition,
@@ -696,7 +611,6 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 /* Brand illustration fills (components/illustrations/PickTheApple.tsx): bold, from Roz's palette, per theme.
    Rules: never black; the whole hand (fingers included) is one colour; the gaps between hand and fruit stay unfilled. */
 :root, html[data-theme='light'] { --ill-hand: #1F5FD6; --ill-fruit: #D7262E; --ill-leaf: #1F6B4A; }
-html[data-theme='dark'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf: #1F6B4A; }
 
 /* Closing headline: each line slides up from behind its own mask, once, when it scrolls into view */
 .closing-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
@@ -766,10 +680,6 @@ html[data-theme='dark'] { --ill-hand: #C9A24A; --ill-fruit: #C4622D; --ill-leaf:
 .step-card {
   --step-surface: var(--color-white);
   --step-outline: var(--color-stone-200);
-}
-html[data-theme='dark'] .step-card {
-  --step-surface: var(--surface);
-  --step-outline: transparent;
 }
 .step-card-tab,
 .step-card-body {

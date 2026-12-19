@@ -37,13 +37,19 @@ export const FoilMark: React.FC<{ className?: string }> = ({ className = 'h-24' 
  */
 const SPRIG = "url('/images/mark/two-apples.svg')";
 const HAND = "url('/images/mark/hand.svg')";
+const ink = (art: string): React.CSSProperties => ({
+  backgroundColor: 'currentColor',
+  WebkitMask: `${art} center / contain no-repeat`,
+  mask: `${art} center / contain no-repeat`,
+});
 const foil = (art: string, grain: number): React.CSSProperties => ({
   background: `${GRAIN} 0 0 / ${grain}px ${grain}px, ${FOIL}`,
   backgroundBlendMode: 'overlay, normal',
   WebkitMask: `${art} center / contain no-repeat`,
   mask: `${art} center / contain no-repeat`,
 });
-export const Wordmark: React.FC<{ className?: string }> = ({ className = '' }) => (
+/** `tone="ink"` draws the sprig (and hand) in the text colour instead of foil, e.g. white over photos. */
+export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink' }> = ({ className = '', tone = 'foil' }) => (
   <span className={`group inline-flex items-center whitespace-nowrap ${className}`}>
     <span className="mr-[-0.14em]">Style</span>
     {/* A space for screen readers and copied text ("Style Forage"); the mark between the words does the spacing */}
@@ -52,10 +58,10 @@ export const Wordmark: React.FC<{ className?: string }> = ({ className = '' }) =
       aria-hidden
       className="relative mx-[0.24em] inline-block h-[1.38em] aspect-[245/329] translate-x-[0.05em] -translate-y-[0.04em]"
     >
-      <span className="absolute inset-0" style={foil(SPRIG, 60)} />
+      <span className="absolute inset-0" style={tone === 'ink' ? ink(SPRIG) : foil(SPRIG, 60)} />
       <span
         className="pointer-events-none absolute left-[2.04%] top-[1.52%] h-[210.6%] w-[134.3%] translate-y-[38%] opacity-0 blur-[2px] transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:duration-300 [a:focus-visible_&]:translate-y-0 [a:focus-visible_&]:opacity-100 [a:focus-visible_&]:blur-0"
-        style={foil(HAND, 60)}
+        style={tone === 'ink' ? ink(HAND) : foil(HAND, 60)}
       />
     </span>
     <span>Forage</span>

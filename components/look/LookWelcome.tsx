@@ -68,7 +68,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark /></span>
+      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone="ink" /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -76,7 +76,6 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
 export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
   // Each visit starts on a random pair, so returning visitors don't always see the same first photo
   const [slides, setSlides] = useState(() => {
@@ -93,13 +92,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     }), SLIDE_MS);
     return () => window.clearInterval(id);
   }, [picked]);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => setDarkMode(media.matches);
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
-  }, []);
 
   useEffect(() => {
     const y = window.scrollY;
@@ -133,7 +125,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[80]" style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div className="fixed inset-0 z-[80]" style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
         <WelcomeWordmark
           wrapperClassName="flex flex-col items-start"
@@ -174,13 +166,13 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             <span className="absolute inset-y-0 right-0 z-[2] w-px bg-white/35" aria-hidden />
           </button>
         ))}
-        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }}>
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
           <div className="px-6">
             <WelcomeWordmark
               wrapperClassName="flex flex-col items-center"
               wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"
               wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
-              taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}
+              taglineClassName="mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] text-stone-600"
             />
           </div>
         </div>

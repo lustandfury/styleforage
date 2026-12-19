@@ -193,9 +193,6 @@
 .membership-runway {
   --membership-ground: 255 255 255;
 }
-html[data-theme='dark'] :is(.membership-stage, .membership-runway) {
-  --membership-ground: 6 6 7;
-}
 .membership-stage {
   display: none;
   position: fixed;

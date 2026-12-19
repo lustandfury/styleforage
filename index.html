@@ -128,23 +128,15 @@
     <meta name="theme-color" content="#1c1917" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     
-    <!-- The site theme (utils/look.ts): the visitor's override, else the device setting; applied before first paint -->
+    <!-- The site is light only (utils/look.ts); the first-visit welcome is marked before first paint -->
     <script>
       try {
-        var sfDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var sfSaved = null;
-        try { sfSaved = JSON.parse(localStorage.getItem('sf-theme') || 'null'); } catch (e) {}
-        var sfTheme = sfSaved && (sfSaved.theme === 'light' || sfSaved.theme === 'dark') ? sfSaved.theme : (sfDark ? 'dark' : 'light');
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
         var sfVariant = /^\/c\/?$/.test(sfPath); // the /c test page skips the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
-        if (sfWelcoming) {
-          // The welcome is always in the house style (light): choosing a photo set does not change the theme
-          document.documentElement.classList.add('sf-welcoming');
-        } else if (sfMainSite) {
-          document.documentElement.dataset.theme = sfTheme;
-        }
+        if (sfWelcoming) document.documentElement.classList.add('sf-welcoming');
+        else if (sfMainSite) document.documentElement.dataset.theme = 'light';
       } catch (e) {}
     </script>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->

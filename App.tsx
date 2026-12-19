@@ -4,7 +4,7 @@ import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
-import { applyTheme, getSavedTheme } from './utils/look';
+import { applyLightTheme } from './utils/look';
 // The indexable pages load with the app, not lazily: their HTML is prerendered (scripts/prerender.mjs) and a lazy
 // page would swap that HTML for the Suspense fallback while its code downloads, a blank flash that delays the
 // largest paint. Everything else is split into its own chunk.
@@ -67,22 +67,14 @@ const AppLayout = () => {
   const isVariant = /^\/(c|d)?\/?$/.test(location.pathname);
   // The /c test page skips the first-visit welcome (as index.html's pre-paint script does)
   const skipWelcome = /^\/c\/?$/.test(location.pathname);
-  // The home page and /c stay light whatever the device says: light mode reads warmer, less like software
-  const forceLight = /^\/(c|d)?\/?$/.test(location.pathname);
-
-  // The visitor's theme dresses the main site only; admin, lookbooks and checkout keep the house style
+  // The main site is light only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {
     if (isStandalonePage) {
       delete document.documentElement.dataset.theme;
       return;
     }
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    // A saved override wins; otherwise the theme follows the device
-    const syncTheme = () => applyTheme(forceLight ? { theme: 'light' } : getSavedTheme(), media.matches, false);
-    syncTheme();
-    media.addEventListener('change', syncTheme);
-    window.addEventListener('sf-theme-change', syncTheme);
+    applyLightTheme();
     // The welcome stays visually independent of the site theme.
     // First visit: the women / men welcome, on every main-site page including the home page (not the /c test page)
     if (!skipWelcome && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
@@ -90,11 +82,7 @@ const AppLayout = () => {
     } else {
       document.documentElement.classList.remove('sf-welcoming');
     }
-    return () => {
-      media.removeEventListener('change', syncTheme);
-      window.removeEventListener('sf-theme-change', syncTheme);
-    };
-  }, [isStandalonePage, skipWelcome, forceLight]);
+  }, [isStandalonePage, skipWelcome]);
   
   return (
     <>
