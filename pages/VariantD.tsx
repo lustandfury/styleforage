@@ -3,6 +3,7 @@ import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
+import { ImagePreferenceToggle } from '../components/look/LookMenu';
 import { CHAT_RETAINER, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
 
 /**
@@ -88,6 +89,8 @@ const TopBar: React.FC = () => (
         <a href="#how" className="hidden hover:text-stone-900 md:inline">How Roz works</a>
         <a href="#services" className="hidden hover:text-stone-900 md:inline">Retainer</a>
         <a href="#questions" className="hidden hover:text-stone-900 md:inline">Questions</a>
+        {/* Women / Men imagery (the site's own switch, shared with the home page). On phones it sits under the hero's message box. */}
+        <ImagePreferenceToggle className="hidden md:grid" small />
         <button
           type="button"
           onClick={() => startChat(CHAT_RETAINER.general)}
@@ -111,7 +114,7 @@ const Hero: React.FC = () => (
           Your life is full by design.
         </h1>
         <p className="mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
-          Getting dressed shouldn’t take any of it. Roz keeps your wardrobe in step with your calendar, so the right outfit is ready before you need it.
+          Style Forage keeps your wardrobe in step with your calendar, so the right outfit is ready before you need it.
         </p>
         <div className="mt-8 max-w-xl">
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Roz" leadOccasion="a new role in finance" />
@@ -120,6 +123,10 @@ const Hero: React.FC = () => (
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />You’re texting Roz herself</li>
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until she confirms the plan</li>
         </ul>
+        <div className="mt-6 flex items-center gap-3 md:hidden">
+          <span className="text-[13px] text-stone-500">Show photos of</span>
+          <ImagePreferenceToggle className="" small />
+        </div>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="min-w-0 lg:w-[117.647%] lg:[zoom:0.85]">
