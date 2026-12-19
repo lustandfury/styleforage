@@ -283,7 +283,7 @@ const Retainer: React.FC = () => (
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-white/75">a quarter</span>
           </p>
-          <p className="mt-2 text-[14px] text-white/70">About ${RETAINER.monthly} a month, billed each season.</p>
+          <p className="mt-2 text-[14px] text-white/70">That’s ${RETAINER.monthly} a month, billed each season.</p>
           <ul className="mt-8 space-y-3 border-t border-white/15 pt-6 text-[15px] leading-[1.5]">
             {[
               'Your capsule, built in the first season from what you own',
