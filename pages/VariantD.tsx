@@ -4,7 +4,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
-import { CREW_LABELS, CREW_OPTIONS, CrewPlain, type CrewOption } from '../components/variants/RozOptions';
+import { RozCrew } from '../components/variants/RozCrew';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -330,7 +330,7 @@ const How: React.FC = () => (
   </section>
 );
 
-const Roz: React.FC<{ Crew?: React.FC }> = ({ Crew = CrewPlain }) => (
+const Roz: React.FC = () => (
   <section className={`${section} bg-sand-50`}>
     <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:items-center md:gap-16`}>
       <div className="mx-auto max-w-[320px] overflow-hidden rounded-[20px] bg-stone-100 md:max-w-none">
@@ -347,7 +347,7 @@ const Roz: React.FC<{ Crew?: React.FC }> = ({ Crew = CrewPlain }) => (
             A small AI crew takes care of the legwork. The decisions stay with Roz.
           </p>
         </div>
-        <Crew />
+        <RozCrew />
       </div>
     </div>
   </section>
@@ -511,40 +511,6 @@ const StickyCta: React.FC = () => {
   );
 };
 
-// Treatments for the Roz section's crew row, to choose between: ?roz=a|b|c|d on /d. With the parameter, a small picker
-// floats on the left to flip between them. Remove once one is chosen.
-const RozSection: React.FC = () => {
-  const [pick, setPick] = useState<CrewOption | 'now' | null>(() => {
-    if (typeof window === 'undefined') return null;
-    const q = new URLSearchParams(window.location.search).get('roz');
-    return q === null ? null : q in CREW_OPTIONS ? (q as CrewOption) : 'now';
-  });
-  const choose = (k: CrewOption | 'now') => {
-    setPick(k);
-    const url = new URL(window.location.href);
-    url.searchParams.set('roz', k);
-    window.history.replaceState(null, '', url);
-  };
-  const Crew = pick && pick !== 'now' ? CREW_OPTIONS[pick] : CrewPlain;
-  return (
-    <div id="roz" className="relative">
-      <Roz Crew={Crew} />
-      {pick && (
-        <div className="sticky bottom-24 z-30 flex justify-center px-3 pb-2 md:bottom-6">
-          <div className="flex flex-wrap justify-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 shadow-lg backdrop-blur">
-            {(Object.keys(CREW_LABELS) as (CrewOption | 'now')[]).map((k) => (
-              <button key={k} type="button" onClick={() => choose(k)} aria-pressed={pick === k}
-                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${pick === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
-                {CREW_LABELS[k]}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
-
 export const VariantD: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -559,7 +525,7 @@ export const VariantD: React.FC = () => {
       <CheckIn />
       <OnACall />
       <How />
-      <RozSection />
+      <Roz />
       <Pricing />
       <Questions />
       <Closing />
