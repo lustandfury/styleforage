@@ -4,8 +4,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
-import { RozCrew } from '../components/variants/RozCrew';
-import { BEHIND_LABELS, BEHIND_OPTIONS, type BehindOption } from '../components/variants/BehindOptions';
+import { BehindStory } from '../components/variants/BehindStory';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -363,29 +362,6 @@ const How: React.FC = () => {
   );
 };
 
-const Roz: React.FC = () => (
-  <section className={`${section} bg-sand-50`}>
-    <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:items-center md:gap-16`}>
-      <div className="mx-auto max-w-[320px] overflow-hidden rounded-[20px] bg-stone-100 md:max-w-none">
-        <img src="/images/roz.webp" alt="Roz, founder of Style Forage." className="aspect-[4/5] w-full object-cover" loading="lazy" />
-      </div>
-      <div className="mt-10 md:mt-0">
-        <p className={eyebrow}>Behind Style Forage</p>
-        <h2 className={`${h2} mt-4`}>Someone who knows your style.</h2>
-        <div className={`${lede} mt-6 max-w-[52ch] space-y-4`}>
-          <p>
-            Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is today. The stylist behind it is Roz. She styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands, and now looks after a small circle of clients. She learns what suits you, remembers what’s coming up, and is honest about what works.
-          </p>
-          <p>
-            A small AI crew takes care of the legwork. The decisions stay with Roz.
-          </p>
-        </div>
-        <RozCrew />
-      </div>
-    </div>
-  </section>
-);
-
 // The card flies in through the runway and plugs into the retainer panel (WardrobeCard needs #services,
 // the runway just before it, and the panel wrapped in .membership-feature).
 // How the card marks its arrival, in place of the gold trace: three options to choose between, on /d with
@@ -580,40 +556,6 @@ const StickyCta: React.FC = () => {
   );
 };
 
-// Layouts for "Behind Style Forage", to choose between: ?behind=a…e on /d. With the parameter, a picker floats
-// at the foot of the section to flip between them. Remove once one is chosen.
-const Behind: React.FC = () => {
-  const [pick, setPick] = useState<BehindOption | 'now' | null>(() => {
-    if (typeof window === 'undefined') return null;
-    const q = new URLSearchParams(window.location.search).get('behind');
-    return q === null ? null : q in BEHIND_OPTIONS ? (q as BehindOption) : 'now';
-  });
-  const choose = (k: BehindOption | 'now') => {
-    setPick(k);
-    const url = new URL(window.location.href);
-    url.searchParams.set('behind', k);
-    window.history.replaceState(null, '', url);
-  };
-  const Option = pick && pick !== 'now' ? BEHIND_OPTIONS[pick] : Roz;
-  return (
-    <div id="behind" className="relative">
-      <Option />
-      {pick && (
-        <div className="sticky bottom-24 z-30 flex justify-center px-3 pb-2 md:bottom-6">
-          <div className="flex flex-wrap justify-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 shadow-lg backdrop-blur">
-            {(Object.keys(BEHIND_LABELS) as (BehindOption | 'now')[]).map((k) => (
-              <button key={k} type="button" onClick={() => choose(k)} aria-pressed={pick === k}
-                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${pick === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
-                {BEHIND_LABELS[k]}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
-
 export const VariantD: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -628,7 +570,7 @@ export const VariantD: React.FC = () => {
       <CheckIn />
       <OnACall />
       <How />
-      <Behind />
+      <BehindStory />
       <Pricing />
       <Questions />
       <Closing />
