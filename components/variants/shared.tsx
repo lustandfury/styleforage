@@ -29,7 +29,7 @@ export const CHAT = {
 export const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
 
 export const CHAT_RETAINER = {
-  general: { request: 'Here’s what my next 90 days look like.', scroll: 'after' } satisfies StartChat,
+  general: { request: 'Here’s what’s coming up for me.', scroll: 'after' } satisfies StartChat,
   retainer: { request: 'I’d like to have you on retainer.', answers: { need: 'year' } } satisfies StartChat,
   event: { request: 'I’d like help with one upcoming event first.', answers: { need: 'occasion' } } satisfies StartChat,
 };

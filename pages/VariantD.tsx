@@ -11,9 +11,9 @@ import { CHAT_RETAINER, RETAINER, VariantHead, startChat, useStickyCta } from '.
  * professionals; strategy/icp-long-hours-professionals.md).
  *  - from A: the spacing and type scale, the sample year, the finished look in the thread, Roz and her crew,
  *    the pricing layout with the flying member card, the sticky phone bar
- *  - from C: "Your life is full by design", the four rituals,
- *    Roz as a person rather than a subscription, retainer pricing (from $1,500 a quarter, $195 to start),
- *    the FAQ and the 90-day close; always light
+ *  - from C: "Your life is full by design", the way Roz works, Roz herself, retainer pricing
+ *    (from $1,500 a quarter, $195 to start), the FAQ and the close; always light
+ *  - copy takes the research's meaning, not its wording: no lines lifted from the field notes
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
  */
 
@@ -34,10 +34,10 @@ const YEAR = [
 ];
 
 const RITUALS = [
-  { title: 'A capsule, not a closet full', body: '20 to 30 pieces that all work together, starting with what you own. You buy less and wear more of it.' },
-  { title: 'Your next 90 days, once a month', body: 'Share what’s coming. Roz plans each outfit and texts it the week before, so getting dressed takes thirty seconds.' },
-  { title: 'Alterations, once a season', body: 'No courier runs and no tailor on your to-do list. Roz handles it all in one batch.' },
-  { title: 'The brands you already wear', body: 'Theory, Suitsupply, Vince, Frame. Roz’s team finds the piece and handles orders and returns.' },
+  { title: 'A wardrobe that works together', body: 'Roz starts with what you own and fills only the gaps, so every piece earns its place.' },
+  { title: 'A short check-in each month', body: 'Tell Roz what’s ahead. Your outfits are planned and waiting before the week begins.' },
+  { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
+  { title: 'Shopping without the shopping', body: 'When something new is worth having, Roz finds it, and her team handles the order and any returns.' },
 ];
 
 const PIECES = [
@@ -49,15 +49,15 @@ const PIECES = [
 const FAQS = [
   {
     q: 'How much of my time does this take?',
-    a: 'A monthly check-in, about fifteen minutes by text or call, plus a yes or no on anything Roz suggests buying. The first season takes a little longer while she builds your capsule.',
+    a: 'Very little. A short check-in each month and a quick yes or no on anything Roz suggests. The first few weeks take a bit more while she gets to know your wardrobe.',
   },
   {
-    q: 'Am I texting Roz or a bot?',
-    a: 'It’s Roz’s own number. Her AI crew helps with sourcing, orders and scheduling in the same thread, but Roz picks every look and handles anything that needs judgement.',
+    q: 'Who will I be talking to?',
+    a: 'Roz. Her team helps behind the scenes with sourcing, orders and scheduling, but your looks and your questions come to her.',
   },
   {
-    q: 'Why a retainer and not a package?',
-    a: 'Because your calendar doesn’t come in packages. You keep Roz the way you keep anyone who looks after part of your life: she knows your wardrobe, your schedule and what suits you, and that builds over time.',
+    q: 'How does the retainer work?',
+    a: 'You pay one fee each season and Roz looks after your wardrobe for that whole stretch. The longer she works with you, the better she knows what suits you.',
   },
   {
     q: 'Is clothing included?',
@@ -160,7 +160,7 @@ const Hero: React.FC = () => (
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Roz" leadOccasion="a new role in finance" />
         </div>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />You’re texting Roz herself</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Messages go straight to Roz</li>
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until she confirms the plan</li>
         </ul>
       </div>
@@ -176,9 +176,9 @@ const Year: React.FC = () => (
   <section id="year" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Your year with Roz</p>
-      <h2 className={`${h2} mt-4 max-w-[16ch]`}>Planned 90 days at a time.</h2>
+      <h2 className={`${h2} mt-4 max-w-[16ch]`}>Always a few weeks ahead.</h2>
       <p className={`${lede} mt-5 max-w-[46ch]`}>
-        Each month you tell Roz what’s coming, and she starts every look weeks out, so nothing is bought in a hurry. A sample year:
+        Roz keeps an eye on what’s coming and starts early, so nothing is ever bought in a rush. A year might look like this:
       </p>
     </div>
     {/* Swipes on a phone, a grid from tablet up */}
@@ -249,13 +249,13 @@ const Roz: React.FC = () => (
       </div>
       <div className="mt-10 md:mt-0">
         <p className={eyebrow}>Your stylist</p>
-        <h2 className={`${h2} mt-4`}>A person, not a subscription.</h2>
+        <h2 className={`${h2} mt-4`}>Someone who knows your style.</h2>
         <div className={`${lede} mt-6 max-w-[52ch] space-y-4`}>
           <p>
-            Roz styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. Now she looks after a small circle of clients the way a friend with great taste would: she remembers your calendar, knows what suits you and tells you the truth in the fitting room.
+            Roz styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. Today she looks after a small circle of clients. She learns what suits you, remembers what’s coming up, and is honest about what works.
           </p>
           <p>
-            Her AI crew does the legwork, around the clock. Roz is the editor: every look, every purchase and anything out of the ordinary goes through her.
+            A small AI crew takes care of the legwork. The decisions stay with Roz.
           </p>
         </div>
         <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-stone-300 pt-6">
@@ -285,7 +285,7 @@ const Pricing: React.FC = () => (
       <p className={eyebrow}>The retainer</p>
       <h2 className={`${h2} mt-4 max-w-[18ch]`}>Keep Roz on retainer.</h2>
       <p className={`${lede} mt-5 max-w-[48ch]`}>
-        Like everyone else who keeps your life running, Roz works on a simple retainer, billed each season. Want to try her first? Start with one event.
+        One simple fee each season covers it all. If you’d like to try Roz first, start with a single event.
       </p>
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
@@ -303,9 +303,9 @@ const Pricing: React.FC = () => (
           <p className="mt-2 text-[14px] text-stone-500">About ${RETAINER.monthly} a month, billed each season.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
-              'Your capsule, built in the first season from what you own',
-              'A monthly check-in on your next 90 days, with outfits planned ahead',
-              'Alterations gathered and handled once a season',
+              'A wardrobe edited and built around what you own',
+              'Outfits planned ahead for what’s on your calendar',
+              'Tailoring and alterations taken care of',
               'Shopping, orders and returns handled, with every cost approved by you',
               'Any retailer discount we get on your purchases is passed on in full',
             ].map((item) => (
@@ -317,7 +317,7 @@ const Pricing: React.FC = () => (
           </ul>
           <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
             <span className="block font-semibold text-stone-900">Founding clients</span>
-            Style Forage is Roz’s own business. Founding clients help shape how it works, and keep their first rate for as long as they stay.
+            The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
           </p>
           <div className="flex-1" />
           <button
@@ -391,9 +391,9 @@ const Closing: React.FC = () => (
   <section className={`${section} border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
       <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
-        What do your next 90 days look like?
+        What’s coming up for you?
       </h2>
-      <p className={`${lede} mt-5 max-w-[42ch]`}>Tell Roz. She’ll tell you how she’d handle them, before you pay anything.</p>
+      <p className={`${lede} mt-5 max-w-[42ch]`}>Tell Roz. She’ll share how she’d approach it before you pay anything.</p>
       <div className="mt-8">
         <ClosingComposer buttonLabel="Text Roz" />
       </div>
