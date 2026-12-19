@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from '../sections/year/yearData';
 import { RozCrew } from './RozCrew';
-import { FoilMark } from './FoilMark';
+import { FoilSignature } from './FoilMark';
 
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
  * sideways as the page scrolls, with Roz's footwear Reel floating in front of it in the middle, the headline on the
- * left and her story on the right, closing on the Style Forage mark; the AI crew cards follow. Stacked on phones,
+ * left and her story on the right, signed by Roz; the AI crew cards follow. Stacked on phones,
  * ROZ sits behind the headline and the Reel floats in below it.
  *
  * The Reel sits in a plain rounded frame at iPhone proportions (393×852) at every screen size: no phone body, one
@@ -161,9 +161,9 @@ export const BehindStory: React.FC = () => {
               looks after a small circle of clients: she learns what suits you, remembers what’s coming up, and is honest
               about what works.
             </p>
-            {/* The card's mark, in its foil, signs off her story: the same hand turns up on the card just below */}
-            <div className="mt-6 flex" aria-hidden>
-              <FoilMark className="h-[64px] md:h-[72px]" />
+            {/* Roz signs off her story, in the card's foil (placeholder signature for now: see FoilSignature) */}
+            <div className="mt-5 flex">
+              <FoilSignature className="h-[72px] md:h-[84px]" />
             </div>
           </div>
         </div>
