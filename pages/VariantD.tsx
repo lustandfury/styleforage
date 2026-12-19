@@ -5,6 +5,7 @@ import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { BehindStory } from '../components/variants/BehindStory';
+import { FoilMark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -523,10 +524,12 @@ const Closing: React.FC = () => (
 );
 
 const Foot: React.FC = () => (
-  <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-10">
-    <div className={`${wrap} flex flex-col gap-3 text-[13px] text-stone-500 md:flex-row md:items-center md:justify-between`}>
-      <p className="font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
-      <p>Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
+  <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-14">
+    {/* Signed off with the card's mark in gold foil, over the wordmark */}
+    <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
+      <FoilMark className="h-[96px]" />
+      <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
+      <p className="mt-2">Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
     </div>
   </footer>
 );

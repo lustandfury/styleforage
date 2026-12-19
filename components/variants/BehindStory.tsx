@@ -1,5 +1,6 @@
 import React from 'react';
 import { RozCrew } from './RozCrew';
+import { FoilMark } from './FoilMark';
 
 /**
  * /d's "Behind Style Forage": Roz cut out of her blue-coat street photo and floated right, with the story set in an
@@ -17,7 +18,12 @@ export const BehindStory: React.FC = () => (
       <h2 className="mt-4 text-center font-serif text-[2.6rem] font-semibold leading-[1] tracking-[-0.02em] text-stone-900 md:text-[4.25rem]">
         Someone who knows your style.
       </h2>
-      <div className="mx-auto mt-4 h-px w-16 bg-[#c9ab72]" aria-hidden />
+      {/* The card's mark, in its foil, as the section's ornament: the same hand turns up on the card just below */}
+      <div className="mt-6 flex items-center justify-center gap-5" aria-hidden>
+        <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c9aa52]" />
+        <FoilMark className="h-[92px] md:h-[104px]" />
+        <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#c9aa52]" />
+      </div>
 
       <div className="mt-10 font-serif text-[1.2rem] leading-[1.5] text-stone-800 md:mt-14 md:text-[1.6rem] md:leading-[1.45]">
         <img
