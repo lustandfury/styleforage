@@ -51,10 +51,11 @@ const foil = (art: string, grain: number): React.CSSProperties => ({
 });
 /**
  * `tone="ink"` draws the sprig (and hand) in the text colour instead of foil, e.g. white over photos.
- * `hand` raises the hand to pick the apples without a hover (the welcome's transition plays it once); `'held'` keeps
- * it up without its blur filter, for when the mark is about to fade (see below).
+ * `hand` (true or false) takes the hand out of hover control: the welcome's transition raises it once. Controlled, it
+ * rises with a fade and a slide only, never a blur: Safari redraws a masked element when its filter changes and
+ * blanks it for a few frames, so the hand must not change filter while it is on screen; it also keeps one layer.
  */
-export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink'; hand?: boolean | 'held' }> = ({ className = '', tone = 'foil', hand = false }) => (
+export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink'; hand?: boolean }> = ({ className = '', tone = 'foil', hand }) => (
   <span className={`group inline-flex items-center whitespace-nowrap ${className}`}>
     <span className="mr-[-0.14em]">Style</span>
     {/* A space for screen readers and copied text ("Style Forage"); the mark between the words does the spacing */}
@@ -65,13 +66,17 @@ export const Wordmark: React.FC<{ className?: string; tone?: 'foil' | 'ink'; han
     >
       <span className="absolute inset-0" style={tone === 'ink' ? ink(SPRIG) : foil(SPRIG, 60)} />
       <span
-        className={cn(
-          'pointer-events-none absolute left-[2.04%] top-[1.52%] h-[210.6%] w-[134.3%] translate-y-[38%] opacity-0 blur-[2px] transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:duration-300 [a:focus-visible_&]:translate-y-0 [a:focus-visible_&]:opacity-100 [a:focus-visible_&]:blur-0',
-          hand && 'translate-y-0 opacity-100 blur-0 duration-[1100ms]',
-        )}
-        // Held (the welcome, once the hand has risen), it drops its blur filter: in Safari a filtered, masked
-        // element can vanish while its parent fades, so the fade-out would lose the hand before the rest
-        style={{ ...(tone === 'ink' ? ink(HAND) : foil(HAND, 60)), ...(hand === 'held' ? { filter: 'none', transitionProperty: 'opacity, translate' } : {}) }}
+        className={
+          hand === undefined
+            ? 'pointer-events-none absolute left-[2.04%] top-[1.52%] h-[210.6%] w-[134.3%] translate-y-[38%] opacity-0 blur-[2px] transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:duration-300 [a:focus-visible_&]:translate-y-0 [a:focus-visible_&]:opacity-100 [a:focus-visible_&]:blur-0'
+            : cn(
+                'pointer-events-none absolute left-[2.04%] top-[1.52%] h-[210.6%] w-[134.3%] transition-[opacity,translate] duration-[1100ms] [will-change:opacity,translate] ease-[cubic-bezier(.2,.8,.2,1)]',
+                hand ? 'translate-y-0 opacity-100' : 'translate-y-[38%] opacity-0',
+              )
+        }
+        // Controlled (the welcome), the foil drops its grain and blend: the noise texture is an SVG filter that Safari
+        // re-rasterises when the layer settles, blanking the hand for a moment
+        style={tone === 'ink' ? ink(HAND) : hand === undefined ? foil(HAND, 60) : { background: FOIL, WebkitMask: `${HAND} center / contain no-repeat`, mask: `${HAND} center / contain no-repeat` }}
       />
     </span>
     <span>Forage</span>

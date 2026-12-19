@@ -38,10 +38,10 @@ const WELCOME_SLOGAN = 'Personal wardrobe care';
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
-function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand = false }: {
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand }: {
   wrapperClassName: string;
   tone?: 'foil' | 'ink';
-  hand?: boolean | 'held';
+  hand?: boolean;
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
   taglineClassName: string;
@@ -79,7 +79,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
   // The transition screen: once the gold lockup is up, the hand rises to pick the apples, then the site appears
-  const [handUp, setHandUp] = useState<boolean | 'held'>(false);
+  const [handUp, setHandUp] = useState(false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
   // Each visit starts on a random pair, so returning visitors don't always see the same first photo
   const [slides, setSlides] = useState(() => {
@@ -119,11 +119,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) {
-      window.setTimeout(() => setHandUp(true), 1500);
-      // Risen (1.1s): hold it without its blur filter before the screen fades
-      window.setTimeout(() => setHandUp('held'), 2800);
-    }
+    if (!reduced) window.setTimeout(() => setHandUp(true), 1500);
     window.setTimeout(() => setBrandFade(true), reduced ? 0 : 3300);
     window.setTimeout(() => {
       html.classList.remove('sf-welcoming');
