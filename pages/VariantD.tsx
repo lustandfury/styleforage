@@ -368,9 +368,9 @@ const Pricing: React.FC = () => (
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
-        <div className="membership-feature platinum subtle flex">
+        <div className="membership-feature platinum flex">
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
-          <WardrobeCard program="retainer" finish="platinum" motion="subtle" />
+          <WardrobeCard program="retainer" finish="platinum" />
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Roz, on retainer</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your wardrobe, looked after every season.</p>
           <p className="mt-8 flex items-baseline gap-2">

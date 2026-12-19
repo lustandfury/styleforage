@@ -39,7 +39,10 @@ const status = (number: number, words: Words) => (statusLabel(number) === 'Found
  */
 export function WardrobeCard({ program = 'membership', finish = 'gunmetal', motion = 'full' }: { program?: Program; finish?: 'gunmetal' | 'platinum'; motion?: 'full' | 'subtle' } = {}) {
   const words = WORDS[program];
-  const cardClass = finish === 'platinum' ? 'wardrobe-card platinum' : 'wardrobe-card';
+  // The retainer card (/c, /d) is the clean one: hand medallion centred, no savings figure or savings update,
+  // since the long-hours client buys time and taste, not trade discounts.
+  const clean = program === 'retainer';
+  const cardClass = ['wardrobe-card', finish === 'platinum' && 'platinum', clean && 'clean'].filter(Boolean).join(' ');
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [flipped, setFlipped] = useState(false);
@@ -71,6 +74,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       if (feature) feature.dataset.card = 'plugged';
       observer.disconnect();
       window.removeEventListener('scroll', check);
+      if (clean) return;
       setToast(true);
       gsap.to(counter, {
         value: target,
@@ -228,7 +232,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       className={cardClass}
       aria-label={flipped
         ? "It's handled. Show card front"
-        : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}, ${changeMessage(member.savingsThisYear)}. Turn the card over`}
+        : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
@@ -245,12 +249,12 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       onClick={() => setFlipped(value => !value)}
       onKeyDown={event => { if (event.key === 'Escape') setFlipped(false); }}
     >
-      <CardFaces member={member} savings={savings} words={words} />
-      <SavingsToast shown={toast} />
+      <CardFaces member={member} savings={savings} words={words} clean={clean} />
+      {!clean && <SavingsToast shown={toast} />}
     </button>
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
-        <div className={cardClass}><CardFaces member={member} savings={savings} words={words} /><SavingsToast shown={toast} /></div>
+        <div className={cardClass}><CardFaces member={member} savings={savings} words={words} clean={clean} />{!clean && <SavingsToast shown={toast} />}</div>
       </div>,
       document.body,
     )}
@@ -324,7 +328,7 @@ function SavingsToast({ shown }: { shown: boolean }) {
   );
 }
 
-function CardFaces({ member, savings, words }: { member: MemberCardData; savings: number; words: Words }) {
+function CardFaces({ member, savings, words, clean = false }: { member: MemberCardData; savings: number; words: Words; clean?: boolean }) {
   return (
       <span className="plate" aria-hidden="true">
         <span className="rotor">
@@ -342,10 +346,12 @@ function CardFaces({ member, savings, words }: { member: MemberCardData; savings
                 <span className="value number gold-text">{memberNumber(member.number)}</span>
               </span>
             </span>
-            <span className="field savings">
-              <span className="label">Savings this year</span>
-              <span className="value amount gold-text">{dollars(savings)}</span>
-            </span>
+            {!clean && (
+              <span className="field savings">
+                <span className="label">Savings this year</span>
+                <span className="value amount gold-text">{dollars(savings)}</span>
+              </span>
+            )}
             <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" /></span>
             <span className="line">
               <span className="value name">{member.name}</span>
@@ -363,6 +369,26 @@ function CardFaces({ member, savings, words }: { member: MemberCardData; savings
                 <span className="label">Opens your lookbook</span>
               </span>
             </span>
+            {clean ? (
+            <span className="back-fields">
+              <span className="field">
+                <span className="label">Your stylist</span>
+                <span className="value">Roz, by text or call</span>
+              </span>
+              <span className="field">
+                <span className="label">Next up</span>
+                <span className="value">Board meeting, look planned</span>
+              </span>
+              <span className="field">
+                <span className="label">This season</span>
+                <span className="value">Winter plan ready</span>
+              </span>
+              <span className="field">
+                <span className="label">Renewal</span>
+                <span className="value">{member.renews}, at the founding rate</span>
+              </span>
+            </span>
+            ) : (
             <span className="back-fields">
               <span className="field">
                 <span className="label">Renewal</span>
@@ -381,6 +407,7 @@ function CardFaces({ member, savings, words }: { member: MemberCardData; savings
                 <span className="value">Text the Style Forage thread</span>
               </span>
             </span>
+            )}
             <span className="terms">{words.card}. No payment value.</span>
           </span>
         </span>

@@ -474,3 +474,6 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 .membership-feature.subtle :is(.beam-head, .beam-head-bloom, .beam-glow, .beam-glint) {display:none}
 .membership-feature.subtle .beam-trail {opacity:.7}
 .membership-feature.subtle[data-card='plugged'] .panel-beam {--beam-run:2.6s cubic-bezier(.45,0,.25,1) .15s}
+
+/* The clean retainer card (/c, /d): the hand medallion back in the centre, with nothing between brand and name */
+.wardrobe-card.clean .medallion {inset:0;margin:auto;height:56%;width:17%}
