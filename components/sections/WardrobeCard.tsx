@@ -372,8 +372,8 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
             {clean ? (
             <span className="back-fields">
               <span className="field">
-                <span className="label">Your stylist</span>
-                <span className="value">Roz, by text or call</span>
+                <span className="label">Reach us</span>
+                <span className="value">Text or call Style Forage</span>
               </span>
               <span className="field">
                 <span className="label">Next up</span>
