@@ -14,6 +14,7 @@ const lede = 'text-[17px] leading-[1.6] text-stone-600';
 const COAT = '/images/roz/roz-blue-coat.webp';
 const MIRROR = '/images/roz/roz-mirror.webp';
 const MIRROR_CUT = '/images/roz/roz-mirror-cut.webp';
+const COAT_CUT = '/images/roz/roz-blue-coat-cut.webp';
 const ALT = 'Roz, the stylist behind Style Forage.';
 
 const Copy: React.FC<{ className?: string; crew?: boolean }> = ({ className = '', crew = true }) => (
@@ -138,7 +139,9 @@ export const BehindLayered: React.FC = () => (
 
 /** F · Wrap: Roz cut out and floated, with the story set in an editorial serif that flows around her outline
  *  (CSS shape-outside reads the cut-out's transparency), opening on a drop cap, like a magazine profile. */
-export const BehindWrap: React.FC = () => (
+const Wrap: React.FC<{ coat?: boolean }> = ({ coat = false }) => {
+  const cut = coat ? COAT_CUT : MIRROR_CUT;
+  return (
   <section className="border-t border-stone-200 py-20 md:py-28">
     <div className="mx-auto w-full max-w-[780px] px-5 sm:px-8">
       <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
@@ -149,13 +152,13 @@ export const BehindWrap: React.FC = () => (
 
       <div className="mt-10 font-serif text-[1.2rem] leading-[1.5] text-stone-800 md:mt-14 md:text-[1.6rem] md:leading-[1.45]">
         <img
-          src={MIRROR_CUT}
+          src={cut}
           alt={ALT}
           className="float-right ml-2 h-[440px] w-auto md:h-[560px]"
           style={{
-            shapeOutside: `url(${MIRROR_CUT})`, shapeImageThreshold: 0.25, shapeMargin: '14px',
-            // The original photo cropped her arm with a straight edge: let it fade out rather than stop
-            WebkitMaskImage: 'linear-gradient(to left, transparent, #000 12%)', maskImage: 'linear-gradient(to left, transparent, #000 12%)',
+            shapeOutside: `url(${cut})`, shapeImageThreshold: 0.25, shapeMargin: '14px',
+            // The mirror photo cropped her arm with a straight edge: let it fade out rather than stop
+            ...(coat ? {} : { WebkitMaskImage: 'linear-gradient(to left, transparent, #000 12%)', maskImage: 'linear-gradient(to left, transparent, #000 12%)' }),
           }}
           loading="lazy"
         />
@@ -177,10 +180,14 @@ export const BehindWrap: React.FC = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
+export const BehindWrap: React.FC = () => <Wrap />;
+/** G · Wrap, with the blue-coat street photo cut out instead. */
+export const BehindWrapCoat: React.FC = () => <Wrap coat />;
 
-export const BEHIND_OPTIONS = { a: BehindFullBleed, b: BehindCutout, c: BehindDiptych, d: BehindEditorial, e: BehindLayered, f: BehindWrap } as const;
+export const BEHIND_OPTIONS = { a: BehindFullBleed, b: BehindCutout, c: BehindDiptych, d: BehindEditorial, e: BehindLayered, f: BehindWrap, g: BehindWrapCoat } as const;
 export type BehindOption = keyof typeof BEHIND_OPTIONS;
 export const BEHIND_LABELS: Record<BehindOption | 'now', string> = {
-  now: 'Now', a: 'A · Full bleed', b: 'B · Cut-out', c: 'C · Diptych', d: 'D · Editorial', e: 'E · Layered', f: 'F · Wrap',
+  now: 'Now', a: 'A · Full bleed', b: 'B · Cut-out', c: 'C · Diptych', d: 'D · Editorial', e: 'E · Layered', f: 'F · Wrap', g: 'G · Wrap, coat',
 };
