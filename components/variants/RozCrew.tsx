@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from '../sections/year/yearData';
+import { useCollectAndSpread } from '../useCollectAndSpread';
 
 /**
  * The Forager / Planner / Concierge cards in /d's Roz section. Each card shows a small mock of that agent's work
  * (finds, a calendar, an order tracker) above a live status line that changes every few seconds: a quiet hint that
  * the crew is AI, always at work. Everything ends with Roz: each vignette closes on what waits for her say.
+ * On wider screens (768px+) the cards start as a loose, tilted pile and deal out into place as the row scrolls into
+ * view, the same motion as the testimonials (useCollectAndSpread); scrolling back up gathers them again.
  */
 
 const gold = '#b58a3a';
@@ -113,6 +116,8 @@ const CREW = [
 
 export const RozCrew: React.FC = () => {
   const reduced = useReducedMotion();
+  // Like the testimonials: the cards start as a loose pile and deal out into the row as it scrolls into view
+  const listRef = useCollectAndSpread<HTMLUListElement>();
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (reduced) return;
@@ -123,14 +128,19 @@ export const RozCrew: React.FC = () => {
     <div className="mt-10 border-t border-stone-300 pt-8 md:mt-12">
       <Styles />
       <p className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600">The crew</p>
-      <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] italic leading-snug text-stone-700 md:text-[1.6rem]">
+      <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] leading-snug text-stone-700 md:text-[1.6rem]">
         A small AI crew takes care of the legwork. The decisions stay with Roz.
       </p>
-      <ul className="mx-auto mt-8 grid w-full max-w-[460px] gap-4 lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-4rem))] lg:max-w-none lg:grid-cols-3 lg:gap-5">
+      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-4rem))] lg:max-w-none lg:grid-cols-3 lg:gap-5">
         {CREW.map(({ role, job, Mock, live }, i) => {
           const line = live[(tick + i) % live.length];
           return (
-            <li key={role} className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm">
+            <li
+              key={role}
+              data-spread-card
+              className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform"
+              style={{ transformOrigin: '50% 60%' }}
+            >
               <div className="mb-3 px-1">
                 <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900">{role}</h3>
                 <p className="mt-1 text-[12.5px] text-stone-500">{job}</p>

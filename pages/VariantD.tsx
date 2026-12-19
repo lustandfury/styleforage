@@ -5,7 +5,6 @@ import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { BehindStory } from '../components/variants/BehindStory';
-import { BEHIND_LAYOUTS, BehindVideo, type BehindLayout } from '../components/variants/BehindVideo';
 import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
@@ -457,38 +456,6 @@ const useLanding = () => {
   return [land, choose, typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('land')] as const;
 };
 
-/**
- * Roz's section: the cut-out photo (live) or, on /d?behind=reel|band|centre|card, one of the video layouts being
- * considered, with a picker to flip between them. Remove once one is chosen.
- */
-const Behind: React.FC = () => {
-  const [layout, setLayout] = useState<BehindLayout | null>(() => {
-    const q = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('behind');
-    return q && q in BEHIND_LAYOUTS ? (q as BehindLayout) : null;
-  });
-  if (!layout) return <BehindStory />;
-  const choose = (k: BehindLayout) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('behind', k);
-    window.history.replaceState(null, '', url.toString());
-    setLayout(k);
-  };
-  const picker = (
-    <div className="mt-10 flex justify-center">
-      <div className="flex gap-1 rounded-full border border-stone-200 bg-white p-1 shadow-lg">
-        <span className="px-3 py-1.5 text-[12px] text-stone-500">Video layout</span>
-        {(Object.keys(BEHIND_LAYOUTS) as BehindLayout[]).map((k) => (
-          <button key={k} type="button" onClick={() => choose(k)} aria-pressed={layout === k}
-            className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${layout === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
-            {BEHIND_LAYOUTS[k]}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-  return <BehindVideo layout={layout} picker={picker} />;
-};
-
 const Pricing: React.FC = () => {
   const [land, choose, picking] = useLanding();
   return (
@@ -679,7 +646,7 @@ export const VariantD: React.FC = () => {
       <CheckIn />
       <OnACall />
       <How />
-      <Behind />
+      <BehindStory />
       <Pricing />
       <Questions />
       <Closing />
