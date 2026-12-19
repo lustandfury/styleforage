@@ -4,7 +4,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
-import { ROZ_OPTIONS, type RozOption } from '../components/variants/RozOptions';
+import { CREW_LABELS, CREW_OPTIONS, CrewPlain, type CrewOption } from '../components/variants/RozOptions';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -330,7 +330,7 @@ const How: React.FC = () => (
   </section>
 );
 
-const Roz: React.FC = () => (
+const Roz: React.FC<{ Crew?: React.FC }> = ({ Crew = CrewPlain }) => (
   <section className={`${section} bg-sand-50`}>
     <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:items-center md:gap-16`}>
       <div className="mx-auto max-w-[320px] overflow-hidden rounded-[20px] bg-stone-100 md:max-w-none">
@@ -347,18 +347,7 @@ const Roz: React.FC = () => (
             A small AI crew takes care of the legwork. The decisions stay with Roz.
           </p>
         </div>
-        <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-stone-300 pt-6">
-          {[
-            ['Forager', 'Sources pieces'],
-            ['Planner', 'Keeps your calendar'],
-            ['Concierge', 'Orders and tailoring'],
-          ].map(([role, job]) => (
-            <div key={role}>
-              <dt className="font-serif text-[1.25rem] font-semibold text-stone-900">{role}</dt>
-              <dd className="mt-1 text-[13px] leading-snug text-stone-600">{job}</dd>
-            </div>
-          ))}
-        </dl>
+        <Crew />
       </div>
     </div>
   </section>
@@ -522,32 +511,31 @@ const StickyCta: React.FC = () => {
   );
 };
 
-// Options for the Roz section, to choose between: ?roz=a|b|c|d on /d. With the parameter, a small picker
+// Treatments for the Roz section's crew row, to choose between: ?roz=a|b|c|d on /d. With the parameter, a small picker
 // floats on the left to flip between them. Remove once one is chosen.
-const ROZ_LABELS: Record<RozOption | 'now', string> = { now: 'Now', a: 'A · Split', b: 'B · Flow', c: 'C · Just Roz', d: 'D · Desk' };
 const RozSection: React.FC = () => {
-  const [pick, setPick] = useState<RozOption | 'now' | null>(() => {
+  const [pick, setPick] = useState<CrewOption | 'now' | null>(() => {
     if (typeof window === 'undefined') return null;
     const q = new URLSearchParams(window.location.search).get('roz');
-    return q === null ? null : q in ROZ_OPTIONS ? (q as RozOption) : 'now';
+    return q === null ? null : q in CREW_OPTIONS ? (q as CrewOption) : 'now';
   });
-  const choose = (k: RozOption | 'now') => {
+  const choose = (k: CrewOption | 'now') => {
     setPick(k);
     const url = new URL(window.location.href);
     url.searchParams.set('roz', k);
     window.history.replaceState(null, '', url);
   };
-  const Option = pick && pick !== 'now' ? ROZ_OPTIONS[pick] : Roz;
+  const Crew = pick && pick !== 'now' ? CREW_OPTIONS[pick] : CrewPlain;
   return (
     <div id="roz" className="relative">
-      <Option />
+      <Roz Crew={Crew} />
       {pick && (
         <div className="sticky bottom-24 z-30 flex justify-center px-3 pb-2 md:bottom-6">
           <div className="flex flex-wrap justify-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 shadow-lg backdrop-blur">
-            {(Object.keys(ROZ_LABELS) as (RozOption | 'now')[]).map((k) => (
+            {(Object.keys(CREW_LABELS) as (CrewOption | 'now')[]).map((k) => (
               <button key={k} type="button" onClick={() => choose(k)} aria-pressed={pick === k}
                 className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${pick === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
-                {ROZ_LABELS[k]}
+                {CREW_LABELS[k]}
               </button>
             ))}
           </div>
