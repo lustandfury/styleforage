@@ -136,7 +136,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         <WelcomeWordmark
           wrapperClassName="flex flex-col items-start"
           wordmarkClassName="text-xl font-bold uppercase tracking-[2px] lg:text-2xl"
-          wordmarkStyle={{ fontFamily: "'Cormorant Garamond', serif" }}
+          wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
           taglineClassName="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]"
         />
       </div>
@@ -164,7 +164,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             })}
             <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-black/10 to-black/30 transition-colors group-hover:from-black/65" />
             <span className="absolute inset-x-0 bottom-0 z-[2] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 md:p-12 md:pb-14">
-              <span className="inline-flex items-center gap-2 whitespace-nowrap font-serif text-[clamp(1.375rem,6.8vw,1.875rem)] font-normal leading-none tracking-tight md:gap-4 md:text-5xl lg:text-7xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap font-serif text-[clamp(1.375rem,6.8vw,1.875rem)] font-normal leading-none tracking-tight md:gap-4 md:text-5xl lg:text-7xl" style={{ fontFamily: 'var(--font-serif)' }}>
                 {option.label}
                 <ArrowRight aria-hidden="true" strokeWidth={1.5} className="relative top-[0.055em] size-[0.65em] shrink-0 text-white/80 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none" />
               </span>
@@ -177,7 +177,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             <WelcomeWordmark
               wrapperClassName="flex flex-col items-center"
               wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-bold uppercase tracking-[0.035em]"
-              wordmarkStyle={{ fontFamily: "'Cormorant Garamond', serif" }}
+              wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
               taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}
             />
           </div>

@@ -1,6 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
+// Self-hosted fonts, imported here (not from index.css) so Vite bundles their files; each subset loads only when a
+// page uses its characters (unicode-range). No font CDN blocks the first paint.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
 import './index.css';
 import App from './App';
 

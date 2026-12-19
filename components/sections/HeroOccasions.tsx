@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { srcSetFor } from '../../utils/srcSet';
 import {
   resortPieces, workPieces, giftPieces,
   mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
@@ -73,6 +74,8 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     window.addEventListener('sf-image-preference-change', update);
     return () => window.removeEventListener('sf-image-preference-change', update);
   }, []);
+  /** The photo frame's width: the full column on phones, 36rem on tablets, about 40% of the screen beside the copy */
+  const PHOTO_SIZES = '(min-width: 1024px) 40vw, (min-width: 768px) 576px, 100vw';
   const photoFor = (itemIndex: number, preference: 'women' | 'men') => {
     const item = examples[itemIndex];
     return preference === 'men' ? item.menPhoto : item.photo;
@@ -141,8 +144,10 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
         // One fixed frame for every photo, so switching situations (or women / men) never shifts the layout
         className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc((clamp(28rem,43vw,38rem)+6rem)*0.85)] overflow-hidden rounded-3xl"
       >
-        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
-        <img key={`${example.name}-${imagePreference}`} src={activePhoto} alt={altFor} style={photoStyle(index)} width={480} height={560}
+        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
+        {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
+        <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
+          {...(previousIndex === null ? { fetchpriority: 'high' } : {})}
           className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
         <HeroBubble
           kind={example.name as BubbleKind}

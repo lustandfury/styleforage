@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { RozAvatar } from '../ui/RozAvatar';
 import { ArrowUpRight, CalendarPlus, Package } from 'lucide-react';
 import { useReducedMotion } from './year/yearData';
 import './year/year.css';
@@ -117,14 +118,14 @@ export const HeroBubble: React.FC<{ kind: BubbleKind; men: boolean; pieces: Piec
     <div className={`pointer-events-none absolute z-[1] ${className}`} style={style}>
       {typing ? (
         <div className="inline-flex items-center gap-2 rounded-2xl rounded-bl-sm bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur" aria-hidden>
-          <img src="/images/roz-avatar.jpg" alt="" className="h-6 w-6 rounded-full object-cover" />
+          <RozAvatar className="h-6 w-6" />
           <span className="year-dots text-stone-500"><i /><i /><i /></span>
         </div>
       ) : (
         <figure key={kind} className="occasion-exchange-in w-full rounded-2xl rounded-bl-sm bg-white/95 p-3 shadow-lg backdrop-blur">
           <figcaption className="sr-only">Sample text from Roz · {occasion}</figcaption>
           <div className="flex items-start gap-2.5">
-            <img src="/images/roz-avatar.jpg" alt="" className="h-7 w-7 shrink-0 rounded-full object-cover" />
+            <RozAvatar className="h-7 w-7" />
             <div className="min-w-0 flex-1">
               <p className="flex items-baseline gap-1.5 text-[12px]">
                 <span className="font-semibold text-stone-900">Roz</span>

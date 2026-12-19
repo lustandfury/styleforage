@@ -11,7 +11,8 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
  * 'layered' stack); scrolling back up gathers them again.
  */
 
-const gold = '#b58a3a';
+/** The gold accent (index.css tokens): fills at 400, small text at 700 for contrast */
+const gold = 'var(--color-gold-400)';
 
 const CSS = `
 @keyframes crew-breathe { 0%,100% { opacity:.35; transform:scale(1) } 50% { opacity:1; transform:scale(1.35) } }
@@ -61,14 +62,14 @@ const PlannerMock = () => (
       ].map((e) => (
         <li key={e.name} className="flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2">
           <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-md border border-stone-200 leading-none">
-            <span className="text-[8.5px] font-semibold uppercase tracking-[0.1em]" style={{ color: gold }}>{e.mon}</span>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-gold-700">{e.mon}</span>
             <span className="mt-0.5 font-serif text-[1.05rem] font-semibold text-stone-900">{e.day}</span>
           </span>
           <span className="min-w-0 flex-1">
             <span className={`block truncate ${rowText}`}>{e.name}</span>
             <span className={`block ${metaText}`}>{e.meta}</span>
           </span>
-          {e.flag && <span className={pill} style={{ color: gold, backgroundColor: 'color-mix(in oklab, #b58a3a 16%, transparent)' }}>Flagged</span>}
+          {e.flag && <span className={`${pill} bg-gold-400/15 text-gold-700`}>Flagged</span>}
         </li>
       ))}
     </ul>

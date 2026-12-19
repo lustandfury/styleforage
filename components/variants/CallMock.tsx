@@ -94,6 +94,8 @@ export const CallMock: React.FC = () => {
               key={i}
               src={fr.roz.src}
               alt=""
+              loading="lazy"
+              decoding="async"
               style={{ objectPosition: fr.roz.position }}
               className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] ease-out motion-reduce:transition-none ${
                 i === frame ? 'opacity-100' : 'opacity-0'
@@ -136,7 +138,7 @@ export const CallMock: React.FC = () => {
 
           {/* The client's own camera, small in the bottom corner, above the controls */}
           <span className="absolute bottom-[88px] right-3 w-[31%] overflow-hidden rounded-2xl shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] ring-1 ring-white/25">
-            <img src={CLIENT[pref]} alt="" className="aspect-[3/4] w-full object-cover object-[50%_30%]" />
+            <img src={CLIENT[pref]} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover object-[50%_30%]" />
           </span>
 
           {/* The look as it comes together, shared on screen */}
@@ -146,7 +148,7 @@ export const CallMock: React.FC = () => {
               <span className="mt-1.5 grid grid-cols-3 gap-1">
                 {pieces.map((p, i) => (
                   <span key={p.name} className={`transition-[opacity,transform] duration-500 motion-reduce:transition-none ${i < f.pieces ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}>
-                    <img src={p.image} alt="" className="aspect-[3/4] w-full rounded-md bg-stone-100 object-cover" />
+                    <img src={p.image} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-md bg-stone-100 object-cover" />
                     <span className="mt-0.5 block truncate text-[9px] text-stone-500">{i === 0 ? 'Yours' : p.retailer === 'Style reference' ? 'New' : p.retailer}</span>
                   </span>
                 ))}

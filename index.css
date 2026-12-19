@@ -25,8 +25,14 @@ html, body {
   --color-sand-100: #f7f1e6;
   --color-sand-500: #d5c0a1;
 
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  /* Gold: the foil and the accents beside it. 400 for fills and art, 600 for icons and large numerals (3:1 on white),
+     700 for small text (4.5:1 on white and on the cream panels) */
+  --color-gold-400: #b58a3a;
+  --color-gold-600: #9a7228;
+  --color-gold-700: #86621f;
 
   --animate-fade-in: fadeInUp 0.5s ease-out;
 
@@ -103,6 +109,16 @@ html[data-theme] [data-site] .membership-feature .site-outline-button {
 html[data-theme] [data-site] .membership-feature .site-outline-button:hover {
   border-color: #fff;
   background: rgb(255 255 255 / 0.1);
+}
+
+/* Keyboard focus: one visible ring for links and buttons across the site. Unlayered, so it wins over a component's
+   focus:outline-none; components with their own focus-visible ring keep it as well. */
+:where(a, button, summary, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+html[data-theme='dark'] :where(a, button, summary, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline-color: #9DBBF2;
 }
 
 /* Blue outline: the secondary partner to the solid brand button */
@@ -529,7 +545,6 @@ html[data-theme='light'] {
 
 /* Dark theme: neutral black backgrounds with lighter surfaces and borders. */
 html[data-theme='dark'] {
-  --font-serif: 'Cormorant Garamond', serif;
   font-synthesis-weight: none;
   color-scheme: dark;
   --surface: #101011;
@@ -562,7 +577,7 @@ html[data-theme='dark'] {
 }
 
 /* Keep serif display type consistent and light across both system appearances. */
-html[data-theme] [data-site] .font-serif { font-family: 'Cormorant Garamond', serif; }
+html[data-theme] [data-site] .font-serif { font-family: var(--font-serif); }
 html[data-theme='dark'] body { background-color: var(--color-sand-50); }
 /* White surfaces turn charcoal (text-white stays white, for photos and dark panels) */
 html[data-theme='dark'] [data-site] .bg-white,

@@ -46,6 +46,8 @@ const foil = (art: string, grain: number): React.CSSProperties => ({
 export const Wordmark: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span className={`group inline-flex items-center whitespace-nowrap ${className}`}>
     <span className="mr-[-0.14em]">Style</span>
+    {/* A space for screen readers and copied text ("Style Forage"); the mark between the words does the spacing */}
+    <span className="sr-only"> </span>
     <span
       aria-hidden
       className="relative mx-[0.24em] inline-block h-[1.38em] aspect-[245/329] translate-x-[0.05em] -translate-y-[0.04em]"

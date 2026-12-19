@@ -73,7 +73,7 @@
   font-family:var(--card-font);
   font-weight:600;
 }
-.wardrobe-card {--card-font:'Cormorant Garamond',Georgia,serif}
+.wardrobe-card {--card-font:var(--font-serif)}
 .wardrobe-card .back {justify-content:space-between;font-family:var(--card-font)}
 .wardrobe-card .face {
   padding:5.5cqw;
@@ -133,7 +133,7 @@
 .wardrobe-card .line:first-child {align-items:flex-start}
 .wardrobe-card .card-brand {display:grid;grid-template-columns:max-content}
 .wardrobe-card .card-brand svg {width:0;min-width:100%;height:auto;letter-spacing:.08em;font-family:var(--card-font);font-weight:600}
-.wardrobe-card .logo {font:700 4.45cqw 'Cormorant Garamond',Georgia,serif;letter-spacing:.03em}
+.wardrobe-card .logo {font:700 4.45cqw var(--font-serif);letter-spacing:.03em}
 .wardrobe-card .card-brand, .wardrobe-card .back .message {
   color:#080a0b;
   text-shadow:0 1px 0 rgb(255 255 255 / .32), 0 -1px 0 rgb(0 0 0 / .55);

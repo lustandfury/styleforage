@@ -1,4 +1,5 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
+import { RozAvatar } from '../components/ui/RozAvatar';
 import { useReducedMotion } from '../components/sections/year/yearData';
 import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
@@ -7,9 +8,10 @@ import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { BehindStory } from '../components/variants/BehindStory';
 import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
-import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
 import { Helmet } from 'react-helmet-async';
+import { Button } from '../components/ui/Button';
+import { srcSetFor } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat, useStickyCta } from '../components/variants/shared';
 
 /**
@@ -22,6 +24,9 @@ import { CHAT_RETAINER, RETAINER, startChat, useStickyCta } from '../components/
  *  - copy takes the research's meaning, not its wording: no lines lifted from the field notes
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
  */
+
+// The member card (and GSAP, which flies it in) is far below the fold: it loads in its own chunk after the page
+const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').then((m) => ({ default: m.WardrobeCard })));
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
 const section = 'py-20 md:py-28';
@@ -91,7 +96,7 @@ const TopBar: React.FC = () => {
   return (
     <div className="absolute inset-x-0 top-0 z-30">
       <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-        <a href="/" aria-label="Style Forage" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] text-stone-900 sm:text-[1.35rem]">
+        <a href="/" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] text-stone-900 sm:text-[1.35rem]">
           <Wordmark />
         </a>
         <nav className="flex items-center gap-2 text-sm font-medium text-stone-700 md:gap-6" aria-label="Page">
@@ -255,7 +260,7 @@ const CheckIn: React.FC = () => {
             <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] leading-snug text-white">{CHECKIN_ASK}</p>
           </div>
           <div className="mt-4 flex items-center gap-3 border-b border-stone-100 pb-4">
-            <img src="/images/roz-avatar.jpg" alt="" className={`h-9 w-9 shrink-0 rounded-full object-cover ${show(2)}`} />
+            <RozAvatar className={show(2)} />
             <div className="relative min-h-[2.5rem] flex-1">
               {step === 2 && (
                 <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
@@ -297,20 +302,20 @@ const OnACall: React.FC = () => (
         </p>
         <ul className="mt-8 space-y-3 text-[15px] text-stone-700">
           {['Start from what you already own', 'See the full look before you commit', 'Missing pieces ordered ahead, delivered before the date'].map((t) => (
-            <li key={t} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-[#9a7228]" aria-hidden />{t}</li>
+            <li key={t} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />{t}</li>
           ))}
         </ul>
-        <button
-          type="button"
+        <Button
+          size="xl"
           onClick={() => startChat({ request: 'I’d like to plan an outfit with you on a call.', answers: { need: 'occasion' } })}
-          className="mt-9 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark"
+          className="mt-9"
         >
           Book a call <ArrowRight size={17} aria-hidden />
-        </button>
+        </Button>
       </div>
       <div>
         <CallMock />
-        <p className="mt-3 text-center text-[12px] text-stone-400">Sample call, for illustration.</p>
+        <p className="mt-3 text-center text-[12px] text-stone-500">Sample call, for illustration.</p>
       </div>
     </div>
   </section>
@@ -389,6 +394,8 @@ const How: React.FC = () => {
             <div className="overflow-hidden rounded-[24px] bg-stone-100">
               <img
                 src={morning.src}
+                srcSet={srcSetFor(morning.src)}
+                sizes="(min-width: 1024px) 55vw, 100vw"
                 alt="A Style Forage client at home on a relaxed morning, checking their phone."
                 style={{ objectPosition: morning.position }}
                 className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]"
@@ -401,11 +408,11 @@ const How: React.FC = () => {
               }`}
             >
               <span className="flex gap-3 rounded-2xl border border-white/60 bg-white/85 p-3.5 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)] backdrop-blur-md">
-                <img src="/images/roz-avatar.jpg" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+                <RozAvatar />
                 <span className="min-w-0 text-[13px] leading-snug text-stone-700">
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-stone-900">Style Forage</span>
-                    <span className="text-[11px] text-stone-400">7:12 AM</span>
+                    <span className="text-[11px] text-stone-500">7:12 AM</span>
                   </span>
                   <span className="mt-0.5 block">
                     Brunch at 11: the cream knit and your white trainers. Rain later, so bring the new trench we picked last week.
@@ -420,7 +427,7 @@ const How: React.FC = () => {
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
-                <span className="font-serif text-[1.5rem] font-semibold leading-none text-[#9a7228]" aria-hidden>
+                <span className="font-serif text-[1.5rem] font-semibold leading-none text-gold-600" aria-hidden>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
@@ -457,7 +464,7 @@ const Pricing: React.FC = () => {
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
-          <WardrobeCard program="retainer" finish="platinum" />
+          <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">The Wardrobe Retainer</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your wardrobe, looked after every season.</p>
           <p className="mt-8 flex items-baseline gap-2">
@@ -475,7 +482,7 @@ const Pricing: React.FC = () => {
               'Any retailer discount we get on your purchases is passed on in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
-                <Check size={17} className="mt-0.5 shrink-0 text-[#9a7228]" aria-hidden />
+                <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}
@@ -485,13 +492,9 @@ const Pricing: React.FC = () => {
             The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
           </p>
           <div className="flex-1" />
-          <button
-            type="button"
-            onClick={() => startChat(CHAT_RETAINER.retainer)}
-            className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark"
-          >
+          <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about a retainer
-          </button>
+          </Button>
         </article>
         </div>
 
@@ -513,13 +516,9 @@ const Pricing: React.FC = () => {
             ))}
           </ul>
           <div className="flex-1" />
-          <button
-            type="button"
-            onClick={() => startChat(CHAT_RETAINER.event)}
-            className="brand-outline-button mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold"
-          >
+          <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
-          </button>
+          </Button>
         </article>
       </div>
       <p className="mt-6 max-w-[60ch] text-[14px] leading-[1.55] text-stone-500">
@@ -596,7 +595,7 @@ const StickyCta: React.FC = () => {
         onClick={() => startChat(CHAT_RETAINER.general)}
         className={`flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand pl-2.5 pr-6 text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] transition-transform hover:-translate-y-0.5 ${show ? 'pointer-events-auto' : ''}`}
       >
-        <img src="/images/roz-avatar.jpg" alt="" className="h-9 w-9 rounded-full object-cover ring-2 ring-white/80" />
+        <RozAvatar className="ring-2 ring-white/80" />
         Text Style Forage
       </button>
     </div>
@@ -612,9 +611,18 @@ const ANCHOR_ALIASES: Record<string, string> = {
   start: 'd-hero',
 };
 
-const TITLE = 'Style Forage | Your life is full by design';
+// The search title leads with what people search for; the tagline stays the social share title
+const TITLE = 'Style Forage | Personal Stylist on Retainer in Toronto';
+const SHARE_TITLE = 'Style Forage | Your life is full by design';
 const DESCRIPTION =
-  'For long days in tech, finance, law, consulting and medicine: keep Style Forage on retainer and your wardrobe stays in step with your calendar.';
+  'A personal stylist on retainer for long days in tech, finance, law and medicine. Style Forage keeps your wardrobe in step with your calendar, in Toronto and worldwide.';
+
+/** The questions as FAQPage structured data, so search and answer engines can read them */
+const FAQ_SCHEMA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
 
 /** The home page (/; /d redirects here). */
 export const VariantD: React.FC = () => {
@@ -638,11 +646,12 @@ export const VariantD: React.FC = () => {
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://styleforage.com/" />
         <meta property="og:url" content="https://styleforage.com/" />
-        <meta property="og:title" content={TITLE} />
+        <meta property="og:title" content={SHARE_TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta property="twitter:url" content="https://styleforage.com/" />
-        <meta property="twitter:title" content={TITLE} />
-        <meta property="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:url" content="https://styleforage.com/" />
+        <meta name="twitter:title" content={SHARE_TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
+        <script type="application/ld+json">{FAQ_SCHEMA}</script>
       </Helmet>
       <Hero />
       <CheckIn />

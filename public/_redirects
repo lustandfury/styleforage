@@ -10,16 +10,18 @@
 /book       /  301!
 /book/*     /  301!
 
-# The app's real routes (App.tsx): served by the single-page app with a 200
-/c            /index.html  200
-/contact      /index.html  200
-/admin        /index.html  200
-/admin/*      /index.html  200
-/lookbook     /index.html  200
-/lookbook/*   /index.html  200
-/p/*          /index.html  200
+# The app's real routes (App.tsx): served by the single-page app with a 200. app.html is the empty app shell
+# (vite.config.ts writes it); index.html is the prerendered home page, which would flash before these pages.
+# / and /contact are prerendered files (scripts/prerender.mjs), so Netlify serves them before these rules.
+/c            /app.html  200
+/contact      /app.html  200
+/admin        /app.html  200
+/admin/*      /app.html  200
+/lookbook     /app.html  200
+/lookbook/*   /app.html  200
+/p/*          /app.html  200
 
 # Anything else is not a page: the app still renders (its "not found" page) but with a 404 status,
 # so search engines don't index made-up or stale addresses as copies of the home page.
 # When you add a route to App.tsx, add it above.
-/*    /index.html   404
+/*    /app.html   404

@@ -19,11 +19,13 @@ const RozInS: React.FC = () => (
       <path d={S.d} fill="#1c1917" />
     </svg>
     <img
-      src="/images/roz-transparent.webp"
+      src="/images/roz-transparent-640h.webp"
+      width={307}
+      height={640}
       alt=""
       loading="lazy"
       decoding="async"
-      className="absolute bottom-[-2%] left-[52%] h-[88%] max-w-none -translate-x-1/2"
+      className="absolute bottom-[-2%] left-[52%] h-[88%] w-auto max-w-none -translate-x-1/2"
     />
   </span>
 );

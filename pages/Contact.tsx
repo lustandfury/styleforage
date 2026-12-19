@@ -1,11 +1,41 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Instagram, Send } from 'lucide-react';
-import { FadeInOnScroll } from '../components/FadeInOnScroll';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { Button } from '../components/ui/Button';
+import { cn } from '../utils/cn';
 
 const FORM_NAME = 'contact';
+const TITLE = 'Contact | Style Forage';
+const DESCRIPTION = 'Contact Style Forage, personal wardrobe care in Toronto and worldwide. Ask Roz about the Wardrobe Retainer or Event Styling.';
+
+/** Small uppercase caption above a value or a form field */
+const caption = 'block text-xs uppercase tracking-[0.15em] text-stone-600';
+const card = 'rounded-sm border border-stone-100 bg-white';
+const fieldClass =
+  'w-full rounded-sm border-2 border-stone-50 bg-stone-50 px-4 py-3 text-stone-900 transition-all placeholder:text-stone-400 focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500';
+
+type FieldProps = {
+  name: 'name' | 'email' | 'phone' | 'message';
+  label: string;
+  optional?: boolean;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+} & Pick<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'autoComplete' | 'placeholder' | 'inputMode'>;
+
+/** One labelled form field; the message is a textarea */
+const Field: React.FC<FieldProps> = ({ name, label, optional, type = 'text', ...rest }) => {
+  const id = `contact-${name}`;
+  const shared = { id, name, required: !optional, className: fieldClass, ...rest };
+  return (
+    <div>
+      <label htmlFor={id} className={cn(caption, 'mb-2 font-bold tracking-widest')}>
+        {label} {optional && <span className="font-normal normal-case tracking-normal">(optional)</span>}
+      </label>
+      {name === 'message' ? <textarea rows={5} {...shared} className={cn(fieldClass, 'resize-none')} /> : <input type={type} {...shared} />}
+    </div>
+  );
+};
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -40,170 +70,105 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <Helmet>
-        <title>Contact | Style Forage</title>
-        <meta name="description" content="Get in touch with Style Forage. Personal styling and wardrobe consultation in Toronto." />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://styleforage.com/contact" />
         <meta property="og:url" content="https://styleforage.com/contact" />
-        <meta property="og:title" content="Contact | Style Forage" />
-        <meta property="og:description" content="Get in touch with Style Forage. Personal styling and wardrobe consultation in Toronto." />
-        <meta property="twitter:url" content="https://styleforage.com/contact" />
-        <meta property="twitter:title" content="Contact | Style Forage" />
-        <meta property="twitter:description" content="Get in touch with Style Forage. Personal styling and wardrobe consultation in Toronto." />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta name="twitter:url" content="https://styleforage.com/contact" />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
-      <section className="bg-sand-50 py-20 md:py-32 border-t border-stone-100">
-        <FadeInOnScroll>
-          <div className="container mx-auto px-4">
-            <EditorialSectionHeader
-              number="05"
-              label="Contact"
-              heading="Get in Touch"
-              description="Have a question or ready to book? Send a message below or reach out on Instagram."
-              level="h1"
-            />
+      {/* No fade-in here: the heading is the page's largest paint and should show with the prerendered HTML */}
+      <section className="border-t border-stone-100 bg-sand-50 py-20 md:py-32">
+        <div className="container mx-auto px-4">
+          <EditorialSectionHeader
+            number="05"
+            label="Contact"
+            heading="Get in Touch"
+            description="Have a question about the retainer or an event? Send a message below or reach out on Instagram."
+            level="h1"
+          />
 
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8 items-start">
+          <div className="grid items-start gap-6 md:grid-cols-3 md:gap-8">
+            {/* Left column: info and social */}
+            <div className="flex flex-col gap-6">
+              <a
+                href="https://instagram.com/styleforage"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex items-center gap-4 p-6 transition-all hover:border-stone-300 hover:shadow-lg ${card}`}
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-stone-200 text-stone-500 transition-colors group-hover:border-sage-400 group-hover:text-sage-600">
+                  <Instagram size={20} aria-hidden />
+                </span>
+                <span>
+                  <span className={`${caption} mb-0.5`}>Instagram</span>
+                  <span className="font-serif text-base text-stone-900">@styleforage</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
+                <span className="ml-auto text-stone-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-stone-900" aria-hidden>→</span>
+              </a>
 
-              {/* Left column — info + social */}
-              <div className="flex flex-col gap-6">
-                <a
-                  href="https://instagram.com/styleforage"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-4 p-6 rounded-sm bg-white border border-stone-100 hover:border-stone-300 hover:shadow-lg transition-all"
-                  aria-label="Follow @styleforage on Instagram"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-stone-200 group-hover:border-sage-400 transition-colors text-stone-500 group-hover:text-sage-600">
-                    <Instagram size={20} aria-hidden />
-                  </span>
-                  <div>
-                    <span className="block text-xs font-sans uppercase tracking-[0.15em] text-stone-400 mb-0.5">Instagram</span>
-                    <span className="font-serif text-stone-900 text-base">@styleforage</span>
-                  </div>
-                  <span className="ml-auto text-stone-300 group-hover:text-stone-900 transition-colors group-hover:translate-x-1 transition-transform duration-300" aria-hidden>→</span>
-                </a>
-
-                <div className="p-6 rounded-sm bg-white border border-stone-100">
-                  <span className="block text-xs font-sans uppercase tracking-[0.15em] text-stone-400 mb-3">Based in</span>
-                  <p className="font-serif text-stone-900 text-base">Toronto, CA</p>
-                  <div className="mt-4 pt-4 border-t border-stone-100">
-                    <span className="block text-xs font-sans uppercase tracking-[0.15em] text-stone-400 mb-3">Services</span>
-                    <p className="text-stone-500 text-sm leading-relaxed">Available online and in-person throughout the GTA.</p>
-                  </div>
+              <div className={`p-6 ${card}`}>
+                <span className={`${caption} mb-3`}>Based in</span>
+                <p className="font-serif text-base text-stone-900">Toronto, CA</p>
+                <div className="mt-4 border-t border-stone-100 pt-4">
+                  <span className={`${caption} mb-3`}>Services</span>
+                  <p className="text-sm leading-relaxed text-stone-600">Online worldwide, and in person throughout the GTA.</p>
                 </div>
               </div>
+            </div>
 
-              {/* Right column — form */}
-              <div className="md:col-span-2">
-                <form
-                  name={FORM_NAME}
-                  method="post"
-                  data-netlify="true"
-                  data-netlify-honeypot="bot-field"
-                  onSubmit={handleSubmit}
-                  className="p-6 md:p-10 rounded-sm bg-white border border-stone-100 shadow-sm"
-                >
-                  <input type="hidden" name="form-name" value={FORM_NAME} />
-                  <p className="sr-only">
-                    <label htmlFor="contact-bot">Don't fill this out</label>
-                    <input id="contact-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
-                  </p>
+            {/* Right column: the form */}
+            <div className="md:col-span-2">
+              <form
+                name={FORM_NAME}
+                method="post"
+                data-netlify="true"
+                data-netlify-honeypot="bot-field"
+                onSubmit={handleSubmit}
+                className={`p-6 shadow-sm md:p-10 ${card}`}
+              >
+                <input type="hidden" name="form-name" value={FORM_NAME} />
+                <p className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-bot">Don't fill this out</label>
+                  <input id="contact-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
+                </p>
 
-                  <div className="space-y-5">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">
-                        Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-sm focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300"
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <div>
-                        <label htmlFor="contact-email" className="block text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">
-                          Email
-                        </label>
-                        <input
-                          id="contact-email"
-                          type="email"
-                          name="email"
-                          required
-                          value={formData.email}
-                          onChange={handleChange}
-                          className="w-full px-4 py-3 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-sm focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300"
-                          placeholder="you@example.com"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="contact-phone" className="block text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">
-                          Phone <span className="font-normal text-stone-300">(optional)</span>
-                        </label>
-                        <input
-                          id="contact-phone"
-                          type="tel"
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          className="w-full px-4 py-3 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-sm focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300"
-                          placeholder="(555) 000-0000"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label htmlFor="contact-message" className="block text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">
-                        Message
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        name="message"
-                        required
-                        rows={5}
-                        value={formData.message}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-sm focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300 resize-none"
-                        placeholder="How can I help?"
-                      />
-                    </div>
+                <div className="space-y-5">
+                  <Field name="name" label="Name" autoComplete="name" placeholder="Your name" value={formData.name} onChange={handleChange} />
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field name="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={formData.email} onChange={handleChange} />
+                    <Field name="phone" label="Phone" optional type="tel" autoComplete="tel" inputMode="tel" placeholder="(555) 000-0000" value={formData.phone} onChange={handleChange} />
                   </div>
+                  <Field name="message" label="Message" placeholder="How can I help?" value={formData.message} onChange={handleChange} />
+                </div>
 
+                {/* The live region is always present, so screen readers announce the result when it appears */}
+                <div aria-live="polite" className="empty:hidden">
                   {status === 'success' && (
-                    <p className="mt-4 text-sm font-medium text-sage-700" role="status">
-                      Thanks! Your message has been sent. I'll get back to you soon.
-                    </p>
+                    <p className="mt-4 text-sm font-medium text-sage-700">Thanks! Your message has been sent. I'll get back to you soon.</p>
                   )}
                   {status === 'error' && (
-                    <p className="mt-4 text-sm font-medium text-red-600" role="alert">
-                      Something went wrong. Please try again.
-                    </p>
+                    <p className="mt-4 text-sm font-medium text-red-700" role="alert">Something went wrong. Please try again.</p>
                   )}
+                </div>
 
-                  <div className="pt-6 border-t border-stone-100 mt-6 flex items-center justify-between">
-                    <span className="text-xs text-stone-400 font-sans uppercase tracking-[0.15em]">Toronto, CA</span>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="lg"
-                      className="rounded-full"
-                      disabled={status === 'submitting'}
-                    >
-                      {status === 'submitting' ? 'Sending…' : <><Send size={16} className="mr-2 inline" aria-hidden />Send message</>}
-                    </Button>
-                  </div>
-                </form>
-              </div>
-
+                <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-6">
+                  <span className={caption}>Toronto, CA</span>
+                  <Button type="submit" variant="primary" size="lg" disabled={status === 'submitting'}>
+                    {status === 'submitting' ? 'Sending…' : <><Send size={16} className="mr-2" aria-hidden />Send message</>}
+                  </Button>
+                </div>
+              </form>
             </div>
           </div>
-        </FadeInOnScroll>
+        </div>
       </section>
     </div>
   );

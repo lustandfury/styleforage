@@ -5,9 +5,12 @@ import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
 import { applyTheme, getSavedTheme } from './utils/look';
+// The indexable pages load with the app, not lazily: their HTML is prerendered (scripts/prerender.mjs) and a lazy
+// page would swap that HTML for the Suspense fallback while its code downloads, a blank flash that delays the
+// largest paint. Everything else is split into its own chunk.
+import { VariantD } from './pages/VariantD';
+import { Contact } from './pages/Contact';
 
-// Lazy load pages for code splitting
-const Contact = lazy(() => import('./pages/Contact').then(module => ({ default: module.Contact })));
 // The booking pages (pages/BookingPage) are retired for now: every enquiry starts as a text to Roz from the home page.
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
 const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default: module.Lookbook })));
@@ -17,8 +20,6 @@ const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({
 // Design variants for the GTM test (not indexed): /a refines the current system, /b is a bold redesign
 // /c: the retainer for long-hours professionals (Dec 18 field research, strategy/icp-long-hours-professionals.md)
 const VariantC = lazy(() => import('./pages/VariantC').then(module => ({ default: module.VariantC })));
-// /d: A's layout with C's positioning, and the live hero's cycling situations
-const VariantD = lazy(() => import('./pages/VariantD').then(module => ({ default: module.VariantD })));
 
 /** Retired addresses (/d, the home page's working address, and the old pages below): send them, with any query and
  *  anchor, to the home page */
