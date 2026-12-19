@@ -5,6 +5,7 @@ import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { RozCrew } from '../components/variants/RozCrew';
+import { BEHIND_LABELS, BEHIND_OPTIONS, type BehindOption } from '../components/variants/BehindOptions';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -579,6 +580,40 @@ const StickyCta: React.FC = () => {
   );
 };
 
+// Layouts for "Behind Style Forage", to choose between: ?behind=a…e on /d. With the parameter, a picker floats
+// at the foot of the section to flip between them. Remove once one is chosen.
+const Behind: React.FC = () => {
+  const [pick, setPick] = useState<BehindOption | 'now' | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const q = new URLSearchParams(window.location.search).get('behind');
+    return q === null ? null : q in BEHIND_OPTIONS ? (q as BehindOption) : 'now';
+  });
+  const choose = (k: BehindOption | 'now') => {
+    setPick(k);
+    const url = new URL(window.location.href);
+    url.searchParams.set('behind', k);
+    window.history.replaceState(null, '', url);
+  };
+  const Option = pick && pick !== 'now' ? BEHIND_OPTIONS[pick] : Roz;
+  return (
+    <div id="behind" className="relative">
+      <Option />
+      {pick && (
+        <div className="sticky bottom-24 z-30 flex justify-center px-3 pb-2 md:bottom-6">
+          <div className="flex flex-wrap justify-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 shadow-lg backdrop-blur">
+            {(Object.keys(BEHIND_LABELS) as (BehindOption | 'now')[]).map((k) => (
+              <button key={k} type="button" onClick={() => choose(k)} aria-pressed={pick === k}
+                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${pick === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                {BEHIND_LABELS[k]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const VariantD: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -593,7 +628,7 @@ export const VariantD: React.FC = () => {
       <CheckIn />
       <OnACall />
       <How />
-      <Roz />
+      <Behind />
       <Pricing />
       <Questions />
       <Closing />
