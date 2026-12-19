@@ -72,8 +72,8 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
     const run = () => {
       started = true;
       if (feature) feature.dataset.card = 'plugged';
-      observer.disconnect();
       window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
       if (clean) return;
       setToast(true);
       gsap.to(counter, {
@@ -85,27 +85,24 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       });
       timers.push(window.setTimeout(() => setToast(false), 4200));
     };
-    // The real card stays hidden while the scroll-driven copy flies in; wait until it is shown and still.
+    // The real card stays hidden while the scroll-driven copy flies in; plug in once it is shown and the
+    // scrolling has paused. "Arrived" means the card has come into view or been scrolled past, not that the
+    // whole card is on screen: a fast scroll that leaves it half off the top, or a visit that starts below it,
+    // must still bring the panel's contents up, or they would stay hidden.
     const check = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        if (landingInView(element) && element.style.visibility !== 'hidden') land.current();
-      }, 600);
+        if (cardArrived(element) && element.style.visibility !== 'hidden') land.current();
+      }, 300);
     };
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        check();
-        window.addEventListener('scroll', check, { passive: true });
-      } else {
-        window.removeEventListener('scroll', check);
-      }
-    }, { threshold: 0.6 });
-    observer.observe(element);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
     return () => {
       land.current = () => {};
       if (feature) delete feature.dataset.card;
-      observer.disconnect();
       window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
       window.clearTimeout(timer);
       timers.forEach(window.clearTimeout);
       gsap.killTweensOf(counter);
@@ -163,7 +160,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
         const progress = gsap.utils.clamp(0, 1, (height - top - entryDelay) / (height + end - top - 80 - entryDelay));
         entrance.progress(progress);
         // The flying copy has docked over the card in view: the update can land.
-        if (pose.dock > 0.97 && landingInView(element)) land.current();
+        if (pose.dock > 0.97) land.current();
         const target = element.getBoundingClientRect();
         const centerX = window.innerWidth / 2;
         const centerY = height / 2;
@@ -265,9 +262,9 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
   );
 }
 
-function landingInView(element: HTMLElement) {
-  const rect = element.getBoundingClientRect();
-  return rect.top >= 0 && rect.bottom <= window.innerHeight;
+/** The card has come up into view, or the visitor is already past it. */
+function cardArrived(element: HTMLElement) {
+  return element.getBoundingClientRect().top < window.innerHeight * 0.85;
 }
 
 /**
