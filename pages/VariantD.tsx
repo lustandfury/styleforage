@@ -90,7 +90,7 @@ const TopBar: React.FC = () => {
   return (
     <div className="absolute inset-x-0 top-0 z-30">
       <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-        <a href="/d" aria-label="Style Forage" className="font-serif text-[1.02rem] font-semibold uppercase tracking-[0.14em] text-stone-900 min-[380px]:text-[1.12rem] sm:text-[1.35rem]">
+        <a href="/d" aria-label="Style Forage" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] text-stone-900 sm:text-[1.35rem]">
           <Wordmark />
         </a>
         <nav className="flex items-center gap-2 text-sm font-medium text-stone-700 md:gap-6" aria-label="Page">
@@ -102,12 +102,11 @@ const TopBar: React.FC = () => {
           <button
             type="button"
             onClick={() => startChat(CHAT_RETAINER.general)}
-            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-3.5 text-stone-900 transition-colors hover:border-stone-900 sm:px-4"
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:inline-flex"
           >
+            {/* Desktop only: on phones the hero's composer and the floating button carry the text-us */}
             <MessageCircle size={15} aria-hidden />
-            {/* Beside the wordmark on a phone, "Text us" says the same and leaves room for the menu */}
-            <span className="sm:hidden">Text us</span>
-            <span className="hidden sm:inline">Text Style Forage</span>
+            Text Style Forage
           </button>
           <button
             type="button"
