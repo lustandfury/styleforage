@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from '../sections/year/yearData';
 import { RozCrew } from './RozCrew';
-import { FoilSignature } from './FoilMark';
 
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
@@ -103,6 +102,25 @@ const RozReel: React.FC<{ width?: string; shadow?: string }> = ({
   );
 };
 
+/**
+ * Roz's signature, in ink, signing off her story. The file is a placeholder ("Roz" in a script face, outlined):
+ * replace /images/roz/roz-signature.svg with her real signature, black on transparent, and nothing else needs to
+ * change. It's used as a mask, so it takes the ink colour here; the box is wide and the signature sits left-aligned
+ * in it, so any proportion fits.
+ */
+const SIGNATURE = "url('/images/roz/roz-signature.svg')";
+const RozSignature: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <span
+    role="img"
+    aria-label="Roz"
+    className={`inline-block aspect-[5/2] bg-stone-900 ${className}`}
+    style={{
+      WebkitMask: `${SIGNATURE} left center / contain no-repeat`,
+      mask: `${SIGNATURE} left center / contain no-repeat`,
+    }}
+  />
+);
+
 export const BehindStory: React.FC = () => {
   const reduced = useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
@@ -161,9 +179,9 @@ export const BehindStory: React.FC = () => {
               looks after a small circle of clients: she learns what suits you, remembers what’s coming up, and is honest
               about what works.
             </p>
-            {/* Roz signs off her story, in the card's foil (placeholder signature for now: see FoilSignature) */}
+            {/* Roz signs off her story (placeholder signature for now: see RozSignature) */}
             <div className="mt-5 flex">
-              <FoilSignature className="h-[72px] md:h-[84px]" />
+              <RozSignature className="h-[72px] md:h-[84px]" />
             </div>
           </div>
         </div>
