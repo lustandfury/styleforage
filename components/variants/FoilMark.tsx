@@ -22,3 +22,27 @@ export const FoilMark: React.FC<{ className?: string }> = ({ className = 'h-24' 
     }}
   />
 );
+
+/**
+ * The wordmark with the two-apple sprig set between the words, in foil, standing a little taller than the caps.
+ * Spacing is optical: the tracking after STYLE is cancelled (letter-spacing also pads the last letter), and the
+ * sprig sits a touch left because its left leaf is a thin line and reads lighter than the apples on its right.
+ * Inherits font size, so it works in the header and anywhere else.
+ */
+const SPRIG = "url('/images/mark/two-apples.svg')";
+export const Wordmark: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <span className={`inline-flex items-center whitespace-nowrap ${className}`}>
+    <span className="mr-[-0.14em]">Style</span>
+    <span
+      aria-hidden
+      className="mx-[0.24em] inline-block h-[1.38em] aspect-[245/329] translate-x-[0.05em] -translate-y-[0.04em]"
+      style={{
+        background: `${GRAIN} 0 0 / 60px 60px, ${FOIL}`,
+        backgroundBlendMode: 'overlay, normal',
+        WebkitMask: `${SPRIG} center / contain no-repeat`,
+        mask: `${SPRIG} center / contain no-repeat`,
+      }}
+    />
+    <span>Forage</span>
+  </span>
+);

@@ -5,7 +5,7 @@ import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { BehindStory } from '../components/variants/BehindStory';
-import { FoilMark } from '../components/variants/FoilMark';
+import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -90,8 +90,8 @@ const TopBar: React.FC = () => {
   return (
     <div className="absolute inset-x-0 top-0 z-30">
       <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-        <a href="/d" className="whitespace-nowrap font-serif text-[1.15rem] font-semibold uppercase tracking-[0.12em] text-stone-900 sm:text-[1.35rem] sm:tracking-[0.14em]">
-          Style Forage
+        <a href="/d" aria-label="Style Forage" className="font-serif text-[1.02rem] font-semibold uppercase tracking-[0.14em] text-stone-900 min-[380px]:text-[1.12rem] sm:text-[1.35rem]">
+          <Wordmark />
         </a>
         <nav className="flex items-center gap-2 text-sm font-medium text-stone-700 md:gap-6" aria-label="Page">
           {NAV.map((n) => (
