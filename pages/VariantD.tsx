@@ -11,7 +11,7 @@ import { CHAT_RETAINER, RETAINER, VariantHead, startChat, useStickyCta } from '.
  * professionals; strategy/icp-long-hours-professionals.md).
  *  - from A: the spacing and type scale, the sample year, the finished look in the thread, Roz and her crew,
  *    the pricing layout with the flying member card, the sticky phone bar
- *  - from C: "Your life is full by design", "You already have people for this", the four rituals,
+ *  - from C: "Your life is full by design", the four rituals,
  *    Roz as a person rather than a subscription, retainer pricing (from $1,500 a quarter, $195 to start),
  *    the FAQ and the 90-day close; always light
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
@@ -22,12 +22,6 @@ const section = 'py-20 md:py-28';
 const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
 const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
-
-const ALREADY = [
-  { who: 'The garden', when: 'every other week' },
-  { who: 'The laundry', when: 'pickup on Tuesdays' },
-  { who: 'Dry cleaning', when: 'as needed' },
-];
 
 /** A sample year for a long-hours professional. Each note is the kind of call Roz makes ahead of time. */
 const YEAR = [
@@ -178,37 +172,8 @@ const Hero: React.FC = () => (
   </section>
 );
 
-const Already: React.FC = () => (
-  <section className={`${section} border-t border-stone-200 bg-sand-200`}>
-    <div className={`${wrap} md:grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-center md:gap-16`}>
-      <div>
-        <p className={eyebrow}>For long days in tech, finance, law, consulting and medicine</p>
-        <h2 className={`${h2} mt-4 max-w-[15ch]`}>You already have people for this.</h2>
-        <p className={`${lede} mt-5 max-w-[46ch]`}>
-          The garden, the laundry, the dry cleaning: you handed them off years ago. Your wardrobe still runs on spare evenings. Roz takes it over, the same way.
-        </p>
-      </div>
-      <ul className="mt-10 space-y-3 md:mt-0">
-        {ALREADY.map((a) => (
-          <li key={a.who} className="flex items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-white/70 px-5 py-4">
-            <span className="text-[15px] text-stone-700">{a.who}</span>
-            <span className="text-[13px] text-stone-500">{a.when}</span>
-          </li>
-        ))}
-        <li className="flex items-center justify-between gap-4 rounded-2xl border border-sage-600 bg-white px-5 py-4 shadow-sm">
-          <span className="flex items-center gap-3 text-[15px] font-semibold text-stone-900">
-            <img src="/images/roz-avatar.jpg" alt="" className="h-8 w-8 rounded-full object-cover" />
-            Your wardrobe: Roz
-          </span>
-          <span className="shrink-0 text-[13px] font-semibold text-sage-700">once a month</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-);
-
 const Year: React.FC = () => (
-  <section id="year" className={`${section} scroll-mt-4 bg-sand-50`}>
+  <section id="year" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Your year with Roz</p>
       <h2 className={`${h2} mt-4 max-w-[16ch]`}>Planned 90 days at a time.</h2>
@@ -230,7 +195,7 @@ const Year: React.FC = () => (
 );
 
 const How: React.FC = () => (
-  <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+  <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-50`}>
     <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20`}>
       <div>
         <p className={eyebrow}>How Roz works</p>
@@ -479,7 +444,6 @@ export const VariantD: React.FC = () => {
         description="For long days in tech, finance, law, consulting and medicine: keep Roz on retainer and she keeps your wardrobe in step with your calendar."
       />
       <Hero />
-      <Already />
       <Year />
       <How />
       <Roz />
