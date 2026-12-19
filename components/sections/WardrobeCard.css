@@ -496,19 +496,21 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 .membership-feature.land-glint[data-card='plugged'] .wardrobe-card {animation:card-glint 2.2s cubic-bezier(.45,0,.3,1) .15s}
 
 /* Polish: a band of light rises through the gold hand, as if it were being engraved. */
-@keyframes medallion-polish {from {background-position:0 120%, 0 0} to {background-position:0 -20%, 0 0}}
+@keyframes medallion-polish {from {background-position:0 120%, 0 0, 0 0} to {background-position:0 -20%, 0 0, 0 0}}
 .membership-feature.land-polish .wardrobe-card .medallion::before {
   background-image:
-    linear-gradient(0deg, transparent 42%, rgb(255 246 214 / .95) 50%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, rgb(255 248 222 / .95) 50%, transparent 58%),
+    var(--foil-grain),
     var(--gold-foil);
-  background-size:100% 320%, 100% 100%;
-  background-position:0 120%, 0 0;
-  background-repeat:no-repeat;
+  background-size:100% 320%, 90px 90px, 100% 100%;
+  background-position:0 120%, 0 0, 0 0;
+  background-repeat:no-repeat, repeat, no-repeat;
+  background-blend-mode:normal, overlay, normal;
 }
 .membership-feature.land-polish[data-card='plugged'] .wardrobe-card .medallion::before {animation:medallion-polish 1.9s cubic-bezier(.45,0,.3,1) .2s both}
 @keyframes medallion-glow {
-  0%,100% {filter:url(#wardrobe-card-inset) drop-shadow(0 0 0 rgb(217 173 77 / 0))}
-  45% {filter:url(#wardrobe-card-inset) drop-shadow(0 0 7px rgb(217 173 77 / .75))}
+  0%,100% {filter:drop-shadow(0 0 0 rgb(229 210 151 / 0))}
+  45% {filter:drop-shadow(0 0 7px rgb(229 210 151 / .8))}
 }
 .membership-feature.land-polish[data-card='plugged'] .wardrobe-card .medallion {animation:medallion-glow 2.2s ease-in-out .2s}
 
@@ -527,42 +529,48 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
   .membership-feature.quiet .wardrobe-card, .membership-feature.quiet .medallion, .membership-feature.quiet .medallion::before {animation:none !important}
 }
 
-/* Gold foil (platinum card): the gold accents are a hot-stamped foil rather than flat gold. Bright and deep bands
+/* Gold foil (platinum card), modelled on stamped 24k foil: a brassy yellow gold (tones sampled from the reference,
+   #705925 to #eee8c4) with soft, wide bands rather than hard chrome stripes, and a fine sparkling grain. The bands
    sit on the same light as the metal (--card-reflection), so the foil flashes as the card turns in flight, as the
    glint passes, and as the pointer tilts it. Pressed into the metal with a hairline dark edge. */
 .wardrobe-card.platinum {
+  --foil-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --gold-foil: linear-gradient(112deg,
-    #7a5414 calc(var(--card-reflection) - 85%),
-    #c8963a calc(var(--card-reflection) - 55%),
-    #f3d68a calc(var(--card-reflection) - 30%),
-    #fff3c9 calc(var(--card-reflection) - 18%),
-    #d7a948 calc(var(--card-reflection) - 6%),
-    #8a5f1a calc(var(--card-reflection) + 10%),
-    #6a470f calc(var(--card-reflection) + 22%),
-    #c79a42 calc(var(--card-reflection) + 42%),
-    #f0d48e calc(var(--card-reflection) + 60%),
-    #9c7027 calc(var(--card-reflection) + 85%));
+    #6f561c calc(var(--card-reflection) - 90%),
+    #a98a3a calc(var(--card-reflection) - 50%),
+    #d8bb64 calc(var(--card-reflection) - 22%),
+    #f1de9a calc(var(--card-reflection) - 10%),
+    #c9aa52 var(--card-reflection),
+    #937632 calc(var(--card-reflection) + 22%),
+    #6f561c calc(var(--card-reflection) + 42%),
+    #b3963f calc(var(--card-reflection) + 68%),
+    #86692a calc(var(--card-reflection) + 95%));
   /* Small lettering keeps the same bands a few shades deeper, so it never washes out on the light metal */
   --gold-foil-text: linear-gradient(112deg,
-    #6e4a10 calc(var(--card-reflection) - 85%),
-    #a87a26 calc(var(--card-reflection) - 45%),
-    #d4a440 calc(var(--card-reflection) - 20%),
-    #a77824 calc(var(--card-reflection) - 4%),
-    #5f400c calc(var(--card-reflection) + 18%),
-    #a57a2c calc(var(--card-reflection) + 50%),
-    #7d5717 calc(var(--card-reflection) + 85%));
+    #5e4a1c calc(var(--card-reflection) - 90%),
+    #947c40 calc(var(--card-reflection) - 40%),
+    #b9a25e calc(var(--card-reflection) - 14%),
+    #9a8244 calc(var(--card-reflection) + 6%),
+    #64501f calc(var(--card-reflection) + 30%),
+    #8f773b calc(var(--card-reflection) + 65%),
+    #6e5824 calc(var(--card-reflection) + 95%));
 }
-.wardrobe-card.platinum .medallion::before {background:var(--gold-foil)}
-.wardrobe-card.platinum .medallion {filter:url(#wardrobe-card-inset) drop-shadow(0 .5px 0 rgb(255 255 255 / .9))}
+.wardrobe-card.platinum .medallion::before {
+  background:var(--foil-grain) 0 0 / 90px 90px, var(--gold-foil);
+  background-blend-mode:overlay, normal;
+}
+.wardrobe-card.platinum .medallion {filter:drop-shadow(0 -.4px 0 rgb(60 45 10 / .35)) drop-shadow(0 .6px 0 rgb(255 255 255 / .9))}
 .wardrobe-card.platinum :is(.value.number.gold-text, .gold-text, .back .label) {
-  background:var(--gold-foil-text);
+  background:var(--foil-grain) 0 0 / 70px 70px, var(--gold-foil-text);
+  background-blend-mode:overlay, normal;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
-  color:#8e6826;
+  color:#8a7234;
   text-shadow:none;
-  filter:drop-shadow(0 -.5px 0 rgb(70 45 8 / .45)) drop-shadow(0 1px 0 rgb(255 255 255 / .85));
+  filter:drop-shadow(0 -.5px 0 rgb(60 45 10 / .45)) drop-shadow(0 1px 0 rgb(255 255 255 / .85));
 }
+.wardrobe-card.platinum .qr {fill:#7d6730}
 @media (prefers-reduced-motion: reduce) {
   .wardrobe-card.platinum {--card-reflection:44%}
 }
