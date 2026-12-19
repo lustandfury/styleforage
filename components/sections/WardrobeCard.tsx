@@ -241,10 +241,13 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
         const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
         event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`);
         event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 8}deg`);
+        // The light follows the pointer, so the metal and the gold foil catch it as the card tilts
+        event.currentTarget.style.setProperty('--card-reflection', `${Math.round(10 + x * 70)}%`);
       }}
       onPointerLeave={event => {
         event.currentTarget.style.removeProperty('--tilt-x');
         event.currentTarget.style.removeProperty('--tilt-y');
+        event.currentTarget.style.removeProperty('--card-reflection');
       }}
       onClick={() => setFlipped(value => !value)}
       onKeyDown={event => { if (event.key === 'Escape') setFlipped(false); }}

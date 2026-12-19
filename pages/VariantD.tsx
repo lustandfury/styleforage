@@ -407,7 +407,7 @@ const Pricing: React.FC = () => {
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-500">About ${RETAINER.monthly} a month, billed each season.</p>
+          <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each season.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'A wardrobe edited and built around what you own',
