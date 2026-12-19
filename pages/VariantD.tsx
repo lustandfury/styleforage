@@ -341,7 +341,7 @@ const useImagePref = (): 'women' | 'men' => {
 
 /**
  * Played by scrolling, like the check-in: first today's note lands on the client's phone, then the retainer's list
- * fills in item by item; scrolling up rewinds it. The note waits for the photo's foot to be on screen. Side by side
+ * fills in item by item; scrolling up rewinds it. The note lands as the photo's foot reaches the bottom of the screen. Side by side
  * (lg), the list then fills as the photo keeps rising; stacked, it follows its own position, so nothing plays off
  * screen. Reduced motion shows it all.
  */
@@ -358,13 +358,15 @@ const How: React.FC = () => {
       if (!figRef.current || !listRef.current) return;
       const vh = window.innerHeight;
       const foot = figRef.current.getBoundingClientRect().bottom;
-      // The note lands once the photo's foot (where it sits) is on screen
-      const note = foot <= vh * 0.95;
+      // The note lands as the photo's foot (where it sits) reaches the bottom of the screen, while the note itself
+      // is coming into view, so it is already playing when the reader gets there
+      const land = vh * 1.08;
+      const note = foot <= land;
       setNoteIn(note);
       if (!note) return setShown(0);
       if (window.matchMedia('(min-width: 1024px)').matches) {
         // Side by side, the list is already in view: it fills in over the next stretch, as the photo keeps rising
-        const p = Math.min(1, Math.max(0, (vh * 0.95 - foot) / (vh * 0.4)));
+        const p = Math.min(1, Math.max(0, (land - foot) / (vh * 0.4)));
         setShown(Math.round(p * RITUALS.length));
       } else {
         // Stacked, the list follows its own position
