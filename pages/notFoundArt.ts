@@ -4,7 +4,7 @@
  * (currentColor) with the wordmark's foil gold. The snake is computed, not hand-plotted: a tapered tube spirals 2.4
  * turns into a pile (shrinking as it climbs), and each stretch is drawn behind or in front of the apple by which side
  * of the coil it is on; then the neck rises in an S to the head. Each stretch gets a shadow band away from the light,
- * scale bands, dorsal diamonds and a highlight, its lines cut out of the gold (page colour) like gold leaf. Drawn in 0 0 240 260; the artwork itself sits in 28 50 200 200.
+ * scale bands, dorsal diamonds and a highlight, its lines cut out of the gold (page colour) like gold leaf; the eye is a faceted ruby in a gold bezel with four beads. Drawn in 0 0 240 260; the artwork itself sits in 28 50 200 200.
  */
 const INK = 'currentColor';
 // The snake is gold leaf: its lines are cut out of the gold, showing the page behind
@@ -113,10 +113,19 @@ const head = `<g transform="translate(${f(H.x)} ${f(H.y)}) rotate(${f(ang)}) sca
   <path d="M4 4.6 C10 3.8 17 3 23.4 1.2" ${KO} stroke-width=".8" fill="none" stroke-linecap="round"/>
   <path d="M5 -8.4 C8 -6.4 11.5 -6.4 15.5 -7.6 M8.5 -9.2 L9.4 -6.6 M17.5 -6.6 C18.6 -4.8 19 -3.6 18.6 -2.4 M1.5 -6.4 C.5 -3 .5 1 1.5 5" ${KO} stroke-width=".5" fill="none" opacity=".65" stroke-linecap="round"/>
   <path d="M0 -6.8 l2.2 -.8 M-1 6.4 l2.2 .6" ${KO} stroke-width=".4" opacity=".5"/>
-  <ellipse cx="13.2" cy="-3.4" rx="2.6" ry="2.2" style="fill:var(--color-sand-50)"/>
-  <ellipse cx="13.4" cy="-3.4" rx=".7" ry="1.9" fill="#8a6c25"/>
+  <g transform="translate(13.2 -3.3)">
+    <ellipse rx="3.5" ry="3.1" style="fill:var(--color-sand-50)"/>
+    <ellipse rx="3" ry="2.6" fill="url(#nf-gold)"/>
+    <circle cx="-2.9" cy="0" r=".45" fill="#f1de9a"/><circle cx="2.9" cy="0" r=".45" fill="#f1de9a"/><circle cx="0" cy="-2.55" r=".45" fill="#f1de9a"/><circle cx="0" cy="2.55" r=".45" fill="#f1de9a"/>
+    <ellipse rx="2.35" ry="2.05" fill="url(#nf-ruby)" stroke="#3d040c" stroke-width=".25"/>
+    <path d="M-.9 -.8 L.9 -.8 L1.25 0 L.9 .8 L-.9 .8 L-1.25 0 Z" fill="#e0283c" stroke="#ff8f9b" stroke-width=".18" opacity=".95"/>
+    <path d="M-.9 -.8 L-1.65 -1.5 M.9 -.8 L1.65 -1.5 M1.25 0 L2.35 0 M.9 .8 L1.65 1.5 M-.9 .8 L-1.65 1.5 M-1.25 0 L-2.35 0 M0 -.8 L0 -2.05 M0 .8 L0 2.05" stroke="#ff8f9b" stroke-width=".16" opacity=".7"/>
+    <path d="M-1.25 0 L-.9 -.8 L0 -.8 L-.4 -1.9 Z" fill="#ffc2c8" opacity=".55"/>
+    <ellipse cx=".75" cy="-.95" rx=".55" ry=".32" fill="#fff" opacity=".95" transform="rotate(-25 .75 -.95)"/>
+    <circle cx="-.9" cy=".9" r=".18" fill="#fff" opacity=".7"/>
+  </g>
   
-  <path d="M10.4 -5.6 C12.4 -7 15 -6.8 16.4 -5.2" ${KO} stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <path d="M9.6 -7.2 C12 -8.6 15 -8.4 17.2 -6.4" ${KO} stroke-width=".9" fill="none" stroke-linecap="round"/>
   <path d="M21 -2.2 c.6 -.3 1.1 -.2 1.4 .2" ${KO} stroke-width=".7" fill="none" stroke-linecap="round"/>
 </g>`;
 const back = runs.filter((r) => !r.front).map(tube).join('');
@@ -125,6 +134,7 @@ export const NOT_FOUND_ART = `<defs>
 <linearGradient id="nf-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6c25"/><stop offset=".35" stop-color="#c9aa52"/><stop offset=".5" stop-color="#e9d38c"/><stop offset=".65" stop-color="#c2a24c"/><stop offset="1" stop-color="#7a5f20"/></linearGradient>
 <clipPath id="nf-apl"><path d="${APPLE}"/></clipPath>
 <radialGradient id="nf-sg" cx=".32" cy=".28" r=".85"><stop offset=".38" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<radialGradient id="nf-ruby" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff5a6c"/><stop offset=".45" stop-color="#c8102e"/><stop offset=".85" stop-color="#7a0718"/><stop offset="1" stop-color="#4a0410"/></radialGradient>
 <radialGradient id="nf-sg2" cx=".28" cy=".22" r=".9"><stop offset=".52" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
 <mask id="nf-shade2"><rect x="0" y="0" width="240" height="260" fill="url(#nf-sg2)"/></mask>
 <mask id="nf-shade"><rect x="0" y="0" width="240" height="260" fill="url(#nf-sg)"/></mask>
