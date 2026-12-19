@@ -40,6 +40,7 @@ const RITUALS = [
   { title: 'A short check-in each month', body: 'Send a note about what’s ahead. Your outfits are planned and waiting before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
+  { title: 'Current, and still you', body: 'Style Forage keeps an eye on what’s new and brings in only what suits you, so your style keeps moving without losing its shape.' },
 ];
 
 const FAQS = [
