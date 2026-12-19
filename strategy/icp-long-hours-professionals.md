@@ -18,9 +18,9 @@ The language they want is "Erewhon-core": wellness, warmth and good taste, not p
 
 ## Who they are
 
-**Core:** Toronto professionals in long-hours careers (tech, finance, consulting, law and healthcare) who already pay other people to run parts of their life.
+**Core:** Toronto professionals in their mid-30s to 40s, in long-hours careers (tech, finance, consulting, law and healthcare) who already pay other people to run parts of their life.
 
-- **Age:** 32 and up. The youngest person in the room was 32; nearly everyone else was older.
+- **Age:** mid-30s to 40s. That's everyone Bert spoke with (the youngest was 32). Mid-career, with the established income that comes with it.
 - **Gender:** men and women equally. "So obvious knowing that men and women like them are also customers."
 - **Household:** often single or a dual-career couple. Bert's benchmark: "Single person, live in Toronto, pays $150/mo" for a laundry service (Rinse).
 - **What they already outsource:** a gardener, dry cleaning ("the random dry cleaning service everyone seems to use"), laundry pickup. Roz goes on that list.
