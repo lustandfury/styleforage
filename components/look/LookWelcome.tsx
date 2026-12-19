@@ -41,7 +41,7 @@ const WELCOME_SLOGAN = 'Personal wardrobe care';
 function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand = false }: {
   wrapperClassName: string;
   tone?: 'foil' | 'ink';
-  hand?: boolean;
+  hand?: boolean | 'held';
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
   taglineClassName: string;
@@ -79,7 +79,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
   // The transition screen: once the gold lockup is up, the hand rises to pick the apples, then the site appears
-  const [handUp, setHandUp] = useState(false);
+  const [handUp, setHandUp] = useState<boolean | 'held'>(false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
   // Each visit starts on a random pair, so returning visitors don't always see the same first photo
   const [slides, setSlides] = useState(() => {
@@ -119,7 +119,11 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) window.setTimeout(() => setHandUp(true), 1500);
+    if (!reduced) {
+      window.setTimeout(() => setHandUp(true), 1500);
+      // Risen (1.1s): hold it without its blur filter before the screen fades
+      window.setTimeout(() => setHandUp('held'), 2800);
+    }
     window.setTimeout(() => setBrandFade(true), reduced ? 0 : 3300);
     window.setTimeout(() => {
       html.classList.remove('sf-welcoming');
@@ -171,7 +175,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             <span className="absolute inset-y-0 right-0 z-[2] w-px bg-white/35" aria-hidden />
           </button>
         ))}
-        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 [will-change:opacity] ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
           <div className="px-6">
             <WelcomeWordmark
               tone="foil"
@@ -179,7 +183,8 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               wrapperClassName="flex flex-col items-center"
               wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"
               wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
-              // The hand rises through where the slogan sits: the slogan gives way as it comes up
+              // The hand rises through where the slogan sits: the slogan gives way as it comes up. The screen fades
+              // as one layer (will-change above), so the lockup and the hand go together
               taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] text-stone-600 transition-opacity duration-500 ${handUp ? 'opacity-0' : 'opacity-100'}`}
             />
           </div>
