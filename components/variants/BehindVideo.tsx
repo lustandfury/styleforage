@@ -18,8 +18,9 @@ import { FoilMark } from './FoilMark';
 export const BEHIND_LAYOUTS = { reel: 'Reel', band: 'Band', centre: 'Centre', card: 'Card' } as const;
 export type BehindLayout = keyof typeof BEHIND_LAYOUTS;
 
-const SRC = '/video/roz-in-capris.mp4';
-const POSTER = '/video/roz-in-capris-poster.webp';
+// Roz's Reel on the four pairs of shoes every woman should own (1:40, 9:16, with sound and burned-in captions)
+const SRC = '/video/roz-footwear-reel.mp4';
+const POSTER = '/video/roz-footwear-reel-poster.webp';
 const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
 const headline = 'font-serif font-semibold leading-[1] tracking-[-0.02em] text-stone-900';
 const dropCap =
@@ -93,7 +94,7 @@ const RozClip: React.FC<{
     'flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/65';
 
   return (
-    <div className={`relative overflow-hidden bg-stone-200 ${className}`} style={style}>
+    <div className={`relative overflow-hidden bg-black ${className}`} style={style}>
       <video
         ref={ref}
         src={near ? SRC : undefined}
@@ -104,8 +105,8 @@ const RozClip: React.FC<{
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className={`h-full w-full object-cover ${videoClassName}`}
-        aria-label="Roz walking down a Toronto street in a black blazer and capris."
+        className={`h-full w-full object-contain ${videoClassName}`}
+        aria-label="Roz on the four pairs of shoes every woman should own."
       />
       <div className={`absolute flex gap-2 ${controlsClassName}`}>
         <button type="button" onClick={toggle} className={btn} aria-label={playing ? 'Pause video' : 'Play video'}>
@@ -120,8 +121,9 @@ const RozClip: React.FC<{
 };
 
 /**
- * The iPhone: a 393×852 body (bezel included) with iPhone corner radii and a Dynamic Island, the clip filling the
- * screen. Its width is capped by the viewport height too, so the whole phone always fits on screen.
+ * The iPhone: a 393×852 body (bezel included) with iPhone corner radii and a Dynamic Island, the clip shown whole
+ * (9:16 on the taller screen leaves thin black bars top and bottom, as a Reel does on an iPhone). Its width is
+ * capped by the viewport height too, so the whole phone always fits on screen.
  */
 const IPHONE = 393 / 852;
 const Phone: React.FC<{ width?: string; className?: string }> = ({ width = '17rem', className = '' }) => (
