@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Instagram, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Instagram, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from '../sections/year/yearData';
 import { RozCrew } from './RozCrew';
-import { CAPS, RozStory } from './RozStoryCaps';
+import { RozStory } from './RozStory';
 
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
@@ -120,52 +120,8 @@ const RozSignature: React.FC<{ className?: string }> = ({ className = '' }) => (
   />
 );
 
-/** MOCK switcher for the Roz-in-the-S variations (?cap=N, from 1), shown while the section is on screen. Remove once chosen. */
-const CapPicker: React.FC<{ cap: number; setCap: (n: number) => void; visible: boolean }> = ({ cap, setCap, visible }) => {
-  const go = (d: number) => setCap((cap + d + CAPS.length) % CAPS.length);
-  return (
-    <div
-      className={`fixed bottom-24 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 font-sans text-[13px] text-stone-800 shadow-lg backdrop-blur transition-opacity duration-300 md:bottom-6 md:left-6 md:translate-x-0 ${
-        visible ? 'opacity-100' : 'pointer-events-none opacity-0'
-      }`}
-    >
-      <button type="button" onClick={() => go(-1)} className="rounded-full p-1.5 hover:bg-stone-100" aria-label="Previous version">
-        <ChevronLeft size={16} />
-      </button>
-      <span className="min-w-[15rem] text-center tabular-nums">
-        <span className="text-stone-400">Roz in the S {cap + 1}/{CAPS.length} · </span>
-        {CAPS[cap]}
-      </span>
-      <button type="button" onClick={() => go(1)} className="rounded-full p-1.5 hover:bg-stone-100" aria-label="Next version">
-        <ChevronRight size={16} />
-      </button>
-    </div>
-  );
-};
-
-const readCap = () => {
-  const n = Number(new URLSearchParams(window.location.search).get('cap')) - 1; // ?cap=1 is the first
-  return Number.isInteger(n) && n >= 0 && n < CAPS.length ? n : 0;
-};
-
 export const BehindStory: React.FC = () => {
   const reduced = useReducedMotion();
-  const [cap, setCapState] = useState(readCap);
-  const setCap = (n: number) => {
-    setCapState(n);
-    const u = new URL(window.location.href);
-    u.searchParams.set('cap', String(n + 1));
-    window.history.replaceState(null, '', u);
-  };
-  const sectionRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '-30% 0px -30% 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   const stage = useRef<HTMLDivElement>(null);
   const [drift, setDrift] = useState(0); // -1 → 1 as the stage passes through the viewport
   useEffect(() => {
@@ -194,7 +150,7 @@ export const BehindStory: React.FC = () => {
   }, [reduced]);
 
   return (
-    <section ref={sectionRef} id="behind" className="overflow-hidden border-t border-stone-200 py-20 md:py-28">
+    <section id="behind" className="overflow-hidden border-t border-stone-200 py-20 md:py-28">
       <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
       <div ref={stage} className="relative mt-10 md:mt-14">
         {/* ROZ, behind everything: behind the headline on phones, across the middle side by side (lg) */}
@@ -228,13 +184,12 @@ export const BehindStory: React.FC = () => {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
-          <RozStory variant={cap} sign={<RozSignature className="h-[72px] md:h-[84px]" />} />
+          <RozStory sign={<RozSignature className="h-[72px] md:h-[84px]" />} />
         </div>
       </div>
       <div className="mx-auto w-full max-w-[780px] px-5 sm:px-8">
         <RozCrew />
       </div>
-      <CapPicker cap={cap} setCap={setCap} visible={inView} />
     </section>
   );
 };
