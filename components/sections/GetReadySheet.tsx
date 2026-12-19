@@ -75,6 +75,18 @@ const preferences = {
   },
 };
 
+/** How each preset choice reads in the drafted text (a bare "My priority is …" doesn't fit every label) */
+const choiceSentences: Record<string, string> = {
+  'Something they’ll use often': 'I’d like it to be something they’ll use often.',
+  'A personal surprise': 'I’d like it to be a personal surprise.',
+  'Feel polished and like myself': 'I want to feel polished and like myself.',
+  'Easy to pack': 'My priority is a look that’s easy to pack.',
+  'From day to dinner': 'My priority is a look that goes from day to dinner.',
+  'Confident on camera': 'My priority is feeling confident on camera.',
+  'Comfortable to move in': 'My priority is being comfortable to move in.',
+  'A little more polished': 'My priority is being a little more polished.',
+};
+
 function preferencesFor(occasion: string) {
   if (/\b(gift|present)\b/i.test(occasion)) return preferences.gift;
   if (/\b(new job|new role|first day)\b/i.test(occasion)) return preferences.newJob;
@@ -155,9 +167,10 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     : occasion.trim();
   const isGift = /\b(gift|present)\b/i.test(occasion);
   const composeMessage = (selectedPriority: string) => {
-    const detail = /comfort/i.test(selectedPriority)
-      ? 'I need a look I can wear comfortably all day.'
-      : `My priority is ${selectedPriority.toLowerCase()}.`;
+    const detail = choiceSentences[selectedPriority]
+      ?? (/comfort/i.test(selectedPriority)
+        ? 'I need a look I can wear comfortably all day.'
+        : `My priority is ${selectedPriority.toLowerCase()}.`);
     const opening = /^a /i.test(messageOccasion)
       ? `I’d like help with ${messageOccasion}.`
       : messageOccasion.replace(/[.!?]?$/, '.');

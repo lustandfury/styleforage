@@ -10,7 +10,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
  * Button component - Use this for ALL buttons in the application.
  * 
  * Variants:
- * - primary: Dark background, white text (CTAs, primary actions)
+ * - primary: Brand blue background, white text (CTAs, primary actions). There is no black button.
  * - secondary: Sage background (secondary actions)
  * - outline: Bordered, transparent background
  * - ghost: Text only, subtle hover (cancel buttons, tertiary actions)
@@ -38,7 +38,7 @@ export const Button: React.FC<ButtonProps> = ({
   const baseStyles = "inline-flex items-center justify-center rounded-full font-medium transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed";
   
   const variants = {
-    primary: "bg-stone-900 text-white hover:bg-sage-500",
+    primary: "bg-brand text-white hover:bg-brand-dark",
     secondary: "bg-sage-100 text-sage-900 hover:bg-sage-200",
     outline: "border border-stone-200 bg-transparent hover:bg-stone-50 text-stone-900",
     ghost: "text-sage-600 hover:text-sage-700 hover:bg-sage-50",

@@ -132,7 +132,7 @@ export const LookbookLogin: React.FC = () => {
                   transition-all duration-200
                   ${isLoading || !code.trim()
                     ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
-                    : 'bg-stone-900 text-white hover:bg-stone-800 active:scale-[0.98]'
+                    : 'bg-brand text-white hover:bg-brand-dark active:scale-[0.98]'
                   }
                 `}
               >

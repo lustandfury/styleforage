@@ -279,7 +279,7 @@ export const Header: React.FC = () => {
               <a
                 href={textHref}
                 className={`ml-1 inline-flex items-center whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ${
-                  lightText ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-stone-900 text-white hover:bg-stone-700'
+                  lightText ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-brand text-white hover:bg-brand-dark'
                 }`}
               >
                 Text us
