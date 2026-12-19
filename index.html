@@ -16,12 +16,12 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com;
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googletagmanager.com https://*.google-analytics.com https://js.stripe.com;
       worker-src 'self' blob:;
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
       font-src 'self' https://fonts.gstatic.com;
       img-src 'self' data: blob: https:;
-      connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.stripe.com https://*.stripe.com;
+      connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://*.stripe.com;
       frame-src https://js.stripe.com https://*.stripe.com https://app.netlify.com;
       object-src 'none';
       base-uri 'self';
@@ -33,10 +33,8 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     
     <!-- Primary Meta Tags -->
-    <title>Style Forage | Your wardrobe handled</title>
-    <meta name="title" content="Style Forage | Your wardrobe handled" />
+    <title>Style Forage | Your life is full by design</title>
     <meta name="description" content="For long days in tech, finance, law, consulting and medicine: keep Style Forage on retainer and your wardrobe stays in step with your calendar." />
-    <meta name="keywords" content="personal wardrobe management, wardrobe concierge, executive wardrobe, personal styling, Toronto stylist" />
     <meta name="author" content="Roslyn Costanzo" />
     <meta name="robots" content="index, follow" />
     <!-- Route-specific canonical/og:url/og:title/og:description/twitter:* are set per-page via react-helmet-async -->
@@ -49,7 +47,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="en_CA" />
     <meta property="og:site_name" content="Style Forage" />
 
     <!-- Default social card for clients that do not render JavaScript -->
@@ -162,11 +160,15 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Style Forage",
-      "description": "Personal styling and wardrobe consultation services",
+      "description": "Personal wardrobe care in Toronto and worldwide: Roz keeps your wardrobe in step with your calendar on retainer, or styles one event.",
       "url": "https://styleforage.com",
-      "logo": "https://styleforage.com/images/roz.webp",
+      "logo": "https://styleforage.com/images/app-icon.png",
       "image": "https://styleforage.com/images/roz.webp",
       "priceRange": "$$",
+      "areaServed": [
+        { "@type": "City", "name": "Toronto" },
+        "Worldwide"
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Toronto",
@@ -191,6 +193,13 @@
               "@type": "Service",
               "name": "The Wardrobe Retainer",
               "description": "Your wardrobe looked after every season: edited around what you own, outfits planned for your calendar, tailoring, shopping, orders and returns handled."
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 1500,
+              "priceCurrency": "CAD",
+              "billingDuration": "P3M",
+              "unitText": "quarter"
             }
           },
           {
@@ -199,7 +208,9 @@
               "@type": "Service",
               "name": "Event Styling",
               "description": "One finished look for a date that matters, mostly from what you own."
-            }
+            },
+            "price": 195,
+            "priceCurrency": "CAD"
           }
         ]
       },

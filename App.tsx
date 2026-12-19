@@ -26,6 +26,7 @@ const ToHome: React.FC = () => {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/', search, hash }} replace />;
 };
+const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
 /** Set to true to show the AI Stylist chat on non-booking pages */
@@ -124,6 +125,7 @@ const AppLayout = () => {
               <Route path="/lookbook" element={<LookbookLogin />} />
               <Route path="/lookbook/:slug" element={<Lookbook />} />
               <Route path="/p/:token" element={<LookbookLink />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

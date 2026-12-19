@@ -1,5 +1,25 @@
-# API: proxy to Netlify Functions first (must be before SPA catch-all)
+# API: proxy to Netlify Functions first (must be before the SPA rules)
 /api/*  /.netlify/functions/:splat  200
 
-# SPA fallback - redirect all routes to index.html for client-side routing
-/*    /index.html   200
+# Retired addresses: permanent redirects to the home page, so search engines move their ranking to it
+# (App.tsx's ToHome does the same for in-app navigation). Query strings are passed along.
+/d          /  301!
+/a          /  301!
+/b          /  301!
+/classic    /  301!
+/book       /  301!
+/book/*     /  301!
+
+# The app's real routes (App.tsx): served by the single-page app with a 200
+/c            /index.html  200
+/contact      /index.html  200
+/admin        /index.html  200
+/admin/*      /index.html  200
+/lookbook     /index.html  200
+/lookbook/*   /index.html  200
+/p/*          /index.html  200
+
+# Anything else is not a page: the app still renders (its "not found" page) but with a 404 status,
+# so search engines don't index made-up or stale addresses as copies of the home page.
+# When you add a route to App.tsx, add it above.
+/*    /index.html   404
