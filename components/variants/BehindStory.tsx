@@ -120,7 +120,7 @@ const RozSignature: React.FC<{ className?: string }> = ({ className = '' }) => (
   />
 );
 
-/** MOCK switcher for the drop-cap treatments (?cap=N), shown while the section is on screen. Remove once chosen. */
+/** MOCK switcher for the Roz-in-the-S variations (?cap=N, from 1), shown while the section is on screen. Remove once chosen. */
 const CapPicker: React.FC<{ cap: number; setCap: (n: number) => void; visible: boolean }> = ({ cap, setCap, visible }) => {
   const go = (d: number) => setCap((cap + d + CAPS.length) % CAPS.length);
   return (
@@ -129,14 +129,14 @@ const CapPicker: React.FC<{ cap: number; setCap: (n: number) => void; visible: b
         visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
-      <button type="button" onClick={() => go(-1)} className="rounded-full p-1.5 hover:bg-stone-100" aria-label="Previous drop cap">
+      <button type="button" onClick={() => go(-1)} className="rounded-full p-1.5 hover:bg-stone-100" aria-label="Previous version">
         <ChevronLeft size={16} />
       </button>
-      <span className="min-w-[13.5rem] text-center tabular-nums">
-        <span className="text-stone-400">Drop cap {cap}/{CAPS.length - 1} · </span>
+      <span className="min-w-[15rem] text-center tabular-nums">
+        <span className="text-stone-400">Roz in the S {cap + 1}/{CAPS.length} · </span>
         {CAPS[cap]}
       </span>
-      <button type="button" onClick={() => go(1)} className="rounded-full p-1.5 hover:bg-stone-100" aria-label="Next drop cap">
+      <button type="button" onClick={() => go(1)} className="rounded-full p-1.5 hover:bg-stone-100" aria-label="Next version">
         <ChevronRight size={16} />
       </button>
     </div>
@@ -144,7 +144,7 @@ const CapPicker: React.FC<{ cap: number; setCap: (n: number) => void; visible: b
 };
 
 const readCap = () => {
-  const n = Number(new URLSearchParams(window.location.search).get('cap'));
+  const n = Number(new URLSearchParams(window.location.search).get('cap')) - 1; // ?cap=1 is the first
   return Number.isInteger(n) && n >= 0 && n < CAPS.length ? n : 0;
 };
 
@@ -154,7 +154,7 @@ export const BehindStory: React.FC = () => {
   const setCap = (n: number) => {
     setCapState(n);
     const u = new URL(window.location.href);
-    u.searchParams.set('cap', String(n));
+    u.searchParams.set('cap', String(n + 1));
     window.history.replaceState(null, '', u);
   };
   const sectionRef = useRef<HTMLElement>(null);
