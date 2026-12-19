@@ -9,7 +9,8 @@ import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
-import { CHAT_RETAINER, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
+import { Helmet } from 'react-helmet-async';
+import { CHAT_RETAINER, RETAINER, startChat, useStickyCta } from '../components/variants/shared';
 
 /**
  * Variant D: A's structure and visual system carrying C's positioning (the retainer for long-hours
@@ -90,7 +91,7 @@ const TopBar: React.FC = () => {
   return (
     <div className="absolute inset-x-0 top-0 z-30">
       <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-        <a href="/d" aria-label="Style Forage" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] text-stone-900 sm:text-[1.35rem]">
+        <a href="/" aria-label="Style Forage" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] text-stone-900 sm:text-[1.35rem]">
           <Wordmark />
         </a>
         <nav className="flex items-center gap-2 text-sm font-medium text-stone-700 md:gap-6" aria-label="Page">
@@ -438,26 +439,9 @@ const How: React.FC = () => {
 
 // The card flies in through the runway and plugs into the retainer panel (WardrobeCard needs #services,
 // the runway just before it, and the panel wrapped in .membership-feature).
-// How the card marks its arrival, in place of the gold trace: three options to choose between, on /d with
-// ?land=glint|polish|settle (default glint). A small picker under the panel flips between them. Remove once chosen.
-const LANDINGS = { glint: 'Glint', polish: 'Polish', settle: 'Settle' } as const;
-type Landing = keyof typeof LANDINGS;
-const useLanding = () => {
-  const [land, setLand] = useState<Landing>(() => {
-    const q = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('land');
-    return q && q in LANDINGS ? (q as Landing) : 'glint';
-  });
-  const choose = (k: Landing) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('land', k);
-    // Reload so the card flies in again with the new landing
-    window.location.replace(url.toString());
-  };
-  return [land, choose, typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('land')] as const;
-};
-
+// When the card plugs in, the card itself does nothing more: the panel's hairline edge fades in and its contents
+// come up in order (.land-settle in WardrobeCard.css).
 const Pricing: React.FC = () => {
-  const [land, choose, picking] = useLanding();
   return (
   <>
   <div className="membership-runway" aria-hidden="true" />
@@ -471,7 +455,7 @@ const Pricing: React.FC = () => {
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
-        <div className={`membership-feature platinum quiet land-${land} flex`}>
+        <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
           <WardrobeCard program="retainer" finish="platinum" />
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">The Wardrobe Retainer</h3>
@@ -541,19 +525,6 @@ const Pricing: React.FC = () => {
       <p className="mt-6 max-w-[60ch] text-[14px] leading-[1.55] text-stone-500">
         Clothing and alterations are separate. Style Forage texts you every cost for approval first.
       </p>
-      {picking && (
-        <div className="mt-8 flex justify-center">
-          <div className="flex gap-1 rounded-full border border-stone-200 bg-white p-1 shadow-lg">
-            <span className="px-3 py-1.5 text-[12px] text-stone-500">Card landing</span>
-            {(Object.keys(LANDINGS) as Landing[]).map((k) => (
-              <button key={k} type="button" onClick={() => choose(k)} aria-pressed={land === k}
-                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${land === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
-                {LANDINGS[k]}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   </section>
   </>
@@ -632,16 +603,47 @@ const StickyCta: React.FC = () => {
   );
 };
 
+// Anchors the rest of the site (header, footer, old links) points at on the home page, mapped to this page's sections
+const ANCHOR_ALIASES: Record<string, string> = {
+  about: 'behind',
+  faq: 'questions',
+  pricing: 'services',
+  testimonials: 'behind',
+  start: 'd-hero',
+};
+
+const TITLE = 'Style Forage | Your life is full by design';
+const DESCRIPTION =
+  'For long days in tech, finance, law, consulting and medicine: keep Style Forage on retainer and your wardrobe stays in step with your calendar.';
+
+/** The home page (/; /d redirects here). */
 export const VariantD: React.FC = () => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      return id ? document.getElementById(ANCHOR_ALIASES[id] ?? id) : null;
+    };
+    const first = target();
+    if (first) requestAnimationFrame(() => first.scrollIntoView());
+    else window.scrollTo(0, 0);
+    // An old anchor followed while the page is open (e.g. /#faq) goes to its section here too
+    const onHash = () => target()?.scrollIntoView({ behavior: 'smooth' });
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
   return (
     <div className="bg-sand-50 font-sans text-stone-900 antialiased">
-      <VariantHead
-        title="Style Forage | Your life is full by design"
-        description="For long days in tech, finance, law, consulting and medicine: keep Style Forage on retainer and your wardrobe stays in step with your calendar."
-      />
+      <Helmet>
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href="https://styleforage.com/" />
+        <meta property="og:url" content="https://styleforage.com/" />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="twitter:url" content="https://styleforage.com/" />
+        <meta property="twitter:title" content={TITLE} />
+        <meta property="twitter:description" content={DESCRIPTION} />
+      </Helmet>
       <Hero />
       <CheckIn />
       <OnACall />
