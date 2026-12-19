@@ -9,12 +9,12 @@ import { VariantHead, startChat, useStickyCta } from '../components/variants/sha
  *  - "Your life is full by design" (the line that held the room) leads, instead of "Your wardrobe, handled"
  *  - Roz as a person you retain, like the gardener or the laundry service, not a membership or a tool
  *  - the service as four rituals: capsule, 90-day check-ins, seasonal alterations, pooled shopping
- *  - PROPOSED pricing: from $1,500 a quarter, with the $195 single event as the way in.
- *    Roz must confirm this before /c is shared; the live offers ($2,000/year) are unchanged elsewhere.
+ *  - test pricing: from $1,500 a quarter, with the $195 single event as the way in. This is a market
+ *    test; the response sets the price. The live offers ($2,000/year) are unchanged elsewhere.
  *  - always light: in Bert's words, light mode "seems to un-SaaSify it" (App.tsx forces it on /c)
  */
 
-/** Proposed, not live. Keep in one place so a change of mind is one edit. */
+/** Test pricing for /c only. Kept in one place so a new price is one edit. */
 const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
 
 const CHAT_C = {

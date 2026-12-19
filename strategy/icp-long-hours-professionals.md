@@ -58,7 +58,7 @@ From Bert's notes, and "literally her first package idea" according to the owner
 
 Bert: "I'm starting to grow concerned the price is too low," and "I don't think Roz should price lower than her... gardener."
 
-**My read:** he's right that $2,000 a year undersells it to this group. They expect to pay about that per quarter. The `/c` variant tests **from $1,500 a quarter** (about $500 a month), billed quarterly, with the $195 single event kept as the way in. The quarterly rhythm matches the seasonal batches, and it's a smaller commitment than a full year. **Roz has to agree to this number before `/c` is shared**, because anyone who texts from that page will quote it to her.
+**My read:** he's right that $2,000 a year undersells it to this group. They expect to pay about that per quarter. The `/c` variant tests **from $1,500 a quarter** (about $500 a month), billed quarterly, with the $195 single event kept as the way in. The quarterly rhythm matches the seasonal batches, and it's a smaller commitment than a full year. It's a market test: run `/c` as is and let the response set the price.
 
 ## Messaging
 
@@ -68,7 +68,7 @@ Bert: "I'm starting to grow concerned the price is too low," and "I don't think 
 - **Proof:** Roz herself (her face, her taste, her number), the brands they already wear, and the 30-second morning.
 - **Founding clients:** frame it as backing an entrepreneur and helping shape the service, not joining an exclusive club. The owner suggested this; Bert didn't answer either way.
 
-## Open questions to settle with Roz and Bert
+## Open questions for the test to answer
 
 1. **Price:** one starting price ($1,500 a quarter) or two levels ($1,500 and $3,000)? I'd launch with one and add the higher level once someone asks for more.
 2. **Founding-client rate lock:** `/c` says founding clients keep their first rate as long as they stay. Keep it, or cut the line?
