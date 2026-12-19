@@ -44,9 +44,6 @@ export const BehindStory: React.FC = () => (
           looks after a small circle of clients: she learns what suits you, remembers what’s coming up, and is honest
           about what works.
         </p>
-        <p className="mt-4 italic text-stone-600">
-          A small AI crew takes care of the legwork. The decisions stay with Roz.
-        </p>
       </div>
       <div className="clear-both pt-2">
         <RozCrew />
