@@ -545,6 +545,17 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
     #6f561c calc(var(--card-reflection) + 42%),
     #b3963f calc(var(--card-reflection) + 68%),
     #86692a calc(var(--card-reflection) + 95%));
+  /* The hand medallion: the same bands held in the brighter half of the gold, so it reads light and lustrous */
+  --gold-foil-bright: linear-gradient(112deg,
+    #b39443 calc(var(--card-reflection) - 90%),
+    #d2b562 calc(var(--card-reflection) - 50%),
+    #ead07e calc(var(--card-reflection) - 22%),
+    #f8eab4 calc(var(--card-reflection) - 10%),
+    #dcbf68 var(--card-reflection),
+    #c2a352 calc(var(--card-reflection) + 22%),
+    #a98a3a calc(var(--card-reflection) + 42%),
+    #d4b866 calc(var(--card-reflection) + 68%),
+    #b8994a calc(var(--card-reflection) + 95%));
   /* Small lettering keeps the same bands a few shades deeper, so it never washes out on the light metal */
   --gold-foil-text: linear-gradient(112deg,
     #5e4a1c calc(var(--card-reflection) - 90%),
@@ -556,7 +567,7 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
     #6e5824 calc(var(--card-reflection) + 95%));
 }
 .wardrobe-card.platinum .medallion::before {
-  background:var(--foil-grain) 0 0 / 90px 90px, var(--gold-foil);
+  background:var(--foil-grain) 0 0 / 90px 90px, var(--gold-foil-bright);
   background-blend-mode:overlay, normal;
 }
 .wardrobe-card.platinum .medallion {filter:drop-shadow(0 -.4px 0 rgb(60 45 10 / .35)) drop-shadow(0 .6px 0 rgb(255 255 255 / .9))}
@@ -570,7 +581,25 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
   text-shadow:none;
   filter:drop-shadow(0 -.5px 0 rgb(60 45 10 / .45)) drop-shadow(0 1px 0 rgb(255 255 255 / .85));
 }
-.wardrobe-card.platinum .qr {fill:#7d6730}
+.wardrobe-card .qr-foil {display:contents}
+/* The QR in the same stamped foil as the lettering: the foil drawn through the code as a mask (the SVG keeps the
+   space), with the grain and the hairline pressed edge. Deeper bands, like the small lettering, so it stays legible. */
+.wardrobe-card.platinum .qr-foil {
+  display:block;
+  position:relative;
+  flex:none;
+  filter:drop-shadow(0 -.5px 0 rgb(60 45 10 / .45)) drop-shadow(0 1px 0 rgb(255 255 255 / .85));
+}
+.wardrobe-card.platinum .qr-foil .qr {display:block;visibility:hidden}
+.wardrobe-card.platinum .qr-foil::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--foil-grain) 0 0 / 70px 70px, var(--gold-foil-text);
+  background-blend-mode:overlay, normal;
+  -webkit-mask:var(--qr-mask) center / contain no-repeat;
+  mask:var(--qr-mask) center / contain no-repeat;
+}
 @media (prefers-reduced-motion: reduce) {
   .wardrobe-card.platinum {--card-reflection:44%}
 }
@@ -584,13 +613,26 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
   }
 }
 
-/* Thinner card (/d, platinum): the faces sit 0.6px from the middle instead of 1.6px, the metal edge seen as it turns
-   is 1.2px instead of 3.2px, and the stacked 2px/4px slab shadow under the face becomes a single hairline, so it
-   reads as a thin metal card rather than a thick slab. */
+/* Thinner card (/d, platinum): the faces sit 0.6px either side of the middle (1.2px thick). Its thickness is drawn
+   by four card-shaped layers between them, same size and corner radius as the faces, so seen edge-on the rim
+   follows the rounded corners exactly; the flat edge strips are hidden. No offset shadow under the face. */
+.wardrobe-card .slice {display:none}
+.wardrobe-card.platinum .slice {
+  display:block;
+  position:absolute;
+  inset:0;
+  border-radius:4.2cqw;
+  background:#a9b3bb;
+  pointer-events:none;
+}
+.wardrobe-card.platinum .slice:nth-child(3) {transform:translateZ(-.45px);background:#b9c2c9}
+.wardrobe-card.platinum .slice:nth-child(4) {transform:translateZ(-.15px);background:#97a2ab}
+.wardrobe-card.platinum .slice:nth-child(5) {transform:translateZ(.15px);background:#97a2ab}
+.wardrobe-card.platinum .slice:nth-child(6) {transform:translateZ(.45px);background:#b9c2c9}
+.wardrobe-card.platinum .edge {display:none}
 .wardrobe-card.platinum .face {transform:translateZ(.6px)}
 .wardrobe-card.platinum .back {transform:rotateY(180deg) translateZ(.6px)}
-.wardrobe-card.platinum .edge {height:1.2px;margin-top:-.6px}
 .wardrobe-card.platinum .face:not(.back),
-.wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 1px 0 #aab4bc,0 20px 30px -16px #0004}
+.wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 20px 30px -16px #0004}
 /* …but keep the flight's own soft shadow while it flies in */
 .membership-stage .wardrobe-card.platinum .face:is(:not(.back), .back) {box-shadow:inset 0 0 0 1px #8d979f55, 0 12px 32px -16px #37485940}

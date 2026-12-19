@@ -336,6 +336,8 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
       <span className="plate" aria-hidden="true">
         <span className="rotor">
           <i className="edge" /><i className="edge" />
+          {/* The card's thickness, as card-shaped layers between the faces (platinum card; children 3-6, see the CSS) */}
+          <i className="slice" /><i className="slice" /><i className="slice" /><i className="slice" />
           <span className="face">
             <span className="line">
               <span className="card-brand">
@@ -435,17 +437,28 @@ const QR_CELLS = (() => {
   return cells;
 })();
 
+const QR_FINDERS = [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]];
+/** The same mark as an image, so the platinum card can stamp its gold foil through it as a mask */
+const QR_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${QR_SIZE} ${QR_SIZE}' shape-rendering='crispEdges'>` +
+    QR_FINDERS.map(([x, y]) => `<path fill-rule='evenodd' d='M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z'/><rect x='${x + 2}' y='${y + 2}' width='3' height='3'/>`).join('') +
+    QR_CELLS.map(([x, y]) => `<rect x='${x}' y='${y}' width='1' height='1'/>`).join('') +
+    '</svg>',
+)}")`;
+
 function QrMark() {
-  const finders = [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]];
   return (
-    <svg className="qr" viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} shapeRendering="crispEdges" aria-hidden="true">
-      {finders.map(([x, y]) => (
-        <g key={`${x}-${y}`}>
-          <path fillRule="evenodd" d={`M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z`} />
-          <rect x={x + 2} y={y + 2} width="3" height="3" />
-        </g>
-      ))}
-      {QR_CELLS.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />)}
-    </svg>
+    // .qr-foil lays out as if absent except on the platinum card, where it carries the foil (see the CSS)
+    <span className="qr-foil" style={{ '--qr-mask': QR_MASK } as React.CSSProperties}>
+      <svg className="qr" viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} shapeRendering="crispEdges" aria-hidden="true">
+        {QR_FINDERS.map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <path fillRule="evenodd" d={`M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z`} />
+            <rect x={x + 2} y={y + 2} width="3" height="3" />
+          </g>
+        ))}
+        {QR_CELLS.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />)}
+      </svg>
+    </span>
   );
 }
