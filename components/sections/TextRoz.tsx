@@ -256,6 +256,8 @@ interface ComposerProps {
   leadOccasion?: string;
   /** Handles "start a chat" requests from elsewhere on the page (the membership cards). Only one box should. */
   handlesStart?: boolean;
+  /** The send button's words (the /c variant leads with Roz, not the $195 event) */
+  buttonLabel?: string;
 }
 
 /** Ask the page to start a chat (the three quick questions, then the text), e.g. from a membership card */
@@ -286,6 +288,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   stackOnDesktop = false,
   leadOccasion,
   handlesStart = false,
+  buttonLabel = 'Start with one upcoming event ($195)',
 }) => {
   const info = useTextStart();
   const [draft, setDraft] = useState('');
@@ -544,7 +547,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             }`}
           >
             <MessageCircle size={18} />
-            <span>Start with one upcoming event ($195)</span>
+            <span>{buttonLabel}</span>
           </button>
         </div>
       </form>
@@ -664,7 +667,7 @@ export const FloatingComposer: React.FC = () => {
 };
 
 /** The message box under "Let me handle the year ahead.": settles in softly as it scrolls into view. */
-export const ClosingComposer: React.FC = () => {
+export const ClosingComposer: React.FC<{ buttonLabel?: string }> = ({ buttonLabel }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -681,7 +684,7 @@ export const ClosingComposer: React.FC = () => {
         shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
       }`}
     >
-      <HeroComposer inputId="closing-request" handlesStart />
+      <HeroComposer inputId="closing-request" handlesStart buttonLabel={buttonLabel} />
     </div>
   );
 };
