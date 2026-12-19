@@ -172,6 +172,54 @@ const Hero: React.FC = () => (
 );
 
 /**
+ * How far an element has risen through the viewport, 0–1: 0 as its top edge comes into view, 1 once all of it is on
+ * screen (or, when it's taller than the screen, once its top nears the top), so a scroll-played sequence always
+ * finishes while it's still easy to read.
+ */
+const scrollProgress = (el: HTMLElement, from = 0.88): number => {
+  const { top, height } = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const start = vh * from; // `from`: where the top edge must reach (fraction of the viewport) before it begins
+  const end = Math.max(vh * 0.95 - height, vh * 0.12);
+  return Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
+};
+
+/**
+ * Runs `update` on mount and then at most once a frame while the page scrolls or resizes. With reduced motion it
+ * runs `still` once instead (show the finished state).
+ */
+const useScrollDriven = (reduced: boolean, update: () => void, still: () => void) => {
+  const fns = useRef({ update, still });
+  fns.current = { update, still };
+  useEffect(() => {
+    if (reduced) {
+      fns.current.still();
+      return;
+    }
+    let frame = 0;
+    const run = () => {
+      frame = 0;
+      fns.current.update();
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(run);
+    };
+    run();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [reduced]);
+};
+
+/** Fade-and-rise classes for a scroll-played step: shown once `step` reaches `from`. */
+const stepIn = (step: number, from: number) =>
+  `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
+
+/**
  * The monthly check-in (from /c), played by scrolling: as the card rises through the viewport the client's message
  * lands, Roz types, her plan fills in line by line, and the client says yes. Scrolling back up rewinds it. It
  * finishes once the whole card is on screen (or, on phones where the card is taller, once its top nears the top),
@@ -184,37 +232,12 @@ const CheckIn: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   // 0 nothing yet · 1 their message · 2 Roz typing · 3 Roz's note · 4–7 each plan line · 8 their reply
   const [step, setStep] = useState(0);
-  useEffect(() => {
-    if (reduced) {
-      setStep(CHECKIN_STEPS);
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const { top, height } = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const start = vh * 0.88; // the card's top edge is just into view
-      const end = Math.max(vh * 0.95 - height, vh * 0.12); // the whole card is in view, or its top nears the top
-      const progress = Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
-      setStep(Math.round(progress * CHECKIN_STEPS));
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [reduced]);
-  const show = (from: number) =>
-    `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
+  useScrollDriven(
+    reduced,
+    () => ref.current && setStep(Math.round(scrollProgress(ref.current) * CHECKIN_STEPS)),
+    () => setStep(CHECKIN_STEPS),
+  );
+  const show = (from: number) => stepIn(step, from);
 
   return (
     <section id="checkin" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
@@ -309,8 +332,43 @@ const useImagePref = (): 'women' | 'men' => {
   return pref;
 };
 
+/**
+ * Played by scrolling, like the check-in: first today's note lands on the client's phone, then the retainer's list
+ * fills in item by item; scrolling up rewinds it. The note waits for the photo's foot to be on screen. Side by side
+ * (lg), the list then fills as the photo keeps rising; stacked, it follows its own position, so nothing plays off
+ * screen. Reduced motion shows it all.
+ */
 const How: React.FC = () => {
   const morning = MORNING[useImagePref()];
+  const reduced = useReducedMotion();
+  const figRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const [noteIn, setNoteIn] = useState(false);
+  const [shown, setShown] = useState(0); // ritual items shown
+  useScrollDriven(
+    reduced,
+    () => {
+      if (!figRef.current || !listRef.current) return;
+      const vh = window.innerHeight;
+      const foot = figRef.current.getBoundingClientRect().bottom;
+      // The note lands once the photo's foot (where it sits) is on screen
+      const note = foot <= vh * 0.95;
+      setNoteIn(note);
+      if (!note) return setShown(0);
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        // Side by side, the list is already in view: it fills in over the next stretch, as the photo keeps rising
+        const p = Math.min(1, Math.max(0, (vh * 0.95 - foot) / (vh * 0.4)));
+        setShown(Math.round(p * RITUALS.length));
+      } else {
+        // Stacked, the list follows its own position
+        setShown(Math.round(scrollProgress(listRef.current, 0.6) * RITUALS.length));
+      }
+    },
+    () => {
+      setNoteIn(true);
+      setShown(RITUALS.length);
+    },
+  );
   return (
     <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200`}>
       <div className={wrap}>
@@ -326,7 +384,7 @@ const How: React.FC = () => {
 
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
-          <figure className="relative">
+          <figure ref={figRef} className="relative">
             <div className="overflow-hidden rounded-[24px] bg-stone-100">
               <img
                 src={morning.src}
@@ -336,7 +394,11 @@ const How: React.FC = () => {
                 loading="lazy"
               />
             </div>
-            <figcaption className="absolute inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[20rem]">
+            <figcaption
+              className={`absolute inset-x-4 bottom-4 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[20rem] ${
+                noteIn ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-[0.97] opacity-0'
+              }`}
+            >
               <span className="flex gap-3 rounded-2xl border border-white/60 bg-white/85 p-3.5 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)] backdrop-blur-md">
                 <img src="/images/roz-avatar.jpg" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
                 <span className="min-w-0 text-[13px] leading-snug text-stone-700">
@@ -354,9 +416,9 @@ const How: React.FC = () => {
 
           <div>
           <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">What the retainer takes care of</h3>
-          <ol aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
+          <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
-              <li key={r.title} className="grid grid-cols-[3rem_1fr] gap-4 py-6">
+              <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
                 <span className="font-serif text-[1.5rem] font-semibold leading-none text-[#9a7228]" aria-hidden>
                   {String(i + 1).padStart(2, '0')}
                 </span>
