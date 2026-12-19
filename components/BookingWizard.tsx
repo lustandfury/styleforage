@@ -118,8 +118,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
               <h4 className="font-serif font-bold text-lg sm:text-xl text-stone-900 mb-3 md:mb-4">{service.title}</h4>
               <p className="text-stone-500 text-sm mb-4 md:mb-6 line-clamp-2">{service.description}</p>
               <span
-                className={`block w-full py-2.5 px-4 sm:px-6 min-h-[44px] flex items-center justify-center rounded-full font-medium text-sm sm:text-base border-2 border-stone-900 transition-colors duration-300 ${
-                  isHovered ? 'bg-stone-900 text-white' : 'bg-transparent text-stone-900'
+                className={`block w-full py-2.5 px-4 sm:px-6 min-h-[44px] flex items-center justify-center rounded-full font-medium text-sm sm:text-base border-2 border-brand transition-colors duration-300 ${
+                  isHovered ? 'bg-brand text-white' : 'bg-transparent text-brand'
                 }`}
               >
                 Book this service

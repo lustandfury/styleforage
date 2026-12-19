@@ -303,7 +303,7 @@ const OnACall: React.FC = () => (
         <button
           type="button"
           onClick={() => startChat({ request: 'I’d like to plan an outfit with you on a call.', answers: { need: 'occasion' } })}
-          className="mt-9 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-stone-700"
+          className="mt-9 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           Book a call <ArrowRight size={17} aria-hidden />
         </button>
@@ -537,9 +537,9 @@ const Pricing: React.FC = () => {
           <button
             type="button"
             onClick={() => startChat(CHAT_RETAINER.retainer)}
-            className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-stone-700"
+            className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark"
           >
-            Ask about a retainer <ArrowRight size={16} aria-hidden />
+            <MessageCircle size={17} aria-hidden /> Ask about a retainer
           </button>
         </article>
         </div>
@@ -565,7 +565,7 @@ const Pricing: React.FC = () => {
           <button
             type="button"
             onClick={() => startChat(CHAT_RETAINER.event)}
-            className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark"
+            className="brand-outline-button mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold"
           >
             Start with one event
           </button>

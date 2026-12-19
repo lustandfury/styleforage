@@ -105,6 +105,25 @@ html[data-theme] [data-site] .membership-feature .site-outline-button:hover {
   background: rgb(255 255 255 / 0.1);
 }
 
+/* Blue outline: the secondary partner to the solid brand button */
+.brand-outline-button {
+  border: 1.5px solid var(--color-brand);
+  background-color: transparent;
+  color: var(--color-brand);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.brand-outline-button:hover {
+  background-color: color-mix(in oklab, var(--color-brand) 8%, transparent);
+}
+html[data-theme='dark'] [data-site] .brand-outline-button {
+  border-color: #6F9BEB;
+  color: #9DBBF2;
+}
+html[data-theme='dark'] [data-site] .brand-outline-button:hover {
+  background-color: rgb(111 155 235 / 0.12);
+}
+
 /* Scroll-triggered reveal: a short, calm rise as a section enters the viewport (once).
    Small distance, one easing, no delay, so content is readable as soon as it's on screen. */
 .scroll-fade-in {
