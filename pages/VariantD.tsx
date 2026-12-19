@@ -4,6 +4,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
+import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
 import { CHAT_RETAINER, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
@@ -249,6 +250,37 @@ const CheckIn: React.FC = () => {
     </section>
   );
 };
+
+const OnACall: React.FC = () => (
+  <section id="call" className={`${section} border-t border-stone-200`}>
+    <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}>
+      <div>
+        <p className={eyebrow}>Plan it together</p>
+        <h2 className={`${h2} mt-4`}>Hop on a call. Leave with the outfit.</h2>
+        <p className={`${lede} mt-6 max-w-[30rem]`}>
+          For the evenings that matter, Roz can plan it with you face to face. Hold things up to the camera, she pulls
+          what&rsquo;s missing, and anything you need is ordered in time to arrive before the day.
+        </p>
+        <ul className="mt-8 space-y-3 text-[15px] text-stone-700">
+          {['Start from what you already own', 'See the full look before you commit', 'Missing pieces ordered ahead, delivered before the date'].map((t) => (
+            <li key={t} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-[#9a7228]" aria-hidden />{t}</li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => startChat({ request: 'I’d like to plan an outfit with you on a call.', answers: { need: 'occasion' } })}
+          className="mt-9 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-stone-700"
+        >
+          Book a call with Roz <ArrowRight size={17} aria-hidden />
+        </button>
+      </div>
+      <div>
+        <CallMock />
+        <p className="mt-3 text-center text-[12px] text-stone-400">Sample call, for illustration.</p>
+      </div>
+    </div>
+  </section>
+);
 
 const How: React.FC = () => (
   <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-50`}>
@@ -501,6 +533,7 @@ export const VariantD: React.FC = () => {
       />
       <Hero />
       <CheckIn />
+      <OnACall />
       <How />
       <Roz />
       <Pricing />
