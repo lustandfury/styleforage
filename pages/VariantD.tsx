@@ -1,4 +1,6 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { useReducedMotion } from '../components/sections/year/yearData';
+import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
@@ -9,9 +11,9 @@ import { CHAT_RETAINER, RETAINER, VariantHead, startChat, useStickyCta } from '.
 /**
  * Variant D: A's structure and visual system carrying C's positioning (the retainer for long-hours
  * professionals; strategy/icp-long-hours-professionals.md).
- *  - from A: the spacing and type scale, the sample year, the finished look in the thread, Roz and her crew,
+ *  - from A: the spacing and type scale, the finished look in the thread, Roz and her crew,
  *    the pricing layout with the flying member card, the sticky phone bar
- *  - from C: "Your life is full by design", the way Roz works, Roz herself, retainer pricing
+ *  - from C: "Your life is full by design", the monthly check-in (animated), the way Roz works, Roz herself, retainer pricing
  *    (from $1,500 a quarter, $195 to start), the FAQ and the close; always light
  *  - copy takes the research's meaning, not its wording: no lines lifted from the field notes
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
@@ -23,16 +25,14 @@ const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage
 const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
-/** A sample year for a long-hours professional. Each note is the kind of call Roz makes ahead of time. */
-const YEAR = [
-  { month: 'Jan', event: 'Board meeting', note: 'The navy suit you own, with a new knit underneath.' },
-  { month: 'Feb', event: 'Offsite', note: 'Three days, smart casual. One bag, two layers.' },
-  { month: 'Apr', event: 'Client dinner', note: 'Straight from the office: one swap, not a new outfit.' },
-  { month: 'Jun', event: 'A friend’s wedding', note: 'Cocktail attire. The hem is booked a month out.' },
-  { month: 'Sep', event: 'Back to the office', note: 'The fall capsule, refreshed with what you already own.' },
-  { month: 'Dec', event: 'Holiday parties', note: 'Three nights out, one dress or suit, three ways.' },
+/** The monthly check-in, as an exchange: what the client sends, then the plan Roz texts back. */
+const CHECKIN_ASK = 'Busy stretch coming: board meeting mid-January, the team offsite, Sam’s wedding and a client dinner.';
+const CHECKIN_PLAN = [
+  { when: 'Jan 14', what: 'Board meeting', note: 'Your navy suit, with a new knit underneath.' },
+  { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag for three days, packed in layers.' },
+  { when: 'Feb 21', what: 'Sam’s wedding', note: 'Cocktail attire. The hem is already booked.' },
+  { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
 ];
-
 const RITUALS = [
   { title: 'A wardrobe that works together', body: 'Roz starts with what you own and fills only the gaps, so every piece earns its place.' },
   { title: 'A short check-in each month', body: 'Tell Roz what’s ahead. Your outfits are planned and waiting before the week begins.' },
@@ -172,27 +172,83 @@ const Hero: React.FC = () => (
   </section>
 );
 
-const Year: React.FC = () => (
-  <section id="year" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
-    <div className={wrap}>
-      <p className={eyebrow}>Your year with Roz</p>
-      <h2 className={`${h2} mt-4 max-w-[16ch]`}>Always a few weeks ahead.</h2>
-      <p className={`${lede} mt-5 max-w-[46ch]`}>
-        Roz keeps an eye on what’s coming and starts early, so nothing is ever bought in a rush. A year might look like this:
-      </p>
-    </div>
-    {/* Swipes on a phone, a grid from tablet up */}
-    <ol className={`${wrap} mt-10 flex snap-x snap-mandatory scroll-px-5 sm:scroll-px-8 gap-3 overflow-x-auto pb-4 [scrollbar-width:none] md:mt-14 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible lg:grid-cols-6`}>
-      {YEAR.map((d) => (
-        <li key={d.month} className="w-[72%] shrink-0 snap-start rounded-2xl border border-stone-200 bg-white p-5 sm:w-[44%] md:w-auto">
-          <p className="font-serif text-[2rem] font-semibold leading-none text-stone-900">{d.month}</p>
-          <p className="mt-6 text-[15px] font-semibold text-stone-900">{d.event}</p>
-          <p className="mt-2 text-[14px] leading-[1.5] text-stone-600">{d.note}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-);
+/**
+ * The monthly check-in (from /c), played as a conversation once it scrolls into view: the client's message
+ * lands, Roz types, her plan fills in line by line, and the client says yes. Everything keeps its place
+ * from the start, so nothing jumps; reduced motion shows the finished exchange.
+ */
+const CheckIn: React.FC = () => {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  // 0 nothing yet · 1 their message · 2 Roz typing · 3 Roz's note · 4–7 each plan line · 8 their reply
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (reduced) {
+      setStep(8);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const timers: number[] = [];
+    const checkInObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      checkInObserver.disconnect();
+      const at = [0, 700, 1900, 2400, 2750, 3100, 3450, 4200];
+      at.forEach((ms, i) => timers.push(window.setTimeout(() => setStep(i + 1), ms)));
+    }, { threshold: 0.45 });
+    checkInObserver.observe(el);
+    return () => {
+      checkInObserver.disconnect();
+      timers.forEach(window.clearTimeout);
+    };
+  }, [reduced]);
+  const show = (from: number) =>
+    `transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
+
+  return (
+    <section id="checkin" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+      <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
+        <div>
+          <p className={eyebrow}>The monthly check-in</p>
+          <h2 className={`${h2} mt-4 max-w-[14ch]`}>Tell Roz what’s coming. She handles the rest.</h2>
+          <p className={`${lede} mt-5 max-w-[44ch]`}>
+            A quick note about the weeks ahead becomes a plan: what to wear, what to pack, what needs a tailor.
+          </p>
+        </div>
+        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" aria-label="A sample check-in with Roz">
+          <div className={`flex justify-end ${show(1)}`}>
+            <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] leading-snug text-white">{CHECKIN_ASK}</p>
+          </div>
+          <div className="mt-4 flex items-center gap-3 border-b border-stone-100 pb-4">
+            <img src="/images/roz-avatar.jpg" alt="" className={`h-9 w-9 shrink-0 rounded-full object-cover ${show(2)}`} />
+            <div className="relative min-h-[2.5rem] flex-1">
+              {step === 2 && (
+                <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
+              )}
+              <p className={`text-[15px] leading-snug text-stone-800 ${show(3)}`}>
+                <span className="font-semibold text-stone-900">Roz:</span> Here’s your winter. All from your wardrobe except one new knit.
+              </p>
+            </div>
+          </div>
+          <ul className="divide-y divide-stone-100">
+            {CHECKIN_PLAN.map((n, i) => (
+              <li key={n.when} className={`grid grid-cols-[5.5rem_1fr] gap-3 py-3.5 ${show(4 + i)}`}>
+                <span className="text-[13px] font-semibold text-sage-700">{n.when}</span>
+                <span>
+                  <span className="block text-[15px] font-semibold text-stone-900">{n.what}</span>
+                  <span className="block text-[14px] leading-snug text-stone-600">{n.note}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className={`mt-3 flex justify-end ${show(8)}`}>
+            <span className="rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] text-white">Perfect. Yes to the knit.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const How: React.FC = () => (
   <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-50`}>
@@ -444,7 +500,7 @@ export const VariantD: React.FC = () => {
         description="For long days in tech, finance, law, consulting and medicine: keep Roz on retainer and she keeps your wardrobe in step with your calendar."
       />
       <Hero />
-      <Year />
+      <CheckIn />
       <How />
       <Roz />
       <Pricing />
