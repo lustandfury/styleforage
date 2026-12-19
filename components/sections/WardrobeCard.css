@@ -574,3 +574,12 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 @media (prefers-reduced-motion: reduce) {
   .wardrobe-card.platinum {--card-reflection:44%}
 }
+
+/* A card beside the retainer panel (/d's Event Styling) starts where the panel does, below the card's overhang, so
+   the two match in height. The grid is the container: its first column is 7/12 of the width after the 1.25rem gap,
+   and the overhang is the panel's own formula (above) for that width. Side by side only (md+). */
+@media (min-width: 768px) {
+  .membership-beside {
+    margin-top: calc(min((100cqw - 1.25rem) * 7 / 12 - 4rem - 2px, 25rem) / 1.65 - 2rem);
+  }
+}

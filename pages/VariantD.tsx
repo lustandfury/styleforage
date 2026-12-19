@@ -469,7 +469,7 @@ const Pricing: React.FC = () => {
         One simple fee each season covers it all. If you’d like to try us first, start with a single event.
       </p>
 
-      <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
+      <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
         <div className={`membership-feature platinum quiet land-${land} flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
@@ -511,7 +511,7 @@ const Pricing: React.FC = () => {
         </article>
         </div>
 
-        <article className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
+        <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Start here</p>
           <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Event Styling</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">One finished look for a date that matters, mostly from what you own.</p>
