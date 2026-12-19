@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { startChat, type StartChat } from '../sections/TextRoz';
 
 /**
@@ -36,15 +35,6 @@ export const CHAT_RETAINER = {
 };
 
 /** Variants are a test, not pages to rank: keep them out of search and point canonical at the home page. */
-export const VariantHead: React.FC<{ title: string; description: string }> = ({ title, description }) => (
-  <Helmet>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="https://styleforage.com/" />
-  </Helmet>
-);
-
 /**
  * Whether a phone-style sticky "Text Roz" bar should show: once the hero has scrolled away, and not while
  * a message box ([data-text-start]) or the footer is on screen, so it never sits on top of another way in.

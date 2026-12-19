@@ -10,6 +10,7 @@ import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
 import { MenuOverlay } from '../components/layout/MenuOverlay';
+import { SITE_NAV } from '../components/layout/nav';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
 import { srcSetFor } from '../utils/srcSet';
@@ -78,11 +79,7 @@ const FAQS = [
   },
 ];
 
-const NAV = [
-  { href: '#how', label: 'How it works', description: 'Fewer clothes, better mornings' },
-  { href: '#services', label: 'Retainer', description: 'Ways to work together' },
-  { href: '#questions', label: 'Questions', description: 'Good to know' },
-];
+const NAV = SITE_NAV.map((n) => ({ ...n, href: `#${n.id}` }));
 
 /** Top bar. On phones the links and the Women / Men switch fold into the full-screen menu (MenuOverlay). */
 const TopBar: React.FC = () => {

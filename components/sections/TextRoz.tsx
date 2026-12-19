@@ -256,7 +256,7 @@ interface ComposerProps {
   leadOccasion?: string;
   /** Handles "start a chat" requests from elsewhere on the page (the membership cards). Only one box should. */
   handlesStart?: boolean;
-  /** The send button's words (the /c variant leads with Roz, not the $195 event) */
+  /** The send button's words (defaults to leading with the $195 event) */
   buttonLabel?: string;
 }
 

@@ -5,6 +5,7 @@ import { ROZ_NUMBER, useTextStart } from '../sections/TextRoz';
 import { Menu, X } from 'lucide-react';
 import { ImagePreferenceToggle } from '../look/LookMenu';
 import { MenuOverlay } from './MenuOverlay';
+import { SITE_NAV } from './nav';
 
 type NavItemBase = {
   id: string;
@@ -15,12 +16,7 @@ type NavItemAnchor = NavItemBase & { path: string };
 type NavItemButton = NavItemBase & { path?: never };
 type NavItem = NavItemAnchor | NavItemButton;
 
-const NAV_ITEMS: NavItem[] = [
-  { id: 'about', label: 'About', description: 'Meet your stylist' },
-  { id: 'services', label: 'Pricing', description: 'Ways to work together' },
-  { id: 'faq', label: 'FAQ', description: 'Good questions' },
-  { id: 'testimonials', label: 'Testimonials', description: 'What clients say' },
-];
+const NAV_ITEMS: NavItem[] = SITE_NAV.map((n) => ({ ...n }));
 
 const SCROLL_THRESHOLD = 100;
 /** Scroll distance (px) over which mobile pill backgrounds fade from transparent to full opacity */

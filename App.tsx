@@ -17,9 +17,6 @@ const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default
 const LookbookLogin = lazy(() => import('./pages/LookbookLogin').then(module => ({ default: module.LookbookLogin })));
 const AdminInbox = lazy(() => import('./pages/AdminInbox').then(module => ({ default: module.AdminInbox })));
 const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({ default: module.LookbookLink })));
-// Design variants for the GTM test (not indexed): /a refines the current system, /b is a bold redesign
-// /c: the retainer for long-hours professionals (Dec 18 field research, strategy/icp-long-hours-professionals.md)
-const VariantC = lazy(() => import('./pages/VariantC').then(module => ({ default: module.VariantC })));
 
 /** Retired addresses (/d, the home page's working address, and the old pages below): send them, with any query and
  *  anchor, to the home page */
@@ -63,10 +60,8 @@ const AppLayout = () => {
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
-  // The home page and /c bring their own header and footer
-  const isVariant = /^\/(c|d)?\/?$/.test(location.pathname);
-  // The /c test page skips the first-visit welcome (as index.html's pre-paint script does)
-  const skipWelcome = /^\/c\/?$/.test(location.pathname);
+  // The home page brings its own header and footer
+  const isHome = location.pathname === '/';
   // The main site is light only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {
@@ -76,23 +71,23 @@ const AppLayout = () => {
     }
     applyLightTheme();
     // The welcome stays visually independent of the site theme.
-    // First visit: the women / men welcome, on every main-site page including the home page (not the /c test page)
-    if (!skipWelcome && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
+    // First visit: the women / men welcome, on every main-site page including the home page
+    if ((document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
       setWelcoming(true);
     } else {
       document.documentElement.classList.remove('sf-welcoming');
     }
-  }, [isStandalonePage, skipWelcome]);
+  }, [isStandalonePage]);
   
   return (
     <>
     {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
     <div className="min-h-screen flex flex-col font-sans text-stone-900" data-site>
-      {!isStandalonePage && !isVariant && <Header />}
+      {!isStandalonePage && !isHome && <Header />}
       {/* pt-20 added to offset the fixed header height, except on home page where hero overlays header */}
       <main
         id="main-content"
-        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isVariant ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
+        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isHome ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
         tabIndex={-1}
       >
         <ErrorBoundary>
@@ -100,10 +95,10 @@ const AppLayout = () => {
             <Routes>
               <Route path="/" element={<VariantD />} />
               <Route path="/classic" element={<ToHome />} />
-              {/* Retired: the old home page, the /a and /b tests (Executive Membership) and the booking pages */}
+              {/* Retired: the old home page, the /a, /b and /c tests and the booking pages */}
               <Route path="/a" element={<ToHome />} />
               <Route path="/b" element={<ToHome />} />
-              <Route path="/c" element={<VariantC />} />
+              <Route path="/c" element={<ToHome />} />
               <Route path="/d" element={<ToHome />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/book/*" element={<ToHome />} />
@@ -119,7 +114,7 @@ const AppLayout = () => {
           </Suspense>
         </ErrorBoundary>
       </main>
-      {!isStandalonePage && !isVariant && <Footer />}
+      {!isStandalonePage && !isHome && <Footer />}
       {SHOW_AI_CHAT && !isStandalonePage && (
         <Suspense fallback={null}>
           <AiStylist />

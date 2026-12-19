@@ -133,8 +133,7 @@
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/c\/?$/.test(sfPath); // the /c test page skips the welcome (App.tsx)
-        var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
+        var sfWelcoming = sfMainSite && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) document.documentElement.classList.add('sf-welcoming');
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
       } catch (e) {}

@@ -90,7 +90,7 @@ export const MenuOverlay: React.FC<{
 
       {/* Women / Men imagery */}
       <div className={`px-4 pt-8 md:px-10 ${fade}`} style={{ transitionDelay: open ? `${items.length * 45 + 60}ms` : '0ms' }}>
-        <p className="mb-2.5 font-sans text-[10px] uppercase tracking-[0.25em] text-sage-400">Show looks for</p>
+        <p className="mb-2.5 font-sans text-[10px] uppercase tracking-[0.25em] text-sage-400">Styling for</p>
         <ImagePreferenceToggle dark className="max-w-xs" />
       </div>
 
