@@ -3,7 +3,7 @@ import { Button } from '../ui/Button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ROZ_NUMBER, useTextStart } from '../sections/TextRoz';
 import { Menu, X } from 'lucide-react';
-import { ImagePreferenceToggle, LookMenuButton, LookMenuPanel } from '../look/LookMenu';
+import { ImagePreferenceToggle } from '../look/LookMenu';
 
 type NavItemBase = {
   id: string;
@@ -275,7 +275,8 @@ export const Header: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              <LookMenuButton onDark={lightText} />
+              {/* Women / Men imagery (the theme menu is gone: the site is light only) */}
+              <ImagePreferenceToggle small dark={lightText} className="mr-1" />
               <a
                 href={textHref}
                 className={`ml-1 inline-flex items-center whitespace-nowrap rounded-full px-5 h-10 text-sm font-medium cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 ${
@@ -354,16 +355,6 @@ export const Header: React.FC = () => {
             );
           })}
         </nav>
-
-        {/* Change your look (the menu closes so they see the site re-dress) */}
-        <div
-          className={`px-4 pt-5 shrink-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ transitionDelay: isMobileMenuOpen ? `${NAV_ITEMS.length * 60 + 20}ms` : '0ms' }}
-        >
-          <LookMenuPanel onChosen={closeMobileMenu} />
-        </div>
 
         {/* Text us — animates in last */}
         <div

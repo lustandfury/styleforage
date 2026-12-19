@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
 
           {/* Nav links */}
           <nav aria-label="Footer navigation">
-            <h4 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Links</h4>
+            <h2 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Links</h2>
             <ul className="space-y-3 md:space-y-2 text-[15px] md:text-sm">
               {[
                 { to: '/',             label: 'Home' },
@@ -61,10 +61,9 @@ export const Footer: React.FC = () => {
 
           {/* Get in touch: Instagram, and a text (no email while it's text-first) */}
           <div className="flex flex-col items-start">
-            <h4 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Get in touch</h4>
+            <h2 className="text-sage-200 font-sans text-xs uppercase tracking-[0.2em] mb-3 md:mb-4">Get in touch</h2>
             <a
               href="https://instagram.com/styleforage"
-              aria-label="Follow @styleforage on Instagram"
               className="group inline-flex items-center gap-2 text-sm text-sage-300 hover:text-white mb-5 transition-colors focus:outline-none"
               target="_blank"
               rel="noopener noreferrer"
@@ -72,9 +71,10 @@ export const Footer: React.FC = () => {
               <span className="relative flex items-center gap-2">
                 <span className="flex items-center gap-2 transition-opacity duration-300 group-hover:opacity-0">
                   <Instagram size={16} aria-hidden className="shrink-0" />
-                  @styleforage
+                  <span className="sr-only">Instagram </span>@styleforage
                 </span>
                 <span
+                  aria-hidden="true"
                   className="absolute inset-0 flex items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-clip-text text-transparent"
                   style={{ backgroundImage: 'linear-gradient(to right, #FFDC80, #F77737, #E1306C, #C13584, #833AB4)' }}
                 >

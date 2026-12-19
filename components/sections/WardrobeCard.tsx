@@ -357,7 +357,7 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
                 <span className="value amount gold-text">{dollars(savings)}</span>
               </span>
             )}
-            <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" /></span>
+            <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" width={329} height={693} /></span>
             <span className="line">
               <span className="value name">{member.name}</span>
               <span className="field end">

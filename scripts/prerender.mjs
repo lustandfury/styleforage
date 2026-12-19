@@ -8,6 +8,7 @@ import { getPublicRoutes } from './routes.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
 const PORT = 5123;
+const SHELL = join(distDir, 'app.html');
 
 const MIME_TYPES = {
   '.html': 'text/html',
@@ -33,9 +34,11 @@ function startStaticServer() {
   return new Promise((resolve) => {
     const server = createServer((req, res) => {
       const urlPath = req.url.split('?')[0];
-      let filePath = join(distDir, urlPath === '/' ? 'index.html' : urlPath);
-      if (!existsSync(filePath) || urlPath.endsWith('/')) {
-        filePath = join(distDir, 'index.html');
+      // Pages always start from the empty app shell (app.html, written by vite.config.ts), never from a page
+      // prerendered earlier in this run (index.html becomes the home page once "/" is done)
+      let filePath = join(distDir, urlPath);
+      if (urlPath === '/' || urlPath.endsWith('/') || !existsSync(filePath)) {
+        filePath = existsSync(SHELL) ? SHELL : join(distDir, 'index.html');
       }
       try {
         const content = readFileSync(filePath);
@@ -55,6 +58,10 @@ async function main() {
     console.error('dist/ not found — run `vite build` before prerendering.');
     process.exit(1);
   }
+
+  // The stylesheet and modulepreload links the built shell ships with (see the clean-up after each page renders)
+  const shellHtml = readFileSync(existsSync(SHELL) ? SHELL : join(distDir, 'index.html'), 'utf8');
+  const shellLinks = [...shellHtml.matchAll(/<link rel="(?:stylesheet|modulepreload)"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
 
   const server = await startStaticServer();
   const browser = await puppeteer.launch({ headless: true });
@@ -125,8 +132,18 @@ async function main() {
         };
         dropDuplicates('link[rel="canonical"]', 'rel');
         dropDuplicates('meta[property^="og:"]', 'property');
-        dropDuplicates('meta[property^="twitter:"]', 'property');
+        dropDuplicates('meta[name^="twitter:"]', 'name');
+        dropDuplicates('meta[name="description"]', 'name');
       });
+
+      // Vite adds a stylesheet and modulepreload links to <head> for each lazy chunk the page loaded (the member
+      // card, for one). Captured into the HTML they would block the first paint on code that is only needed
+      // further down, so keep only the links the shell itself ships with.
+      await page.evaluate((shellLinks) => {
+        document.querySelectorAll('link[rel="stylesheet"], link[rel="modulepreload"]').forEach((el) => {
+          if (!shellLinks.includes(el.getAttribute('href'))) el.remove();
+        });
+      }, shellLinks);
 
       const html = await page.content();
       const rootHasContent = await page.evaluate(() => {

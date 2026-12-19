@@ -78,7 +78,8 @@ const RozReel: React.FC<{ width?: string; shadow?: string }> = ({
         <video
           ref={ref}
           src={near ? SRC : undefined}
-          poster={POSTER}
+          // The poster waits for the viewport too, so it never competes with the hero for bandwidth
+          poster={near ? POSTER : undefined}
           muted={muted}
           loop
           playsInline

@@ -4,10 +4,13 @@ import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
-import { applyTheme, getSavedTheme } from './utils/look';
+import { applyLightTheme } from './utils/look';
+// The indexable pages load with the app, not lazily: their HTML is prerendered (scripts/prerender.mjs) and a lazy
+// page would swap that HTML for the Suspense fallback while its code downloads, a blank flash that delays the
+// largest paint. Everything else is split into its own chunk.
+import { VariantD } from './pages/VariantD';
+import { Contact } from './pages/Contact';
 
-// Lazy load pages for code splitting
-const Contact = lazy(() => import('./pages/Contact').then(module => ({ default: module.Contact })));
 // The booking pages (pages/BookingPage) are retired for now: every enquiry starts as a text to Roz from the home page.
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
 const Lookbook = lazy(() => import('./pages/Lookbook').then(module => ({ default: module.Lookbook })));
@@ -17,8 +20,6 @@ const LookbookLink = lazy(() => import('./pages/LookbookLink').then(module => ({
 // Design variants for the GTM test (not indexed): /a refines the current system, /b is a bold redesign
 // /c: the retainer for long-hours professionals (Dec 18 field research, strategy/icp-long-hours-professionals.md)
 const VariantC = lazy(() => import('./pages/VariantC').then(module => ({ default: module.VariantC })));
-// /d: A's layout with C's positioning, and the live hero's cycling situations
-const VariantD = lazy(() => import('./pages/VariantD').then(module => ({ default: module.VariantD })));
 
 /** Retired addresses (/d, the home page's working address, and the old pages below): send them, with any query and
  *  anchor, to the home page */
@@ -26,6 +27,7 @@ const ToHome: React.FC = () => {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/', search, hash }} replace />;
 };
+const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
 /** Set to true to show the AI Stylist chat on non-booking pages */
@@ -65,22 +67,14 @@ const AppLayout = () => {
   const isVariant = /^\/(c|d)?\/?$/.test(location.pathname);
   // The /c test page skips the first-visit welcome (as index.html's pre-paint script does)
   const skipWelcome = /^\/c\/?$/.test(location.pathname);
-  // The home page and /c stay light whatever the device says: light mode reads warmer, less like software
-  const forceLight = /^\/(c|d)?\/?$/.test(location.pathname);
-
-  // The visitor's theme dresses the main site only; admin, lookbooks and checkout keep the house style
+  // The main site is light only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {
     if (isStandalonePage) {
       delete document.documentElement.dataset.theme;
       return;
     }
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    // A saved override wins; otherwise the theme follows the device
-    const syncTheme = () => applyTheme(forceLight ? { theme: 'light' } : getSavedTheme(), media.matches, false);
-    syncTheme();
-    media.addEventListener('change', syncTheme);
-    window.addEventListener('sf-theme-change', syncTheme);
+    applyLightTheme();
     // The welcome stays visually independent of the site theme.
     // First visit: the women / men welcome, on every main-site page including the home page (not the /c test page)
     if (!skipWelcome && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
@@ -88,11 +82,7 @@ const AppLayout = () => {
     } else {
       document.documentElement.classList.remove('sf-welcoming');
     }
-    return () => {
-      media.removeEventListener('change', syncTheme);
-      window.removeEventListener('sf-theme-change', syncTheme);
-    };
-  }, [isStandalonePage, skipWelcome, forceLight]);
+  }, [isStandalonePage, skipWelcome]);
   
   return (
     <>
@@ -124,6 +114,7 @@ const AppLayout = () => {
               <Route path="/lookbook" element={<LookbookLogin />} />
               <Route path="/lookbook/:slug" element={<Lookbook />} />
               <Route path="/p/:token" element={<LookbookLink />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

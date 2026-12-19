@@ -1,4 +1,3 @@
-import { getSavedTheme } from './look';
 
 /**
  * A short reference for this visit ("K7Q2"), added to the pre-filled text as "(ref K7Q2)" so a text can be
@@ -64,8 +63,7 @@ export function withRef(text: string, ref: string): string {
  */
 export function recordVisit(details: { request?: string; answers?: Record<string, string | undefined>; device: 'phone' | 'computer' }): string {
   const visit = currentVisit();
-  const saved = getSavedTheme();
-  const body = JSON.stringify({ ...visit, ...details, look: saved?.theme });
+  const body = JSON.stringify({ ...visit, ...details, look: 'light' });
   try {
     const sent = navigator.sendBeacon?.('/.netlify/functions/visit', new Blob([body], { type: 'application/json' }));
     if (!sent) throw new Error('no beacon');

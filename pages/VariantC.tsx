@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { RozAvatar } from '../components/ui/RozAvatar';
 import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { CHAT_RETAINER as CHAT_C, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
@@ -139,7 +140,7 @@ const Hero: React.FC = () => (
           />
         </div>
         <figcaption className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-4 shadow-lg backdrop-blur sm:right-auto">
-          <img src="/images/roz-avatar.jpg" alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
+          <RozAvatar className="h-10 w-10" />
           <span className="min-w-0 text-[14px] leading-snug">
             <span className="block font-semibold text-stone-900">Your next 90 days are planned</span>
             <span className="text-stone-600">Six outfits ready. Two hems booked for Thursday.</span>
@@ -170,7 +171,7 @@ const Already: React.FC = () => (
         ))}
         <li className="flex items-center justify-between gap-4 rounded-2xl border border-sage-600 bg-white px-5 py-4 shadow-sm">
           <span className="flex items-center gap-3 text-[15px] font-semibold text-stone-900">
-            <img src="/images/roz-avatar.jpg" alt="" className="h-8 w-8 rounded-full object-cover" />
+            <RozAvatar className="h-8 w-8" />
             Your wardrobe: Roz
           </span>
           <span className="shrink-0 text-[13px] font-semibold text-sage-700">once a month</span>
@@ -213,7 +214,7 @@ const Ninety: React.FC = () => (
       </div>
       <div className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0">
         <div className="flex items-center gap-3 border-b border-stone-100 pb-4">
-          <img src="/images/roz-avatar.jpg" alt="" className="h-9 w-9 rounded-full object-cover" />
+          <RozAvatar className="h-9 w-9" />
           <p className="text-[15px] leading-snug text-stone-800">
             <span className="font-semibold text-stone-900">Roz:</span> Here’s your winter. Everything’s from your capsule except one knit.
           </p>

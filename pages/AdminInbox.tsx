@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, Loader2, RefreshCw, Send, Settings, Sparkles, Trash2, X, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { QUESTIONS } from '../components/sections/GetReadySheet';
-import { themeName } from '../utils/look';
 
 const PASSCODE_KEY = 'admin_passcode';
 
@@ -79,7 +78,7 @@ const VisitDetails: React.FC<{ visit: Visit }> = ({ visit }) => {
   if (visit.answers?.piece) rows.push(['Wants to wear again', visit.answers.piece]);
   // Visits from before the two-theme site recorded 'classic' (light) and 'editorial' (dark)
   const theme = visit.look === 'classic' ? 'light' : visit.look === 'editorial' ? 'dark' : visit.look;
-  if (theme === 'light' || theme === 'dark') rows.push(['Picked the theme', themeName(theme)]);
+  if (theme === 'light' || theme === 'dark') rows.push(['Picked the theme', theme === 'dark' ? 'Dark' : 'Light']); // older visits, from before dark mode was removed
   const source = [visit.utm?.source, visit.utm?.medium, visit.utm?.campaign].filter(Boolean).join(' / ');
   rows.push(['Came from', source || visit.referrer || 'Direct, or a link with no source']);
   if (visit.landing && visit.landing !== '/') rows.push(['Landed on', visit.landing]);

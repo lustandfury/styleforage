@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Wordmark } from '../variants/FoilMark';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
 const SLIDE_MS = 4200;
@@ -29,15 +30,18 @@ export function shouldWelcome(): boolean {
   try { return !localStorage.getItem(IMAGE_PREF_KEY); } catch { return true; }
 }
 
-const WELCOME_SLOGAN = 'Private wardrobe management';
+const WELCOME_SLOGAN = 'Personal wardrobe care';
 
 /**
- * The "Style Forage" wordmark, scaled so it is exactly as wide as the slogan under it.
+ * The Style Forage lockup (the wordmark with the apple sprig in the centre, as in the site header), scaled so it
+ * is exactly as wide as the slogan under it.
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
-function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName }: {
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand }: {
   wrapperClassName: string;
+  tone?: 'foil' | 'ink';
+  hand?: boolean;
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
   taglineClassName: string;
@@ -66,7 +70,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}>Style Forage</span>
+      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone={tone} hand={hand} /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -74,7 +78,8 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
 export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const [brandFade, setBrandFade] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
+  // The transition screen: once the gold lockup is up, the hand rises to pick the apples, then the site appears
+  const [handUp, setHandUp] = useState(false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
   // Each visit starts on a random pair, so returning visitors don't always see the same first photo
   const [slides, setSlides] = useState(() => {
@@ -91,13 +96,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     }), SLIDE_MS);
     return () => window.clearInterval(id);
   }, [picked]);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => setDarkMode(media.matches);
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
-  }, []);
 
   useEffect(() => {
     const y = window.scrollY;
@@ -121,22 +119,23 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => setBrandFade(true), reduced ? 0 : 2300);
+    if (!reduced) window.setTimeout(() => setHandUp(true), 1500);
+    window.setTimeout(() => setBrandFade(true), reduced ? 0 : 3300);
     window.setTimeout(() => {
       html.classList.remove('sf-welcoming');
       html.classList.add('sf-reveal');
       onDone();
       window.setTimeout(() => html.classList.remove('sf-reveal'), 300);
-    }, reduced ? 0 : 2800);
+    }, reduced ? 0 : 3800);
   };
 
   return (
-    <div className="fixed inset-0 z-[80]" style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div className="fixed inset-0 z-[80]" style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
         <WelcomeWordmark
           wrapperClassName="flex flex-col items-start"
-          wordmarkClassName="text-xl font-bold uppercase tracking-[2px] lg:text-2xl"
-          wordmarkStyle={{ fontFamily: "'Cormorant Garamond', serif" }}
+          wordmarkClassName="text-xl font-semibold uppercase tracking-[0.14em] lg:text-2xl"
+          wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
           taglineClassName="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]"
         />
       </div>
@@ -164,7 +163,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             })}
             <span className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-black/10 to-black/30 transition-colors group-hover:from-black/65" />
             <span className="absolute inset-x-0 bottom-0 z-[2] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 md:p-12 md:pb-14">
-              <span className="inline-flex items-center gap-2 whitespace-nowrap font-serif text-[clamp(1.375rem,6.8vw,1.875rem)] font-normal leading-none tracking-tight md:gap-4 md:text-5xl lg:text-7xl" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap font-serif text-[clamp(1.375rem,6.8vw,1.875rem)] font-normal leading-none tracking-tight md:gap-4 md:text-5xl lg:text-7xl" style={{ fontFamily: 'var(--font-serif)' }}>
                 {option.label}
                 <ArrowRight aria-hidden="true" strokeWidth={1.5} className="relative top-[0.055em] size-[0.65em] shrink-0 text-white/80 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none" />
               </span>
@@ -172,13 +171,17 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             <span className="absolute inset-y-0 right-0 z-[2] w-px bg-white/35" aria-hidden />
           </button>
         ))}
-        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: darkMode ? '#0c0a09' : '#f5f5f4', color: darkMode ? '#ffffff' : '#1c1917' }}>
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 [will-change:opacity] ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
           <div className="px-6">
             <WelcomeWordmark
+              tone="foil"
+              hand={handUp}
               wrapperClassName="flex flex-col items-center"
-              wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-bold uppercase tracking-[0.035em]"
-              wordmarkStyle={{ fontFamily: "'Cormorant Garamond', serif" }}
-              taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] ${darkMode ? 'text-white/65' : 'text-stone-600'}`}
+              wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"
+              wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
+              // The hand rises through where the slogan sits: the slogan gives way as it comes up. The screen fades
+              // as one layer (will-change above), so the lockup and the hand go together
+              taglineClassName={`mt-4 text-[clamp(0.75rem,1.45vw,1.25rem)] uppercase tracking-[0.18em] text-stone-600 transition-opacity duration-500 ${handUp ? 'opacity-0' : 'opacity-100'}`}
             />
           </div>
         </div>
