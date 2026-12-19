@@ -339,7 +339,9 @@ const How: React.FC = () => {
             </figcaption>
           </figure>
 
-          <ol className="divide-y divide-stone-200 border-y border-stone-200">
+          <div>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">What the retainer takes care of</h3>
+          <ol aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className="grid grid-cols-[3rem_1fr] gap-4 py-6">
                 <span className="font-serif text-[1.5rem] font-semibold leading-none text-[#9a7228]" aria-hidden>
@@ -352,6 +354,7 @@ const How: React.FC = () => {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </div>
     </section>
