@@ -32,8 +32,12 @@ const WORDS: Record<Program, { program: string; founding: string; member: string
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
 
-/** `finish`: the card's metal. Gunmetal is the original; platinum is the light card for the all-light /d. */
-export function WardrobeCard({ program = 'membership', finish = 'gunmetal' }: { program?: Program; finish?: 'gunmetal' | 'platinum' } = {}) {
+/**
+ * `finish`: the card's metal. Gunmetal is the original; platinum is the light card for the all-light /d.
+ * `motion`: 'full' flips the card end over end on its way in; 'subtle' (/d) lets it rise tilted and settle,
+ * and pairs with a quiet border (.membership-feature.subtle in the CSS).
+ */
+export function WardrobeCard({ program = 'membership', finish = 'gunmetal', motion = 'full' }: { program?: Program; finish?: 'gunmetal' | 'platinum'; motion?: 'full' | 'subtle' } = {}) {
   const words = WORDS[program];
   const cardClass = finish === 'platinum' ? 'wardrobe-card platinum' : 'wardrobe-card';
   const stage = useRef<HTMLDivElement>(null);
@@ -114,14 +118,26 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal' }: { 
       const plate = floating.querySelector<HTMLElement>('.plate')!;
       const pricing = element.closest('#services')!;
       const runway = pricing.previousElementSibling!;
-      const pose = { lift: 1, pitch: 90, roll: -90, light: 12, dock: 0 };
-      const entrance = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } })
-        .to(pose, { lift: 0.18, duration: 1.08, ease: 'power2.out' }, 0)
-        .to(pose, { pitch: 174, light: 98, duration: 0.83 }, 0.55)
-        .to(pose, { lift: 0, duration: 2.5 }, 1.08)
-        .to(pose, { pitch: 270, light: -12, duration: 1.46 }, 1.38)
-        .to(pose, { pitch: 360, light: 92, duration: 1.46 }, 2.84)
-        .to(pose, { roll: 0, light: 44, dock: 1, duration: 1.35 }, 4.3);
+      const subtle = motion === 'subtle';
+      const pose = subtle
+        ? { lift: 0.5, pitch: 332, roll: -10, light: 14, dock: 0 }
+        : { lift: 1, pitch: 90, roll: -90, light: 12, dock: 0 };
+      const entrance = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
+      if (subtle) {
+        // Rise, tip level as the light passes across the metal, then settle into the panel
+        entrance
+          .to(pose, { lift: 0, duration: 2.2, ease: 'power2.out' }, 0)
+          .to(pose, { pitch: 360, light: 70, duration: 2 }, 0.3)
+          .to(pose, { roll: 0, light: 44, dock: 1, duration: 1.6 }, 1.5);
+      } else {
+        entrance
+          .to(pose, { lift: 0.18, duration: 1.08, ease: 'power2.out' }, 0)
+          .to(pose, { pitch: 174, light: 98, duration: 0.83 }, 0.55)
+          .to(pose, { lift: 0, duration: 2.5 }, 1.08)
+          .to(pose, { pitch: 270, light: -12, duration: 1.46 }, 1.38)
+          .to(pose, { pitch: 360, light: 92, duration: 1.46 }, 2.84)
+          .to(pose, { roll: 0, light: 44, dock: 1, duration: 1.35 }, 4.3);
+      }
 
       // The pricing anchor skips the runway. Measure the real button for a seamless handoff.
       let frame = 0;

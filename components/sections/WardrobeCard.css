@@ -464,3 +464,13 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 /* The small member number needs a solid gold to read on platinum; both faces get the light metal edge. */
 .wardrobe-card.platinum .value.number.gold-text {background:none;-webkit-text-fill-color:#7d5a1c;color:#7d5a1c;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
 .wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 2px 0 #b9c2c9,0 4px 1px #8b959d,0 23px 34px -14px #0004}
+
+/* Subtle plug-in (/d): no beam head, glow or glint. One thin gold line draws around the panel, slower and
+   softer, and stays as a still hairline. The panel barely dims while it waits. */
+.membership-feature.subtle[data-card='waiting'] article > :not(.wardrobe-card, .panel-beam) {opacity:.8}
+.membership-feature.subtle[data-card='waiting'] article {
+  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / 0);
+}
+.membership-feature.subtle :is(.beam-head, .beam-head-bloom, .beam-glow, .beam-glint) {display:none}
+.membership-feature.subtle .beam-trail {opacity:.7}
+.membership-feature.subtle[data-card='plugged'] .panel-beam {--beam-run:2.6s cubic-bezier(.45,0,.25,1) .15s}
