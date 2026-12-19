@@ -4,6 +4,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
+import { ROZ_OPTIONS, type RozOption } from '../components/variants/RozOptions';
 import { CallMock } from '../components/variants/CallMock';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { ImagePreferenceToggle } from '../components/look/LookMenu';
@@ -521,6 +522,41 @@ const StickyCta: React.FC = () => {
   );
 };
 
+// Options for the Roz section, to choose between: ?roz=a|b|c|d on /d. With the parameter, a small picker
+// floats on the left to flip between them. Remove once one is chosen.
+const ROZ_LABELS: Record<RozOption | 'now', string> = { now: 'Now', a: 'A · Split', b: 'B · Flow', c: 'C · Just Roz', d: 'D · Desk' };
+const RozSection: React.FC = () => {
+  const [pick, setPick] = useState<RozOption | 'now' | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const q = new URLSearchParams(window.location.search).get('roz');
+    return q === null ? null : q in ROZ_OPTIONS ? (q as RozOption) : 'now';
+  });
+  const choose = (k: RozOption | 'now') => {
+    setPick(k);
+    const url = new URL(window.location.href);
+    url.searchParams.set('roz', k);
+    window.history.replaceState(null, '', url);
+  };
+  const Option = pick && pick !== 'now' ? ROZ_OPTIONS[pick] : Roz;
+  return (
+    <div id="roz" className="relative">
+      <Option />
+      {pick && (
+        <div className="sticky bottom-24 z-30 flex justify-center px-3 pb-2 md:bottom-6">
+          <div className="flex flex-wrap justify-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 shadow-lg backdrop-blur">
+            {(Object.keys(ROZ_LABELS) as (RozOption | 'now')[]).map((k) => (
+              <button key={k} type="button" onClick={() => choose(k)} aria-pressed={pick === k}
+                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${pick === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                {ROZ_LABELS[k]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const VariantD: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -535,7 +571,7 @@ export const VariantD: React.FC = () => {
       <CheckIn />
       <OnACall />
       <How />
-      <Roz />
+      <RozSection />
       <Pricing />
       <Questions />
       <Closing />
