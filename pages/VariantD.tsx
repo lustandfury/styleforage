@@ -73,37 +73,99 @@ const FAQS = [
 ];
 
 const NAV = [
-  { href: '#how', label: 'How it works' },
-  { href: '#services', label: 'Retainer' },
-  { href: '#questions', label: 'Questions' },
+  { id: 'how', label: 'How it works' },
+  { id: 'behind', label: 'About' },
+  { id: 'services', label: 'Retainer' },
+  { id: 'questions', label: 'Questions' },
 ];
 
-/** Top bar. On phones the links and the Women / Men switch fold into a menu; Text Style Forage stays in view. */
+/** Scroll distance (px) before the bar lifts off the page and becomes the floating pill */
+const FLOAT_AT = 100;
+
+/** Which section the reader is in (the last one whose top has passed a line 35% down the screen), how far down the page
+ *  they are, and whether the bar should float. */
+function useTopBarScroll() {
+  const [state, setState] = useState({ floating: false, active: null as string | null, progress: 0 });
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const line = window.innerHeight * 0.35;
+      let active: string | null = null;
+      for (const n of NAV) {
+        const el = document.getElementById(n.id);
+        if (el && el.getBoundingClientRect().top <= line) active = n.id;
+      }
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, y / scrollable) : 0;
+      setState((s) => (s.floating === y > FLOAT_AT && s.active === active && Math.abs(s.progress - progress) < 0.002
+        ? s : { floating: y > FLOAT_AT, active, progress }));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+  return state;
+}
+
+/** Top bar, fixed to the screen. At the top of the page it sits flat on the hero, on the page's own margins; once you
+ *  scroll it tightens into a floating pill (the old site's header) with a thin line showing how far down the page you
+ *  are, and the link for the section you're reading is marked. Below desktop width the links and the Women / Men switch
+ *  fold into a menu (tablets keep Text Style Forage in the bar). */
 const TopBar: React.FC = () => {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const { floating, active, progress } = useTopBarScroll();
   useEffect(() => {
     if (!open) return;
     const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
   }, [open]);
+  const ease = 'duration-300 ease-out motion-reduce:transition-none';
   return (
-    <div className="absolute inset-x-0 top-0 z-30">
-      <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-        <a href="/" aria-label="Style Forage" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] text-stone-900 sm:text-[1.35rem]">
+    <header className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-[padding] ${ease} ${floating ? 'px-3 pt-3 sm:px-5' : ''}`}>
+      <div
+        className={`pointer-events-auto relative mx-auto flex items-center justify-between transition-[max-width,height,padding,background-color,box-shadow] ${ease} ${
+          floating
+            ? 'h-14 max-w-[1120px] rounded-full bg-[#FBF9F5]/85 pl-5 pr-2 shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:pl-6'
+            : 'h-16 max-w-[1200px] rounded-full px-5 sm:px-8 md:h-20 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12'
+        }`}
+      >
+        {/* How far down the page you are */}
+        <span aria-hidden className={`pointer-events-none absolute inset-x-7 bottom-[2px] h-[2px] overflow-hidden rounded-full transition-opacity ${ease} ${floating ? 'opacity-100' : 'opacity-0'}`}>
+          <span className="absolute inset-0 bg-stone-900 opacity-[0.08]" />
+          <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${progress * 100}%` }} />
+        </span>
+        <a href="/" aria-label="Style Forage" className={`font-serif font-semibold uppercase tracking-[0.14em] text-stone-900 transition-[font-size] ${ease} ${floating ? 'text-[1.05rem] sm:text-[1.15rem]' : 'text-[1.15rem] sm:text-[1.35rem]'}`}>
           <Wordmark />
         </a>
-        <nav className="flex items-center gap-2 text-sm font-medium text-stone-700 md:gap-6" aria-label="Page">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="hidden hover:text-stone-900 md:inline">{n.label}</a>
-          ))}
+        <nav className="flex items-center gap-2 text-sm font-medium text-stone-700" aria-label="Page">
+          <ul className="mr-2 hidden items-center gap-0.5 lg:flex">
+            {NAV.map((n) => (
+              <li key={n.id}>
+                <a href={`#${n.id}`} aria-current={active === n.id ? 'location' : undefined}
+                  className={`block whitespace-nowrap rounded-full px-3 py-2 transition-colors duration-200 ${active === n.id ? 'bg-stone-900/[0.06] text-stone-900' : 'hover:bg-stone-900/[0.05] hover:text-stone-900'}`}>
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           {/* Women / Men imagery: the site's own switch, shared with the home page */}
-          <ImagePreferenceToggle className="hidden md:grid" small />
+          <ImagePreferenceToggle className="hidden lg:grid" small />
           <button
             type="button"
             onClick={() => startChat(CHAT_RETAINER.general)}
-            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:inline-flex"
+            className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border px-4 transition-colors md:ml-1 md:inline-flex ${
+              floating ? 'border-brand bg-brand text-white hover:bg-brand-dark' : 'border-stone-300 text-stone-900 hover:border-stone-900'
+            }`}
           >
             {/* Desktop only: on phones the hero's composer and the floating button carry the text-us */}
             <MessageCircle size={15} aria-hidden />
@@ -115,7 +177,7 @@ const TopBar: React.FC = () => {
             aria-controls={menuId}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
-            className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-stone-900 md:hidden"
+            className={`grid h-11 w-11 place-items-center rounded-full text-stone-900 lg:hidden ${floating ? '-mr-1' : '-mr-2'}`}
           >
             {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
@@ -124,12 +186,13 @@ const TopBar: React.FC = () => {
       <div
         id={menuId}
         hidden={!open}
-        className="mx-4 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl md:hidden"
+        className={`pointer-events-auto mt-2 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl md:ml-auto md:max-w-sm lg:hidden ${floating ? 'md:mr-0' : 'mx-4 md:mr-8'}`}
       >
         <ul>
           {NAV.map((n) => (
-            <li key={n.href}>
-              <a href={n.href} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-4 text-[16px] font-medium text-stone-900 hover:bg-stone-50">
+            <li key={n.id}>
+              <a href={`#${n.id}`} onClick={() => setOpen(false)} aria-current={active === n.id ? 'location' : undefined}
+                className={`flex min-h-[48px] items-center rounded-xl px-4 text-[16px] font-medium text-stone-900 hover:bg-stone-50 ${active === n.id ? 'bg-stone-50' : ''}`}>
                 {n.label}
               </a>
             </li>
@@ -140,7 +203,7 @@ const TopBar: React.FC = () => {
           <ImagePreferenceToggle className="" />
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
@@ -580,13 +643,14 @@ const Foot: React.FC = () => (
 );
 
 /** Phone-only bar once the hero is gone: one tap into the same text flow. */
-/** The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
+/** Phones only (from tablet width up, the floating top bar carries Text Style Forage).
+ *  The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
  *  scrolled away, and steps aside while another way to text (pricing, the closing box, the footer) is on screen. */
 const StickyCta: React.FC = () => {
   const show = useStickyCta('d-hero');
   return (
     <div
-      className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+      className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] md:hidden transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
         show ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
       }`}
       aria-hidden={!show || undefined}
