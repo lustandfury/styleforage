@@ -525,7 +525,7 @@ const Foot: React.FC = () => (
 );
 
 /** Phone-only bar once the hero is gone: one tap into the same text flow. */
-/** The floating "Text us" button, like the home page's: just the pill, no bar behind it. Shows once the hero has
+/** The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
  *  scrolled away, and steps aside while another way to text (pricing, the closing box, the footer) is on screen. */
 const StickyCta: React.FC = () => {
   const show = useStickyCta('d-hero');
@@ -540,10 +540,10 @@ const StickyCta: React.FC = () => {
         type="button"
         tabIndex={show ? 0 : -1}
         onClick={() => startChat(CHAT_RETAINER.general)}
-        className={`flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] transition-transform hover:-translate-y-0.5 ${show ? 'pointer-events-auto' : ''}`}
+        className={`flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand pl-2.5 pr-6 text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] transition-transform hover:-translate-y-0.5 ${show ? 'pointer-events-auto' : ''}`}
       >
-        <MessageCircle size={18} aria-hidden />
-        Text us to get started
+        <img src="/images/roz-avatar.jpg" alt="" className="h-9 w-9 rounded-full object-cover ring-2 ring-white/80" />
+        Text Style Forage
       </button>
     </div>
   );
