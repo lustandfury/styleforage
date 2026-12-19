@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Instagram, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from '../sections/year/yearData';
 import { RozCrew } from './RozCrew';
 
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
  * sideways as the page scrolls, with Roz's footwear Reel floating in front of it in the middle, the headline on the
- * left and her story on the right, signed by Roz; the AI crew cards follow. Stacked on phones,
+ * left and her story on the right, signed by Roz, with a link to more on Instagram under the Reel; the AI crew cards follow. Stacked on phones,
  * ROZ sits behind the headline and the Reel floats in below it.
  *
  * The Reel sits in a plain rounded frame at iPhone proportions (393×852) at every screen size: no phone body, one
@@ -168,7 +168,23 @@ export const BehindStory: React.FC = () => {
           <h2 className="mx-auto max-w-[12ch] text-center font-serif text-[2.4rem] font-semibold leading-[1] tracking-[-0.02em] text-stone-900 md:text-[3.25rem] lg:mx-0 lg:text-left">
             Someone who knows your style.
           </h2>
-          <RozReel width="17rem" shadow="shadow-[0_40px_80px_-40px_rgba(28,25,23,0.45)]" />
+          <div className="flex flex-col items-center">
+            <RozReel width="17rem" shadow="shadow-[0_40px_80px_-40px_rgba(28,25,23,0.45)]" />
+            {/* More of Roz's Reels on Instagram, right under the clip */}
+            <a
+              href="https://www.instagram.com/styleforage/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-5 inline-flex items-center gap-2 py-2 text-[14px] font-medium text-stone-700 transition-colors hover:text-stone-900"
+            >
+              <Instagram size={16} aria-hidden className="shrink-0" />
+              <span className="underline decoration-stone-300 underline-offset-4 transition-colors group-hover:decoration-stone-700">
+                See more on Instagram
+              </span>
+              <ArrowUpRight size={14} aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
           <div className="mx-auto max-w-[30rem] font-serif text-[1.15rem] leading-[1.5] text-stone-800 md:text-[1.25rem] lg:mx-0">
             <p className={dropCap}>
               Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is
