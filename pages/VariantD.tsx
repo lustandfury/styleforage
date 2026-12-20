@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { useReducedMotion } from '../components/sections/year/yearData';
 import '../components/sections/year/year.css';
@@ -65,35 +65,49 @@ const FAQS = [
 ];
 
 
-const Hero: React.FC = () => (
+const Hero: React.FC = () => {
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const slidesRef = useRef<HTMLDivElement>(null);
+  // Stacked (below lg), how far the slideshow starts above its place: just under the headline (index.css: hero-slides-unfold).
+  // offsetTop ignores the entrance transforms, so this is the settled layout.
+  useLayoutEffect(() => {
+    const h1 = h1Ref.current;
+    const slides = slidesRef.current;
+    if (!h1 || !slides || window.matchMedia('(min-width: 1024px)').matches) return;
+    const lift = slides.offsetTop - (h1.offsetTop + h1.offsetHeight) - 28;
+    slides.style.setProperty('--hero-lift', `${Math.max(0, lift)}px`);
+  }, []);
+  return (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
     {/* The headline and the slideshow fade up together first, then everything else (index.css: hero-headline,
-        hero-with-headline, hero-after) */}
+        hero-with-headline, hero-after). Stacked, the slideshow starts just under the headline and glides down as the
+        intro, message box and checks (hero-after-late) fade in above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
         <p className={`${eyebrow} hero-after`}>Personal wardrobe care · Toronto</p>
-        <h1 className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+        <h1 ref={h1Ref} className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
           Your life is full by design.
         </h1>
-        <p className="hero-after mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
+        <p className="hero-after hero-after-late mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
           Style Forage keeps your wardrobe in step with your calendar, so the right outfit is ready before you need it.
         </p>
-        <div className="hero-after mt-8 max-w-xl">
+        <div className="hero-after hero-after-late mt-8 max-w-xl">
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
         </div>
-        <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
+        <ul className="hero-after hero-after-late mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
         </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
-      <div className="hero-with-headline min-w-0">
+      <div ref={slidesRef} className="hero-with-headline min-w-0">
         <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} slideSeconds={4.55} />
       </div>
     </div>
   </section>
-);
+  );
+};
 
 /**
  * How far an element has risen through the viewport, 0–1: 0 as its top edge comes into view, 1 once all of it is on
