@@ -407,7 +407,7 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about a retainer
           </Button>
-          <a href="/wardrobe-retainer" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-stone-700 underline underline-offset-4 hover:text-stone-900">
+          <a href="/wardrobe-retainer" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
             What’s included in the retainer <ArrowRight size={14} aria-hidden />
           </a>
         </article>
@@ -434,7 +434,7 @@ const Pricing: React.FC = () => {
           <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
           </Button>
-          <a href="/event-styling" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-stone-700 underline underline-offset-4 hover:text-stone-900">
+          <a href="/event-styling" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
             More about Event Styling <ArrowRight size={14} aria-hidden />
           </a>
         </article>

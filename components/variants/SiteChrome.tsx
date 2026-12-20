@@ -290,7 +290,7 @@ export const StickyCta: React.FC<{ heroId?: string }> = ({ heroId = 'd-hero' }) 
         type="button"
         tabIndex={show ? 0 : -1}
         onClick={() => startChat(CHAT_RETAINER.general)}
-        className={`flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand pl-2.5 pr-6 text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] transition-transform hover:-translate-y-0.5 ${show ? 'pointer-events-auto' : ''}`}
+        className={`flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand pl-2.5 pr-6 text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] cursor-pointer transition-[translate,background-color] duration-200 hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-0 motion-reduce:hover:translate-y-0 ${show ? 'pointer-events-auto' : ''}`}
       >
         <RozAvatar className="ring-2 ring-white/80" />
         Text Style Forage

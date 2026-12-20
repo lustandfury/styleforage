@@ -18,6 +18,10 @@ Beads uses a local Dolt database. A normal Git push does not itself publish its 
 - No lint or test script is currently configured. Choose checks appropriate to the change and report what was and was not verified.
 - For visual changes, inspect relevant desktop and mobile widths, light and dark looks, and interactive, keyboard, and reduced-motion behavior where applicable. Avoid claiming visual verification without actually checking it.
 
+## Design system
+
+Before any UI change, read [docs/design-system.md](docs/design-system.md) and run its checklist: pointer cursor, hover, focus, pressed and disabled states on everything clickable; brand-blue, gold and neutral colours only, at 4.5:1 contrast; house type, spacing, radii and motion with a reduced-motion version; the shared components. These are expected without being asked. Keep that page in step with the code in the same commit.
+
 ## Project map and guardrails
 
 - The home page is `pages/VariantD.tsx`. Its parts live in `components/variants/` and `components/sections/` (`HeroOccasions.tsx`, `HeroBubble.tsx`, `TextRoz.tsx`, `WardrobeCard.*`). Each offer has its own page in `pages/ServicePages.tsx` (`/wardrobe-retainer`, `/event-styling`, Dec 20). They share the home page's top bar, footer, floating text button, questions list and section styles through `components/variants/SiteChrome.tsx`; `/contact` uses the same top bar and footer (Dec 20). The older `components/layout/Header.tsx` and `Footer.tsx` now appear only on the 404 page. The copy plan and the SEO/AEO/GEO roadmap are in `strategy/landing-pages-and-search.md`. The old home page, the /a and /b tests and their unused sections were deleted on Dec 19 and remain in git history.

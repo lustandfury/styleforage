@@ -149,10 +149,10 @@ const AboutRoz: React.FC = () => (
           honest about what works.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-stone-900">
-          <a href="/#behind" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-brand">
+          <a href="/#behind" className="inline-flex items-center gap-1.5 text-brand-600 underline underline-offset-4 hover:text-brand-700">
             More about Roz <ArrowRight size={15} aria-hidden />
           </a>
-          <a href="https://instagram.com/styleforage" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-brand">
+          <a href="https://instagram.com/styleforage" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 underline underline-offset-4 hover:text-brand-700">
             <Instagram size={15} aria-hidden /> @styleforage
           </a>
         </div>
@@ -222,7 +222,7 @@ const useOpenAtTop = () => {
   }, []);
 };
 
-const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-stone-900 underline underline-offset-4 hover:text-brand';
+const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700';
 
 /* ------------------------------------------------------------------ /wardrobe-retainer */
 
@@ -438,7 +438,7 @@ export const WardrobeRetainer: React.FC = () => {
               <MessageCircle size={17} aria-hidden /> Ask about a retainer
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Not ready for a season? Start with <a href="/event-styling" className="font-medium text-stone-900 underline underline-offset-4 hover:text-brand">Event Styling</a> for
+              Not ready for a season? Start with <a href="/event-styling" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">Event Styling</a> for
               ${RETAINER.event}. Go on retainer within 30 days and the full ${RETAINER.event} counts toward your first quarter.
             </p>
           </article>
@@ -602,7 +602,7 @@ export const EventStyling: React.FC = () => {
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
               Clothing and alterations are separate. Want this for everything on your calendar? The{' '}
-              <a href="/wardrobe-retainer" className="font-medium text-stone-900 underline underline-offset-4 hover:text-brand">Wardrobe Retainer</a> is
+              <a href="/wardrobe-retainer" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">Wardrobe Retainer</a> is
               ${RETAINER.quarter.toLocaleString()} a quarter, and your ${RETAINER.event} counts toward it if you join within 30 days.
             </p>
           </article>
