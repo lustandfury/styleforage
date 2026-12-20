@@ -421,7 +421,7 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about ongoing help
           </Button>
-          <a href="/wardrobe-retainer" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
+          <a href="/ongoing" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
             What’s included <ArrowRight size={14} aria-hidden />
           </a>
         </article>
@@ -448,7 +448,7 @@ const Pricing: React.FC = () => {
           <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
           </Button>
-          <a href="/event-styling" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
+          <a href="/one-event" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
             How one event works <ArrowRight size={14} aria-hidden />
           </a>
         </article>
@@ -488,7 +488,7 @@ const ANCHOR_ALIASES: Record<string, string> = {
 };
 
 // The search title leads with what people search for; the tagline stays the social share title
-// /wardrobe-retainer owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
+// /ongoing owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
 // Search results: keeps "personal stylist" and Toronto for local search

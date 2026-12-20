@@ -7,7 +7,7 @@ import { FoilMark, Wordmark } from './FoilMark';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
 
 /**
- * The marketing pages' shared frame and type (the home page, /wardrobe-retainer, /event-styling): the floating top
+ * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
  * bar, the footer, the floating "Text Style Forage" button, the questions list and the section styles. Moved out of
  * pages/VariantD.tsx so the service pages look and behave exactly like the home page.
  *
@@ -44,8 +44,8 @@ export const HOME_NAV: NavItem[] = [
 
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
-  { href: '/wardrobe-retainer', label: 'Ongoing' },
-  { href: '/event-styling', label: 'One event' },
+  { href: '/ongoing', label: 'Ongoing' },
+  { href: '/one-event', label: 'One event' },
   { href: '/#behind', label: 'About Roz' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -234,8 +234,8 @@ const FOOT_GROUPS: { title: string; links: { href: string; label: string; extern
   {
     title: 'Work with Style Forage',
     links: [
-      { href: '/wardrobe-retainer', label: 'Ongoing' },
-      { href: '/event-styling', label: 'One event' },
+      { href: '/ongoing', label: 'Ongoing' },
+      { href: '/one-event', label: 'One event' },
       { href: '/#services', label: 'Price' },
     ],
   },
