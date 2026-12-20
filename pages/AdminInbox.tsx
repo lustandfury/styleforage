@@ -178,7 +178,7 @@ function timeAgo(iso: string): string {
 }
 
 const inputClass =
-  'w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-sm';
+  'w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm';
 const labelClass = 'block text-xs font-bold text-stone-500 uppercase tracking-widest mb-1.5';
 
 /**
@@ -367,7 +367,7 @@ export const AdminInbox: React.FC = () => {
       <header className="bg-white border-b border-stone-100 sticky top-0 z-10">
         <div className="px-4 py-3 md:py-4 flex items-center justify-between max-w-6xl mx-auto">
           <div className="flex items-center gap-3">
-            <Link to="/admin" className="text-stone-500 hover:text-sage-600 transition-colors p-1 cursor-pointer" aria-label="Back to lookbooks">
+            <Link to="/admin" className="text-stone-500 hover:text-brand-600 transition-colors p-1 cursor-pointer" aria-label="Back to lookbooks">
               <ArrowLeft size={20} />
             </Link>
             <h1 className="font-serif text-lg md:text-xl text-stone-900">Inbox</h1>
@@ -404,7 +404,7 @@ export const AdminInbox: React.FC = () => {
 
         {overview && (
           <p className="text-sm text-stone-600 flex items-center gap-2">
-            <span className={`w-2 h-2 rounded-full ${overview.open ? 'bg-sage-500' : 'bg-stone-400'}`} aria-hidden />
+            <span className={`w-2 h-2 rounded-full ${overview.open ? 'bg-brand-500' : 'bg-stone-400'}`} aria-hidden />
             {overview.open
               ? `You're in (${overview.hoursLabel}). New clients: ${overview.settings.assistantName} checks if you're free to chat and texts you. Drafts are texted to you for approval.`
               : overview.settings.hours.afterHoursAutoReply
@@ -481,7 +481,7 @@ export const AdminInbox: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => open(c.phone)}
-                      className={`w-full text-left px-4 py-3 cursor-pointer transition-colors ${selected === c.phone ? 'bg-sage-50' : 'hover:bg-stone-50'}`}
+                      className={`w-full text-left px-4 py-3 cursor-pointer transition-colors ${selected === c.phone ? 'bg-brand-50' : 'hover:bg-stone-50'}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-stone-900 truncate flex items-center gap-2">
@@ -515,7 +515,7 @@ export const AdminInbox: React.FC = () => {
                 <div className="bg-white rounded-2xl border border-stone-100 p-4 md:p-5 space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <button type="button" onClick={() => setSelected(null)} className="md:hidden text-sm text-sage-700 mb-2 cursor-pointer">← All conversations</button>
+                      <button type="button" onClick={() => setSelected(null)} className="md:hidden text-sm text-brand-700 mb-2 cursor-pointer">← All conversations</button>
                       <h2 className="font-serif text-xl text-stone-900">{convo.intake.name || displayPhone(convo.phone)}</h2>
                       <p className="text-xs text-stone-500">
                         {displayPhone(convo.phone)} · {convo.consent.source === 'web' ? 'Signed up on the website' : 'Texted in'}
@@ -559,7 +559,7 @@ export const AdminInbox: React.FC = () => {
                       {lookbooks.map((lb) => <option key={lb.slug} value={lb.slug}>{lb.clientName}</option>)}
                     </select>
                     {convo.lookbookSlug ? (
-                      <Link to={`/admin/${convo.lookbookSlug}/ai`} className="text-sm text-sage-700 hover:text-sage-800 inline-flex items-center gap-1 cursor-pointer">
+                      <Link to={`/admin/${convo.lookbookSlug}/ai`} className="text-sm text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 cursor-pointer">
                         <Sparkles size={14} /> Find picks for the first look
                       </Link>
                     ) : (
@@ -602,7 +602,7 @@ export const AdminInbox: React.FC = () => {
                       <>
                         <div className="flex items-center justify-between">
                           <h3 className="text-xs font-bold text-stone-500 uppercase tracking-widest flex items-center gap-1.5">
-                            <Sparkles size={14} className="text-sage-600" /> Draft reply
+                            <Sparkles size={14} className="text-brand-600" /> Draft reply
                           </h3>
                           <span className="text-xs text-stone-400">By text: reply 1 to send · code {pending.code}</span>
                         </div>
@@ -775,7 +775,7 @@ export const AdminInbox: React.FC = () => {
             {overview?.setup.provider && (
               <p className="text-xs text-stone-400 flex items-center gap-1">
                 Sending through {overview.setup.provider === 'sendblue' ? 'Sendblue (iMessage, with SMS fallback)' : 'Twilio (SMS)'}.
-                <a href={overview.setup.provider === 'sendblue' ? 'https://dashboard.sendblue.com' : 'https://console.twilio.com'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-sage-700 cursor-pointer">
+                <a href={overview.setup.provider === 'sendblue' ? 'https://dashboard.sendblue.com' : 'https://console.twilio.com'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-brand-700 cursor-pointer">
                   Dashboard <ExternalLink size={12} />
                 </a>
               </p>

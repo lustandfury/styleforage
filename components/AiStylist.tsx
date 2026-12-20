@@ -122,10 +122,10 @@ export const AiStylist: React.FC = () => {
         >
           
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-stone-100 bg-sage-50 rounded-t-xl">
+          <div className="flex items-center justify-between p-4 border-b border-stone-100 bg-brand-50 rounded-t-xl">
             <div className="flex items-center gap-2">
-              <div className="bg-sage-200 p-1.5 rounded-full" aria-hidden="true">
-                <Sparkles size={16} className="text-sage-700" />
+              <div className="bg-brand-200 p-1.5 rounded-full" aria-hidden="true">
+                <Sparkles size={16} className="text-brand-700" />
               </div>
               <h3 id="chat-title" className="font-serif font-medium text-stone-900">AI Stylist</h3>
             </div>
@@ -178,7 +178,7 @@ export const AiStylist: React.FC = () => {
                 id="chat-input"
                 type="text"
                 placeholder="Ask about colors, fits, or trends..."
-                className="w-full pr-12 pl-4 py-3 bg-stone-50 border-none rounded-full focus:ring-1 focus:ring-sage-400 focus:outline-none text-sm"
+                className="w-full pr-12 pl-4 py-3 bg-stone-50 border-none rounded-full focus:ring-1 focus:ring-brand-400 focus:outline-none text-sm"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyPress}
@@ -188,7 +188,7 @@ export const AiStylist: React.FC = () => {
               <button 
                 onClick={handleSend}
                 disabled={!input.trim() || isLoading}
-                className="absolute right-2 p-2 bg-sage-500 text-white rounded-full disabled:opacity-50 disabled:cursor-not-allowed hover:bg-sage-600 transition-colors cursor-pointer"
+                className="absolute right-2 p-2 bg-brand-500 text-white rounded-full disabled:opacity-50 disabled:cursor-not-allowed hover:bg-brand-600 transition-colors cursor-pointer"
                 aria-label="Send message"
               >
                 <Send size={16} aria-hidden="true" />

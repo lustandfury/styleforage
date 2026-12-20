@@ -68,7 +68,8 @@ const FAQS = [
 const Hero: React.FC = () => (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
-    {/* The headline fades up on its own first, then everything else (index.css: hero-headline, hero-after) */}
+    {/* The headline and the slideshow fade up together first, then everything else (index.css: hero-headline,
+        hero-with-headline, hero-after) */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
         <p className={`${eyebrow} hero-after`}>Personal wardrobe care · Toronto</p>
@@ -82,12 +83,12 @@ const Hero: React.FC = () => (
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
         </div>
         <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Every message read by a real stylist</li>
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
         </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
-      <div className="hero-after min-w-0">
+      <div className="hero-with-headline min-w-0">
         <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} slideSeconds={4.55} />
       </div>
     </div>
@@ -190,7 +191,7 @@ const CheckIn: React.FC = () => {
           <ul className="divide-y divide-stone-100">
             {CHECKIN_PLAN.map((n, i) => (
               <li key={n.when} className={`grid grid-cols-[5.5rem_1fr] gap-3 py-3.5 ${show(4 + i)}`}>
-                <span className="text-[13px] font-semibold text-sage-700">{n.when}</span>
+                <span className="text-[13px] font-semibold text-brand-700">{n.when}</span>
                 <span>
                   <span className="block text-[15px] font-semibold text-stone-900">{n.what}</span>
                   <span className="block text-[14px] leading-snug text-stone-600">{n.note}</span>
@@ -424,7 +425,7 @@ const Pricing: React.FC = () => {
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {['Outfits built around pieces you own', 'Options for any gaps, priced for your approval', 'Orders, returns and alterations handled', 'Online, ready in 24 to 48 hours'].map((item) => (
               <li key={item} className="flex gap-3">
-                <Check size={17} className="mt-0.5 shrink-0 text-sage-600" aria-hidden />
+                <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}
@@ -476,8 +477,11 @@ const ANCHOR_ALIASES: Record<string, string> = {
 // /wardrobe-retainer owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
+// Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
-  'A personal stylist on retainer for long days in tech, finance, law and medicine. Style Forage keeps your wardrobe in step with your calendar, in Toronto and worldwide.';
+  'Personal wardrobe care on retainer for long days in tech, finance, law and medicine: your wardrobe kept in step with your calendar. Toronto and worldwide.';
+// Link previews: matches the share image (public/images/share-home.jpg), its headline and its line
+const SHARE_DESCRIPTION = "Personal wardrobe care. Your wardrobe, looked after every season, and the day's outfit planned before you wake up.";
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
@@ -509,10 +513,10 @@ export const VariantD: React.FC = () => {
         <link rel="canonical" href="https://styleforage.com/" />
         <meta property="og:url" content="https://styleforage.com/" />
         <meta property="og:title" content={SHARE_TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:description" content={SHARE_DESCRIPTION} />
         <meta name="twitter:url" content="https://styleforage.com/" />
         <meta name="twitter:title" content={SHARE_TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:description" content={SHARE_DESCRIPTION} />
         <script type="application/ld+json">{FAQ_SCHEMA}</script>
       </Helmet>
       <Hero />

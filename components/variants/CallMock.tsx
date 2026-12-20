@@ -85,7 +85,7 @@ export const CallMock: React.FC = () => {
         type="button"
         onClick={toggle}
         aria-label={label}
-        className="group relative block w-full rounded-[46px] bg-stone-900 p-[9px] text-left shadow-[0_40px_80px_-30px_rgba(28,25,23,0.55),inset_0_0_0_1.5px_#4a4743] outline-none ring-1 ring-stone-300 focus-visible:ring-4 focus-visible:ring-sage-500/40"
+        className="group relative block w-full rounded-[46px] bg-stone-900 p-[9px] text-left shadow-[0_40px_80px_-30px_rgba(28,25,23,0.55),inset_0_0_0_1.5px_#4a4743] outline-none ring-1 ring-stone-300 focus-visible:ring-4 focus-visible:ring-brand-500/40"
       >
         <span className="relative block aspect-[9/19.5] overflow-hidden rounded-[38px] bg-stone-800">
           {/* Roz, full screen. Each frame cross-fades; a slow push-in while playing stands in for movement. */}
@@ -154,7 +154,7 @@ export const CallMock: React.FC = () => {
                 ))}
               </span>
               {f.ordered && (
-                <span className="mt-1.5 flex items-center justify-between rounded-lg bg-sage-50 px-2 py-1 text-[10px] font-semibold text-sage-800">
+                <span className="mt-1.5 flex items-center justify-between rounded-lg bg-brand-50 px-2 py-1 text-[10px] font-semibold text-brand-800">
                   Ordered · arrives Thu <span aria-hidden>✓</span>
                 </span>
               )}
@@ -199,7 +199,7 @@ export const CallMock: React.FC = () => {
                 <span className="block text-[12px] text-stone-500">Call ended · 7 min</span>
                 <span className="mt-1 block font-serif text-[1.35rem] font-semibold leading-tight text-stone-900">Your look is in your messages.</span>
                 <span className="mt-2 block text-[13px] text-stone-600">Two pieces ordered, arriving Thursday.</span>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-sage-700"><RotateCcw size={14} aria-hidden /> Watch again</span>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-700"><RotateCcw size={14} aria-hidden /> Watch again</span>
               </span>
             </span>
           )}

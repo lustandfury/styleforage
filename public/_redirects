@@ -10,6 +10,9 @@
 /book       /  301!
 /book/*     /  301!
 
+# WordPress-era dated archive paths (retired): the home page takes over their ranking.
+/2015/*     /  301!
+
 # The app's real routes (App.tsx): served by the single-page app with a 200. app.html is the empty app shell
 # (vite.config.ts writes it); index.html is the prerendered home page, which would flash before these pages.
 # /, /contact, /wardrobe-retainer and /event-styling are prerendered files (scripts/prerender.mjs), so Netlify serves them before these rules.

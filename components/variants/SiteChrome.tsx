@@ -17,7 +17,7 @@ import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
 
 export const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
 export const section = 'py-20 md:py-28';
-export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
+export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 

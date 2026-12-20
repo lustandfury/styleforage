@@ -77,7 +77,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
         attachment: (
           <span className="block">
             <span className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sage-50 text-sage-700"><Package className="h-4 w-4" aria-hidden /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700"><Package className="h-4 w-4" aria-hidden /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-semibold text-stone-900">Arriving Monday</span>
                 <span className="block text-[12px] text-stone-500">3 parcels · Track delivery</span>
@@ -86,7 +86,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
             </span>
             <span className="mt-2.5 flex gap-1" aria-hidden>
               {['Ordered', 'Wrapped', 'Shipped', 'Delivered'].map((s, i) => (
-                <span key={s} className={`h-1 flex-1 rounded-full ${i < 3 ? 'bg-sage-500' : 'bg-stone-200'}`} />
+                <span key={s} className={`h-1 flex-1 rounded-full ${i < 3 ? 'bg-brand-500' : 'bg-stone-200'}`} />
               ))}
             </span>
           </span>

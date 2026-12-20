@@ -137,7 +137,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const tabs = (
         <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full grid-cols-4 rounded-full bg-stone-100 p-1">
           <div aria-hidden className="pointer-events-none absolute inset-1">
-            <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-sage-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
+            <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-brand-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
                   style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible && !welcoming ? undefined : 'paused' }}

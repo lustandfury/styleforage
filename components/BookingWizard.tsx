@@ -93,7 +93,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
           <button
             key={service.id}
             type="button"
-            className="w-full bg-white rounded-sm overflow-hidden cursor-pointer transition-all duration-300 border border-stone-100 shadow-sm hover:shadow-xl text-left focus:outline-none focus:ring-2 focus:ring-sage-500 focus:ring-offset-2 touch-manipulation active:scale-[0.99]"
+            className="w-full bg-white rounded-sm overflow-hidden cursor-pointer transition-all duration-300 border border-stone-100 shadow-sm hover:shadow-xl text-left focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 touch-manipulation active:scale-[0.99]"
             onClick={() => setState(s => ({
               ...s,
               selectedService: service,
@@ -167,7 +167,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <h4 className="font-serif font-bold text-stone-900 text-sm sm:text-base">{service.title}</h4>
                   {service.badge && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">{service.badge}</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">{service.badge}</span>
                   )}
                   {isSelected && (
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-900 text-white">Current</span>
@@ -271,10 +271,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                       )}
                       {saleActive && !state.selectedService?.unlisted && (
                         <p className="mb-4" aria-live="polite">
-                          <span className="inline-flex flex-col gap-1.5 rounded-md bg-sage-100 px-3 py-1.5 font-medium text-sage-900 ring-1 ring-sage-500/40 text-[10px]">
+                          <span className="inline-flex flex-col gap-1.5 rounded-md bg-brand-100 px-3 py-1.5 font-medium text-brand-900 ring-1 ring-brand-500/40 text-[10px]">
                             <span>{SALE_OFFER_LABEL}</span>
                             <span className="flex items-center gap-1.5 shrink-0">
-                              <Clock size={12} className="text-sage-600" aria-hidden />
+                              <Clock size={12} className="text-brand-600" aria-hidden />
                               <span className="font-mono tabular-nums">{saleCountdown} left</span>
                             </span>
                           </span>
@@ -287,7 +287,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                         {state.selectedService?.longDescription}
                       </p>
                       {state.selectedService?.variantDescriptions && state.selectedVariant && (
-                        <p className="text-sage-700 text-sm leading-relaxed break-words min-w-0 font-medium mb-3">
+                        <p className="text-brand-700 text-sm leading-relaxed break-words min-w-0 font-medium mb-3">
                           {state.selectedService.variantDescriptions[state.selectedVariant]}
                         </p>
                       )}
@@ -397,7 +397,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                     <div className="mb-6 md:mb-8 min-w-0">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3 md:mb-4 min-w-0">
                         <label className="flex items-center gap-2 text-xs font-bold text-stone-400 uppercase tracking-widest break-words min-w-0">
-                          <Wand2 size={14} className="text-sage-500 shrink-0" aria-hidden />
+                          <Wand2 size={14} className="text-brand-500 shrink-0" aria-hidden />
                           Select Available Time(s)
                         </label>
                         <span className="text-xs text-stone-400 shrink-0">Select all times that work for you</span>
@@ -481,7 +481,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                     type="text" 
                     required
                     aria-required="true"
-                    className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300 text-base sm:text-lg min-h-[44px]"
+                    className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none transition-all placeholder:text-stone-300 text-base sm:text-lg min-h-[44px]"
                     placeholder="Jane Doe"
                     value={state.customerDetails.name}
                     onChange={(e) => setState(s => ({...s, customerDetails: {...s.customerDetails, name: e.target.value}}))}
@@ -495,7 +495,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                       type="email" 
                       required
                       aria-required="true"
-                      className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300 min-h-[44px]"
+                      className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none transition-all placeholder:text-stone-300 min-h-[44px]"
                       placeholder="jane@example.com"
                       value={state.customerDetails.email}
                       onChange={(e) => setState(s => ({...s, customerDetails: {...s.customerDetails, email: e.target.value}}))}
@@ -508,7 +508,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                       type="tel" 
                       required
                       aria-required="true"
-                      className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300 min-h-[44px]"
+                      className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none transition-all placeholder:text-stone-300 min-h-[44px]"
                       placeholder="(555) 000-0000"
                       value={state.customerDetails.phone}
                       onChange={(e) => setState(s => ({...s, customerDetails: {...s.customerDetails, phone: e.target.value}}))}
@@ -520,7 +520,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
                 <textarea 
                     id="customer-notes"
                     rows={4}
-                    className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-sage-500 focus:border-sage-500 focus:outline-none transition-all placeholder:text-stone-300 resize-none min-h-[96px]"
+                    className="w-full px-4 sm:px-6 py-3 sm:py-3.5 bg-stone-50 text-stone-900 border-2 border-stone-50 rounded-xl md:rounded-2xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none transition-all placeholder:text-stone-300 resize-none min-h-[96px]"
                     placeholder={state.selectedService?.notesPlaceholder || 'E.g. I need help dressing for a new career path...'}
                     value={state.customerDetails.notes}
                     onChange={(e) => setState(s => ({...s, customerDetails: {...s.customerDetails, notes: e.target.value}}))}
@@ -565,7 +565,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({ initialServiceId }
 
   const renderConfirmation = () => (
     <div className="text-center py-12 sm:py-20 md:py-32 animate-fade-in max-w-2xl mx-auto px-4">
-        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-sage-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-10 shadow-xl shadow-sage-500/30">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-brand-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-10 shadow-xl shadow-brand-500/30">
             <Check size={40} aria-hidden="true" />
         </div>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-stone-900 mb-4 sm:mb-6 tracking-tight">Booking Confirmed!</h2>

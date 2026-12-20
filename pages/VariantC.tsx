@@ -19,7 +19,7 @@ import { WardrobeCard } from '../components/sections/WardrobeCard';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10';
 const section = 'py-20 md:py-28';
-const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
+const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.5rem]';
 const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
@@ -124,8 +124,8 @@ const Hero: React.FC = () => (
           <HeroComposer inputId="c-hero-request" stackOnDesktop buttonLabel="Text Roz" />
         </div>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />You’re texting Roz herself</li>
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until she confirms the plan</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />You’re texting Roz herself</li>
+          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until she confirms the plan</li>
         </ul>
       </div>
 
@@ -169,12 +169,12 @@ const Already: React.FC = () => (
             <span className="text-[13px] text-stone-500">{a.when}</span>
           </li>
         ))}
-        <li className="flex items-center justify-between gap-4 rounded-2xl border border-sage-600 bg-white px-5 py-4 shadow-sm">
+        <li className="flex items-center justify-between gap-4 rounded-2xl border border-brand-600 bg-white px-5 py-4 shadow-sm">
           <span className="flex items-center gap-3 text-[15px] font-semibold text-stone-900">
             <RozAvatar className="h-8 w-8" />
             Your wardrobe: Roz
           </span>
-          <span className="shrink-0 text-[13px] font-semibold text-sage-700">once a month</span>
+          <span className="shrink-0 text-[13px] font-semibold text-brand-700">once a month</span>
         </li>
       </ul>
     </div>
@@ -189,7 +189,7 @@ const How: React.FC = () => (
       <ol className="mt-12 grid gap-x-10 gap-y-10 md:mt-16 md:grid-cols-2">
         {RITUALS.map((r, i) => (
           <li key={r.title} className="grid grid-cols-[2.5rem_1fr] gap-4">
-            <span className="font-serif text-[1.75rem] font-semibold leading-none text-sage-600" aria-hidden>{i + 1}</span>
+            <span className="font-serif text-[1.75rem] font-semibold leading-none text-brand-600" aria-hidden>{i + 1}</span>
             <div>
               <h3 className="text-[18px] font-semibold text-stone-900">{r.title}</h3>
               <p className="mt-1.5 max-w-[48ch] text-[16px] leading-[1.6] text-stone-600">{r.body}</p>
@@ -222,7 +222,7 @@ const Ninety: React.FC = () => (
         <ul className="divide-y divide-stone-100">
           {NINETY.map((n) => (
             <li key={n.when} className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
-              <span className="text-[13px] font-semibold text-sage-700">{n.when}</span>
+              <span className="text-[13px] font-semibold text-brand-700">{n.when}</span>
               <span>
                 <span className="block text-[15px] font-semibold text-stone-900">{n.what}</span>
                 <span className="block text-[14px] leading-snug text-stone-600">{n.note}</span>
@@ -275,7 +275,7 @@ const Retainer: React.FC = () => (
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         <div className="membership-feature flex">
-        <article className="relative flex w-full flex-col rounded-[20px] border border-sage-700 bg-sage-900 velvet-texture p-6 text-white shadow-xl md:p-10">
+        <article className="relative flex w-full flex-col rounded-[20px] border border-brand-700 bg-brand-900 velvet-texture p-6 text-white shadow-xl md:p-10">
           <WardrobeCard program="retainer" />
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Roz, on retainer</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-white/80">Your wardrobe, looked after every season.</p>
@@ -326,7 +326,7 @@ const Retainer: React.FC = () => (
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {['A look built around pieces you own', 'Options for any gaps, priced for your approval', 'Orders, returns and alterations handled'].map((item) => (
               <li key={item} className="flex gap-3">
-                <Check size={17} className="mt-0.5 shrink-0 text-sage-600" aria-hidden />
+                <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}

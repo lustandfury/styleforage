@@ -522,7 +522,7 @@ export const Admin: React.FC = () => {
       <div className="min-h-screen bg-stone-50 flex items-center justify-center p-4">
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-sage-100 text-sage-700 mb-4">
+            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand-100 text-brand-700 mb-4">
               <Lock size={32} />
             </div>
             <h1 className="font-serif text-2xl text-stone-900 mb-2">Admin Access</h1>
@@ -542,7 +542,7 @@ export const Admin: React.FC = () => {
                 spellCheck={false}
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value.trim().slice(0, 64))}
-                className="w-full h-11 px-4 rounded-lg border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-center tracking-[0.2em] font-mono text-lg"
+                className="w-full h-11 px-4 rounded-lg border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-center tracking-[0.2em] font-mono text-lg"
                 maxLength={64}
                 autoFocus
               />
@@ -560,7 +560,7 @@ export const Admin: React.FC = () => {
           </form>
 
           <div className="text-center mt-6">
-            <Link to="/" className="text-sm text-stone-500 hover:text-sage-600 transition-colors">
+            <Link to="/" className="text-sm text-stone-500 hover:text-brand-600 transition-colors">
               ← Back to site
             </Link>
           </div>
@@ -685,7 +685,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
       <header className="bg-white border-b border-stone-100 sticky top-0 z-10">
         <div className="px-4 py-3 md:py-4 flex items-center justify-between max-w-4xl mx-auto">
           <div className="flex items-center gap-3 md:gap-4">
-            <Link to="/" className="text-stone-500 hover:text-sage-600 transition-colors p-1" aria-label="Back to site">
+            <Link to="/" className="text-stone-500 hover:text-brand-600 transition-colors p-1" aria-label="Back to site">
               <ArrowLeft size={20} />
             </Link>
             <h1 className="font-serif text-lg md:text-xl text-stone-900">Lookbook Admin</h1>
@@ -693,7 +693,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
           <div className="flex items-center gap-1">
           <Link
             to="/admin/inbox"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm text-stone-700 hover:text-sage-700 hover:bg-sage-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm text-stone-700 hover:text-brand-700 hover:bg-brand-50 transition-colors cursor-pointer"
           >
             <MessageCircle size={16} />
             Inbox
@@ -716,7 +716,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
         {showCreateForm ? (
           <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm mb-6">
             <h2 className="font-serif text-lg text-stone-900 mb-4 flex items-center gap-2">
-              <Users size={20} className="text-sage-600" />
+              <Users size={20} className="text-brand-600" />
               New Client Lookbook
             </h2>
             <form onSubmit={handleCreate}>
@@ -729,7 +729,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
                   type="text"
                   value={newClientName}
                   onChange={(e) => setNewClientName(e.target.value)}
-                  className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+                  className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
                   placeholder="e.g., Sarah Jones"
                   autoFocus
                 />
@@ -743,7 +743,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
                   type="text"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+                  className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
                   placeholder="e.g., Spring Style Refresh"
                 />
               </div>
@@ -756,7 +756,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
                   rows={2}
-                  className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent resize-none text-base"
+                  className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none text-base"
                   placeholder="A curated collection of looks for the new season…"
                 />
               </div>
@@ -826,7 +826,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
               {lookbooks.map((lookbook) => (
                 <div
                   key={lookbook.id}
-                  className="bg-white p-4 rounded-2xl border border-stone-100 shadow-sm hover:border-sage-200 hover:shadow-md transition-all cursor-pointer"
+                  className="bg-white p-4 rounded-2xl border border-stone-100 shadow-sm hover:border-brand-200 hover:shadow-md transition-all cursor-pointer"
                   onClick={() => navigate(`/admin/${lookbook.slug}`)}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -844,10 +844,10 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
                             }}
                             variant="ghost"
                             size="sm"
-                            className="gap-1.5 text-xs font-mono bg-stone-100 hover:bg-sage-100 text-stone-500 px-2.5 py-1"
+                            className="gap-1.5 text-xs font-mono bg-stone-100 hover:bg-brand-100 text-stone-500 px-2.5 py-1"
                             title="Click to copy code"
                           >
-                            {copiedLookbookId === lookbook.slug ? <Check size={12} className="text-sage-600" /> : <Copy size={12} className="text-stone-400" />}
+                            {copiedLookbookId === lookbook.slug ? <Check size={12} className="text-brand-600" /> : <Copy size={12} className="text-stone-400" />}
                             {copiedLookbookId === lookbook.slug ? 'Copied!' : lookbook.passcode}
                           </Button>
                         </div>
@@ -2060,10 +2060,10 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                     }}
                     variant="ghost"
                     size="sm"
-                    className="gap-1.5 text-xs font-mono bg-stone-100 hover:bg-sage-100 text-stone-500 px-2.5 py-1"
+                    className="gap-1.5 text-xs font-mono bg-stone-100 hover:bg-brand-100 text-stone-500 px-2.5 py-1"
                     title="Click to copy"
                   >
-                    {copiedPasscode ? <Check size={12} className="text-sage-600" /> : <Copy size={12} className="text-stone-400" />}
+                    {copiedPasscode ? <Check size={12} className="text-brand-600" /> : <Copy size={12} className="text-stone-400" />}
                     {copiedPasscode ? 'Copied!' : lookbookInfo.passcode}
                   </Button>
                 )}
@@ -2075,7 +2075,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                   disabled={isResettingPasscode}
                   variant="ghost"
                   size="sm"
-                  className="text-sage-600 hover:text-sage-700 text-xs font-medium mt-0.5"
+                  className="text-brand-600 hover:text-brand-700 text-xs font-medium mt-0.5"
                 >
                   {isResettingPasscode ? 'Resetting…' : 'Reset to 4-digit code'}
                 </Button>
@@ -2124,7 +2124,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
             replace
             className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'looks'
-                ? 'border-sage-500 text-sage-600'
+                ? 'border-brand-500 text-brand-600'
                 : 'border-transparent text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -2141,7 +2141,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
             replace
             className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'shopping'
-                ? 'border-sage-500 text-sage-600'
+                ? 'border-brand-500 text-brand-600'
                 : 'border-transparent text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -2158,7 +2158,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
             replace
             className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'tips'
-                ? 'border-sage-500 text-sage-600'
+                ? 'border-brand-500 text-brand-600'
                 : 'border-transparent text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -2175,7 +2175,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
             replace
             className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
               activeTab === 'ai'
-                ? 'border-sage-500 text-sage-600'
+                ? 'border-brand-500 text-brand-600'
                 : 'border-transparent text-stone-500 hover:text-stone-700'
             }`}
           >
@@ -2243,7 +2243,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
 
               <div className="space-y-3 md:space-y-4">
                 {showUploadForm && (
-                  <div className="bg-white p-3 md:p-4 rounded-2xl border border-sage-200 shadow-sm">
+                  <div className="bg-white p-3 md:p-4 rounded-2xl border border-brand-200 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-serif text-base text-stone-900">New Outfit</h3>
                       <Button
@@ -2396,7 +2396,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
 
               <div className="pr-1 space-y-3">
                 {showAddItem && (
-                  <div className="bg-white p-3 md:p-4 rounded-2xl border border-sage-200 shadow-sm">
+                  <div className="bg-white p-3 md:p-4 rounded-2xl border border-brand-200 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-serif text-base text-stone-900">New Item</h3>
                       <Button
@@ -2539,7 +2539,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
 
             <div className="space-y-2">
               {showAddTip && (
-                <div className="bg-white rounded-xl border border-sage-200 shadow-sm p-3 md:p-4">
+                <div className="bg-white rounded-xl border border-brand-200 shadow-sm p-3 md:p-4">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-serif text-base text-stone-900">New Tip</h3>
                     <Button
@@ -2557,7 +2557,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                       onChange={(e) => setNewTipText(e.target.value)}
                       placeholder="e.g. Try pairing with neutral accessories..."
                       rows={3}
-                      className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
+                      className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                       autoFocus
                     />
                     <div className="flex gap-2">
@@ -2589,7 +2589,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                     key={tip.id}
                     className="bg-white rounded-xl border border-stone-100 shadow-sm p-3 md:p-4 flex items-start gap-3"
                   >
-                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold flex items-center justify-center">
+                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-700 text-sm font-semibold flex items-center justify-center">
                       {index + 1}
                     </span>
                     {editingTipId === tip.id ? (
@@ -2598,7 +2598,7 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
                           value={editTipText}
                           onChange={(e) => setEditTipText(e.target.value)}
                           rows={2}
-                          className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
+                          className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                         />
                         <div className="flex gap-2">
                           <Button onClick={() => handleUpdateTip(tip.id)} variant="primary" size="md" className="gap-1.5">
@@ -2722,7 +2722,7 @@ const UploadForm: React.FC<UploadFormProps> = ({
             onClick={() => fileInputRef.current?.click()}
             variant="outline"
             size="lg"
-            className="w-full md:w-auto gap-2 border-dashed border-2 border-stone-200 hover:border-sage-400"
+            className="w-full md:w-auto gap-2 border-dashed border-2 border-stone-200 hover:border-brand-400"
           >
             <ImageIcon size={20} />
             <span>Choose photo(s)</span>
@@ -2740,7 +2740,7 @@ const UploadForm: React.FC<UploadFormProps> = ({
           type="text"
           value={uploadTitle}
           onChange={(e) => onTitleChange(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base font-serif"
+          className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base font-serif"
           placeholder="e.g. Weekend brunch"
         />
       </div>
@@ -2755,7 +2755,7 @@ const UploadForm: React.FC<UploadFormProps> = ({
           value={uploadCaption}
           onChange={(e) => onCaptionChange(e.target.value)}
           rows={3}
-          className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent resize-none text-base"
+          className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none text-base"
           placeholder="Describe this outfit… Line breaks are kept."
         />
       </div>
@@ -2835,7 +2835,7 @@ const EntryImageThumb: React.FC<{
     return (
       <div className="aspect-square rounded-lg bg-stone-100 flex items-center justify-center">
         {isReplacing ? (
-          <div className="h-6 w-6 border-2 border-sage-500 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
         ) : (
           <ImageIcon size={20} className="text-stone-400" />
         )}
@@ -3003,11 +3003,11 @@ const EntryCard: React.FC<EntryCardProps> = ({
               onClick={handleAddClick}
               disabled={isAdding}
               variant="outline"
-              className="aspect-square rounded-lg border-2 border-dashed border-stone-200 hover:border-sage-400 hover:text-sage-600 h-auto w-auto"
+              className="aspect-square rounded-lg border-2 border-dashed border-stone-200 hover:border-brand-400 hover:text-brand-600 h-auto w-auto"
               aria-label="Add photo"
             >
               {isAdding ? (
-                <div className="h-5 w-5 border-2 border-sage-500 border-t-transparent rounded-full animate-spin" />
+                <div className="h-5 w-5 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
               ) : (
                 <Plus size={24} />
               )}
@@ -3025,7 +3025,7 @@ const EntryCard: React.FC<EntryCardProps> = ({
                 type="text"
                 value={editTitle}
                 onChange={(e) => onEditTitleChange(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-stone-900 text-base font-serif focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent mb-3"
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-stone-900 text-base font-serif focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent mb-3"
                 placeholder="Optional title"
               />
               <label htmlFor="edit-caption" className="block text-xs font-medium text-stone-500 mb-1">Description</label>
@@ -3034,7 +3034,7 @@ const EntryCard: React.FC<EntryCardProps> = ({
                 value={editCaption}
                 onChange={(e) => onEditCaptionChange(e.target.value)}
                 rows={3}
-                className="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 text-base focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent resize-none"
+                className="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
                 placeholder="Description (line breaks kept)"
               />
               {/* Season selector */}
@@ -3074,7 +3074,7 @@ const EntryCard: React.FC<EntryCardProps> = ({
                 <div className="flex items-center gap-2 mt-1">
                   <p className="text-stone-400 text-xs">{new Date(entry.createdAt).toLocaleDateString()}</p>
                   {entry.season && (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-sage-50 text-sage-700">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">
                       {SEASON_LABELS[entry.season]}
                     </span>
                   )}
@@ -3088,7 +3088,7 @@ const EntryCard: React.FC<EntryCardProps> = ({
                     <span
                       {...(dragHandleProps.listeners as Record<string, unknown>)}
                       {...(dragHandleProps.attributes as Record<string, unknown>)}
-                      className="p-2 rounded-lg bg-stone-50 text-stone-500 hover:text-sage-600 hover:bg-sage-50 transition-colors cursor-grab active:cursor-grabbing touch-none inline-flex"
+                      className="p-2 rounded-lg bg-stone-50 text-stone-500 hover:text-brand-600 hover:bg-brand-50 transition-colors cursor-grab active:cursor-grabbing touch-none inline-flex"
                       aria-label="Drag to reorder"
                     >
                       <GripVertical size={18} />
@@ -3273,7 +3273,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
             type="text"
             value={name}
             onChange={(e) => onNameChange(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+            className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
             placeholder="e.g., Navy blazer"
             required
             autoFocus
@@ -3290,7 +3290,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
             type="text"
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+            className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
             placeholder="Color, fabric, styling notes…"
           />
         </div>
@@ -3308,7 +3308,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
                 value={size}
                 onChange={(e) => onSizeChange(e.target.value)}
                 maxLength={40}
-                className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+                className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
                 placeholder="e.g., 8"
               />
             </div>
@@ -3322,7 +3322,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
                 value={reason}
                 onChange={(e) => onReasonChange(e.target.value)}
                 maxLength={300}
-                className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+                className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
                 placeholder="e.g., Pairs with your grey trousers for the keynote"
               />
             </div>
@@ -3336,7 +3336,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
             onClick={() => setShowOptional(true)}
             variant="ghost"
             size="sm"
-            className="text-sage-600 hover:text-sage-700"
+            className="text-brand-600 hover:text-brand-700"
           >
             + Add product link
           </Button>
@@ -3358,7 +3358,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
                       value={linkRow.url}
                       onChange={(e) => onLinkChange(index, e.target.value)}
                       onBlur={() => linkRow.url && linkRow.url.startsWith('http') && onFetchPreview(index)}
-                      className="flex-1 h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+                      className="flex-1 h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
                       placeholder="https://..."
                     />
                     <div className="flex gap-2">
@@ -3382,7 +3382,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
                     type="text"
                     value={linkRow.description}
                     onChange={(e) => onLinkDescriptionChange(index, e.target.value)}
-                    className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-base"
+                    className="w-full h-11 px-4 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-base"
                     placeholder="Link description (optional)"
                   />
                   {linkRow.linkPreview && (
@@ -3406,7 +3406,7 @@ const ShoppingItemForm: React.FC<ShoppingItemFormProps> = ({
                 variant="outline"
                 size="lg"
                 fullWidth
-                className="gap-2 border-dashed border-2 border-stone-300 hover:border-stone-400 text-sage-600"
+                className="gap-2 border-dashed border-2 border-stone-300 hover:border-stone-400 text-brand-600"
               >
                 <Plus size={16} />
                 Add another link
@@ -3533,7 +3533,7 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
               />
             </div>
           ) : (
-            <div className="hidden sm:flex w-12 h-12 flex-shrink-0 rounded-xl bg-sage-50 items-center justify-center text-sage-500">
+            <div className="hidden sm:flex w-12 h-12 flex-shrink-0 rounded-xl bg-brand-50 items-center justify-center text-brand-500">
               <ShoppingBag size={20} />
             </div>
           )}
@@ -3580,7 +3580,7 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sage-600 text-sm hover:underline truncate max-w-xs"
+                        className="text-brand-600 text-sm hover:underline truncate max-w-xs"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {link.linkPreview?.siteName || new URL(link.url).hostname}
@@ -3618,7 +3618,7 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sage-600 text-sm hover:underline truncate max-w-xs"
+                      className="text-brand-600 text-sm hover:underline truncate max-w-xs"
                       onClick={(e) => e.stopPropagation()}
                     >
                       {item.linkPreview?.siteName || new URL(item.link).hostname}
@@ -3642,7 +3642,7 @@ const ShoppingItemCard: React.FC<ShoppingItemCardProps> = ({
                 <span
                   {...(dragHandleProps.listeners as Record<string, unknown>)}
                   {...(dragHandleProps.attributes as Record<string, unknown>)}
-                  className="p-2 rounded-lg bg-stone-50 text-stone-500 hover:text-sage-600 hover:bg-sage-50 transition-colors cursor-grab active:cursor-grabbing touch-none inline-flex"
+                  className="p-2 rounded-lg bg-stone-50 text-stone-500 hover:text-brand-600 hover:bg-brand-50 transition-colors cursor-grab active:cursor-grabbing touch-none inline-flex"
                   aria-label="Drag to reorder"
                 >
                   <GripVertical size={18} />

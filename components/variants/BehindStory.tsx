@@ -22,7 +22,7 @@ const SRC = '/video/roz-footwear-reel.mp4';
 const POSTER = '/video/roz-footwear-reel-poster.webp';
 const IPHONE = 393 / 852;
 
-const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600';
+const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 const btn =
   'flex h-8 w-8 items-center justify-center rounded-full bg-black/25 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/45';
 

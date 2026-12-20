@@ -13,15 +13,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
  * Variants:
  * - primary: Brand blue background, white text (CTAs, primary actions). There is no black button.
  * - brand-outline: Brand blue outline (the primary's partner; .brand-outline-button in index.css handles dark mode)
- * - secondary: Sage background (secondary actions)
+ * - secondary: Pale brand-blue background (secondary actions)
  * - outline: Bordered, transparent background
  * - ghost: Text only, subtle hover (cancel buttons, tertiary actions)
- * - link: Inline text link style, sage green, no horizontal padding (inline nav actions)
+ * - link: Inline text link style, brand blue, no horizontal padding (inline nav actions)
  * - light: White background, dark text
  * - icon: Icon-only button with subtle hover (edit, preview actions)
  * - icon-danger: Icon-only button with red hover (delete actions)
  * - chip: Unselected selection chip (category filters, season selectors)
- * - chip-selected: Selected selection chip with sage background
+ * - chip-selected: Selected selection chip with brand blue background
  * 
  * Sizes:
  * - sm: Small text button
@@ -38,20 +38,20 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props 
 }) => {
-  const baseStyles = "inline-flex items-center justify-center rounded-full font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed";
+  const baseStyles = "inline-flex items-center justify-center rounded-full font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed";
   
   const variants = {
     primary: "bg-brand text-white hover:bg-brand-dark",
     'brand-outline': "brand-outline-button",
-    secondary: "bg-sage-100 text-sage-900 hover:bg-sage-200",
+    secondary: "bg-brand-100 text-brand-900 hover:bg-brand-200",
     outline: "border border-stone-200 bg-transparent hover:bg-stone-50 text-stone-900",
-    ghost: "text-sage-600 hover:text-sage-700 hover:bg-sage-50",
-    link: "text-sage-500 hover:text-sage-700 !px-0 !bg-transparent",
-    light: "bg-white text-stone-900 hover:bg-sage-500 hover:text-white",
-    icon: "bg-stone-100 text-stone-500 hover:text-sage-600 hover:bg-sage-50",
+    ghost: "text-brand-600 hover:text-brand-700 hover:bg-brand-50",
+    link: "text-brand-500 hover:text-brand-700 !px-0 !bg-transparent",
+    light: "bg-white text-stone-900 hover:bg-brand-500 hover:text-white",
+    icon: "bg-stone-100 text-stone-500 hover:text-brand-600 hover:bg-brand-50",
     'icon-danger': "bg-stone-100 text-stone-500 hover:text-red-600 hover:bg-red-50",
     chip: "bg-stone-100 text-stone-600 hover:bg-stone-200",
-    'chip-selected': "bg-sage-500 text-white hover:bg-sage-600",
+    'chip-selected': "bg-brand-500 text-white hover:bg-brand-600",
   };
 
   const sizes = {

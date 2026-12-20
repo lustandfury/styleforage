@@ -32,7 +32,7 @@ const Ticks: React.FC<{ items: React.ReactNode[]; tone?: 'gold' | 'sage'; classN
   <ul className={cn('space-y-3 text-[16px] leading-[1.55] text-stone-700', className)}>
     {items.map((item, i) => (
       <li key={i} className="flex gap-3">
-        <Check size={18} className={cn('mt-[3px] shrink-0', tone === 'gold' ? 'text-gold-600' : 'text-sage-600')} aria-hidden />
+        <Check size={18} className={cn('mt-[3px] shrink-0', tone === 'gold' ? 'text-gold-600' : 'text-brand-600')} aria-hidden />
         <span>{item}</span>
       </li>
     ))}
@@ -70,8 +70,8 @@ const Hero: React.FC<{
             {aside}
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Every message read by a real stylist</li>
-            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-sage-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
+            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
           </ul>
         </div>
         <div className="mt-12 min-w-0 lg:mt-0">

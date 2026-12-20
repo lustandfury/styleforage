@@ -43,7 +43,7 @@ const ForagerMock = () => (
             <span className={`block truncate ${rowText}`}>{p.name}</span>
             <span className={`block ${metaText}`}>{p.meta}</span>
           </span>
-          <span className={`${pill} ${p.on ? 'bg-sage-100 text-sage-700' : 'bg-stone-200 text-stone-600'}`}>{p.tag}</span>
+          <span className={`${pill} ${p.on ? 'bg-brand-100 text-brand-700' : 'bg-stone-200 text-stone-600'}`}>{p.tag}</span>
         </li>
       ))}
     </ul>
@@ -129,7 +129,7 @@ export const RozCrew: React.FC = () => {
   return (
     <div className="mt-10 border-t border-stone-300 pt-8 md:mt-12">
       <Styles />
-      <p className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-sage-600">The crew</p>
+      <p className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600">The crew</p>
       <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] leading-snug text-stone-700 md:text-[1.6rem]">
         A small AI crew takes care of the legwork. The decisions stay with Roz.
       </p>

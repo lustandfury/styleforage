@@ -43,8 +43,8 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen flex items-center justify-center bg-stone-50 p-4">
           <div className="text-center max-w-md">
-            <div className="w-16 h-16 bg-sage-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <span className="text-sage-600 text-2xl">!</span>
+            <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span className="text-brand-600 text-2xl">!</span>
             </div>
             <h1 className="font-serif text-3xl text-stone-900 mb-4">
               Something went wrong

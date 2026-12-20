@@ -240,7 +240,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
               value={messageDraft}
               maxLength={700}
               onChange={event => setMessageDraft(event.target.value)}
-              className="mt-2 min-h-28 w-full rounded-2xl border border-stone-300 bg-white p-4 text-base font-normal leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-sage-500"
+              className="mt-2 min-h-28 w-full rounded-2xl border border-stone-300 bg-white p-4 text-base font-normal leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </label>
           <button className={primary} disabled={!messageDraft.trim()} onClick={() => onDone(messageDraft.trim(), { ...preset, priority }, occasion.trim())}>Text Style Forage with my preferences</button>

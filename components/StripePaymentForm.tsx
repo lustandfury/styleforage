@@ -88,7 +88,7 @@ const CheckoutForm: React.FC<{
       <Button 
         type="submit"
         size="lg"
-        className="w-full py-4 sm:py-6 rounded-full text-base sm:text-xl shadow-xl shadow-sage-500/20 min-h-[48px] touch-manipulation"
+        className="w-full py-4 sm:py-6 rounded-full text-base sm:text-xl shadow-xl shadow-brand-500/20 min-h-[48px] touch-manipulation"
         disabled={!stripe || isProcessing}
       >
         {isProcessing ? 'Processing...' : `Confirm & Pay $${amount}`}
@@ -160,7 +160,7 @@ export const StripePaymentForm: React.FC<PaymentFormProps> = ({
     return (
       <div className="bg-white p-6 sm:p-10 rounded-2xl md:rounded-3xl border border-stone-100 shadow-xl">
         <div className="flex flex-col items-center justify-center py-6 sm:py-8">
-          <div className="w-10 h-10 border-4 border-sage-200 border-t-sage-500 rounded-full animate-spin mb-4"></div>
+          <div className="w-10 h-10 border-4 border-brand-200 border-t-brand-500 rounded-full animate-spin mb-4"></div>
           <p className="text-stone-500 text-sm">Initializing secure payment...</p>
         </div>
       </div>
@@ -201,8 +201,8 @@ export const StripePaymentForm: React.FC<PaymentFormProps> = ({
         padding: '16px',
       },
       '.Input:focus': {
-        border: '2px solid #8cae8c',
-        boxShadow: '0 0 0 1px #8cae8c',
+        border: '2px solid #1F5FD6',
+        boxShadow: '0 0 0 1px #1F5FD6',
       },
       '.Label': {
         fontSize: '12px',

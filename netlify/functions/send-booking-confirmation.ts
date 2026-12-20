@@ -69,7 +69,7 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
   <div style="max-width: 560px; margin: 0 auto; padding: 40px 24px;">
     <div style="background: white; border-radius: 24px; padding: 40px; border: 1px solid #f5f5f4; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
       <div style="text-align: center; margin-bottom: 32px;">
-        <div style="width: 64px; height: 64px; background: #8cae8c; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+        <div style="width: 64px; height: 64px; background: #1F5FD6; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
           <span style="color: white; font-size: 28px;">✓</span>
         </div>
         <h1 style="margin: 0; font-size: 28px; font-weight: 600; color: #1c1917; font-family: Georgia, serif;">Booking Confirmed</h1>
@@ -104,7 +104,7 @@ const handler: Handler = async (event: HandlerEvent, context: HandlerContext) =>
       </p>
       <p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #78716c;">
         — Roz<br>
-        <span style="color: #8cae8c; font-weight: 600;">Style Forage</span>
+        <span style="color: #1F5FD6; font-weight: 600;">Style Forage</span>
       </p>
     </div>
     <p style="margin: 24px 0 0; font-size: 12px; color: #a8a29e; text-align: center;">

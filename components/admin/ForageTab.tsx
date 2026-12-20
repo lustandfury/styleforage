@@ -43,7 +43,7 @@ interface ForageTabProps {
 }
 
 const inputClass =
-  'w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent text-sm';
+  'w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm';
 const labelClass = 'block text-xs font-bold text-stone-500 uppercase tracking-widest mb-1.5';
 
 /**
@@ -263,7 +263,7 @@ export const ForageTab: React.FC<ForageTabProps> = ({ slug, adminPasscode, onApp
           {error}
         </div>
       )}
-      {savedNote && <p className="text-sm text-sage-600">{savedNote}</p>}
+      {savedNote && <p className="text-sm text-brand-600">{savedNote}</p>}
 
       {/* Brief */}
       <form onSubmit={startSearch} className="bg-white p-4 md:p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
@@ -375,7 +375,7 @@ export const ForageTab: React.FC<ForageTabProps> = ({ slug, adminPasscode, onApp
       {/* Run status */}
       {isRunning && (
         <div className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-stone-100 text-sm text-stone-600">
-          <Loader2 size={18} className="animate-spin text-sage-600" />
+          <Loader2 size={18} className="animate-spin text-brand-600" />
           <span>
             Searching stores and shortlisting… {elapsed > 0 && `${elapsed}s`}
             {run?.queries && run.queries.length > 0 && (
@@ -425,7 +425,7 @@ export const ForageTab: React.FC<ForageTabProps> = ({ slug, adminPasscode, onApp
                   )}
                   <div className="flex-1 min-w-0 space-y-2">
                     <div>
-                      <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-medium text-stone-900 hover:text-sage-700 inline-flex items-start gap-1 cursor-pointer">
+                      <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-medium text-stone-900 hover:text-brand-700 inline-flex items-start gap-1 cursor-pointer">
                         {c.title} <ExternalLink size={14} className="mt-1 flex-shrink-0 text-stone-400" />
                       </a>
                       <p className="text-xs text-stone-500">

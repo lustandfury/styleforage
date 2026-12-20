@@ -75,8 +75,8 @@ export const LookbookLogin: React.FC = () => {
 
           {/* Login Card */}
           <div className="bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-stone-100 p-8 md:p-10">
-            <div className="flex items-center justify-center w-14 h-14 bg-sage-50 rounded-xl mb-6 mx-auto">
-              <Lock className="w-6 h-6 text-sage-600" />
+            <div className="flex items-center justify-center w-14 h-14 bg-brand-50 rounded-xl mb-6 mx-auto">
+              <Lock className="w-6 h-6 text-brand-600" />
             </div>
 
             <h2 className="text-center text-xl font-medium text-stone-800 mb-2">
@@ -110,7 +110,7 @@ export const LookbookLogin: React.FC = () => {
                     w-full px-4 py-4 text-center text-lg font-medium tracking-wider
                     bg-stone-50 border-2 rounded-xl
                     placeholder:text-stone-400 placeholder:font-normal placeholder:tracking-normal
-                    focus:outline-none focus:bg-white focus:border-sage-500 focus:ring-2 focus:ring-sage-100
+                    focus:outline-none focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100
                     disabled:opacity-50 disabled:cursor-not-allowed
                     transition-all duration-200
                     ${error ? 'border-red-300 bg-red-50/50' : 'border-stone-200'}
@@ -156,7 +156,7 @@ export const LookbookLogin: React.FC = () => {
             Don't have a code?{' '}
             <a
               href="/contact"
-              className="text-sage-600 hover:text-sage-700 underline underline-offset-2"
+              className="text-brand-600 hover:text-brand-700 underline underline-offset-2"
             >
               Contact us
             </a>
