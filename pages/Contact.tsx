@@ -4,6 +4,8 @@ import { Instagram, Send } from 'lucide-react';
 import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
 import { Button } from '../components/ui/Button';
 import { cn } from '../utils/cn';
+import { ClosingComposer } from '../components/sections/TextRoz';
+import { Foot, SERVICE_NAV, TopBar, eyebrow, lede, wrap } from '../components/variants/SiteChrome';
 
 const FORM_NAME = 'contact';
 const TITLE = 'Contact | Style Forage';
@@ -70,7 +72,7 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <div>
+    <div className="bg-sand-50 font-sans text-stone-900 antialiased">
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
@@ -83,9 +85,11 @@ export const Contact: React.FC = () => {
         <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
+      {/* The marketing pages' top bar and footer (components/variants/SiteChrome.tsx), so /contact matches them */}
+      <TopBar nav={SERVICE_NAV} />
       {/* No fade-in here: the heading is the page's largest paint and should show with the prerendered HTML */}
-      <section className="border-t border-stone-100 bg-sand-50 py-20 md:py-32">
-        <div className="container mx-auto px-4">
+      <section className="bg-sand-50 pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className={wrap}>
           <EditorialSectionHeader
             number="05"
             label="Contact"
@@ -170,6 +174,21 @@ export const Contact: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* The text box the top bar's "Text Style Forage" opens, as on every other page */}
+      <section className="border-t border-stone-200 bg-sand-200 py-16 md:py-24">
+        <div className={wrap}>
+          <p className={eyebrow}>Prefer to text?</p>
+          <h2 className="mt-4 max-w-[18ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">
+            Tell Roz what’s coming up.
+          </h2>
+          <p className={`${lede} mt-4 max-w-[44ch]`}>You’ll hear how she’d approach it before you pay anything.</p>
+          <div className="mt-8">
+            <ClosingComposer buttonLabel="Text Style Forage" />
+          </div>
+        </div>
+      </section>
+      <Foot />
     </div>
   );
 };

@@ -133,7 +133,7 @@
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/c\/?$/.test(sfPath); // the /c test page skips the welcome (App.tsx)
+        var sfVariant = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) document.documentElement.classList.add('sf-welcoming');
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
@@ -147,6 +147,7 @@
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
+      "@id": "https://styleforage.com/#business",
       "name": "Style Forage",
       "description": "Personal wardrobe care in Toronto and worldwide: Roz keeps your wardrobe in step with your calendar on retainer, or styles one event.",
       "url": "https://styleforage.com",
@@ -179,8 +180,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://styleforage.com/wardrobe-retainer#service",
               "name": "The Wardrobe Retainer",
-              "description": "Your wardrobe looked after every season: edited around what you own, outfits planned for your calendar, tailoring, shopping, orders and returns handled."
+              "url": "https://styleforage.com/wardrobe-retainer",
+              "description": "Your wardrobe looked after every season, in person in Toronto and remotely elsewhere: edited around what you own, outfits planned for your calendar, tailoring, shopping, orders and returns handled. One quarter to start, then cancel any time before renewal."
             },
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -194,8 +197,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://styleforage.com/event-styling#service",
               "name": "Event Styling",
-              "description": "One finished look for a date that matters, mostly from what you own."
+              "url": "https://styleforage.com/event-styling",
+              "description": "One to three outfits for a date that matters, mostly from what you own, online and ready in 24 to 48 hours."
             },
             "price": 195,
             "priceCurrency": "CAD"

@@ -1,18 +1,19 @@
-import React, { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { useReducedMotion } from '../components/sections/year/yearData';
 import '../components/sections/year/year.css';
-import { ArrowRight, Check, Menu, MessageCircle, Plus, X } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { BehindStory } from '../components/variants/BehindStory';
-import { FoilMark, Wordmark } from '../components/variants/FoilMark';
 import { CallMock } from '../components/variants/CallMock';
-import { ImagePreferenceToggle } from '../components/look/LookMenu';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
 import { srcSetFor } from '../utils/srcSet';
-import { CHAT_RETAINER, RETAINER, startChat, useStickyCta } from '../components/variants/shared';
+import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
+import {
+  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
+} from '../components/variants/SiteChrome';
 
 /**
  * Variant D: A's structure and visual system carrying C's positioning (the retainer for long-hours
@@ -28,20 +29,6 @@ import { CHAT_RETAINER, RETAINER, startChat, useStickyCta } from '../components/
 // The member card (and GSAP, which flies it in) is far below the fold: it loads in its own chunk after the page
 const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').then((m) => ({ default: m.WardrobeCard })));
 
-const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
-const section = 'py-20 md:py-28';
-const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
-const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
-const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
-
-/** The monthly check-in, as an exchange: what the client sends, then the plan Roz texts back. */
-const CHECKIN_ASK = 'Busy stretch coming: board meeting mid-January, the team offsite, Sam’s wedding and a client dinner.';
-const CHECKIN_PLAN = [
-  { when: 'Jan 14', what: 'Board meeting', note: 'Your navy suit, with a new knit underneath.' },
-  { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag for three days, packed in layers.' },
-  { when: 'Feb 21', what: 'Sam’s wedding', note: 'Cocktail attire. The hem is already booked.' },
-  { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
-];
 const RITUALS = [
   { title: 'A wardrobe that works together', body: 'Style Forage starts with what you own and fills only the gaps, so every piece earns its place.' },
   { title: 'A short check-in each month', body: 'Send a note about what’s ahead. Your outfits are planned and waiting before the week begins.' },
@@ -61,7 +48,7 @@ const FAQS = [
   },
   {
     q: 'How does the retainer work?',
-    a: 'You pay one fee each season and Style Forage looks after your wardrobe for that whole stretch. The longer we work with you, the better we know what suits you.',
+    a: 'You pay one fee each season and Style Forage looks after your wardrobe for that whole stretch. It starts with one quarter; after that, you can cancel any time before it renews. The longer we work with you, the better we know what suits you.',
   },
   {
     q: 'Is clothing included?',
@@ -77,140 +64,6 @@ const FAQS = [
   },
 ];
 
-const NAV = [
-  { id: 'how', label: 'How it works' },
-  { id: 'behind', label: 'About' },
-  { id: 'services', label: 'Retainer' },
-  { id: 'questions', label: 'Questions' },
-  // Another page: never marked as the section you're in
-  { href: '/contact', label: 'Contact' },
-];
-
-/** Scroll distance (px) before the bar lifts off the page and becomes the floating pill */
-const FLOAT_AT = 100;
-
-/** Which section the reader is in (the last one whose top has passed a line 35% down the screen), how far down the page
- *  they are, and whether the bar should float. */
-function useTopBarScroll() {
-  const [state, setState] = useState({ floating: false, active: null as string | null, progress: 0 });
-  useEffect(() => {
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const line = window.innerHeight * 0.35;
-      let active: string | null = null;
-      for (const n of NAV) {
-        const el = n.id ? document.getElementById(n.id) : null;
-        if (el && el.getBoundingClientRect().top <= line) active = n.id;
-      }
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? Math.min(1, y / scrollable) : 0;
-      setState((s) => (s.floating === y > FLOAT_AT && s.active === active && Math.abs(s.progress - progress) < 0.002
-        ? s : { floating: y > FLOAT_AT, active, progress }));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-  return state;
-}
-
-/** Top bar, fixed to the screen. At the top of the page it sits flat on the hero, on the page's own margins; once you
- *  scroll it tightens into a floating pill (the old site's header) with a thin line showing how far down the page you
- *  are, and the link for the section you're reading is marked. Below 1280px the links and the Women / Men switch fold
- *  into a menu (from tablet width, Text Style Forage stays in the bar at the top of the page). */
-const TopBar: React.FC = () => {
-  const [open, setOpen] = useState(false);
-  const menuId = useId();
-  const { floating, active, progress } = useTopBarScroll();
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [open]);
-  const ease = 'duration-300 ease-out motion-reduce:transition-none';
-  return (
-    <header className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-[padding] ${ease} ${floating ? 'px-3 pt-3 sm:px-5' : ''}`}>
-      <div
-        className={`pointer-events-auto relative mx-auto flex items-center justify-between transition-[max-width,height,padding,background-color,box-shadow] ${ease} ${
-          floating
-            ? 'h-14 max-w-[1120px] rounded-full bg-[#FBF9F5]/85 pl-5 pr-2 shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:pl-6'
-            : 'h-16 max-w-[1200px] rounded-full px-5 sm:px-8 md:h-20 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12'
-        }`}
-      >
-        {/* How far down the page you are */}
-        <span aria-hidden className={`pointer-events-none absolute inset-x-7 bottom-[2px] h-[2px] overflow-hidden rounded-full transition-opacity ${ease} ${floating ? 'opacity-100' : 'opacity-0'}`}>
-          <span className="absolute inset-0 bg-stone-900 opacity-[0.08]" />
-          <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${progress * 100}%` }} />
-        </span>
-        <a href="/" className={`font-serif font-semibold uppercase tracking-[0.14em] text-stone-900 transition-[font-size] ${ease} ${floating ? 'text-[1.05rem] sm:text-[1.15rem]' : 'text-[1.15rem] sm:text-[1.35rem]'}`}>
-          <Wordmark />
-        </a>
-        <nav className="flex items-center gap-2 text-sm font-medium text-stone-700" aria-label="Page">
-          <ul className="mr-2 hidden items-center gap-0.5 xl:flex">
-            {NAV.map((n) => (
-              <li key={n.label}>
-                <a href={n.href ?? `#${n.id}`} aria-current={n.id && active === n.id ? 'location' : undefined}
-                  className={`block whitespace-nowrap rounded-full px-3 py-2 transition-colors duration-200 ${active === n.id ? 'bg-stone-900/[0.06] text-stone-900' : 'hover:bg-stone-900/[0.05] hover:text-stone-900'}`}>
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          {/* Women / Men imagery: the site's own switch, shared with the home page */}
-          <ImagePreferenceToggle className="hidden xl:grid" small />
-          <button
-            type="button"
-            onClick={() => startChat(CHAT_RETAINER.general)}
-            className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}
-          >
-            {/* At the top of the page only, from tablet width up: once you scroll, the floating button (StickyCta) takes over */}
-            <MessageCircle size={15} aria-hidden />
-            Text Style Forage
-          </button>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={menuId}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-            className={`grid h-11 w-11 place-items-center rounded-full text-stone-900 xl:hidden ${floating ? '-mr-1' : '-mr-2'}`}
-          >
-            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
-          </button>
-        </nav>
-      </div>
-      <div
-        id={menuId}
-        hidden={!open}
-        className={`pointer-events-auto mt-2 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl md:ml-auto md:max-w-sm xl:hidden ${floating ? 'md:mr-0' : 'mx-4 md:mr-8'}`}
-      >
-        <ul>
-          {NAV.map((n) => (
-            <li key={n.label}>
-              <a href={n.href ?? `#${n.id}`} onClick={() => setOpen(false)} aria-current={n.id && active === n.id ? 'location' : undefined}
-                className={`flex min-h-[48px] items-center rounded-xl px-4 text-[16px] font-medium text-stone-900 hover:bg-stone-50 ${active === n.id ? 'bg-stone-50' : ''}`}>
-                {n.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-1 border-t border-stone-100 px-4 pt-4 pb-2">
-          <p className="mb-2 text-[13px] text-stone-500">Show photos of</p>
-          <ImagePreferenceToggle className="" />
-        </div>
-      </div>
-    </header>
-  );
-};
 
 const Hero: React.FC = () => (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
@@ -391,17 +244,6 @@ const MORNING = {
   women: { src: '/images/morning-women.webp', position: '76% 35%' },
   men: { src: '/images/morning-men.webp', position: '68% 40%' },
 };
-const useImagePref = (): 'women' | 'men' => {
-  const [pref, setPref] = useState<'women' | 'men'>(() => {
-    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
-  });
-  useEffect(() => {
-    const update = (e: Event) => setPref((e as CustomEvent).detail === 'men' ? 'men' : 'women');
-    window.addEventListener('sf-image-preference-change', update);
-    return () => window.removeEventListener('sf-image-preference-change', update);
-  }, []);
-  return pref;
-};
 
 /**
  * Played by scrolling, like the check-in: first today's note lands on the client's phone, then the retainer's list
@@ -429,12 +271,15 @@ const How: React.FC = () => {
       setNoteIn(note);
       if (!note) return setShown(0);
       if (window.matchMedia('(min-width: 1024px)').matches) {
-        // Side by side, the list is already in view: it fills in over the next stretch, as the photo keeps rising
-        const p = Math.min(1, Math.max(0, (land - foot) / (vh * 0.4)));
+        // Side by side, the list is already in view: it fills in as the photo finishes rising, and is complete by the
+        // time the whole photo (and the list beside it) is on screen
+        const done = vh * 0.92;
+        const p = Math.min(1, Math.max(0, (land - foot) / (land - done)));
         setShown(Math.round(p * RITUALS.length));
       } else {
-        // Stacked, the list follows its own position
-        setShown(Math.round(scrollProgress(listRef.current, 0.6) * RITUALS.length));
+        // Stacked, the list follows its own position, starting as it comes up the screen and complete once all of
+        // it is in view
+        setShown(Math.round(scrollProgress(listRef.current, 0.9) * RITUALS.length));
       }
     },
     () => {
@@ -562,20 +407,23 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about a retainer
           </Button>
+          <a href="/wardrobe-retainer" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
+            What’s included in the retainer <ArrowRight size={14} aria-hidden />
+          </a>
         </article>
         </div>
 
         <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Start here</p>
           <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Event Styling</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">One finished look for a date that matters, mostly from what you own.</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">One to three outfits for a date that matters, mostly from what you own.</p>
           <p className="mt-8 flex items-baseline gap-2 text-stone-900">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>
           </p>
           <p className="mt-2 text-[14px] text-stone-600">Go on retainer within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
-            {['A look built around pieces you own', 'Options for any gaps, priced for your approval', 'Orders, returns and alterations handled'].map((item) => (
+            {['Outfits built around pieces you own', 'Options for any gaps, priced for your approval', 'Orders, returns and alterations handled', 'Online, ready in 24 to 48 hours'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
@@ -586,6 +434,9 @@ const Pricing: React.FC = () => {
           <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
           </Button>
+          <a href="/event-styling" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
+            More about Event Styling <ArrowRight size={14} aria-hidden />
+          </a>
         </article>
       </div>
       <p className="mt-6 max-w-[60ch] text-[14px] leading-[1.55] text-stone-500">
@@ -597,28 +448,6 @@ const Pricing: React.FC = () => {
   );
 };
 
-const Questions: React.FC = () => (
-  <section id="questions" className={`${section} scroll-mt-4 bg-sand-50`}>
-    <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
-      <div>
-        <p className={eyebrow}>Questions</p>
-        <h2 className={`${h2} mt-4`}>Before you text.</h2>
-      </div>
-      <div className="mt-10 divide-y divide-stone-200 border-y border-stone-200 md:mt-0">
-        {FAQS.map(({ q, a }, i) => (
-          // The first answer starts open, to show the list opens; the rest stay closed
-          <details key={q} className="group" open={i === 0}>
-            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-              <span className="text-[17px] font-semibold leading-snug text-stone-900">{q}</span>
-              <Plus size={20} className="shrink-0 text-stone-500 transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden />
-            </summary>
-            <p className="max-w-[60ch] pb-6 text-[16px] leading-[1.6] text-stone-600">{a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-);
 
 const Closing: React.FC = () => (
   <section className={`${section} border-t border-stone-200 bg-sand-200`}>
@@ -634,41 +463,6 @@ const Closing: React.FC = () => (
   </section>
 );
 
-const Foot: React.FC = () => (
-  <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-14">
-    {/* Signed off with the card's mark in gold foil, over the wordmark */}
-    <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
-      <FoilMark className="h-[96px]" />
-      <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
-      <p className="mt-2">Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
-      <a href="/contact" className="mt-3 underline underline-offset-4 hover:text-stone-900">Contact</a>
-    </div>
-  </footer>
-);
-
-/** The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
- *  scrolled away, and steps aside while another way to text (pricing, the closing box, the footer) is on screen. */
-const StickyCta: React.FC = () => {
-  const show = useStickyCta('d-hero');
-  return (
-    <div
-      className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
-        show ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-      }`}
-      aria-hidden={!show || undefined}
-    >
-      <button
-        type="button"
-        tabIndex={show ? 0 : -1}
-        onClick={() => startChat(CHAT_RETAINER.general)}
-        className={`flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand pl-2.5 pr-6 text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] cursor-pointer transition-[translate,background-color] duration-200 hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-0 motion-reduce:hover:translate-y-0 ${show ? 'pointer-events-auto' : ''}`}
-      >
-        <RozAvatar className="ring-2 ring-white/80" />
-        Text Style Forage
-      </button>
-    </div>
-  );
-};
 
 // Anchors the rest of the site (header, footer, old links) points at on the home page, mapped to this page's sections
 const ANCHOR_ALIASES: Record<string, string> = {
@@ -680,7 +474,8 @@ const ANCHOR_ALIASES: Record<string, string> = {
 };
 
 // The search title leads with what people search for; the tagline stays the social share title
-const TITLE = 'Style Forage | Personal Stylist on Retainer in Toronto';
+// /wardrobe-retainer owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
+const TITLE = 'Style Forage | Personal Stylist in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
 // Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
@@ -730,7 +525,7 @@ export const VariantD: React.FC = () => {
       <How />
       <BehindStory />
       <Pricing />
-      <Questions />
+      <Questions faqs={FAQS} />
       <Closing />
       <Foot />
       <StickyCta />

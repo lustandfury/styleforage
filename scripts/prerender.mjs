@@ -134,6 +134,10 @@ async function main() {
         dropDuplicates('meta[property^="og:"]', 'property');
         dropDuplicates('meta[name^="twitter:"]', 'name');
         dropDuplicates('meta[name="description"]', 'name');
+        // Portals the app renders into <body> (the member card's stage) live outside #root, so the app never
+        // replaces them when it starts: captured, they'd stay as a second, unstyled copy (card text and QR code in the
+        // HTML crawlers read). The app draws its own when it runs.
+        document.querySelectorAll('body > .membership-stage').forEach((el) => el.remove());
       });
 
       // Vite adds a stylesheet and modulepreload links to <head> for each lazy chunk the page loaded (the member

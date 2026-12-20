@@ -4,8 +4,9 @@ How the site looks, moves and behaves, written so that a change comes out right 
 every UI change here. When the code and this page disagree, check the code, fix whichever is wrong, and keep them in
 step in the same commit.
 
-The live reference is the home page, `pages/VariantD.tsx`, and the parts in `components/variants/` and
-`components/sections/`. Admin, lookbooks and checkout keep an older house style; the rules below still apply to new
+The live reference is the home page, `pages/VariantD.tsx`, the offer pages in `pages/ServicePages.tsx`, and the parts in
+`components/variants/` (the shared top bar, footer, floating pill, questions list and type constants are in
+`components/variants/SiteChrome.tsx`) and `components/sections/`. Admin, lookbooks and checkout keep an older house style; the rules below still apply to new
 work there (states, colour, accessibility), but don't restyle those pages unasked.
 
 ## Before you ship any UI: the checklist
@@ -65,7 +66,7 @@ Rules:
 Two self-hosted variable fonts (see `AGENTS.md`, Performance): **Cormorant Garamond** (`font-serif`) for headlines,
 numerals and the wordmark, **Inter** (`font-sans`) for everything else.
 
-The home page defines its type as constants at the top of `pages/VariantD.tsx`; reuse them rather than retyping:
+The marketing pages share their type as constants exported from `components/variants/SiteChrome.tsx`; reuse them rather than retyping:
 
 | Name | Classes | Use |
 | --- | --- | --- |

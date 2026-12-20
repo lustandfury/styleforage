@@ -69,11 +69,15 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
     land.current = () => { if (!started) run(); };
     const timers: number[] = [];
     const counter = { value: SAMPLE_PREVIOUS_SAVINGS };
+    // Already past it: the page opened (a refresh, a restored scroll position) with the card above the screen, where
+    // the fly-in never plays and the in-view check never passes, so the panel would wait forever. Plug it in now.
+    const passed = () => { if (element.getBoundingClientRect().top < 0) land.current(); };
     const run = () => {
       started = true;
       if (feature) feature.dataset.card = 'plugged';
       observer.disconnect();
       window.removeEventListener('scroll', check);
+      window.removeEventListener('scroll', passed);
       if (clean) return;
       setToast(true);
       gsap.to(counter, {
@@ -101,8 +105,11 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       }
     }, { threshold: 0.6 });
     observer.observe(element);
+    window.addEventListener('scroll', passed, { passive: true });
+    passed();
     return () => {
       land.current = () => {};
+      window.removeEventListener('scroll', passed);
       if (feature) delete feature.dataset.card;
       observer.disconnect();
       window.removeEventListener('scroll', check);
