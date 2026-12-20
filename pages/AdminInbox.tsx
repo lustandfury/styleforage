@@ -752,9 +752,9 @@ export const AdminInbox: React.FC = () => {
             <div className="space-y-3">
               <p className={labelClass}>Payment links (Stripe), used in offers</p>
               {([
-                ['eventReadiness', 'Event Styling ($195)'],
-                ['retainerUpgrade', 'Wardrobe Retainer, first quarter after Event Styling ($1,305)'],
-                ['retainer', 'Wardrobe Retainer, quarterly ($1,500)'],
+                ['eventReadiness', 'One event ($195)'],
+                ['retainerUpgrade', 'Ongoing, first quarter after One event ($1,305)'],
+                ['retainer', 'Ongoing, quarterly ($1,500)'],
               ] as const).map(([key, label]) => (
                 <div key={key}>
                   <label htmlFor={`s-${key}`} className="text-xs text-stone-500">{label}</label>

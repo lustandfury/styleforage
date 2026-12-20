@@ -7,7 +7,7 @@ import { FoilMark, Wordmark } from './FoilMark';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
 
 /**
- * The marketing pages' shared frame and type (the home page, /wardrobe-retainer, /event-styling): the floating top
+ * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
  * bar, the footer, the floating "Text Style Forage" button, the questions list and the section styles. Moved out of
  * pages/VariantD.tsx so the service pages look and behave exactly like the home page.
  *
@@ -22,11 +22,11 @@ export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] trackin
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
 /** The monthly check-in, as an exchange: what the client sends, then the plan Roz texts back. */
-export const CHECKIN_ASK = 'Busy stretch coming: board meeting mid-January, the team offsite, Sam’s wedding and a client dinner.';
+export const CHECKIN_ASK = 'Busy stretch coming: board meeting mid-January, the team offsite, a podcast taping and a client dinner.';
 export const CHECKIN_PLAN = [
   { when: 'Jan 14', what: 'Board meeting', note: 'Your navy suit, with a new knit underneath.' },
   { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag for three days, packed in layers.' },
-  { when: 'Feb 21', what: 'Sam’s wedding', note: 'Cocktail attire. The hem is already booked.' },
+  { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: a solid knit, no fine stripes.' },
   { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
 ];
 
@@ -44,8 +44,8 @@ export const HOME_NAV: NavItem[] = [
 
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
-  { href: '/wardrobe-retainer', label: 'The Wardrobe Retainer' },
-  { href: '/event-styling', label: 'Event Styling' },
+  { href: '/ongoing', label: 'Ongoing' },
+  { href: '/one-event', label: 'One event' },
   { href: '/#behind', label: 'About Roz' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -234,8 +234,8 @@ const FOOT_GROUPS: { title: string; links: { href: string; label: string; extern
   {
     title: 'Work with Style Forage',
     links: [
-      { href: '/wardrobe-retainer', label: 'The Wardrobe Retainer' },
-      { href: '/event-styling', label: 'Event Styling' },
+      { href: '/ongoing', label: 'Ongoing' },
+      { href: '/one-event', label: 'One event' },
       { href: '/#services', label: 'Price' },
     ],
   },

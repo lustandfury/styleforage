@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { srcSetFor } from '../../utils/srcSet';
 import {
-  resortPieces, workPieces, giftPieces,
+  tripPieces, workPieces, giftPieces,
   mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
 } from '../../data/occasionPieces';
 import { keynotePieces } from './KeynotePieces';
@@ -19,13 +19,13 @@ const ALL_EXAMPLES = [
     menPieces: mensKeynotePieces,
   },
   {
-    name: 'Trip', occasion: 'A resort weekend with friends', photo: '/images/trip-woman.webp',
+    name: 'Trip', occasion: 'Client meetings in New York', photo: '/images/trip-woman.webp',
     photoPosition: '50% 30%', menPhotoPosition: '100% 100%', menPhotoScale: 1.5, // zoomed from the bottom-right corner, so it always fills the frame
     alt: 'A woman in a camel coat pulling a black carry-on along a wet path',
     menPhoto: '/images/hero-mens/resort.webp',
     menAlt: 'A man in a dark coat with a suitcase, travelling through the city',
-    menOccasion: 'A city trip with one carry-on',
-    pieces: resortPieces,
+    menOccasion: 'Client meetings in New York',
+    pieces: tripPieces,
     menPieces: mensTripPieces,
   },
   {
@@ -135,9 +135,9 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   }, []);
 
   const tabs = (
-        <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full grid-cols-4 rounded-full bg-stone-100 p-1">
+        <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full rounded-full bg-stone-100 p-1" style={{ gridTemplateColumns: `repeat(${examples.length}, minmax(0, 1fr))` }}>
           <div aria-hidden className="pointer-events-none absolute inset-1">
-            <div className="occ-pill relative h-full w-1/4 rounded-full bg-white text-brand-600 shadow-sm" style={{ transform: `translateX(${index * 100}%)` }}>
+            <div className="occ-pill relative h-full rounded-full bg-white text-brand-600 shadow-sm" style={{ width: `${100 / examples.length}%`, transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
                 <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
                   style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible && !welcoming ? undefined : 'paused' }}

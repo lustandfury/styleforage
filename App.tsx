@@ -22,6 +22,12 @@ const VariantC = lazy(() => import('./pages/VariantC').then(module => ({ default
 
 /** Retired addresses (/d, the home page's working address, and the old pages below): send them, with any query and
  *  anchor, to the home page */
+/** The offer pages' first addresses (Dec 20, renamed the same day): go to the new ones, keeping query and hash */
+const MovedTo: React.FC<{ to: string }> = ({ to }) => {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
+};
+
 const ToHome: React.FC = () => {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/', search, hash }} replace />;
@@ -66,7 +72,7 @@ const AppLayout = () => {
   // Header and Footer are gone
   // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
   // arriving from search or an AI answer land on the content, not a full-screen choice
-  const skipWelcome = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(location.pathname);
+  const skipWelcome = /^\/(c|ongoing|one-event)\/?$/.test(location.pathname);
   // The main site is light only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {
@@ -104,8 +110,10 @@ const AppLayout = () => {
               <Route path="/c" element={<VariantC />} />
               <Route path="/d" element={<ToHome />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/wardrobe-retainer" element={<WardrobeRetainer />} />
-              <Route path="/event-styling" element={<EventStyling />} />
+              <Route path="/ongoing" element={<WardrobeRetainer />} />
+              <Route path="/one-event" element={<EventStyling />} />
+              <Route path="/wardrobe-retainer" element={<MovedTo to="/ongoing" />} />
+              <Route path="/event-styling" element={<MovedTo to="/one-event" />} />
               <Route path="/book/*" element={<ToHome />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/inbox" element={<AdminInbox />} />

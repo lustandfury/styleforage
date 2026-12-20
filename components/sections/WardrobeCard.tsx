@@ -27,7 +27,7 @@ function useImagePreference(): ImagePreference {
 type Program = 'membership' | 'retainer';
 const WORDS: Record<Program, { program: string; founding: string; member: string; since: string; card: string }> = {
   membership: { program: 'Executive Membership', founding: 'Founding Member', member: 'Member', since: 'Member since', card: 'Membership card only' },
-  retainer: { program: 'Wardrobe Retainer', founding: 'Founding Client', member: 'Client', since: 'Client since', card: 'Client card only' },
+  retainer: { program: 'Private Client', founding: 'Founding Client', member: 'Client', since: 'Client since', card: 'Client card only' },
 };
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);

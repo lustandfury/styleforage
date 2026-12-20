@@ -35,7 +35,7 @@
     <!-- Primary Meta Tags -->
     <title>Style Forage | Personal Stylist on Retainer in Toronto</title>
     <!-- data-rh lets react-helmet-async replace this fallback with each page's own description instead of adding a second one -->
-    <meta name="description" content="Personal wardrobe care on retainer for long days in tech, finance, law and medicine: your wardrobe kept in step with your calendar. Toronto and worldwide." data-rh="true" />
+    <meta name="description" content="A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto &amp; worldwide." data-rh="true" />
     <meta name="author" content="Roslyn Costanzo" />
     <meta name="robots" content="index, follow" />
     <!-- Each indexable page sets its own canonical, og:url/title/description and twitter:* with react-helmet-async.
@@ -133,7 +133,7 @@
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
+        var sfVariant = /^\/(c|ongoing|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) document.documentElement.classList.add('sf-welcoming');
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
@@ -149,7 +149,7 @@
       "@type": "LocalBusiness",
       "@id": "https://styleforage.com/#business",
       "name": "Style Forage",
-      "description": "Personal wardrobe care in Toronto and worldwide: Roz keeps your wardrobe in step with your calendar on retainer, or styles one event.",
+      "description": "A personal stylist in Toronto and worldwide for professionals with high-visibility moments ahead: Roz works out how you come across and plans what you wear around your calendar, ongoing or for one event.",
       "url": "https://styleforage.com",
       "logo": "https://styleforage.com/images/app-icon.png",
       "image": "https://styleforage.com/images/roz.webp",
@@ -174,16 +174,16 @@
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Styling Services",
+        "name": "Services",
         "itemListElement": [
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://styleforage.com/wardrobe-retainer#service",
-              "name": "The Wardrobe Retainer",
-              "url": "https://styleforage.com/wardrobe-retainer",
-              "description": "Your wardrobe looked after every season, in person in Toronto and remotely elsewhere: edited around what you own, outfits planned for your calendar, tailoring, shopping, orders and returns handled. One quarter to start, then cancel any time before renewal."
+              "@id": "https://styleforage.com/ongoing#service",
+              "name": "Ongoing personal styling and wardrobe management",
+              "url": "https://styleforage.com/ongoing",
+              "description": "How you come across, worked out with Roz, then everything on your calendar planned for, in person in Toronto and remotely elsewhere: your wardrobe edited to match, what to wear planned ahead, tailoring, shopping, orders and returns handled. One quarter to start, then cancel any time before renewal."
             },
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -197,10 +197,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://styleforage.com/event-styling#service",
-              "name": "Event Styling",
-              "url": "https://styleforage.com/event-styling",
-              "description": "One to three outfits for a date that matters, mostly from what you own, online and ready in 24 to 48 hours."
+              "@id": "https://styleforage.com/one-event#service",
+              "name": "Personal styling for one event",
+              "url": "https://styleforage.com/one-event",
+              "description": "Help with one high-visibility moment, such as a talk, a podcast or video appearance, an interview or a first week in a new role: how to come across, then one to three outfits, online and ready in 24 to 48 hours."
             },
             "price": 195,
             "priceCurrency": "CAD"
