@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MessageCircle, Menu, Plus, X } from 'lucide-react';
+import { Instagram, MessageCircle, Menu, Plus, X } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { ImagePreferenceToggle } from '../look/LookMenu';
 import { FoilMark, Wordmark } from './FoilMark';
@@ -218,11 +218,26 @@ export const Questions: React.FC<{ faqs: Faq[]; title?: string; eyebrowText?: st
   </section>
 );
 
-/** The footer's links: the two offers and Contact */
-const FOOT_LINKS = [
-  { href: '/wardrobe-retainer', label: 'The Wardrobe Retainer' },
-  { href: '/event-styling', label: 'Event Styling' },
-  { href: '/contact', label: 'Contact' },
+/** The footer's links, in two groups: the offers, then Style Forage itself. The home page's sections are linked by
+ *  address (/#behind) so they work from every page; on the home page they scroll to the section. */
+const FOOT_GROUPS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+  {
+    title: 'Work with Style Forage',
+    links: [
+      { href: '/wardrobe-retainer', label: 'The Wardrobe Retainer' },
+      { href: '/event-styling', label: 'Event Styling' },
+      { href: '/#services', label: 'Price' },
+    ],
+  },
+  {
+    title: 'About',
+    links: [
+      { href: '/#behind', label: 'About Roz' },
+      { href: '/#questions', label: 'Questions' },
+      { href: '/contact', label: 'Contact' },
+      { href: 'https://instagram.com/styleforage', label: 'Instagram', external: true },
+    ],
+  },
 ];
 
 export const Foot: React.FC = () => (
@@ -231,12 +246,29 @@ export const Foot: React.FC = () => (
     <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
       <FoilMark className="h-[96px]" />
       <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
-      <p className="mt-2">Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
-      <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
-        {FOOT_LINKS.map((l) => (
-          <li key={l.href}><a href={l.href} className="underline underline-offset-4 hover:text-stone-900">{l.label}</a></li>
+      <nav aria-label="Footer" className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-16">
+        {FOOT_GROUPS.map((g) => (
+          <div key={g.title}>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">{g.title}</h2>
+            <ul className="mt-2 flex flex-wrap justify-center gap-x-5 text-[14px] text-stone-700">
+              {g.links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 hover:text-stone-900 hover:underline"
+                  >
+                    {l.external && <Instagram size={14} aria-hidden />}
+                    {l.label}
+                    {l.external && <span className="sr-only"> (opens in a new tab)</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </nav>
+      <p className="mt-6">Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
     </div>
   </footer>
 );
