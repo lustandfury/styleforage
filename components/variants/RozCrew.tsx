@@ -57,7 +57,7 @@ const PlannerMock = () => (
     <ul className="space-y-2">
       {[
         { mon: 'Feb', day: '27', name: 'Board meeting', meta: 'Outfit ready', flag: false },
-        { mon: 'Mar', day: '14', name: 'Spring gala', meta: 'Black tie · 3 weeks', flag: true },
+        { mon: 'Mar', day: '14', name: 'Industry awards', meta: 'Black tie · 3 weeks', flag: true },
         { mon: 'Mar', day: '22', name: 'Lisbon, 5 days', meta: 'Packing list started', flag: false },
       ].map((e) => (
         <li key={e.name} className="flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2">
@@ -112,7 +112,7 @@ const ConciergeMock = () => {
 
 const CREW = [
   { role: 'Forager', job: 'Sources pieces', Mock: ForagerMock, live: ['Checking 14 stores in your sizes', 'Found a navy knit, in stock', 'Watching two pieces for restock'] },
-  { role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, live: ['Flagged the gala, 3 weeks out', 'Added Lisbon to March', 'Reminder set for the board meeting'] },
+  { role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, live: ['Flagged the awards dinner, 3 weeks out', 'Added Lisbon to March', 'Reminder set for the board meeting'] },
   { role: 'Concierge', job: 'Orders and tailoring', Mock: ConciergeMock, live: ['Tailor pickup, Tuesday', 'Return sent for the loafers', 'Order arriving Thursday'] },
 ] as const;
 

@@ -145,8 +145,8 @@ const AboutRoz: React.FC = () => (
           magazines, written for luxury fashion titles and run PR for lifestyle brands.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
-          Now she looks after a small circle of clients: she learns what suits you, remembers what’s coming up, and is
-          honest about what works.
+          Now she looks after a small circle of clients: she learns how you want to come across, remembers what’s coming up,
+          and is honest about what works.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-stone-900">
           <a href="/#behind" className="inline-flex items-center gap-1.5 text-brand-600 underline underline-offset-4 hover:text-brand-700">
@@ -229,11 +229,11 @@ const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-
 const RETAINER_FAQS: Faq[] = [
   {
     q: 'How much does a personal stylist on retainer cost?',
-    a: `At Style Forage, $${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month, billed each season. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
+    a: `At Style Forage, ongoing help is $${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
   },
   {
     q: 'Is there a minimum commitment?',
-    a: 'The retainer starts with one quarter, three months. After that it renews each season, and you can cancel any time before the next renewal.',
+    a: 'It starts with one quarter, three months. After that it renews each quarter, and you can cancel any time before the next renewal.',
   },
   {
     q: 'How much of my time does it take?',
@@ -241,45 +241,45 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
-    a: 'No. The retainer starts with what you own and fills only real gaps. A wardrobe where everything works together usually means buying less, not more.',
+    a: 'Only what the next stretch calls for. Many clients start at a turning point, such as a new role or a more public one, so some change is often the point. Roz keeps what still works, spends where it will show, and you approve every cost first.',
   },
   {
     q: 'Do you work with clients outside Toronto?',
-    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, the retainer runs remotely: a call, photos of your wardrobe, and the same monthly check-ins by text.',
+    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, it runs remotely: a call, photos of your wardrobe, and the same monthly check-ins by text.',
   },
   {
     q: 'Who will I be talking to?',
-    a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but your looks and your questions go to her.',
+    a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
   },
   {
     q: 'Do you dress men too?',
-    a: 'Yes. The retainer works the same way for men and women.',
+    a: 'Yes. It works the same way for men and women.',
   },
   {
     q: 'Can I try it first?',
-    a: `Yes. Start with Event Styling for one event, $${RETAINER.event}. If you go on retainer within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
+    a: `Yes. Start with one event, $${RETAINER.event}. If you continue with ongoing help within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
   },
 ];
 
 const RETAINER_SUMMARY =
-  `The Wardrobe Retainer keeps a personal stylist looking after your wardrobe all year. Style Forage edits what you own, ` +
-  `plans outfits ahead of what’s on your calendar, and takes care of tailoring, shopping, orders and returns. It’s ` +
-  `$${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else.`;
+  `Ongoing help from Roz, a personal stylist: she works out how you want to come across, then plans what you wear ` +
+  `around everything on your calendar. Your wardrobe is edited to match, and tailoring, shopping and returns are ` +
+  `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else.`;
 
 const RETAINER_INCLUDED = [
-  { title: 'A wardrobe built around what you own', body: 'We start with your closet, keep what works and fill only the gaps, so every piece goes with the rest.' },
-  { title: 'Outfits planned for your calendar', body: 'A short check-in each month. Tell us what’s ahead and your outfits are planned before the week begins.' },
+  { title: 'How you want to come across', body: 'First, the thinking: where your work is going, the rooms you’ll be in and what you want people to take away. Everything else follows from it.' },
+  { title: 'A wardrobe for where you’re headed', body: 'What still fits that picture stays; what doesn’t is replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
+  { title: 'Planned for your calendar', body: 'A short check-in each month. Tell us what’s ahead and every decision is made before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations are arranged for you. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
-  { title: 'Discounts passed on', body: 'If a retailer gives us a discount on your purchase, the full discount is yours.' },
-  { title: 'Roz, a text away', body: 'Your looks and your questions go to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
+  { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
 const RETAINER_STEPS = [
   { title: 'Your first text', body: 'Tell Roz what’s coming up. You’ll hear how she’d approach it before you pay anything.' },
-  { title: 'A call, then your closet', body: 'It starts with a call. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, you share photos of your wardrobe.' },
-  { title: 'A check-in each month', body: 'Send a note about the next 60 to 90 days: a board meeting, an offsite, a wedding, a trip.' },
-  { title: 'Outfits before you need them', body: 'Each plan arrives ahead of time, built mostly from what you own.' },
+  { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, you share photos of your wardrobe.' },
+  { title: 'A check-in each month', body: 'Send a note about the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
+  { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
   { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background, with every cost approved by you.' },
 ];
 
@@ -312,13 +312,13 @@ export const WardrobeRetainer: React.FC = () => {
       <Head
         path="/wardrobe-retainer"
         title="Personal Stylist on Retainer in Toronto | Style Forage"
-        shareTitle="The Wardrobe Retainer | Style Forage"
-        description={`Keep a personal stylist on retainer. Style Forage plans your outfits around your calendar and handles tailoring, shopping and returns. $${RETAINER.quarter.toLocaleString()} a quarter.`}
-        name="The Wardrobe Retainer"
+        shareTitle="Your whole calendar, handled | Style Forage"
+        description={`Ongoing help from a personal stylist: how you come across, worked out, then planned around your calendar, with tailoring and shopping handled. $${RETAINER.quarter.toLocaleString()} a quarter.`}
+        name="Ongoing"
         faqs={RETAINER_FAQS}
         schema={{
           '@type': 'Service',
-          name: 'The Wardrobe Retainer',
+          name: 'Ongoing personal styling and wardrobe management',
           serviceType: 'Personal styling and wardrobe management',
           description: RETAINER_SUMMARY,
           areaServed: [{ '@type': 'City', name: 'Toronto' }, 'Worldwide'],
@@ -332,8 +332,8 @@ export const WardrobeRetainer: React.FC = () => {
       />
       <Hero
         id="retainer-hero"
-        kicker="Personal stylist on retainer · Toronto & remote"
-        title="The Wardrobe Retainer"
+        kicker="Ongoing · Toronto & remote"
+        title="Your whole calendar, handled."
         summary={RETAINER_SUMMARY}
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -341,7 +341,7 @@ export const WardrobeRetainer: React.FC = () => {
             <span className="text-[15px] text-stone-500">a quarter · about ${RETAINER.monthly} a month</span>
           </p>
         }
-        cta={{ label: 'Ask about a retainer', chat: CHAT_RETAINER.retainer }}
+        cta={{ label: 'Ask about ongoing help', chat: CHAT_RETAINER.retainer }}
         aside={<a href="/event-styling" className={textLink}>Or start with one event <ArrowRight size={15} aria-hidden /></a>}
         photo={{
           women: '/images/morning-women.webp',
@@ -353,9 +353,9 @@ export const WardrobeRetainer: React.FC = () => {
       <AtAGlance
         facts={[
           ['Price', `$${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month`],
-          ['Term', 'One quarter to start, then season by season'],
+          ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
-          ['For', 'Men and women with full calendars'],
+          ['For', 'Professionals with visible, full calendars'],
           ['Clothing', 'Separate, and you approve every cost'],
         ]}
       />
@@ -364,16 +364,17 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
           <div>
             <p className={eyebrow}>Who it’s for</p>
-            <h2 className={`${h2} mt-4 max-w-[12ch]`}>For days that are already spoken for.</h2>
+            <h2 className={`${h2} mt-4 max-w-[12ch]`}>For when more people are watching.</h2>
           </div>
           <div className="mt-8 space-y-4 md:mt-2">
             <p className={`${lede} max-w-[52ch]`}>
-              Client meetings, long shifts, travel, a full calendar at home. You’d rather not spend a Sunday in a fitting
-              room or an evening on returns. You already pay people to look after parts of your life, and your wardrobe can
-              be one of them.
+              A new title, a first podcast, a board seat, a round to raise. How you come across matters more than it used
+              to, and your days are already spoken for. You’d rather decide it once, with someone who knows, than work it
+              out again in front of the closet every morning.
             </p>
             <p className={`${lede} max-w-[52ch]`}>
-              It’s built for people in tech, finance, law, consulting and medicine. The retainer works the same way for men and women.
+              You already pay people to look after parts of your life; this is the most visible one. It’s built for people
+              in tech, finance, law, consulting and medicine, and works the same way for men and women.
             </p>
           </div>
         </div>
@@ -382,7 +383,7 @@ export const WardrobeRetainer: React.FC = () => {
       <section className={`${section} border-t border-stone-200 bg-white`}>
         <div className={wrap}>
           <p className={eyebrow}>What’s included</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>Your wardrobe, looked after every season.</h2>
+          <h2 className={`${h2} mt-4 max-w-[16ch]`}>How you show up, looked after.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {RETAINER_INCLUDED.map((r) => (
               <li key={r.title} className="border-t border-stone-200 pt-5">
@@ -397,7 +398,7 @@ export const WardrobeRetainer: React.FC = () => {
       <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
-            <p className={eyebrow}>How a season works</p>
+            <p className={eyebrow}>How a quarter works</p>
             <h2 className={`${h2} mt-4 max-w-[14ch]`}>A note each month. The rest is handled.</h2>
             <div className="mt-12"><Steps steps={RETAINER_STEPS} /></div>
           </div>
@@ -409,24 +410,23 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16`}>
           <div>
             <p className={eyebrow}>Price</p>
-            <h2 className={`${h2} mt-4`}>One fee each season.</h2>
+            <h2 className={`${h2} mt-4`}>One fee each quarter.</h2>
             <p className={`${lede} mt-5 max-w-[40ch]`}>
-              The retainer starts with one quarter. After that it renews each season, and you can cancel any time before the next renewal.
+              It starts with one quarter. After that it renews each quarter, and you can cancel any time before the next renewal.
             </p>
           </div>
           <article className="mt-10 rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 shadow-xl md:mt-0 md:p-10">
-            <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">The Wardrobe Retainer</h3>
+            <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
             <p className="mt-6 flex items-baseline gap-2">
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
               <span className="text-[15px] text-stone-500">a quarter</span>
             </p>
-            <p className="mt-2 text-[14px] text-stone-500">That’s about ${RETAINER.monthly} a month, billed each season.</p>
+            <p className="mt-2 text-[14px] text-stone-500">That’s about ${RETAINER.monthly} a month, billed each quarter.</p>
             <Ticks
               tone="gold"
               className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
               items={[
                 'Clothing and alterations are separate, and you approve every cost first',
-                'Any retailer discount we get on your purchases is passed on in full',
                 'One quarter to start, then cancel any time before renewal',
               ]}
             />
@@ -435,11 +435,11 @@ export const WardrobeRetainer: React.FC = () => {
               The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
             </p>
             <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-8">
-              <MessageCircle size={17} aria-hidden /> Ask about a retainer
+              <MessageCircle size={17} aria-hidden /> Ask about ongoing help
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Not ready for a season? Start with <a href="/event-styling" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">Event Styling</a> for
-              ${RETAINER.event}. Go on retainer within 30 days and the full ${RETAINER.event} counts toward your first quarter.
+              Not ready for a quarter? Start with <a href="/event-styling" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">one event</a> for
+              ${RETAINER.event}. Continue within 30 days and the full ${RETAINER.event} counts toward your first quarter.
             </p>
           </article>
         </div>
@@ -459,7 +459,7 @@ export const WardrobeRetainer: React.FC = () => {
 const EVENT_FAQS: Faq[] = [
   {
     q: 'How much does a stylist for one event cost?',
-    a: `Event Styling with Style Forage is $${RETAINER.event} for one event. Clothing and alterations are extra, and you approve each cost first.`,
+    a: `With Style Forage, one event is $${RETAINER.event}. Clothing and alterations are extra, and you approve each cost first.`,
   },
   {
     q: 'How quickly will I get my outfits?',
@@ -467,44 +467,49 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'How many outfits do I get?',
-    a: 'One to three, depending on the event. A dinner may need one look; a wedding weekend or a conference may need three.',
+    a: 'One to three, depending on the event. A board meeting may need one outfit; a two-day conference may need three.',
   },
   {
     q: 'Do I have to buy something new?',
-    a: 'No. Your outfits are built mostly from what you own. New pieces are suggested only for real gaps, each with its price, and only bought with your approval.',
+    a: 'No. Roz starts with your closet. New pieces are suggested only where they’ll make a difference, each with its price, and only bought with your approval.',
   },
   {
     q: 'Can you help if I’m not in Toronto?',
-    a: 'Yes. Event Styling is done online, so it works wherever you are.',
+    a: 'Yes. It’s done online, so it works wherever you are.',
   },
   {
-    q: 'Do you style men?',
-    a: 'Yes. Event Styling works the same way for men and women.',
+    q: 'Do you work with men?',
+    a: 'Yes. It works the same way for men and women.',
+  },
+  {
+    q: 'Do you help with personal events too, like weddings?',
+    a: 'Yes. Most clients come for work moments, but a wedding or a milestone dinner works the same way.',
   },
   {
     q: 'What if I need help with more than one event?',
-    a: `The Wardrobe Retainer covers everything on your calendar for $${RETAINER.quarter.toLocaleString()} a quarter. If you join within 30 days, your $${RETAINER.event} counts in full toward your first quarter.`,
+    a: `Ongoing help covers everything on your calendar for $${RETAINER.quarter.toLocaleString()} a quarter. If you join within 30 days, your $${RETAINER.event} counts in full toward your first quarter.`,
   },
 ];
 
 const EVENT_SUMMARY =
-  `Event Styling gets you ready for one date that matters: a wedding, an interview, a talk or a dinner. Roz puts together ` +
-  `one to three outfits, mostly from what you already own, suggests pieces for any gaps and handles orders, returns and ` +
-  `alterations. It’s $${RETAINER.event} for one event, online, ready in 24 to 48 hours.`;
+  `Help from Roz, a personal stylist, for one high-visibility moment: a talk, a podcast or video appearance, an ` +
+  `interview, a first week in a new role. She works out how you should come across in that room, puts together one to ` +
+  `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
+  `online, ready in 24 to 48 hours.`;
 
 const OCCASIONS = [
-  { title: 'Weddings', body: 'As a guest or in the wedding party, from the ceremony to the after-party.' },
-  { title: 'Interviews and new roles', body: 'A pitch, a panel interview, or your first week somewhere new.' },
-  { title: 'Talks and panels', body: 'On stage, on camera or on a conference badge.' },
-  { title: 'Galas and awards', body: 'Black tie, cocktail, or the dress code nobody can quite explain.' },
-  { title: 'Client dinners', body: 'Straight from the office, with one easy swap.' },
-  { title: 'Photo shoots', body: 'Headshots, a company page, a profile that needs updating.' },
+  { title: 'Talks and panels', body: 'A keynote, a conference panel, or moderating a room that knows you.' },
+  { title: 'Podcasts and video', body: 'A podcast circuit, a YouTube interview, an investor’s video series. Dressed for the frame, not the room.' },
+  { title: 'Interviews and new roles', body: 'A panel interview, a pitch, or your first week somewhere new.' },
+  { title: 'Board and investor meetings', body: 'A first board meeting, a fundraising round, the quarterly review.' },
+  { title: 'Headshots and profiles', body: 'A company page, a press kit, a profile that needs updating.' },
+  { title: 'Awards and black tie', body: 'Awards dinners, charity galas and industry nights, and the dress code nobody can quite explain.' },
 ];
 
 const EVENT_STEPS = [
-  { title: 'Text Roz about the event', body: 'What it is, when and where, the dress code and how you’d like to come across.' },
+  { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Share a few photos of what you own, or talk it through on a quick call, so she builds from your wardrobe.' },
-  { title: 'Get your outfits', body: 'One to three looks within 24 to 48 hours, with anything missing priced for your approval.' },
+  { title: 'Get the plan', body: 'How to come across, and one to three outfits to do it, within 24 to 48 hours. Anything missing is priced for your approval.' },
   { title: 'Wear it', body: 'Anything ordered, returned or altered is handled for you.' },
 ];
 
@@ -514,14 +519,14 @@ export const EventStyling: React.FC = () => {
     <div className="bg-sand-50 font-sans text-stone-900 antialiased">
       <Head
         path="/event-styling"
-        title="Event Styling: A Stylist for One Event | Style Forage"
-        shareTitle="Event Styling | Style Forage"
-        description={`One to three outfits for a wedding, interview, talk or dinner, built mostly from what you own and ready in 24 to 48 hours. Online, $${RETAINER.event}.`}
-        name="Event Styling"
+        title="A Personal Stylist for One Event | Style Forage"
+        shareTitle="Your next big moment, handled | Style Forage"
+        description={`A personal stylist for one high-visibility moment: a talk, a podcast, an interview, a first week. How to come across, then the outfits. Online, $${RETAINER.event}.`}
+        name="One event"
         faqs={EVENT_FAQS}
         schema={{
           '@type': 'Service',
-          name: 'Event Styling',
+          name: 'Personal styling for one event',
           serviceType: 'Online personal styling for an event',
           description: EVENT_SUMMARY,
           areaServed: 'Worldwide',
@@ -531,8 +536,8 @@ export const EventStyling: React.FC = () => {
       />
       <Hero
         id="event-hero"
-        kicker="Online styling for one event · anywhere"
-        title="Event Styling"
+        kicker="One event · online, anywhere"
+        title="Your next big moment, handled."
         summary={EVENT_SUMMARY}
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -541,7 +546,7 @@ export const EventStyling: React.FC = () => {
           </p>
         }
         cta={{ label: 'Start with one event', chat: CHAT_RETAINER.event }}
-        aside={<a href="/wardrobe-retainer" className={textLink}>Or keep Roz on retainer <ArrowRight size={15} aria-hidden /></a>}
+        aside={<a href="/wardrobe-retainer" className={textLink}>Or get ongoing help <ArrowRight size={15} aria-hidden /></a>}
         photo={{
           women: '/images/keynote/outfit.webp',
           men: '/images/keynote/outfit-mens.webp',
@@ -562,7 +567,7 @@ export const EventStyling: React.FC = () => {
       <section className={`${section} bg-sand-50`}>
         <div className={wrap}>
           <p className={eyebrow}>Good for</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>The dates you want to get right.</h2>
+          <h2 className={`${h2} mt-4 max-w-[16ch]`}>The moments when people are watching.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {OCCASIONS.map((o) => (
               <li key={o.title} className="border-t border-stone-200 pt-5">
@@ -578,12 +583,12 @@ export const EventStyling: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How it works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>From one text to a finished look.</h2>
+            <h2 className={`${h2} mt-4 max-w-[14ch]`}>From one text to a decision.</h2>
             <div className="mt-12"><Steps steps={EVENT_STEPS} /></div>
           </div>
           <article id="price" data-variant-pricing className="mt-14 scroll-mt-24 rounded-[20px] border border-stone-200 bg-white p-6 md:p-10 lg:sticky lg:top-28 lg:mt-24">
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Price</p>
-            <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Event Styling</h3>
+            <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
             <p className="mt-6 flex items-baseline gap-2">
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
               <span className="text-[15px] text-stone-500">one event</span>
@@ -591,9 +596,10 @@ export const EventStyling: React.FC = () => {
             <Ticks
               className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
               items={[
-                'One to three outfits, built mostly from what you own',
-                'Options for any gaps, priced for your approval',
-                'Orders, returns and alterations handled',
+                'How to come across in that room, decided with you',
+                'One to three outfits, from your closet first',
+                'Anything missing priced for your approval, then ordered',
+                'Returns and alterations handled',
                 'Ready in 24 to 48 hours',
               ]}
             />
@@ -601,8 +607,8 @@ export const EventStyling: React.FC = () => {
               Start with one event
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Clothing and alterations are separate. Want this for everything on your calendar? The{' '}
-              <a href="/wardrobe-retainer" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">Wardrobe Retainer</a> is
+              Clothing and alterations are separate. Want this for everything on your calendar?{' '}
+              <a href="/wardrobe-retainer" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">Ongoing help</a> is
               ${RETAINER.quarter.toLocaleString()} a quarter, and your ${RETAINER.event} counts toward it if you join within 30 days.
             </p>
           </article>
@@ -611,7 +617,7 @@ export const EventStyling: React.FC = () => {
 
       <AboutRoz />
       <Questions faqs={EVENT_FAQS} className="border-t border-stone-200 bg-white" />
-      <Closing title="What’s the occasion?" body="Tell Roz about it. You’ll hear how she’d approach it before you pay anything." />
+      <Closing title="What’s coming up?" body="Tell Roz about it. You’ll hear how she’d approach it before you pay anything." />
       <Foot />
       <StickyCta heroId="event-hero" />
     </div>

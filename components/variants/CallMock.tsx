@@ -38,10 +38,10 @@ const CLIENT = {
 
 /** One frame per beat of the call. `pieces`: how many of the look's pieces are on screen; `ordered`: the preorder has gone in. */
 const FRAMES = [
-  { clock: '00:12', roz: ROZ_TALKING, caption: 'Saturday’s the gala? Show me the blazer you mentioned.', pieces: 0 },
-  { clock: '01:48', roz: ROZ_LEANING_IN, caption: 'That works beautifully. Let’s build around it.', pieces: 1 },
+  { clock: '00:12', roz: ROZ_TALKING, caption: 'Thursday’s the panel? Show me the blazer you mentioned.', pieces: 0 },
+  { clock: '01:48', roz: ROZ_LEANING_IN, caption: 'That’s the right note for that room. Let’s build on it.', pieces: 1 },
   { clock: '04:05', roz: ROZ_TALKING, caption: 'Add this top and a wide trouser, and you’re set.', pieces: 3 },
-  { clock: '06:40', roz: ROZ_TALKING, caption: 'I’ll order both now. They’ll be with you Thursday.', pieces: 3, ordered: true },
+  { clock: '06:40', roz: ROZ_TALKING, caption: 'I’ll order both now. They’ll be with you Tuesday.', pieces: 3, ordered: true },
 ];
 const FRAME_MS = 3400;
 const RUNTIME = '0:14';
@@ -144,7 +144,7 @@ export const CallMock: React.FC = () => {
           {/* The look as it comes together, shared on screen */}
           {live && f.pieces > 0 && (
             <span className="occasion-exchange-in absolute left-3 top-[49%] w-[60%] rounded-2xl bg-white/95 p-2.5 shadow-lg backdrop-blur">
-              <span className="block text-[11px] font-semibold text-stone-900">Saturday’s look</span>
+              <span className="block text-[11px] font-semibold text-stone-900">Thursday’s outfit</span>
               <span className="mt-1.5 grid grid-cols-3 gap-1">
                 {pieces.map((p, i) => (
                   <span key={p.name} className={`transition-[opacity,transform] duration-500 motion-reduce:transition-none ${i < f.pieces ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}>
@@ -197,8 +197,8 @@ export const CallMock: React.FC = () => {
             <span className="absolute inset-0 grid place-items-center bg-black/50 p-4">
               <span className="occasion-exchange-in w-full rounded-2xl bg-white p-4 text-center shadow-xl">
                 <span className="block text-[12px] text-stone-500">Call ended · 7 min</span>
-                <span className="mt-1 block font-serif text-[1.35rem] font-semibold leading-tight text-stone-900">Your look is in your messages.</span>
-                <span className="mt-2 block text-[13px] text-stone-600">Two pieces ordered, arriving Thursday.</span>
+                <span className="mt-1 block font-serif text-[1.35rem] font-semibold leading-tight text-stone-900">Everything’s in your messages.</span>
+                <span className="mt-2 block text-[13px] text-stone-600">Two pieces ordered, arriving Tuesday.</span>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-700"><RotateCcw size={14} aria-hidden /> Watch again</span>
               </span>
             </span>

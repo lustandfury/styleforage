@@ -183,12 +183,12 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
 const OCCASIONS = [
   'a keynote in March',
   'a new role in finance',
-  'ten days in Milan',
+  'a podcast taping next month',
   'my first board meeting',
-  'a wedding in June',
-  "my partner's birthday",
+  'a week of client meetings in New York',
+  'new company headshots',
   'a TV interview next week',
-  'a wardrobe that fits again',
+  'a promotion to partner',
 ];
 const PREFIX = 'Help me get ready for ';
 

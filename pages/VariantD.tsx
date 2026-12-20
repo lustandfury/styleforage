@@ -30,11 +30,11 @@ import {
 const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').then((m) => ({ default: m.WardrobeCard })));
 
 const RITUALS = [
-  { title: 'A wardrobe that works together', body: 'Style Forage starts with what you own and fills only the gaps, so every piece earns its place.' },
-  { title: 'A short check-in each month', body: 'Send a note about what’s ahead. Your outfits are planned and waiting before the week begins.' },
+  { title: 'A clear sense of how you come across', body: 'It starts with where your work is going and the rooms you’ll be in. What still fits that stays; what doesn’t is replaced as the calendar calls for it.' },
+  { title: 'A short check-in each month', body: 'Send a note about what’s ahead. Every decision is made and waiting before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
-  { title: 'Current, and still you', body: 'Style Forage keeps an eye on what’s new and brings in only what suits you, so your style keeps evolving while staying on trend.' },
+  { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Each is adapted from the same picture of you, so you’re recognisably yourself in all of them.' },
 ];
 
 const FAQS = [
@@ -44,23 +44,23 @@ const FAQS = [
   },
   {
     q: 'Who will I be talking to?',
-    a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but your looks and your questions go to her.',
+    a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
   },
   {
-    q: 'How does the retainer work?',
-    a: 'You pay one fee each season and Style Forage looks after your wardrobe for that whole stretch. It starts with one quarter; after that, you can cancel any time before it renews. The longer we work with you, the better we know what suits you.',
+    q: 'How does ongoing help work?',
+    a: 'You pay one fee each quarter and Style Forage looks after everything on your calendar for that stretch. It starts with one quarter; after that, you can cancel any time before it renews. The longer we work together, the better we know what works for you.',
   },
   {
     q: 'Is clothing included?',
-    a: 'No. Clothing and alterations are separate, and you approve every cost by text first. If a retailer gives us a discount on a purchase, the full discount is yours.',
+    a: 'No. Clothing and alterations are separate, and you approve every cost by text first.',
   },
   {
     q: 'Do you dress men too?',
-    a: 'Yes. The retainer works the same way for men and women.',
+    a: 'Yes. Everything works the same way for men and women.',
   },
   {
-    q: 'Can I try it before a retainer?',
-    a: `Yes. Start with Event Styling for one event, $${RETAINER.event}. If you go on retainer within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
+    q: 'Can I start with just one event?',
+    a: `Yes. One event is $${RETAINER.event}. If you continue with ongoing help within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
   },
 ];
 
@@ -85,12 +85,12 @@ const Hero: React.FC = () => {
         intro, message box and checks (hero-after-late) fade in above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
-        <p className={`${eyebrow} hero-after`}>Personal wardrobe care · Toronto</p>
+        <p className={`${eyebrow} hero-after`}>Personal image and wardrobe · Toronto</p>
         <h1 ref={h1Ref} className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
           Your life is full by design.
         </h1>
         <p className="hero-after hero-after-late mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
-          Style Forage keeps your wardrobe in step with your calendar, so the right outfit is ready before you need it.
+          Style Forage works out how you want to come across, then plans what you wear around your calendar. You just say yes.
         </p>
         <div className="hero-after hero-after-late mt-8 max-w-xl">
           <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
@@ -102,7 +102,7 @@ const Hero: React.FC = () => {
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div ref={slidesRef} className="hero-with-headline min-w-0">
-        <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} slideSeconds={4.55} />
+        <HeroOccasions order={['New role', 'Keynote', 'Trip']} slideSeconds={4.55} />
       </div>
     </div>
   </section>
@@ -184,7 +184,7 @@ const CheckIn: React.FC = () => {
           <p className={eyebrow}>The monthly check-in</p>
           <h2 className={`${h2} mt-4 max-w-[14ch]`}>Tell Style Forage what’s coming. We handle the rest.</h2>
           <p className={`${lede} mt-5 max-w-[44ch]`}>
-            A quick note about the weeks ahead becomes a plan: what to wear, what to pack, what needs a tailor.
+            A quick note about the weeks ahead becomes a plan: what each one calls for, what to wear, what needs a tailor.
           </p>
         </div>
         <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" aria-label="A sample check-in with Style Forage">
@@ -227,19 +227,19 @@ const OnACall: React.FC = () => (
     <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}>
       <div>
         <p className={eyebrow}>Plan it together</p>
-        <h2 className={`${h2} mt-4`}>Hop on a call. Leave with the outfit.</h2>
+        <h2 className={`${h2} mt-4`}>Hop on a call. Leave with it decided.</h2>
         <p className={`${lede} mt-6 max-w-[30rem]`}>
-          For the evenings that matter, plan it with Style Forage face to face. Hold things up to the camera, we pull
-          what&rsquo;s missing, and anything you need is ordered in time to arrive before the day.
+          For a pitch, a panel or a first week, talk it through face to face. Say who&rsquo;ll be in the room and hold
+          things up to the camera. We decide what works, and anything missing is ordered to arrive before the day.
         </p>
         <ul className="mt-8 space-y-3 text-[15px] text-stone-700">
-          {['Start from what you already own', 'See the full look before you commit', 'Missing pieces ordered ahead, delivered before the date'].map((t) => (
+          {['Start from what you already own', 'See the whole outfit before you commit', 'Missing pieces ordered ahead, delivered before the date'].map((t) => (
             <li key={t} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />{t}</li>
           ))}
         </ul>
         <Button
           size="xl"
-          onClick={() => startChat({ request: 'I’d like to plan an outfit with you on a call.', answers: { need: 'occasion' } })}
+          onClick={() => startChat({ request: 'I’d like to plan what to wear for something coming up, on a call.', answers: { need: 'occasion' } })}
           className="mt-9"
         >
           Book a call <ArrowRight size={17} aria-hidden />
@@ -307,10 +307,10 @@ const How: React.FC = () => {
         <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <div>
             <p className={eyebrow}>How it works</p>
-            <h2 className="mt-4 max-w-[14ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">Fewer clothes, better mornings.</h2>
+            <h2 className="mt-4 max-w-[14ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">Fewer decisions, better mornings.</h2>
           </div>
           <p className={`${lede} mt-6 md:mt-0`}>
-            The thinking happens before you wake up. By the time you&rsquo;ve poured the coffee, today is already sorted.
+            The decisions are made before you wake up. By the time you&rsquo;ve poured the coffee, today is already sorted.
           </p>
         </div>
 
@@ -341,7 +341,7 @@ const How: React.FC = () => {
                     <span className="text-[11px] text-stone-500">7:12 AM</span>
                   </span>
                   <span className="mt-0.5 block">
-                    Brunch at 11: the cream knit and your white trainers. Rain later, so bring the new trench we picked last week.
+                    Investor call on camera at 10: the navy knit, not the striped shirt. Rain later, so take the trench.
                   </span>
                 </span>
               </span>
@@ -349,7 +349,7 @@ const How: React.FC = () => {
           </figure>
 
           <div>
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">What the retainer takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">What ongoing help takes care of</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
@@ -380,10 +380,10 @@ const Pricing: React.FC = () => {
   <div className="membership-runway" aria-hidden="true" />
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
-      <p className={eyebrow}>The retainer</p>
-      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Keep Style Forage on retainer.</h2>
+      <p className={eyebrow}>Price</p>
+      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Everything on your calendar, or one event.</h2>
       <p className={`${lede} mt-5 max-w-[48ch]`}>
-        One simple fee each season covers it all. If you’d like to try us first, start with a single event.
+        One fee each quarter covers it all. Or start with a single event.
       </p>
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
@@ -391,21 +391,21 @@ const Pricing: React.FC = () => {
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
           <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>
-          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">The Wardrobe Retainer</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your wardrobe, looked after every season.</p>
+          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your whole calendar, quarter by quarter.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="text-[15px] text-stone-500">from</span>
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each season.</p>
+          <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
-              'A wardrobe edited and built around what you own',
-              'Outfits planned ahead for what’s on your calendar',
+              'How you want to come across, worked out together',
+              'What to wear planned ahead for what’s on your calendar',
+              'A wardrobe edited to match: what stays, what goes, what’s missing',
               'Tailoring and alterations taken care of',
               'Shopping, orders and returns handled, with every cost approved by you',
-              'Any retailer discount we get on your purchases is passed on in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
@@ -419,25 +419,25 @@ const Pricing: React.FC = () => {
           </p>
           <div className="flex-1" />
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
-            <MessageCircle size={17} aria-hidden /> Ask about a retainer
+            <MessageCircle size={17} aria-hidden /> Ask about ongoing help
           </Button>
           <a href="/wardrobe-retainer" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
-            What’s included in the retainer <ArrowRight size={14} aria-hidden />
+            What’s included <ArrowRight size={14} aria-hidden />
           </a>
         </article>
         </div>
 
         <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Start here</p>
-          <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Event Styling</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">One to three outfits for a date that matters, mostly from what you own.</p>
+          <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, an interview, a first week, a camera.</p>
           <p className="mt-8 flex items-baseline gap-2 text-stone-900">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-600">Go on retainer within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
+          <p className="mt-2 text-[14px] text-stone-600">Continue with ongoing help within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
-            {['Outfits built around pieces you own', 'Options for any gaps, priced for your approval', 'Orders, returns and alterations handled', 'Online, ready in 24 to 48 hours'].map((item) => (
+            {['How to come across in that room, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready in 24 to 48 hours'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
@@ -449,7 +449,7 @@ const Pricing: React.FC = () => {
             Start with one event
           </Button>
           <a href="/event-styling" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
-            More about Event Styling <ArrowRight size={14} aria-hidden />
+            How one event works <ArrowRight size={14} aria-hidden />
           </a>
         </article>
       </div>
@@ -493,9 +493,9 @@ const TITLE = 'Style Forage | Personal Stylist in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
 // Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
-  'Personal wardrobe care on retainer for long days in tech, finance, law and medicine: your wardrobe kept in step with your calendar. Toronto and worldwide.';
+  'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
 // Link previews: matches the share image (public/images/share-home.jpg), its headline and its line
-const SHARE_DESCRIPTION = "Personal wardrobe care. Your wardrobe, looked after every season, and the day's outfit planned before you wake up.";
+const SHARE_DESCRIPTION = "How you come across, worked out with Roz, then planned around your calendar: the board meeting, the podcast, the new role.";
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({

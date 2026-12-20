@@ -23,15 +23,16 @@ export const CHAT = {
 };
 
 /**
- * The live offers (home page and /c): the Wardrobe Retainer, $1,500 a quarter, and Event Styling, $195 for one event
- * (credited in full toward the first quarter within 30 days). The text assistant quotes the same figures
+ * The live offers (home page and /c): Ongoing, $1,500 a quarter, and One event, $195
+ * (credited in full toward the first quarter within 30 days). On the page they're named by what they cover, not
+ * by the billing model: never "the Wardrobe Retainer" or "Event Styling" (feedback, Dec 20). The text assistant quotes the same figures
  * (netlify/functions/lib/onboarding.ts): change both together.
  */
 export const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
 
 export const CHAT_RETAINER = {
   general: { request: 'Here’s what’s coming up for me.', scroll: 'after' } satisfies StartChat,
-  retainer: { request: 'I’d like to have you on retainer.', answers: { need: 'year' } } satisfies StartChat,
+  retainer: { request: 'I’d like ongoing help, for everything on my calendar.', answers: { need: 'year' } } satisfies StartChat,
   event: { request: 'I’d like help with one upcoming event first.', answers: { need: 'occasion' } } satisfies StartChat,
 };
 

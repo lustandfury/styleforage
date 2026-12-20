@@ -62,15 +62,15 @@ const preferences = {
     choices: ['Feel polished and like myself', 'Stay comfortable all day'],
   },
   travel: {
-    question: 'What matters most for this look?',
+    question: 'What matters most here?',
     choices: ['Easy to pack', 'From day to dinner'],
   },
   stage: {
-    question: 'What matters most for this look?',
+    question: 'What matters most here?',
     choices: ['Confident on camera', 'Comfortable to move in'],
   },
   other: {
-    question: 'What matters most for this look?',
+    question: 'What matters most here?',
     choices: ['Comfort all day', 'A little more polished'],
   },
 };
@@ -80,8 +80,8 @@ const choiceSentences: Record<string, string> = {
   'Something they’ll use often': 'I’d like it to be something they’ll use often.',
   'A personal surprise': 'I’d like it to be a personal surprise.',
   'Feel polished and like myself': 'I want to feel polished and like myself.',
-  'Easy to pack': 'My priority is a look that’s easy to pack.',
-  'From day to dinner': 'My priority is a look that goes from day to dinner.',
+  'Easy to pack': 'My priority is something easy to pack.',
+  'From day to dinner': 'My priority is something that goes from day to dinner.',
   'Confident on camera': 'My priority is feeling confident on camera.',
   'Comfortable to move in': 'My priority is being comfortable to move in.',
   'A little more polished': 'My priority is being a little more polished.',
@@ -169,7 +169,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
   const composeMessage = (selectedPriority: string) => {
     const detail = choiceSentences[selectedPriority]
       ?? (/comfort/i.test(selectedPriority)
-        ? 'I need a look I can wear comfortably all day.'
+        ? 'I need something I can wear comfortably all day.'
         : `My priority is ${selectedPriority.toLowerCase()}.`);
     const opening = /^a /i.test(messageOccasion)
       ? `I’d like help with ${messageOccasion}.`

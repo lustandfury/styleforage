@@ -45,12 +45,12 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
       };
     case 'Trip':
       return {
-        text: men ? 'Your city trip is packed: two days, one carry-on.' : 'Your weekend is packed: pool, lunch and dinner, one carry-on.',
+        text: 'Your New York trip is packed: two days of meetings and the client dinner, one carry-on.',
         attachment: (
           <span className="flex items-center gap-3">
             <Thumbs pieces={pieces.slice(0, 3)} className="shrink-0" />
             <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-semibold text-stone-900">{men ? 'City trip · 4 looks' : 'Resort weekend · 6 looks'}</span>
+              <span className="block text-[13px] font-semibold text-stone-900">{men ? 'New York · 4 outfits' : 'New York · 5 outfits'}</span>
               <span className="block text-[12px] text-stone-500">styleforage.com/lookbook</span>
             </span>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-stone-400" aria-hidden />
@@ -59,7 +59,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
       };
     case 'New role':
       return {
-        text: men ? 'Your first-day look starts with the overcoat you own. Two pieces to add:' : 'Your first-day look starts with the suit you own. Two pieces to add:',
+        text: men ? 'For your first day, start with the overcoat you own. Two pieces to add:' : 'For your first day, start with the suit you own. Two pieces to add:',
         attachment: (
           <span className="flex items-center gap-3">
             <Thumbs pieces={pieces.slice(1, 3)} className="shrink-0" />
