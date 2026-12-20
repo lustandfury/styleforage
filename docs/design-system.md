@@ -147,6 +147,9 @@ Other rules:
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
 - `cn()` (`utils/cn.ts`): merge class names so a `className` prop overrides cleanly.
+- Form fields (`pages/Contact.tsx`): a 14px semibold label above; `rounded-xl border border-stone-300 bg-white px-4 py-3 text-[16px]`,
+  `hover:border-stone-400`, and on focus `focus:border-brand-600 focus:ring-2 focus:ring-brand-600/25`. 16px text keeps
+  phones from zooming in. The form sits in a white `rounded-[20px]` card with the panel shadow.
 
 ## Imagery
 
