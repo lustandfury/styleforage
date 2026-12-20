@@ -36,7 +36,7 @@ export interface NavItem { id?: string; href?: string; label: string }
 export const HOME_NAV: NavItem[] = [
   { id: 'how', label: 'How it works' },
   { id: 'behind', label: 'About' },
-  { id: 'services', label: 'Retainer' },
+  { id: 'services', label: 'Price' },
   { id: 'questions', label: 'Questions' },
   // Another page: never marked as the section you're in
   { href: '/contact', label: 'Contact' },
