@@ -1,6 +1,8 @@
 # Landing pages for the two offers, and a starting plan for SEO, AEO and GEO
 
-*Drafted Dec 20, 2026. Copy follows the voice in `icp-long-hours-professionals.md`: warm, calm and specific, about days and seasons, never "membership", "subscription" or "platform". Facts are taken from the live home page (`pages/VariantD.tsx`) and the text assistant (`netlify/functions/lib/onboarding.ts`). Anything marked **[CONFIRM]** is a fact I don't have. Don't publish a page until those are filled in or cut.*
+*Drafted Dec 20, 2026. **Built the same day** in `pages/ServicePages.tsx`, with the [CONFIRM] facts answered: Event Styling is online only, 1–3 outfits, 24–48 hours; the retainer is in person in Toronto and remote elsewhere, starts with a call then an in-home closet edit when possible, has a one-quarter minimum and can be cancelled any time before renewal; the founding-client rate lock stays; Roz has worked for Sharp Magazine, the Huffington Post and Today's Parent; the old blog is offline. The page copy below is the first draft. The live wording is in the code.*
+
+*Copy follows the voice in `icp-long-hours-professionals.md`: warm, calm and specific, about days and seasons, never "membership", "subscription" or "platform". Facts are taken from the live home page (`pages/VariantD.tsx`) and the text assistant (`netlify/functions/lib/onboarding.ts`). Anything marked **[CONFIRM]** is a fact I don't have. Don't publish a page until those are filled in or cut.*
 
 ---
 

@@ -10,6 +10,7 @@ import { applyLightTheme } from './utils/look';
 // largest paint. Everything else is split into its own chunk.
 import { VariantD } from './pages/VariantD';
 import { Contact } from './pages/Contact';
+import { WardrobeRetainer, EventStyling } from './pages/ServicePages';
 
 // The booking pages (pages/BookingPage) are retired for now: every enquiry starts as a text to Roz from the home page.
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
@@ -63,10 +64,11 @@ const AppLayout = () => {
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
-  // The home page and /c bring their own header and footer
-  const isVariant = /^\/(c|d)?\/?$/.test(location.pathname);
-  // The /c test page skips the first-visit welcome (as index.html's pre-paint script does)
-  const skipWelcome = /^\/c\/?$/.test(location.pathname);
+  // The home page, /c and the service pages bring their own header and footer
+  const isVariant = /^\/(c|d|wardrobe-retainer|event-styling)?\/?$/.test(location.pathname);
+  // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
+  // arriving from search or an AI answer land on the content, not a full-screen choice
+  const skipWelcome = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(location.pathname);
   // The main site is light only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {
@@ -106,6 +108,8 @@ const AppLayout = () => {
               <Route path="/c" element={<VariantC />} />
               <Route path="/d" element={<ToHome />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/wardrobe-retainer" element={<WardrobeRetainer />} />
+              <Route path="/event-styling" element={<EventStyling />} />
               <Route path="/book/*" element={<ToHome />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/inbox" element={<AdminInbox />} />
