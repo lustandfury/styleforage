@@ -1,7 +1,5 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Header } from './components/layout/Header';
-import { Footer } from './components/layout/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
 import { applyLightTheme } from './utils/look';
@@ -64,8 +62,8 @@ const AppLayout = () => {
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
-  // The home page, /c, the service pages and /contact bring their own header and footer (components/variants/SiteChrome.tsx)
-  const isVariant = /^\/(c|d|wardrobe-retainer|event-styling|contact)?\/?$/.test(location.pathname);
+  // Every main-site page brings its own top bar and footer (components/variants/SiteChrome.tsx); the old site-wide
+  // Header and Footer are gone
   // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
   // arriving from search or an AI answer land on the content, not a full-screen choice
   const skipWelcome = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(location.pathname);
@@ -90,11 +88,9 @@ const AppLayout = () => {
     <>
     {!isStandalonePage && welcoming && <LookWelcome onDone={() => setWelcoming(false)} />}
     <div className="min-h-screen flex flex-col font-sans text-stone-900" data-site>
-      {!isStandalonePage && !isVariant && <Header />}
-      {/* pt-20 added to offset the fixed header height, except on home page where hero overlays header */}
       <main
         id="main-content"
-        className={`flex-1 min-h-[70vh] ${!isStandalonePage && !isVariant ? 'pt-20' : ''} ${!isStandalonePage ? 'pb-0' : ''}`}
+        className={`flex-1 min-h-[70vh] ${!isStandalonePage ? 'pb-0' : ''}`}
         tabIndex={-1}
       >
         <ErrorBoundary>
@@ -123,7 +119,6 @@ const AppLayout = () => {
           </Suspense>
         </ErrorBoundary>
       </main>
-      {!isStandalonePage && !isVariant && <Footer />}
       {SHOW_AI_CHAT && !isStandalonePage && (
         <Suspense fallback={null}>
           <AiStylist />

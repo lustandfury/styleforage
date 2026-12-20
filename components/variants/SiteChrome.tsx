@@ -90,7 +90,8 @@ function useTopBarScroll(nav: NavItem[]) {
  *  scroll it tightens into a floating pill (the old site's header) with a thin line showing how far down the page you
  *  are, and the link for the section you're reading is marked. Below 1280px the links and the Women / Men switch fold
  *  into a menu (from tablet width, Text Style Forage stays in the bar at the top of the page). */
-export const TopBar: React.FC<{ nav?: NavItem[] }> = ({ nav = HOME_NAV }) => {
+/** `textHref`: for a page with no text box of its own (the 404), "Text Style Forage" goes to the home page's instead */
+export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav = HOME_NAV, textHref }) => {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { floating, active, progress } = useTopBarScroll(nav);
@@ -135,15 +136,22 @@ export const TopBar: React.FC<{ nav?: NavItem[] }> = ({ nav = HOME_NAV }) => {
           </ul>
           {/* Women / Men imagery: the site's own switch, shared with the home page */}
           <ImagePreferenceToggle className="hidden xl:grid" small />
-          <button
-            type="button"
-            onClick={() => startChat(CHAT_RETAINER.general)}
-            className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}
-          >
-            {/* At the top of the page only, from tablet width up: once you scroll, the floating button (StickyCta) takes over */}
-            <MessageCircle size={15} aria-hidden />
-            Text Style Forage
-          </button>
+          {/* At the top of the page only, from tablet width up: once you scroll, the floating button (StickyCta) takes over */}
+          {textHref ? (
+            <a href={textHref} className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}>
+              <MessageCircle size={15} aria-hidden />
+              Text Style Forage
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => startChat(CHAT_RETAINER.general)}
+              className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}
+            >
+              <MessageCircle size={15} aria-hidden />
+              Text Style Forage
+            </button>
+          )}
           <button
             type="button"
             aria-expanded={open}
