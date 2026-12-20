@@ -220,7 +220,7 @@ export const Questions: React.FC<{ faqs: Faq[]; title?: string; eyebrowText?: st
   </section>
 );
 
-/** The footer's links, in two groups: the offers, then Style Forage itself. The home page's sections are linked by
+/** The footer's links, stacked one per line in two groups: the offers, then Style Forage itself. The home page's sections are linked by
  *  address (/#behind) so they work from every page; on the home page they scroll to the section. */
 const FOOT_GROUPS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
   {
@@ -248,17 +248,17 @@ export const Foot: React.FC = () => (
     <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
       <FoilMark className="h-[96px]" />
       <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
-      <nav aria-label="Footer" className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-16">
+      <nav aria-label="Footer" className="mt-8 grid gap-8 sm:grid-cols-2 sm:items-start sm:gap-24">
         {FOOT_GROUPS.map((g) => (
           <div key={g.title}>
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">{g.title}</h2>
-            <ul className="mt-2 flex flex-wrap justify-center gap-x-5 text-[14px] text-stone-700">
+            <ul className="mt-3 flex flex-col items-center text-[14px] text-stone-700">
               {g.links.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
                     {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 hover:text-stone-900 hover:underline"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 underline-offset-4 hover:text-stone-900 hover:underline"
                   >
                     {l.external && <Instagram size={14} aria-hidden />}
                     {l.label}
