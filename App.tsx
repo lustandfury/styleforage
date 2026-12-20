@@ -64,8 +64,8 @@ const AppLayout = () => {
   const isAdminPage = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const isLookbookPage = location.pathname === '/lookbook' || location.pathname.startsWith('/lookbook/') || location.pathname.startsWith('/p/');
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
-  // The home page, /c and the service pages bring their own header and footer
-  const isVariant = /^\/(c|d|wardrobe-retainer|event-styling)?\/?$/.test(location.pathname);
+  // The home page, /c, the service pages and /contact bring their own header and footer (components/variants/SiteChrome.tsx)
+  const isVariant = /^\/(c|d|wardrobe-retainer|event-styling|contact)?\/?$/.test(location.pathname);
   // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
   // arriving from search or an AI answer land on the content, not a full-screen choice
   const skipWelcome = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(location.pathname);

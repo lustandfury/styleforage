@@ -94,7 +94,8 @@ export const TopBar: React.FC<{ nav?: NavItem[] }> = ({ nav = HOME_NAV }) => {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { floating, active, progress } = useTopBarScroll(nav);
-  const { pathname: currentPath } = useLocation();
+  // The page you're on, without a trailing slash (/contact/ and /contact are the same page)
+  const currentPath = useLocation().pathname.replace(/(.)\/$/, '$1');
   useEffect(() => {
     if (!open) return;
     const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
