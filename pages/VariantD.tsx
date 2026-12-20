@@ -605,8 +605,9 @@ const Questions: React.FC = () => (
         <h2 className={`${h2} mt-4`}>Before you text.</h2>
       </div>
       <div className="mt-10 divide-y divide-stone-200 border-y border-stone-200 md:mt-0">
-        {FAQS.map(({ q, a }) => (
-          <details key={q} className="group">
+        {FAQS.map(({ q, a }, i) => (
+          // The first answer starts open, to show the list opens; the rest stay closed
+          <details key={q} className="group" open={i === 0}>
             <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
               <span className="text-[17px] font-semibold leading-snug text-stone-900">{q}</span>
               <Plus size={20} className="shrink-0 text-stone-500 transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden />
