@@ -4,6 +4,7 @@ import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { CHAT_RETAINER as CHAT_C, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
+import { Foot, TopBar, type NavItem } from '../components/variants/SiteChrome';
 
 /**
  * Variant C: the retainer for long-hours professionals (Bertrand's in-person pitch, Dec 18; see
@@ -85,32 +86,17 @@ const FAQS = [
   },
 ];
 
-const TopBar: React.FC = () => (
-  <div className="absolute inset-x-0 top-0 z-20">
-    <div className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-      <a href="/c" className="font-serif text-[1.35rem] font-semibold uppercase tracking-[0.14em] text-stone-900">
-        Style Forage
-      </a>
-      <nav className="flex items-center gap-6 text-sm font-medium text-stone-700" aria-label="Page">
-        <a href="#how" className="hidden hover:text-stone-900 md:inline">How Roz works</a>
-        <a href="#services" className="hidden hover:text-stone-900 md:inline">Retainer</a>
-        <a href="#questions" className="hidden hover:text-stone-900 md:inline">Questions</a>
-        <button
-          type="button"
-          onClick={() => startChat(CHAT_C.general)}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900"
-        >
-          <MessageCircle size={15} aria-hidden />
-          Text Roz
-        </button>
-      </nav>
-    </div>
-  </div>
-);
+/** The shared top bar (components/variants/SiteChrome.tsx), with this page's own sections */
+const C_NAV: NavItem[] = [
+  { id: 'how', label: 'How Roz works' },
+  { id: 'services', label: 'Price' },
+  { id: 'questions', label: 'Questions' },
+  { href: '/contact', label: 'Contact' },
+];
 
 const Hero: React.FC = () => (
   <section id="c-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-36 md:pb-28" aria-label="Introduction">
-    <TopBar />
+    <TopBar nav={C_NAV} />
     <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16`}>
       <div className="min-w-0">
         <p className={eyebrow}>Personal wardrobe care · Toronto</p>
@@ -383,15 +369,6 @@ const Closing: React.FC = () => (
       </div>
     </div>
   </section>
-);
-
-const Foot: React.FC = () => (
-  <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-10">
-    <div className={`${wrap} flex flex-col gap-3 text-[13px] text-stone-500 md:flex-row md:items-center md:justify-between`}>
-      <p className="font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
-      <p>Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
-    </div>
-  </footer>
 );
 
 /** Phone-only bar once the hero is gone: one tap into the same text flow. */
