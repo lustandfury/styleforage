@@ -215,7 +215,8 @@ const TopBar: React.FC = () => {
 const Hero: React.FC = () => (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
-    {/* The headline fades up on its own first, then everything else (index.css: hero-headline, hero-after) */}
+    {/* The headline and the slideshow fade up together first, then everything else (index.css: hero-headline,
+        hero-with-headline, hero-after) */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
         <p className={`${eyebrow} hero-after`}>Personal wardrobe care · Toronto</p>
@@ -234,7 +235,7 @@ const Hero: React.FC = () => (
         </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
-      <div className="hero-after min-w-0">
+      <div className="hero-with-headline min-w-0">
         <HeroOccasions order={['New role', 'Trip', 'Keynote', 'Gifts']} slideSeconds={4.55} />
       </div>
     </div>
