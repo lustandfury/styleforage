@@ -270,12 +270,15 @@ const How: React.FC = () => {
       setNoteIn(note);
       if (!note) return setShown(0);
       if (window.matchMedia('(min-width: 1024px)').matches) {
-        // Side by side, the list is already in view: it fills in over the next stretch, as the photo keeps rising
-        const p = Math.min(1, Math.max(0, (land - foot) / (vh * 0.4)));
+        // Side by side, the list is already in view: it fills in as the photo finishes rising, and is complete by the
+        // time the whole photo (and the list beside it) is on screen
+        const done = vh * 0.92;
+        const p = Math.min(1, Math.max(0, (land - foot) / (land - done)));
         setShown(Math.round(p * RITUALS.length));
       } else {
-        // Stacked, the list follows its own position
-        setShown(Math.round(scrollProgress(listRef.current, 0.6) * RITUALS.length));
+        // Stacked, the list follows its own position, starting as it comes up the screen and complete once all of
+        // it is in view
+        setShown(Math.round(scrollProgress(listRef.current, 0.9) * RITUALS.length));
       }
     },
     () => {
