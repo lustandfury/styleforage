@@ -117,7 +117,9 @@ export const TopBar: React.FC<{ nav?: NavItem[] }> = ({ nav = HOME_NAV }) => {
           <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${progress * 100}%` }} />
         </span>
         <a href="/" className={`font-serif font-semibold uppercase tracking-[0.14em] text-stone-900 transition-[font-size] ${ease} ${floating ? 'text-[1.05rem] sm:text-[1.15rem]' : 'text-[1.15rem] sm:text-[1.35rem]'}`}>
-          <Wordmark />
+          {/* The hand reaches for the apples on hover only while the bar sits at the top of the page: on the small
+              floating pill it crowds the bar, so there it stays down */}
+          <Wordmark hand={floating ? false : undefined} />
         </a>
         <nav className="flex items-center gap-2 text-sm font-medium text-stone-700" aria-label="Page">
           <ul className="mr-2 hidden items-center gap-0.5 xl:flex">
