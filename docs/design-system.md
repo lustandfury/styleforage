@@ -130,7 +130,12 @@ Other rules:
 - Durations: 200ms for hover, 300ms for small layout changes, 500–700ms for elements arriving, 1s for the hero.
 - Distance: things rise 8–24px as they arrive; nothing slides in from off screen except sheets.
 - Page load (home): the headline and the hero slideshow fade up together, then the rest of the hero (`hero-headline`,
-  `hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up.
+  `hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
+  `lg`), the slideshow first sits just under the headline, then glides down as the intro, message box and checks fade
+  in one by one above it (`hero-slides-unfold`, `hero-after-late`).
+- Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
+  counts as a layout shift (CLS) and hurts search ranking. The hero slideshow is offset by a measured transform
+  (`--hero-lift`), so the page records no shift.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
