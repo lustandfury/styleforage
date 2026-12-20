@@ -680,8 +680,11 @@ const ANCHOR_ALIASES: Record<string, string> = {
 // The search title leads with what people search for; the tagline stays the social share title
 const TITLE = 'Style Forage | Personal Stylist on Retainer in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
+// Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
-  'A personal stylist on retainer for long days in tech, finance, law and medicine. Style Forage keeps your wardrobe in step with your calendar, in Toronto and worldwide.';
+  'Personal wardrobe care on retainer for long days in tech, finance, law and medicine: your wardrobe kept in step with your calendar. Toronto and worldwide.';
+// Link previews: matches the share image (public/images/share-home.jpg), its headline and its line
+const SHARE_DESCRIPTION = "Personal wardrobe care. Your wardrobe, looked after every season, and the day's outfit planned before you wake up.";
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
@@ -713,10 +716,10 @@ export const VariantD: React.FC = () => {
         <link rel="canonical" href="https://styleforage.com/" />
         <meta property="og:url" content="https://styleforage.com/" />
         <meta property="og:title" content={SHARE_TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:description" content={SHARE_DESCRIPTION} />
         <meta name="twitter:url" content="https://styleforage.com/" />
         <meta name="twitter:title" content={SHARE_TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:description" content={SHARE_DESCRIPTION} />
         <script type="application/ld+json">{FAQ_SCHEMA}</script>
       </Helmet>
       <Hero />
