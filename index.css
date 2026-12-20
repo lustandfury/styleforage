@@ -108,6 +108,18 @@ html[data-theme] [data-site] .membership-feature .site-outline-button:hover {
   background: rgb(255 255 255 / 0.1);
 }
 
+/* Pointer cursor: Tailwind v4 dropped the browser's pointer on buttons, so every clickable thing gets it here
+   rather than relying on each component to add cursor-pointer (docs/design-system.md, Interaction states).
+   Disabled controls show not-allowed. In the base layer, so a component's own cursor-* utility still wins. */
+@layer base {
+  button, [role='button'], summary, select, label[for], input[type='checkbox'], input[type='radio'], input[type='submit'], input[type='button'] {
+    cursor: pointer;
+  }
+  :is(button, [role='button'], select, input):is(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+}
+
 /* Keyboard focus: one visible ring for links and buttons across the site. Unlayered, so it wins over a component's
    focus:outline-none; components with their own focus-visible ring keep it as well. */
 :where(a, button, summary, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {

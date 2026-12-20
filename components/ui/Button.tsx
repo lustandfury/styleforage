@@ -8,7 +8,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * Button component - Use this for ALL buttons in the application.
+ * Button component - Use this for ALL buttons in the application. See docs/design-system.md for the states every
+ * clickable thing needs (cursor, hover, focus, pressed, disabled) and the colour rules behind these variants.
  * 
  * Variants:
  * - primary: Brand blue background, white text (CTAs, primary actions). There is no black button.
@@ -46,12 +47,12 @@ export const Button: React.FC<ButtonProps> = ({
     secondary: "bg-brand-100 text-brand-900 hover:bg-brand-200",
     outline: "border border-stone-200 bg-transparent hover:bg-stone-50 text-stone-900",
     ghost: "text-brand-600 hover:text-brand-700 hover:bg-brand-50",
-    link: "text-brand-500 hover:text-brand-700 !px-0 !bg-transparent",
+    link: "text-brand-600 hover:text-brand-700 !px-0 !bg-transparent",
     light: "bg-white text-stone-900 hover:bg-brand-500 hover:text-white",
     icon: "bg-stone-100 text-stone-500 hover:text-brand-600 hover:bg-brand-50",
     'icon-danger': "bg-stone-100 text-stone-500 hover:text-red-600 hover:bg-red-50",
     chip: "bg-stone-100 text-stone-600 hover:bg-stone-200",
-    'chip-selected': "bg-brand-500 text-white hover:bg-brand-600",
+    'chip-selected': "bg-brand-600 text-white hover:bg-brand-700",
   };
 
   const sizes = {
