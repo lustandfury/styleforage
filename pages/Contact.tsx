@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Instagram, Send } from 'lucide-react';
-import { EditorialSectionHeader } from '../components/EditorialSectionHeader';
+import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { cn } from '../utils/cn';
 import { ClosingComposer } from '../components/sections/TextRoz';
@@ -11,11 +10,10 @@ const FORM_NAME = 'contact';
 const TITLE = 'Contact | Style Forage';
 const DESCRIPTION = 'Contact Style Forage, personal wardrobe care in Toronto and worldwide. Ask Roz about the Wardrobe Retainer or Event Styling.';
 
-/** Small uppercase caption above a value or a form field */
-const caption = 'block text-xs uppercase tracking-[0.15em] text-stone-600';
-const card = 'rounded-sm border border-stone-100 bg-white';
+/** The form's fields, in the home page's style (docs/design-system.md): white, a stone hairline that darkens on hover,
+ *  and the brand ring on focus */
 const fieldClass =
-  'w-full rounded-sm border-2 border-stone-50 bg-stone-50 px-4 py-3 text-stone-900 transition-all placeholder:text-stone-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500';
+  'w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[16px] text-stone-900 transition-colors duration-200 placeholder:text-stone-400 hover:border-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/25';
 
 type FieldProps = {
   name: 'name' | 'email' | 'phone' | 'message';
@@ -31,13 +29,31 @@ const Field: React.FC<FieldProps> = ({ name, label, optional, type = 'text', ...
   const shared = { id, name, required: !optional, className: fieldClass, ...rest };
   return (
     <div>
-      <label htmlFor={id} className={cn(caption, 'mb-2 font-bold tracking-widest')}>
-        {label} {optional && <span className="font-normal normal-case tracking-normal">(optional)</span>}
+      <label htmlFor={id} className="mb-2 block text-[14px] font-semibold text-stone-900">
+        {label} {optional && <span className="font-normal text-stone-500">(optional)</span>}
       </label>
-      {name === 'message' ? <textarea rows={5} {...shared} className={cn(fieldClass, 'resize-none')} /> : <input type={type} {...shared} />}
+      {name === 'message' ? <textarea rows={6} {...shared} className={cn(fieldClass, 'resize-y')} /> : <input type={type} {...shared} />}
     </div>
   );
 };
+
+/** Where and how, as a definition list like the offer pages' "at a glance" */
+const DETAILS: [string, React.ReactNode][] = [
+  ['Based in', 'Toronto'],
+  ['Works', 'In person in Toronto and the GTA, online everywhere else'],
+  [
+    'Instagram',
+    <a
+      href="https://instagram.com/styleforage"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1.5 font-medium text-brand-600 underline underline-offset-4 transition-colors hover:text-brand-700"
+    >
+      <Instagram size={16} aria-hidden /> @styleforage <ArrowUpRight size={15} aria-hidden />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>,
+  ],
+];
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -88,90 +104,68 @@ export const Contact: React.FC = () => {
       {/* The marketing pages' top bar and footer (components/variants/SiteChrome.tsx), so /contact matches them */}
       <TopBar nav={SERVICE_NAV} />
       {/* No fade-in here: the heading is the page's largest paint and should show with the prerendered HTML */}
-      <section className="bg-sand-50 pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className={wrap}>
-          <EditorialSectionHeader
-            number="05"
-            label="Contact"
-            heading="Get in Touch"
-            description="Have a question about the retainer or an event? Send a message below or reach out on Instagram."
-            level="h1"
-          />
-
-          <div className="grid items-start gap-6 md:grid-cols-3 md:gap-8">
-            {/* Left column: info and social */}
-            <div className="flex flex-col gap-6">
-              <a
-                href="https://instagram.com/styleforage"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center gap-4 p-6 transition-all hover:border-stone-300 hover:shadow-lg ${card}`}
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-stone-200 text-stone-500 transition-colors group-hover:border-brand-400 group-hover:text-brand-600">
-                  <Instagram size={20} aria-hidden />
-                </span>
-                <span>
-                  <span className={`${caption} mb-0.5`}>Instagram</span>
-                  <span className="font-serif text-base text-stone-900">@styleforage</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </span>
-                <span className="ml-auto text-stone-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-stone-900" aria-hidden>→</span>
-              </a>
-
-              <div className={`p-6 ${card}`}>
-                <span className={`${caption} mb-3`}>Based in</span>
-                <p className="font-serif text-base text-stone-900">Toronto, CA</p>
-                <div className="mt-4 border-t border-stone-100 pt-4">
-                  <span className={`${caption} mb-3`}>Services</span>
-                  <p className="text-sm leading-relaxed text-stone-600">Online worldwide, and in person throughout the GTA.</p>
+      <section className="bg-sand-50 pt-28 pb-20 md:pt-36 md:pb-28">
+        <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16`}>
+          <div>
+            <p className={eyebrow}>Contact</p>
+            <h1 className="mt-4 max-w-[10ch] font-serif text-[clamp(3rem,12vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+              Get in touch.
+            </h1>
+            <p className={`${lede} mt-6 max-w-[40ch]`}>
+              A question about the retainer or an event? Send a note here and Roz will reply, or text her below.
+            </p>
+            <dl className="mt-10 divide-y divide-stone-200 border-y border-stone-200">
+              {DETAILS.map(([term, detail]) => (
+                <div key={term} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                  <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500 sm:pt-0.5">{term}</dt>
+                  <dd className="text-[16px] leading-[1.5] text-stone-900">{detail}</dd>
                 </div>
-              </div>
-            </div>
-
-            {/* Right column: the form */}
-            <div className="md:col-span-2">
-              <form
-                name={FORM_NAME}
-                method="post"
-                data-netlify="true"
-                data-netlify-honeypot="bot-field"
-                onSubmit={handleSubmit}
-                className={`p-6 shadow-sm md:p-10 ${card}`}
-              >
-                <input type="hidden" name="form-name" value={FORM_NAME} />
-                <p className="sr-only" aria-hidden="true">
-                  <label htmlFor="contact-bot">Don't fill this out</label>
-                  <input id="contact-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
-                </p>
-
-                <div className="space-y-5">
-                  <Field name="name" label="Name" autoComplete="name" placeholder="Your name" value={formData.name} onChange={handleChange} />
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <Field name="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={formData.email} onChange={handleChange} />
-                    <Field name="phone" label="Phone" optional type="tel" autoComplete="tel" inputMode="tel" placeholder="(555) 000-0000" value={formData.phone} onChange={handleChange} />
-                  </div>
-                  <Field name="message" label="Message" placeholder="How can I help?" value={formData.message} onChange={handleChange} />
-                </div>
-
-                {/* The live region is always present, so screen readers announce the result when it appears */}
-                <div aria-live="polite" className="empty:hidden">
-                  {status === 'success' && (
-                    <p className="mt-4 text-sm font-medium text-brand-700">Thanks! Your message has been sent. I'll get back to you soon.</p>
-                  )}
-                  {status === 'error' && (
-                    <p className="mt-4 text-sm font-medium text-red-700" role="alert">Something went wrong. Please try again.</p>
-                  )}
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-6">
-                  <span className={caption}>Toronto, CA</span>
-                  <Button type="submit" variant="primary" size="lg" disabled={status === 'submitting'}>
-                    {status === 'submitting' ? 'Sending…' : <><Send size={16} className="mr-2" aria-hidden />Send message</>}
-                  </Button>
-                </div>
-              </form>
-            </div>
+              ))}
+            </dl>
           </div>
+
+          <form
+            name={FORM_NAME}
+            method="post"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
+            className="mt-12 rounded-[20px] border border-stone-200 bg-white p-6 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] md:p-10 lg:mt-0"
+          >
+            <input type="hidden" name="form-name" value={FORM_NAME} />
+            <p className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-bot">Don't fill this out</label>
+              <input id="contact-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
+            </p>
+
+            <h2 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">Send a message</h2>
+            <div className="mt-6 space-y-5">
+              <Field name="name" label="Name" autoComplete="name" placeholder="Your name" value={formData.name} onChange={handleChange} />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field name="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={formData.email} onChange={handleChange} />
+                <Field name="phone" label="Phone" optional type="tel" autoComplete="tel" inputMode="tel" placeholder="(555) 000-0000" value={formData.phone} onChange={handleChange} />
+              </div>
+              <Field name="message" label="Message" placeholder="What’s coming up, and how can Roz help?" value={formData.message} onChange={handleChange} />
+            </div>
+
+            {/* The live region is always present, so screen readers announce the result when it appears */}
+            <div aria-live="polite" className="empty:hidden">
+              {status === 'success' && (
+                <p className="mt-5 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-[15px] font-medium text-brand-700">
+                  Thanks. Your message is on its way, and Roz will get back to you soon.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[15px] font-medium text-red-700" role="alert">
+                  Something went wrong. Please try again, or text Roz below.
+                </p>
+              )}
+            </div>
+
+            <Button type="submit" size="xl" disabled={status === 'submitting'} className="mt-8 w-full sm:w-auto">
+              {status === 'submitting' ? 'Sending…' : <><Send size={16} aria-hidden /> Send message</>}
+            </Button>
+          </form>
         </div>
       </section>
 
