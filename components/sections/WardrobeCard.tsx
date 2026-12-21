@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import './WardrobeCard.css';
+import { OrbitChips, paintOrbit } from './StatusOrbit';
 import {
   SAMPLE_MEMBER, SAMPLE_PREVIOUS_SAVINGS, changeMessage, dollars, memberNumber, sampleMember, statusLabel,
   type ImagePreference, type MemberCardData,
@@ -127,6 +128,8 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       const overlay = stage.current!;
       const floating = overlay.querySelector<HTMLElement>('.wardrobe-card')!;
       const plate = floating.querySelector<HTMLElement>('.plate')!;
+      // The status updates that swirl around the card (StatusOrbit.tsx)
+      const chips = Array.from(overlay.querySelectorAll<HTMLElement>('.status-chip'));
       const pricing = element.closest('#services')!;
       const runway = pricing.previousElementSibling!;
       const subtle = motion === 'subtle';
@@ -194,6 +197,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
         plate.style.setProperty('--sweep', pose.light + '%');
         plate.style.setProperty('--card-reflection', 'var(--sweep)');
         element.style.visibility = 'hidden';
+        paintOrbit(chips, progress, x, y, width);
       };
       const queue = () => {
         if (!frame) frame = requestAnimationFrame(paint);
@@ -265,6 +269,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
         <div className={cardClass}><CardFaces member={member} savings={savings} words={words} clean={clean} />{!clean && <SavingsToast shown={toast} />}</div>
+        <OrbitChips />
       </div>,
       document.body,
     )}

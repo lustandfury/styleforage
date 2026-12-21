@@ -137,6 +137,11 @@ Other rules:
   passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
+- As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
+  (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
+  times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
+  orbit and fades, so all are gone before the card docks (`components/sections/StatusOrbit.tsx`, styles in
+  `WardrobeCard.css`). Decorative and off with reduced motion, like the fly-in itself.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
