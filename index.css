@@ -620,11 +620,11 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
 }
 
 /* The white marble behind the home page's How it works (scripts/marble-texture.mjs; components/sections/
-   MarbleBackdrop.tsx). .marble covers the section and clips; inside it the slab is one screen high and sticks to the
-   top of the screen while the section scrolls, so the marble fills the screen. At rest the slab shows the texture as a
+   MarbleBackdrop.tsx). .marble covers the section and clips; the slab inside it fills the whole section and scrolls
+   with it, like a printed background. At rest the slab shows the texture as a
    CSS background. As the section scrolls away MarbleBackdrop swaps in its two layers (.is-live hides the CSS copy):
    the clouding, which fades, and the veins on a canvas, which break up into grains that fly off. With reduced motion
-   it stays the still background, unpinned. The mask keeps it faint (see --marble-strength), grains included, so the
+   it stays the still background. The mask keeps it faint (see --marble-strength), grains included, so the
    copy keeps its contrast wherever a vein passes behind it. The texture is fetched when the section comes within a screen
    of view and .is-ready, added once it has loaded, fades it in once. */
 .marble {
@@ -632,26 +632,24 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  overflow: clip; /* hidden would make it the slab's scroll box and stop the slab sticking */
+  overflow: clip;
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
   mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
-  /* 25%: over the darkest vein, which the pinned slab can carry behind any line of the section, this keeps the
+  /* 25%: over the darkest vein, which can lie behind any line of the section, this keeps the
      section's 12px label (brand-700) at 5.85:1, stone-600 text at 5.58:1 and the gold numerals at 3.19:1. Brand-600
      text would fall to 4.19:1, so the label is brand-700 here. */
   --marble-strength: 0.25;
 }
 .marble-slab {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100lvh;
+  position: relative;
+  height: 100%;
   background: center / cover no-repeat;
-  /* Fades out at the bottom, so it melts into the section below instead of ending in a line */
-  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
-  mask-image: linear-gradient(180deg, #000 78%, transparent);
+  /* Fades out over its last 120px, so it melts into the section below instead of ending in a line */
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 120px), transparent);
 }
 /* The slab's two layers once it is live: the clouding, and the veins (and their grains) multiplied over it */
 .marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
@@ -663,14 +661,8 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
 @media (min-width: 768px) {
   .marble.is-ready .marble-slab { background-image: url('/images/textures/marble-1600.webp'); }
 }
-/* On phones it is not pinned: the slab is the section's full height and scrolls with it, like a printed background.
-   The crumble still plays as the section scrolls away. */
-@media (max-width: 767.98px) {
-  .marble-slab { position: relative; height: 100%; }
-}
 @media (prefers-reduced-motion: reduce) {
   .marble { transition: none; }
-  .marble-slab { position: static; height: 100%; }
 }
 
 /* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */
