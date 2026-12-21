@@ -445,7 +445,7 @@ const QR_CELLS = (() => {
 })();
 
 const QR_FINDERS = [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]];
-/** The same mark as an image, so the platinum card can stamp its gold foil through it as a mask */
+/** The mark as an image: drawn in gold through it as a mask, and on the platinum card with the foil stamped through it */
 const QR_MASK = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${QR_SIZE} ${QR_SIZE}' shape-rendering='crispEdges'>` +
     QR_FINDERS.map(([x, y]) => `<path fill-rule='evenodd' d='M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z'/><rect x='${x + 2}' y='${y + 2}' width='3' height='3'/>`).join('') +
@@ -455,17 +455,10 @@ const QR_MASK = `url("data:image/svg+xml,${encodeURIComponent(
 
 function QrMark() {
   return (
-    // .qr-foil lays out as if absent except on the platinum card, where it carries the foil (see the CSS)
+    // .qr-foil lays out as if absent except on the platinum card, where it carries the foil (see the CSS). The code
+    // itself is one masked box, not an SVG of some 200 squares: those were most of the home page's DOM (Dec 21)
     <span className="qr-foil" style={{ '--qr-mask': QR_MASK } as React.CSSProperties}>
-      <svg className="qr" viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} shapeRendering="crispEdges" aria-hidden="true">
-        {QR_FINDERS.map(([x, y]) => (
-          <g key={`${x}-${y}`}>
-            <path fillRule="evenodd" d={`M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z`} />
-            <rect x={x + 2} y={y + 2} width="3" height="3" />
-          </g>
-        ))}
-        {QR_CELLS.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />)}
-      </svg>
+      <span className="qr" aria-hidden="true" />
     </span>
   );
 }

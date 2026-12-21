@@ -282,7 +282,14 @@ html[data-theme='light'] .wardrobe-card .back {
 .wardrobe-card .back-head {display:flex;justify-content:space-between;align-items:flex-start;width:100%}
 .wardrobe-card .lookbook {display:flex;flex-direction:column;align-items:center;gap:1cqw}
 .wardrobe-card .lookbook .label {font-size:1.6cqw;letter-spacing:.12em}
-.wardrobe-card .qr {width:13cqw;height:13cqw;fill:#d9ad4d}
+.wardrobe-card .qr {
+  display:block;
+  width:13cqw;
+  height:13cqw;
+  background-color:#d9ad4d;
+  -webkit-mask:var(--qr-mask) center / contain no-repeat;
+  mask:var(--qr-mask) center / contain no-repeat;
+}
 .wardrobe-card .back-fields {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -298,7 +305,7 @@ html[data-theme='light'] .wardrobe-card .back {
 html[data-theme='light'] .wardrobe-card .back .value {color:#1d262d}
 html[data-theme='light'] .wardrobe-card .back .label {color:#8e6826}
 html[data-theme='light'] .wardrobe-card .back .terms {color:#4b5862}
-html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
+html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 
 /* The change message, as it arrives on a phone when savings update. */
 .wardrobe-card .savings-toast {
@@ -556,7 +563,7 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
   filter:drop-shadow(0 -.5px 0 rgb(60 45 10 / .45)) drop-shadow(0 1px 0 rgb(255 255 255 / .85));
 }
 .wardrobe-card .qr-foil {display:contents}
-/* The QR in the same stamped foil as the lettering: the foil drawn through the code as a mask (the SVG keeps the
+/* The QR in the same stamped foil as the lettering: the foil drawn through the code as a mask (the .qr box keeps the
    space), with the grain and the hairline pressed edge. Deeper bands, like the small lettering, so it stays legible. */
 .wardrobe-card.platinum .qr-foil {
   display:block;

@@ -2,6 +2,7 @@ import path from 'path';
 import { copyFileSync } from 'fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { welcomePreloads } from './components/look/welcomeSlides';
 
 /**
  * Preloads the two latin font files every page uses (Inter and Cormorant Garamond), so the browser fetches them with
@@ -20,6 +21,18 @@ const preloadFonts = (): Plugin => ({
         injectTo: 'head' as const,
       }));
     },
+  },
+});
+
+/**
+ * Fills in index.html's pre-paint script with the first-visit welcome's photos and srcsets
+ * (components/look/welcomeSlides.ts), so it can preload the starting pair before the app's code arrives.
+ */
+const welcomeSlides = (): Plugin => ({
+  name: 'welcome-slides',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replace('__SF_WELCOME_SLIDES__', JSON.stringify(welcomePreloads())),
   },
 });
 
@@ -44,7 +57,7 @@ export default defineConfig({
     // For local development with Netlify CLI, API requests are handled automatically
     // Run: netlify dev (which starts both Vite and functions)
   },
-  plugins: [react(), preloadFonts(), appShell()],
+  plugins: [react(), welcomeSlides(), preloadFonts(), appShell()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

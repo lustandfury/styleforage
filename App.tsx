@@ -74,7 +74,18 @@ const AppLayout = () => {
   // arriving from search or an AI answer land on the content, not a full-screen choice
   const skipWelcome = /^\/(c|ongoing|one-event)\/?$/.test(location.pathname);
   // The main site is light only; admin, lookbooks and checkout keep the house style
-  const [welcoming, setWelcoming] = React.useState(false);
+  // index.html's pre-paint script marks a first visit (sf-welcoming): start on the welcome rather than finding out in
+  // an effect, which drew the whole page once before the welcome
+  const [welcoming, setWelcoming] = React.useState(() => !isStandalonePage && !skipWelcome && document.documentElement.classList.contains('sf-welcoming'));
+  // While the welcome covers the screen, draw it alone first and the (hidden) page a frame later, so the welcome's
+  // photos, the largest paint for a first visit, appear without waiting for the whole home page to render
+  const [pageReady, setPageReady] = React.useState(!welcoming);
+  React.useEffect(() => {
+    if (pageReady) return;
+    let timeout: number | undefined;
+    const frame = requestAnimationFrame(() => { timeout = window.setTimeout(() => setPageReady(true), 0); });
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(timeout); };
+  }, [pageReady]);
   React.useEffect(() => {
     if (isStandalonePage) {
       delete document.documentElement.dataset.theme;
@@ -101,7 +112,7 @@ const AppLayout = () => {
       >
         <ErrorBoundary>
           <Suspense fallback={<div className="min-h-[50vh]" aria-hidden="true" />}>
-            <Routes>
+            {pageReady && <Routes>
               <Route path="/" element={<VariantD />} />
               <Route path="/classic" element={<ToHome />} />
               {/* Retired: the old home page, the /a and /b tests (Executive Membership) and the booking pages */}
@@ -123,7 +134,7 @@ const AppLayout = () => {
               <Route path="/lookbook/:slug" element={<Lookbook />} />
               <Route path="/p/:token" element={<LookbookLink />} />
               <Route path="*" element={<NotFound />} />
-            </Routes>
+            </Routes>}
           </Suspense>
         </ErrorBoundary>
       </main>

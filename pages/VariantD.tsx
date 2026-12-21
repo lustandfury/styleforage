@@ -29,6 +29,36 @@ import {
 // The member card (and GSAP, which flies it in) is far below the fold: it loads in its own chunk after the page
 const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').then((m) => ({ default: m.WardrobeCard })));
 
+/**
+ * True once the page has loaded and the browser is idle. The member card waits for it, so its code and styles stay
+ * out of the chain of requests the first paint waits on (Dec 21 PageSpeed pass). The card handles being mounted with
+ * its place already on or above the screen (a restored scroll, a #services link).
+ */
+function useAfterLoad(): boolean {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    // Safari has no requestIdleCallback: a short timeout stands in
+    const w = window as Window & { requestIdleCallback?: Window['requestIdleCallback'] };
+    let cancel = () => {};
+    const schedule = () => {
+      if (w.requestIdleCallback) {
+        const id = w.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(() => setReady(true), 200);
+        cancel = () => window.clearTimeout(id);
+      }
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      cancel();
+    };
+  }, []);
+  return ready;
+}
+
 const RITUALS = [
   { title: 'A clear sense of how you come across', body: 'It starts with where your work is going and the rooms you’ll be in. What still fits that stays; what doesn’t is replaced as the calendar calls for it.' },
   { title: 'A short check-in each month', body: 'Send a note about what’s ahead. Every decision is made and waiting before the week begins.' },
@@ -375,6 +405,7 @@ const How: React.FC = () => {
 // When the card plugs in, the card itself does nothing more: the panel's hairline edge fades in and its contents
 // come up in order (.land-settle in WardrobeCard.css).
 const Pricing: React.FC = () => {
+  const showCard = useAfterLoad();
   return (
   <>
   <div className="membership-runway" aria-hidden="true" />
@@ -390,7 +421,7 @@ const Pricing: React.FC = () => {
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
-          <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>
+          {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your whole calendar, quarter by quarter.</p>
           <p className="mt-8 flex items-baseline gap-2">
