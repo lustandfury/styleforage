@@ -30,9 +30,9 @@ export const RESPONSIVE_IMAGES: Record<string, { width: number; small: string; s
     "small": "/images/hero-mens/new-role-800w.webp",
     "smallWidth": 800
   },
-  "/images/gift-opening.webp": {
+  "/images/gift-couple.webp": {
     "width": 1000,
-    "small": "/images/gift-opening-800w.webp",
+    "small": "/images/gift-couple-800w.webp",
     "smallWidth": 800
   },
   "/images/hero-mens/gift.webp": {

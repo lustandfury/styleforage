@@ -15,7 +15,7 @@ const PHOTOS = [
   '/images/hero-mens/resort.webp',
   '/images/new-role-laptop.webp',
   '/images/hero-mens/new-role.webp',
-  '/images/gift-opening.webp',
+  '/images/gift-couple.webp',
   '/images/hero-mens/gift.webp',
   '/images/morning-women.webp',
   '/images/morning-men.webp',
