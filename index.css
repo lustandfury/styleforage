@@ -662,6 +662,11 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
 @media (min-width: 768px) {
   .marble.is-ready .marble-slab { background-image: url('/images/textures/marble-1600.webp'); }
 }
+/* On phones it is not pinned: the slab is the section's full height and scrolls with it, like a printed background.
+   The crumble still plays as the section scrolls away. */
+@media (max-width: 767.98px) {
+  .marble-slab { position: relative; height: 100%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .marble { transition: none; }
   .marble-slab { position: static; height: 100%; }

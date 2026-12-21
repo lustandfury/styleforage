@@ -122,7 +122,8 @@ Other rules:
   (`--hero-lift`), so the page records no shift.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
-- The How it works marble fills the screen and stays pinned while the section scrolls. As the section scrolls away
+- The How it works marble fills the screen and stays pinned while the section scrolls on tablets and up; on phones it
+  is not pinned and scrolls with the section, covering its full height. As the section scrolls away
   the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain flies
   outward and up and fades, while the clouding fades out behind them; gone once three quarters of the section has
   passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
