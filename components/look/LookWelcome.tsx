@@ -28,13 +28,15 @@ const WELCOME_SLOGAN = 'Personal wardrobe care';
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
-function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand }: {
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand, marker }: {
   wrapperClassName: string;
   tone?: 'foil' | 'ink';
   hand?: boolean;
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
   taglineClassName: string;
+  /** Marks the wordmark for scripts/prerender.mjs, which records its fitted size for the HTML first frame */
+  marker?: string;
 }) {
   const wordmarkRef = useRef<HTMLSpanElement>(null);
   const sloganRef = useRef<HTMLSpanElement>(null);
@@ -60,7 +62,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone={tone} hand={hand} /></span>
+      <span ref={wordmarkRef} data-welcome-wordmark={marker} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone={tone} hand={hand} /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -131,14 +133,39 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     }, reduced ? 0 : 3800);
   };
 
+  // A first visit paints the welcome's first frame from plain HTML before the app's code arrives (#sf-welcome-static,
+  // written by scripts/prerender.mjs from this component). A tap on it is kept (sfWelcomePick) and carried out here;
+  // the copy goes once this welcome's own photos are ready over it, so the handover never shows a gap.
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const early = (window as Window & { sfWelcomePick?: string }).sfWelcomePick;
+    if (early === 'women' || early === 'men') choosePreference(early);
+    const staticFrame = document.getElementById('sf-welcome-static');
+    if (!staticFrame) return;
+    const remove = () => staticFrame.remove();
+    const timer = window.setTimeout(remove, 4000);
+    const images = Array.from(root.current?.querySelectorAll('img') ?? []);
+    Promise.all(images.map((img) => img.decode().catch(() => undefined))).then(() => {
+      window.clearTimeout(timer);
+      remove();
+    });
+    return () => {
+      window.clearTimeout(timer);
+      remove();
+    };
+    // Once, on mount: choosePreference guards against a second pick itself
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div className="fixed inset-0 z-[80]" style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div ref={root} className="fixed inset-0 z-[80]" style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title" data-welcome>
       <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
         <WelcomeWordmark
           wrapperClassName="flex flex-col items-start"
           wordmarkClassName="text-xl font-semibold uppercase tracking-[0.14em] lg:text-2xl"
           wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
           taglineClassName="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]"
+          marker="top"
         />
       </div>
       <main className="relative grid h-full grid-cols-2 grid-rows-1 overflow-hidden" aria-labelledby="welcome-title">
@@ -147,7 +174,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           { id: 'women' as const, label: 'For Woman' },
           { id: 'men' as const, label: 'For Man' },
         ]).map((option) => (
-          <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked}
+          <button key={option.id} type="button" data-side={option.id} onClick={() => choosePreference(option.id)} disabled={!!picked}
             className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden text-left text-white transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
             {WELCOME_SLIDES[option.id].map((photo, i) => {
               const active = slides[option.id] === i;

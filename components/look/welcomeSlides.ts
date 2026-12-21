@@ -21,9 +21,12 @@ export const WELCOME_SLIDES = {
 /** Each side is half the screen; the phone crops zoom in a little (up to 1.4x), which 50vw's 480w copy still covers */
 export const WELCOME_SIZES = '50vw';
 
-/** What index.html's pre-paint script preloads: for each slide index, each side's srcset (or its plain src) */
-export const welcomePreloads = () => ({
-  sizes: WELCOME_SIZES,
-  women: WELCOME_SLIDES.women.map((p) => ({ src: p.src, srcset: srcSetFor(p.src) ?? '' })),
-  men: WELCOME_SLIDES.men.map((p) => ({ src: p.src, srcset: srcSetFor(p.src) ?? '' })),
-});
+/**
+ * What index.html's pre-paint script preloads, and the HTML first frame (scripts/prerender.mjs) fills in: for each
+ * slide index, each side's photo, srcset, alt text and crop classes
+ */
+export const welcomePreloads = () => {
+  const side = (photos: readonly { src: string; alt: string; className: string }[]) =>
+    photos.map((p) => ({ src: p.src, srcset: srcSetFor(p.src) ?? '', alt: p.alt, className: p.className }));
+  return { sizes: WELCOME_SIZES, women: side(WELCOME_SLIDES.women), men: side(WELCOME_SLIDES.men) };
+};

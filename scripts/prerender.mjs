@@ -28,6 +28,92 @@ const MIME_TYPES = {
 // trips the page's CSP connect-src allowlist and shows up as a console error otherwise.
 const BLOCKED_HOSTS = ['www.googletagmanager.com', 'www.google-analytics.com', 'www.google.com'];
 
+// Pages that can open on the first-visit welcome (index.html's pre-paint script and App.tsx skip it on these)
+const SKIPS_WELCOME = /^\/(c|ongoing|one-event)\/?$/;
+
+/**
+ * The first-visit welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the
+ * app, so a first visit used to wait for all of its code before the photos, the largest paint, could appear. Here the
+ * real component is rendered once and copied: its first frame, minus the photos (index.html's pre-paint script picks
+ * a random pair, and the small script below fills it in), plus the wordmark's fitted sizes, which the component
+ * measures at run time. It goes at the top of <body>, shown only while <html> has .sf-welcoming. The app's welcome
+ * draws over it at the same place and removes it once its own photos are ready; a tap on it before then is kept.
+ */
+async function captureWelcome(browser) {
+  const page = await browser.newPage();
+  await page.evaluateOnNewDocument(() => {
+    window.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
+    window.cancelAnimationFrame = (id) => clearTimeout(id);
+  });
+  await page.setRequestInterception(true);
+  page.on('request', (req) => (BLOCKED_HOSTS.includes(new URL(req.url()).hostname)
+    ? req.respond({ status: 200, contentType: 'application/javascript', body: '' })
+    : req.continue()));
+  await page.setViewport({ width: 390, height: 844 });
+  await page.goto(`http://localhost:${PORT}/?welcome`, { waitUntil: 'networkidle0', timeout: 30000 });
+  await page.waitForSelector('[data-welcome] [data-welcome-wordmark="top"]');
+  await page.evaluate(() => document.fonts.ready);
+  const fontSize = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-welcome] [data-welcome-wordmark="top"]')).fontSize);
+  await new Promise((r) => setTimeout(r, 300));
+  const phone = await fontSize();
+  await page.setViewport({ width: 1280, height: 800 });
+  await new Promise((r) => setTimeout(r, 500));
+  const wide = await fontSize();
+
+  const markup = await page.evaluate(() => {
+    const clone = document.querySelector('[data-welcome]').cloneNode(true);
+    const { sfWelcomeStart: start, sfSlides: slides } = window;
+    clone.id = 'sf-welcome-static';
+    clone.removeAttribute('data-welcome');
+    clone.removeAttribute('aria-labelledby');
+    clone.setAttribute('aria-label', 'Who are we dressing?');
+    const main = clone.querySelector('main');
+    // The transition screen (shown after a choice) and the heading the app's copy carries are left to the app
+    main.querySelector(':scope > div[aria-hidden="true"]')?.remove();
+    main.querySelector('h1')?.remove();
+    const frame = document.createElement('div');
+    frame.className = main.className;
+    frame.append(...main.childNodes);
+    main.replaceWith(frame);
+    clone.querySelector('[data-welcome-wordmark]').style.removeProperty('font-size');
+    for (const button of clone.querySelectorAll('button[data-side]')) {
+      button.removeAttribute('disabled');
+      const photo = slides[button.dataset.side][start];
+      for (const slide of [...button.querySelectorAll(':scope > div')].filter((d) => d.querySelector('img'))) {
+        if (slide.style.zIndex !== '1') { slide.remove(); continue; }
+        slide.removeAttribute('aria-hidden');
+        const img = slide.querySelector('img');
+        for (const a of ['src', 'srcset', 'sizes', 'alt', 'fetchpriority']) img.removeAttribute(a);
+        img.className = img.className.replace(photo.className, '').replace(/\s+/g, ' ').trim();
+      }
+    }
+    return clone.outerHTML;
+  });
+  await page.close();
+  if (!/^\d+(\.\d+)?px$/.test(phone) || !/^\d+(\.\d+)?px$/.test(wide)) throw new Error(`Welcome wordmark not measured: ${phone}, ${wide}`);
+  return `<style>#sf-welcome-static{display:none}html.sf-welcoming #sf-welcome-static{display:block}` +
+    `#sf-welcome-static [data-welcome-wordmark]{font-size:${phone}}` +
+    `@media (min-width:48rem){#sf-welcome-static [data-welcome-wordmark]{font-size:${wide}}}</style>` +
+    markup +
+    `<script>(function () {
+  var frame = document.getElementById('sf-welcome-static');
+  if (!frame || typeof sfWelcomeStart !== 'number' || typeof sfSlides !== 'object') return;
+  frame.querySelectorAll('button[data-side]').forEach(function (button) {
+    var photo = sfSlides[button.dataset.side][sfWelcomeStart];
+    var img = button.querySelector('img');
+    img.className += ' ' + photo.className;
+    img.alt = photo.alt;
+    img.setAttribute('fetchpriority', 'high');
+    if (photo.srcset) { img.sizes = sfSlides.sizes; img.srcset = photo.srcset; }
+    img.src = photo.src;
+    button.addEventListener('click', function () { window.sfWelcomePick = button.dataset.side; });
+  });
+})();</script>`;
+}
+
+/** Puts the welcome's first frame at the top of <body>, before the page it covers */
+const withWelcome = (html, welcome) => html.replace(/<body[^>]*>/, (tag) => tag + welcome);
+
 // Minimal static file server for the built `dist/` output: serves the
 // requested file if it exists, otherwise falls back to index.html (SPA routing).
 function startStaticServer() {
@@ -70,6 +156,8 @@ async function main() {
   const results = [];
 
   try {
+    const welcome = await captureWelcome(browser);
+
     for (const { path } of routes) {
       const page = await browser.newPage();
       const consoleErrors = [];
@@ -157,11 +245,14 @@ async function main() {
 
       const outDir = path === '/' ? distDir : join(distDir, path);
       mkdirSync(outDir, { recursive: true });
-      writeFileSync(join(outDir, 'index.html'), html);
+      writeFileSync(join(outDir, 'index.html'), SKIPS_WELCOME.test(path) ? html : withWelcome(html, welcome));
 
       results.push({ path, ok: rootHasContent && helmetCommitted, rootHasContent, helmetCommitted, consoleErrors });
       await page.close();
     }
+    // The app shell (lookbooks, admin and the 404 never show the welcome, but other main-site addresses can), last, so
+    // the pages above were rendered from the shell without it
+    writeFileSync(SHELL, withWelcome(readFileSync(SHELL, 'utf8'), welcome));
   } finally {
     await browser.close();
     server.close();

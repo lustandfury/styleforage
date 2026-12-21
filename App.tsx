@@ -98,6 +98,8 @@ const AppLayout = () => {
       setWelcoming(true);
     } else {
       document.documentElement.classList.remove('sf-welcoming');
+      // The welcome's HTML first frame (scripts/prerender.mjs) is not needed on this visit
+      document.getElementById('sf-welcome-static')?.remove();
     }
   }, [isStandalonePage, skipWelcome]);
   
