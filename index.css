@@ -621,7 +621,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
    like light across stone. Only transform and opacity animate, which the compositor handles without repainting. The
    mask keeps it faint behind the copy (12px brand-blue text needs about #e5e5e5 or lighter behind it) and lets it
    come through at the edges and around the photo. Reduced motion: one still slab.
-   The texture is not part of the first load: VariantD's Hero fetches it once the page has loaded and then adds .is-ready,
+   The texture is not part of the first load: VariantD's Hero fetches it 2 s after the page has loaded and then adds .is-ready,
    which fades it in. As part of the first load it cost the home page about 1.5 s of LCP in Lighthouse (Dec 21). */
 .hero-marble {
   position: absolute;

@@ -95,18 +95,30 @@ const FAQS = [
 ];
 
 
+/** How long after the page has loaded the hero's marble is fetched (see useMarbleReady) */
+const MARBLE_DELAY_MS = 2000;
+
 /**
- * True once the hero's marble (index.css: hero-marble) has downloaded, fetched only after the page has loaded so the
- * texture never delays the first paint. The CSS picks the same file by the same breakpoint.
+ * True once the hero's marble (index.css: hero-marble) has downloaded. It is fetched 2 s after the page has loaded,
+ * not at load: on a slow phone the load event can fire before the headline's paint is recorded, and a download that
+ * starts before that paint is counted against the largest paint (Netlify's Lighthouse dropped from 93 to 82 with the
+ * fetch at load, Dec 21). The CSS picks the same file by the same breakpoint.
  */
 function useMarbleReady(): boolean {
   const afterLoad = useAfterLoad();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (!afterLoad) return;
-    const img = new Image();
-    img.onload = () => setReady(true);
-    img.src = window.matchMedia('(min-width: 768px)').matches ? '/images/textures/marble-1600.webp' : '/images/textures/marble-900.webp';
+    let img: HTMLImageElement | null = null;
+    const timer = window.setTimeout(() => {
+      img = new Image();
+      img.onload = () => setReady(true);
+      img.src = window.matchMedia('(min-width: 768px)').matches ? '/images/textures/marble-1600.webp' : '/images/textures/marble-900.webp';
+    }, MARBLE_DELAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+      if (img) img.onload = null;
+    };
   }, [afterLoad]);
   return ready;
 }

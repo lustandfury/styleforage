@@ -143,7 +143,7 @@ Other rules:
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - Ambient motion: the hero's marble drifts and breathes over 30 to 45 s (transform and opacity only, paused under
-  the welcome), so slowly it reads as light moving on stone, not animation. It loads after the page and fades in
+  the welcome), so slowly it reads as light moving on stone, not animation. It loads 2 s after the page and fades in
   over 1.2s; reduced motion shows one still slab.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
