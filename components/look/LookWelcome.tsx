@@ -28,9 +28,8 @@ const WELCOME_SLOGAN = 'Personal wardrobe care';
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
-function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand, marker }: {
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, hand, marker }: {
   wrapperClassName: string;
-  tone?: 'foil' | 'ink';
   hand?: boolean;
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
@@ -62,7 +61,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} data-welcome-wordmark={marker} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone={tone} hand={hand} /></span>
+      <span ref={wordmarkRef} data-welcome-wordmark={marker} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark hand={hand} /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -206,7 +205,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 [will-change:opacity] ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
           <div className="px-6">
             <WelcomeWordmark
-              tone="foil"
               hand={handUp}
               wrapperClassName="flex flex-col items-center"
               wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"

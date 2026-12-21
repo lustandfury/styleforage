@@ -137,8 +137,11 @@ Other rules:
 - `Button` (`components/ui/Button.tsx`): every button. Marketing calls to action use `variant="primary"` or
   `"brand-outline"` with `size="xl"`.
 - `RozAvatar` (`components/ui/RozAvatar.tsx`): Roz's photo wherever a message is from Style Forage.
-- `Wordmark` (`components/variants/FoilMark.tsx`): the logo lockup, "STYLE", the gold sprig, "FORAGE"; the hand
-  appears on hover. Never set "Style Forage" in type as a logo.
+- `Wordmark` (`components/variants/FoilMark.tsx`): the logo lockup, "STYLE", the two-apple sprig, "FORAGE"; the hand
+  appears on hover. The sprig and hand take the letters' colour: black (`stone-900`) everywhere, white only where the
+  wordmark is white over the welcome's photos. The footer's full mark (`FoilMark`) is black too. The logo is not gold
+  (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`).
+  Never set "Style Forage" in type as a logo.
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
 - `cn()` (`utils/cn.ts`): merge class names so a `className` prop overrides cleanly.

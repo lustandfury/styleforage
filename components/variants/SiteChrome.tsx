@@ -252,7 +252,7 @@ const FOOT_GROUPS: { title: string; links: { href: string; label: string; extern
 
 export const Foot: React.FC = () => (
   <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-14">
-    {/* Signed off with the card's mark in gold foil, over the wordmark */}
+    {/* Signed off with the full mark in black, over the wordmark */}
     <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
       <FoilMark className="h-[96px]" />
       <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
