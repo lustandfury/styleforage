@@ -616,57 +616,34 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The home hero's white marble (scripts/marble-texture.mjs). Two layers of the same slab drift very slowly: the base
-   moves and turns a little, and a second copy, turned round, breathes in and out over it, so the veins seem to shift
-   like light across stone. Only transform and opacity animate, which the compositor handles without repainting. The
-   mask keeps it faint behind the copy (12px brand-blue text needs about #e5e5e5 or lighter behind it) and lets it
-   come through at the edges and around the photo. Reduced motion: one still slab.
-   The texture is not part of the first load: VariantD's Hero fetches it 2 s after the page has loaded and then adds .is-ready,
-   which fades it in. As part of the first load it cost the home page about 1.5 s of LCP in Lighthouse (Dec 21). */
+/* The home hero's white marble (scripts/marble-texture.mjs): one still slab. The mask keeps it faint behind the copy
+   (12px brand-blue text needs about #e5e5e5 or lighter behind it) and lets it come through at the edges and around
+   the photo. The texture is not part of the first load: VariantD's Hero fetches it 2 s after the page has loaded and
+   then adds .is-ready, which fades it in once. As part of the first load it cost the home page about 1.5 s of LCP in
+   Lighthouse (Dec 21). */
 .hero-marble {
   position: absolute;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
   pointer-events: none;
   opacity: 0;
+  background: center / cover no-repeat;
   transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3) 70%, rgb(0 0 0 / 0.6));
   mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3) 70%, rgb(0 0 0 / 0.6));
 }
-.hero-marble::before, .hero-marble::after {
-  content: '';
-  position: absolute;
-  inset: -10%;
-  background: center / cover no-repeat;
-  will-change: transform;
-}
-.hero-marble.is-ready { opacity: 1; }
-.hero-marble.is-ready::before, .hero-marble.is-ready::after { background-image: url('/images/textures/marble-900.webp'); }
+.hero-marble.is-ready { opacity: 1; background-image: url('/images/textures/marble-900.webp'); }
 @media (min-width: 768px) {
-  .hero-marble.is-ready::before, .hero-marble.is-ready::after { background-image: url('/images/textures/marble-1600.webp'); }
+  .hero-marble.is-ready { background-image: url('/images/textures/marble-1600.webp'); }
 }
 @media (min-width: 1024px) {
   .hero-marble {
-    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.32) 42%, rgb(0 0 0 / 0.75) 70%, rgb(0 0 0 / 0.85));
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.32) 42%, rgb(0 0 0 / 0.75) 70%, rgb(0 0 0 / 0.85));
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.27), rgb(0 0 0 / 0.27) 42%, rgb(0 0 0 / 0.75) 70%, rgb(0 0 0 / 0.85));
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.27), rgb(0 0 0 / 0.27) 42%, rgb(0 0 0 / 0.75) 70%, rgb(0 0 0 / 0.85));
   }
 }
-.hero-marble::before { animation: hero-marble-drift 46s ease-in-out infinite alternate; }
-.hero-marble::after { opacity: 0; animation: hero-marble-breathe 31s ease-in-out infinite alternate; }
-@keyframes hero-marble-drift {
-  from { transform: translate3d(-2.5%, -1.5%, 0) rotate(-0.8deg) scale(1.02); }
-  to { transform: translate3d(2.5%, 1.5%, 0) rotate(0.8deg) scale(1.09); }
-}
-@keyframes hero-marble-breathe {
-  from { opacity: 0; transform: rotate(180deg) translate3d(3%, 0, 0) scale(1.12); }
-  to { opacity: 0.6; transform: rotate(178.6deg) translate3d(-3%, 2%, 0) scale(1.2); }
-}
-html.sf-welcoming .hero-marble::before, html.sf-welcoming .hero-marble::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .hero-marble { transition: none; }
-  .hero-marble::before { animation: none; }
-  .hero-marble::after { display: none; }
 }
 
 /* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */

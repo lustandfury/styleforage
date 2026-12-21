@@ -138,7 +138,7 @@ const Hero: React.FC = () => {
   }, []);
   return (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
-    {/* White marble behind the hero, drifting slowly (index.css: hero-marble); the content after it is positioned, so it
+    {/* White marble behind the hero, still (index.css: hero-marble); the content after it is positioned, so it
         stays on top without a stacking context that would trap the fixed top bar */}
     <div className={`hero-marble ${marbleReady ? 'is-ready' : ''}`} aria-hidden="true" />
     <TopBar />

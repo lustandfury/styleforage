@@ -62,7 +62,7 @@ Rules:
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: the home hero sits on a white marble (`.hero-marble` in `index.css`, made by `scripts/marble-texture.mjs`:
   warm grey clouding and hairline veins, no colour). It is the only texture on the site; keep it to the hero. Its
-  mask keeps it at about 30% behind the copy, so 12px brand-blue text still meets 4.5:1 over the darkest vein; check
+  mask keeps it at about 27–30% behind the copy, so 12px brand-blue text still meets 4.5:1 over the darkest vein; check
   again if you strengthen it or put small text over it elsewhere.
 
 ## Type
@@ -142,9 +142,8 @@ Other rules:
   (`--hero-lift`), so the page records no shift.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
-- Ambient motion: the hero's marble drifts and breathes over 30 to 45 s (transform and opacity only, paused under
-  the welcome), so slowly it reads as light moving on stone, not animation. It loads 2 s after the page and fades in
-  over 1.2s; reduced motion shows one still slab.
+- The hero's marble is still (it drifted on Dec 21 and was stilled the same day). It loads 2 s after the page and
+  fades in once over 1.2s; reduced motion shows it without the fade.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
