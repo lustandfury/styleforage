@@ -638,9 +638,10 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
   mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
-  /* 18%: the most that keeps 12px brand-blue text at 4.5:1 and the gold numerals at 3:1 over the darkest vein, which
-     the pinned slab can carry behind any line of the section */
-  --marble-strength: 0.18;
+  /* 25%: over the darkest vein, which the pinned slab can carry behind any line of the section, this keeps the
+     section's 12px label (brand-700) at 5.85:1, stone-600 text at 5.58:1 and the gold numerals at 3.19:1. Brand-600
+     text would fall to 4.19:1, so the label is brand-700 here. */
+  --marble-strength: 0.25;
 }
 .marble-slab {
   position: sticky;

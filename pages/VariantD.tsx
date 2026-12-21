@@ -341,7 +341,8 @@ const How: React.FC = () => {
       <div className={`${wrap} relative`}>
         <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <div>
-            <p className={eyebrow}>How it works</p>
+            {/* The deeper brand blue here: the label sits over the marble's veins (see --marble-strength) */}
+            <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>How it works</p>
             <h2 className="mt-4 max-w-[14ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">Fewer decisions, better mornings.</h2>
           </div>
           <p className={`${lede} mt-6 md:mt-0`}>

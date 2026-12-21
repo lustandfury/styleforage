@@ -62,10 +62,11 @@ Rules:
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: How it works on the home page sits on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site; keep it to that section. The slab is pinned, so any vein can pass behind any line of text: it is held at 18%
-  (`--marble-strength`), the most that keeps 12px brand-blue text at 4.5:1 and the gold numerals at 3:1 over the
-  darkest vein, and the section's small grey label is `stone-600` for the same reason (`stone-500` fails over any
-  vein). Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
+  site; keep it to that section. The slab is pinned, so any vein can pass behind any line of text: it is held at 25%
+  (`--marble-strength`). Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
+  eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
+  the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
+  vein). The gold numerals reach 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
   The hero and the check-in section below it have no line between them.
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-20 md:py-28`), separated by `border-t border-stone-200` or a change of surface.
