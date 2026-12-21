@@ -1,19 +1,20 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from './year/yearData';
 
 /**
- * The home hero's white marble (index.css: hero-marble; textures from scripts/marble-texture.mjs). A screen-high slab
- * pinned inside the hero. While the page sits at the top it is one plain CSS background. On the first scroll it is
- * swapped for its two layers, which together look the same: the clouding, and the veins on a canvas. As the hero
- * scrolls away the veins break up into grains, a drifting patch at a time and roughly top to bottom, and each grain
- * flies outward and up and fades; the clouding fades out behind them. It follows the scroll, not a clock, so scrolling
- * back up puts the veins together again. Gone once three quarters of the hero has passed.
+ * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
+ * page's How it works. A screen-high slab pinned inside the section. At rest it is one plain CSS background. Once the
+ * section's top reaches the top of the screen and the page scrolls on, it is swapped for its two layers, which together
+ * look the same: the clouding, and the veins on a canvas. As the section scrolls away the veins break up into grains,
+ * a drifting patch at a time and roughly top to bottom, and each grain flies outward and up and fades; the clouding
+ * fades out behind them. It follows the scroll, not a clock, so scrolling back up puts the veins together again. Gone
+ * once three quarters of the section has passed.
  *
- * Nothing here runs at load: the layers are fetched and the canvas built only on the first scroll (Lighthouse never
- * scrolls), so it costs the first paint nothing. With reduced motion it stays the still CSS background.
+ * Nothing loads with the page: the texture is fetched when the section comes within a screen of view, and the layers
+ * and canvas only when it starts to crumble. With reduced motion it stays the still CSS background.
  */
 
-/** Share of the hero's height scrolled by which the marble is gone */
+/** Share of the section's height, scrolled past its top, by which the marble is gone */
 const END = 0.75;
 /** The veins have all broken up by this point of the crumble (0–1); the clouding fades from CLOUD_FROM to 1 */
 const VEINS_BY = 0.8;
@@ -28,6 +29,7 @@ const CELL = 3;
 const VEIN_MIN = 0.035;
 
 const isWide = () => window.matchMedia('(min-width: 768px)').matches;
+const stillSrc = () => (isWide() ? '/images/textures/marble-1600.webp' : '/images/textures/marble-900.webp');
 const veinsSrc = () => (isWide() ? '/images/textures/marble-veins-1600.webp' : '/images/textures/marble-veins-900.webp');
 const cloudSrc = () => (isWide() ? '/images/textures/marble-cloud-1600.webp' : '/images/textures/marble-cloud-900.webp');
 
@@ -180,12 +182,36 @@ const loadImage = (src: string) => {
   return img.decode().then(() => img);
 };
 
-export const HeroMarble: React.FC<{ ready: boolean; heroRef: React.RefObject<HTMLElement | null> }> = ({ ready, heroRef }) => {
+export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement | null> }> = ({ sectionRef }) => {
   const reduced = useReducedMotion();
+  const [ready, setReady] = useState(false);
   const slabRef = useRef<HTMLDivElement>(null);
   const cloudRef = useRef<HTMLDivElement>(null);
   const veinCanvas = useRef<HTMLCanvasElement>(null);
   const dustCanvas = useRef<HTMLCanvasElement>(null);
+
+  // Fetch the still texture once the section is within a screen of view; .is-ready (set once it has loaded) shows it.
+  // The CSS picks the same file by the same breakpoint.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !('IntersectionObserver' in window)) {
+      setReady(true);
+      return;
+    }
+    let img: HTMLImageElement | null = null;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      img = new Image();
+      img.onload = () => setReady(true);
+      img.src = stillSrc();
+    }, { rootMargin: '100% 0px' });
+    io.observe(section);
+    return () => {
+      io.disconnect();
+      if (img) img.onload = null;
+    };
+  }, [sectionRef]);
 
   useEffect(() => {
     const slab = slabRef.current;
@@ -206,10 +232,12 @@ export const HeroMarble: React.FC<{ ready: boolean; heroRef: React.RefObject<HTM
     let dustShown = false;
     let cloudShown = -1;
 
+    const section = sectionRef.current;
+    if (!section) return;
+    /** How far the section's top has scrolled past the top of the screen, as a share of END of its height */
     const progress = () => {
-      const hero = heroRef.current;
-      if (!hero) return 0;
-      return Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * END)));
+      const top = section.getBoundingClientRect().top;
+      return Math.min(1, Math.max(0, -top / (section.offsetHeight * END)));
     };
 
     const paint = () => {
@@ -303,9 +331,11 @@ export const HeroMarble: React.FC<{ ready: boolean; heroRef: React.RefObject<HTM
       }, () => { /* stays the CSS background */ });
     };
 
+    // Built once the section's top is near the top of the screen, just before the crumble starts
+    const near = () => section.getBoundingClientRect().top < window.innerHeight * 0.5;
     const onScroll = () => {
-      if (!field) start();
-      else schedule();
+      if (field) schedule();
+      else if (near()) start();
     };
     let resizeTimer = 0;
     const onResize = () => {
@@ -313,7 +343,7 @@ export const HeroMarble: React.FC<{ ready: boolean; heroRef: React.RefObject<HTM
       resizeTimer = window.setTimeout(() => { build(); schedule(); }, 150);
     };
 
-    if (window.scrollY > 0) start();
+    if (near()) start();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
     return () => {
@@ -324,14 +354,14 @@ export const HeroMarble: React.FC<{ ready: boolean; heroRef: React.RefObject<HTM
       if (frame) cancelAnimationFrame(frame);
       slab.classList.remove('is-live');
     };
-  }, [ready, reduced, heroRef]);
+  }, [ready, reduced, sectionRef]);
 
   return (
-    <div className={`hero-marble ${ready ? 'is-ready' : ''}`} aria-hidden="true">
-      <div ref={slabRef} className="hero-marble-slab">
-        <div ref={cloudRef} className="hero-marble-layer" />
-        <canvas ref={veinCanvas} className="hero-marble-layer hero-marble-veins" />
-        <canvas ref={dustCanvas} className="hero-marble-layer hero-marble-veins" />
+    <div className={`marble ${ready ? 'is-ready' : ''}`} aria-hidden="true">
+      <div ref={slabRef} className="marble-slab">
+        <div ref={cloudRef} className="marble-layer" />
+        <canvas ref={veinCanvas} className="marble-layer marble-veins" />
+        <canvas ref={dustCanvas} className="marble-layer marble-veins" />
       </div>
     </div>
   );

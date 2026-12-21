@@ -3,14 +3,14 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 
 /**
- * Generates the hero's white marble (public/images/textures/marble-1600.webp and marble-900.webp): soft grey clouding,
+ * Generates the white marble (public/images/textures/marble-1600.webp and marble-900.webp): soft grey clouding,
  * branching hairline veins and a faint diagonal grain, made from seeded noise rather than a photo, so it is ours and
  * comes out the same every run. Veins are the ridges of domain-warped fractal noise, the usual way marble is drawn.
  * Computed here at full precision rather than as a live SVG filter: browsers run those in 8 bits (low-frequency
  * noise comes out in flat steps) and would redraw it on every phone. Run after changing it:
  * `npx tsx scripts/marble-texture.mjs`. Not part of the build. Change SEED for a different slab.
  *
- * It also writes the slab as two layers for the hero's scroll crumble (components/sections/HeroMarble.tsx):
+ * It also writes the slab as two layers for the scroll crumble (components/sections/MarbleBackdrop.tsx):
  * marble-cloud-*.webp, the clouding without the veins, and marble-veins-*.webp, the veins alone as a multiply layer
  * (white where there is no vein). Multiplied over the clouding they give marble-*.webp, so swapping the one for the two
  * shows no change. (Multiply rather than a see-through layer: WebP's alpha does not compress lossily, 360 KB.)

@@ -60,34 +60,13 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: the home hero sits on a white marble (`.hero-marble` in `index.css` and `HeroMarble.tsx`, made by `scripts/marble-texture.mjs`:
-  warm grey clouding and hairline veins, no colour). It is the only texture on the site; keep it to the hero. It fades
-  out at its bottom edge and the next section has no top border, so the hero runs into it without a line. Its
-  mask keeps it at about 27–30% behind the copy, so 12px brand-blue text still meets 4.5:1 over the darkest vein; check
-  again if you strengthen it or put small text over it elsewhere.
-
-## Type
-
-Two self-hosted variable fonts (see `AGENTS.md`, Performance): **Cormorant Garamond** (`font-serif`) for headlines,
-numerals and the wordmark, **Inter** (`font-sans`) for everything else.
-
-The marketing pages share their type as constants exported from `components/variants/SiteChrome.tsx`; reuse them rather than retyping:
-
-| Name | Classes | Use |
-| --- | --- | --- |
-| Hero headline | `font-serif font-semibold text-[clamp(3rem,13vw,5.75rem)] leading-[0.98] tracking-[-0.02em]` | One per page |
-| `h2` | `font-serif font-semibold text-[2.5rem] md:text-[3.75rem] leading-[1.04] tracking-[-0.01em]` | Section titles |
-| Card title | `font-serif text-[1.4rem]`–`[1.9rem] font-semibold leading-tight` | Titles inside cards and lists |
-| `eyebrow` | `text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600` | Above every section title |
-| `lede` | `text-[17px] md:text-lg leading-[1.6] text-stone-600` | The paragraph under a section title |
-| Body | `text-[15px]`–`[16px] leading-[1.6] text-stone-600` | Paragraphs, answers |
-| Small | `text-[13px]`–`[14px] text-stone-500`/`600` | Captions, notes, meta |
-
-Headlines are sentence case and end with a full stop ("Fewer clothes, better mornings."). Keep lines short with
-`max-w-[12ch]`–`[18ch]` on headlines and `max-w-[36ch]`–`[60ch]` on paragraphs.
-
-## Layout and spacing
-
+- Texture: How it works on the home page sits on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
+  by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
+  site; keep it to that section. The slab is pinned, so any vein can pass behind any line of text: it is held at 18%
+  (`--marble-strength`), the most that keeps 12px brand-blue text at 4.5:1 and the gold numerals at 3:1 over the
+  darkest vein, and the section's small grey label is `stone-600` for the same reason (`stone-500` fails over any
+  vein). Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
+  The hero and the check-in section below it have no line between them.
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-20 md:py-28`), separated by `border-t border-stone-200` or a change of surface.
 - Section heads: eyebrow, then title (`mt-4`), then lede (`mt-5`/`mt-6`); content starts `mt-12 md:mt-16` below.
@@ -143,12 +122,12 @@ Other rules:
   (`--hero-lift`), so the page records no shift.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
-- The hero is at least a screen high and its marble fills the screen, pinned while the hero scrolls. As the hero
-  scrolls away the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain
-  flies outward and up and fades, while the clouding fades out behind them; gone once three quarters of the hero has
-  passed (`components/sections/HeroMarble.tsx`, a canvas built on the first scroll). It follows the scroll both ways and
-  does not move on its own. It loads 2 s after the page and fades in once over 1.2s; reduced motion shows it still,
-  unpinned and without the fade. Grains are never darker than the darkest vein, so the copy keeps its contrast.
+- The How it works marble fills the screen and stays pinned while the section scrolls. As the section scrolls away
+  the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain flies
+  outward and up and fades, while the clouding fades out behind them; gone once three quarters of the section has
+  passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
+  ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
+  reduced motion shows it still, unpinned and without the fade. Grains are never darker than the darkest vein.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.

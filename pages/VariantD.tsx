@@ -5,7 +5,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
-import { HeroMarble } from '../components/sections/HeroMarble';
+import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
@@ -96,37 +96,7 @@ const FAQS = [
 ];
 
 
-/** How long after the page has loaded the hero's marble is fetched (see useMarbleReady) */
-const MARBLE_DELAY_MS = 2000;
-
-/**
- * True once the hero's marble (index.css: hero-marble) has downloaded. It is fetched 2 s after the page has loaded,
- * not at load: on a slow phone the load event can fire before the headline's paint is recorded, and a download that
- * starts before that paint is counted against the largest paint (Netlify's Lighthouse dropped from 93 to 82 with the
- * fetch at load, Dec 21). The CSS picks the same file by the same breakpoint.
- */
-function useMarbleReady(): boolean {
-  const afterLoad = useAfterLoad();
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    if (!afterLoad) return;
-    let img: HTMLImageElement | null = null;
-    const timer = window.setTimeout(() => {
-      img = new Image();
-      img.onload = () => setReady(true);
-      img.src = window.matchMedia('(min-width: 768px)').matches ? '/images/textures/marble-1600.webp' : '/images/textures/marble-900.webp';
-    }, MARBLE_DELAY_MS);
-    return () => {
-      window.clearTimeout(timer);
-      if (img) img.onload = null;
-    };
-  }, [afterLoad]);
-  return ready;
-}
-
 const Hero: React.FC = () => {
-  const marbleReady = useMarbleReady();
-  const heroRef = useRef<HTMLElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const slidesRef = useRef<HTMLDivElement>(null);
   // Stacked (below lg), how far the slideshow starts above its place: just under the headline (index.css: hero-slides-unfold).
@@ -139,16 +109,12 @@ const Hero: React.FC = () => {
     slides.style.setProperty('--hero-lift', `${Math.max(0, lift)}px`);
   }, []);
   return (
-  <section ref={heroRef} id="d-hero" className="relative flex min-h-svh flex-col justify-center bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
-    {/* At least a screen high, so the marble fills the screen. The marble crumbles into dust as the hero scrolls away
-        (components/sections/HeroMarble.tsx); the content after it is positioned, so it stays on top without a stacking
-        context that would trap the fixed top bar */}
-    <HeroMarble ready={marbleReady} heroRef={heroRef} />
+  <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
     {/* The headline and the slideshow fade up together first, then everything else (index.css: hero-headline,
         hero-with-headline, hero-after). Stacked, the slideshow starts just under the headline and glides down as the
         intro, message box and checks (hero-after-late) fade in above it. */}
-    <div className={`${wrap} relative [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
+    <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
         <p className={`${eyebrow} hero-after`}>Personal image and wardrobe · Toronto</p>
         <h1 ref={h1Ref} className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
@@ -333,6 +299,7 @@ const MORNING = {
 const How: React.FC = () => {
   const morning = MORNING[useImagePref()];
   const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const figRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const [noteIn, setNoteIn] = useState(false);
@@ -367,8 +334,11 @@ const How: React.FC = () => {
     },
   );
   return (
-    <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200`}>
-      <div className={wrap}>
+    <section ref={sectionRef} id="how" className={`${section} relative scroll-mt-4 border-t border-stone-200`}>
+      {/* White marble behind the section, crumbling into grains as it scrolls away (MarbleBackdrop); the content after
+          it is positioned, so it stays on top without a stacking context that would trap the fixed top bar */}
+      <MarbleBackdrop sectionRef={sectionRef} />
+      <div className={`${wrap} relative`}>
         <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <div>
             <p className={eyebrow}>How it works</p>
@@ -414,7 +384,7 @@ const How: React.FC = () => {
           </figure>
 
           <div>
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">What ongoing help takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What ongoing help takes care of</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>

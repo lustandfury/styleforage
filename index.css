@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* Prevent horizontal scroll on mobile; date picker scrolls inside its container. clip, not hidden: hidden makes body
-   a scroll box of its own, and then nothing on the page can stick to the screen (position: sticky, e.g. the hero's
-   marble). hidden stays as the fallback for browsers without clip. */
+   a scroll box of its own, and then nothing on the page can stick to the screen (position: sticky, e.g. the
+   How it works marble). hidden stays as the fallback for browsers without clip. */
 html, body {
   overflow-x: hidden;
   overflow-x: clip;
@@ -619,17 +619,15 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The home hero's white marble (scripts/marble-texture.mjs; components/sections/HeroMarble.tsx). .hero-marble covers
-   the hero and clips; inside it the slab is one screen high and sticks to the top of the screen while the hero
-   scrolls, so the marble fills the screen. At rest the slab shows the texture as a CSS background. On the first scroll
-   HeroMarble swaps in its two layers (.is-live hides the CSS copy): the clouding, which fades, and the veins on a
-   canvas, which break up into grains that fly off as the hero scrolls away.
-   With reduced motion it stays the still background, unpinned. The mask keeps it faint behind the copy (12px
-   brand-blue text needs about #e5e5e5 or lighter behind it), dust included, and lets it come through at the edges and
-   around the photo. The texture is not part of the first load: VariantD's Hero fetches it 2 s after the page has
-   loaded and then adds .is-ready, which fades it in once. As part of the first load it cost the home page about 1.5 s
-   of LCP in Lighthouse (Dec 21). */
-.hero-marble {
+/* The white marble behind the home page's How it works (scripts/marble-texture.mjs; components/sections/
+   MarbleBackdrop.tsx). .marble covers the section and clips; inside it the slab is one screen high and sticks to the
+   top of the screen while the section scrolls, so the marble fills the screen. At rest the slab shows the texture as a
+   CSS background. As the section scrolls away MarbleBackdrop swaps in its two layers (.is-live hides the CSS copy):
+   the clouding, which fades, and the veins on a canvas, which break up into grains that fly off. With reduced motion
+   it stays the still background, unpinned. The mask keeps it faint (see --marble-strength), grains included, so the
+   copy keeps its contrast wherever a vein passes behind it. The texture is fetched when the section comes within a screen
+   of view and .is-ready, added once it has loaded, fades it in once. */
+.marble {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -638,10 +636,13 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3) 70%, rgb(0 0 0 / 0.6));
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3) 70%, rgb(0 0 0 / 0.6));
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
+  mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
+  /* 18%: the most that keeps 12px brand-blue text at 4.5:1 and the gold numerals at 3:1 over the darkest vein, which
+     the pinned slab can carry behind any line of the section */
+  --marble-strength: 0.18;
 }
-.hero-marble-slab {
+.marble-slab {
   position: sticky;
   top: 0;
   height: 100vh;
@@ -652,24 +653,18 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   mask-image: linear-gradient(180deg, #000 78%, transparent);
 }
 /* The slab's two layers once it is live: the clouding, and the veins (and their grains) multiplied over it */
-.hero-marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
-.hero-marble-veins { mix-blend-mode: multiply; }
-.hero-marble-slab.is-live { background-image: none !important; }
-.hero-marble-slab.is-live .hero-marble-layer { display: block; }
-.hero-marble.is-ready { opacity: 1; }
-.hero-marble.is-ready .hero-marble-slab { background-image: url('/images/textures/marble-900.webp'); }
+.marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
+.marble-veins { mix-blend-mode: multiply; }
+.marble-slab.is-live { background-image: none !important; }
+.marble-slab.is-live .marble-layer { display: block; }
+.marble.is-ready { opacity: 1; }
+.marble.is-ready .marble-slab { background-image: url('/images/textures/marble-900.webp'); }
 @media (min-width: 768px) {
-  .hero-marble.is-ready .hero-marble-slab { background-image: url('/images/textures/marble-1600.webp'); }
-}
-@media (min-width: 1024px) {
-  .hero-marble {
-    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.27), rgb(0 0 0 / 0.27) 42%, rgb(0 0 0 / 0.75) 70%, rgb(0 0 0 / 0.85));
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.27), rgb(0 0 0 / 0.27) 42%, rgb(0 0 0 / 0.75) 70%, rgb(0 0 0 / 0.85));
-  }
+  .marble.is-ready .marble-slab { background-image: url('/images/textures/marble-1600.webp'); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-marble { transition: none; }
-  .hero-marble-slab { position: static; height: 100%; }
+  .marble { transition: none; }
+  .marble-slab { position: static; height: 100%; }
 }
 
 /* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */
