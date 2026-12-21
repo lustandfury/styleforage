@@ -226,6 +226,9 @@ async function main() {
         // replaces them when it starts: captured, they'd stay as a second, unstyled copy (card text and QR code in the
         // HTML crawlers read). The app draws its own when it runs.
         document.querySelectorAll('body > .membership-stage').forEach((el) => el.remove());
+        // The hero's marble is fetched only after the page loads (VariantD: useMarbleReady). Captured with .is-ready, the
+        // HTML would fetch it with the first paint and cost the largest paint again
+        document.querySelectorAll('.hero-marble.is-ready').forEach((el) => el.classList.remove('is-ready'));
       });
 
       // Vite adds a stylesheet and modulepreload links to <head> for each lazy chunk the page loaded (the member

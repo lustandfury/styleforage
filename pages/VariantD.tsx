@@ -95,7 +95,24 @@ const FAQS = [
 ];
 
 
+/**
+ * True once the hero's marble (index.css: hero-marble) has downloaded, fetched only after the page has loaded so the
+ * texture never delays the first paint. The CSS picks the same file by the same breakpoint.
+ */
+function useMarbleReady(): boolean {
+  const afterLoad = useAfterLoad();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!afterLoad) return;
+    const img = new Image();
+    img.onload = () => setReady(true);
+    img.src = window.matchMedia('(min-width: 768px)').matches ? '/images/textures/marble-1600.webp' : '/images/textures/marble-900.webp';
+  }, [afterLoad]);
+  return ready;
+}
+
 const Hero: React.FC = () => {
+  const marbleReady = useMarbleReady();
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const slidesRef = useRef<HTMLDivElement>(null);
   // Stacked (below lg), how far the slideshow starts above its place: just under the headline (index.css: hero-slides-unfold).
@@ -109,11 +126,14 @@ const Hero: React.FC = () => {
   }, []);
   return (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
+    {/* White marble behind the hero, drifting slowly (index.css: hero-marble); the content after it is positioned, so it
+        stays on top without a stacking context that would trap the fixed top bar */}
+    <div className={`hero-marble ${marbleReady ? 'is-ready' : ''}`} aria-hidden="true" />
     <TopBar />
     {/* The headline and the slideshow fade up together first, then everything else (index.css: hero-headline,
         hero-with-headline, hero-after). Stacked, the slideshow starts just under the headline and glides down as the
         intro, message box and checks (hero-after-late) fade in above it. */}
-    <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
+    <div className={`${wrap} relative [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
         <p className={`${eyebrow} hero-after`}>Personal image and wardrobe · Toronto</p>
         <h1 ref={h1Ref} className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
