@@ -619,14 +619,16 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The home hero's white marble (scripts/marble-texture.mjs). .hero-marble covers the hero and clips; inside it the
-   slab is one screen high and sticks to the top of the screen while the hero scrolls, so the marble fills the screen.
-   VariantD's Hero (useScrollDriven) grows the slab by up to 25% and fades it out over the hero's height (transform and
-   opacity only); with reduced motion it stays still and unpinned. The mask keeps it faint behind the copy (12px
-   brand-blue text needs about #e5e5e5 or lighter behind it) and lets it come through at the edges and around the
-   photo. The texture is not part of the first load: VariantD's Hero fetches it 2 s after the page has loaded and then
-   adds .is-ready, which fades it in once. As part of the first load it cost the home page about 1.5 s of LCP in
-   Lighthouse (Dec 21). */
+/* The home hero's white marble (scripts/marble-texture.mjs; components/sections/HeroMarble.tsx). .hero-marble covers
+   the hero and clips; inside it the slab is one screen high and sticks to the top of the screen while the hero
+   scrolls, so the marble fills the screen. At rest the slab shows the texture as a CSS background. On the first scroll
+   HeroMarble swaps in its two layers (.is-live hides the CSS copy): the clouding, which fades, and the veins on a
+   canvas, which break up into grains that fly off as the hero scrolls away.
+   With reduced motion it stays the still background, unpinned. The mask keeps it faint behind the copy (12px
+   brand-blue text needs about #e5e5e5 or lighter behind it), dust included, and lets it come through at the edges and
+   around the photo. The texture is not part of the first load: VariantD's Hero fetches it 2 s after the page has
+   loaded and then adds .is-ready, which fades it in once. As part of the first load it cost the home page about 1.5 s
+   of LCP in Lighthouse (Dec 21). */
 .hero-marble {
   position: absolute;
   inset: 0;
@@ -645,9 +647,12 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   height: 100vh;
   height: 100lvh;
   background: center / cover no-repeat;
-  transform-origin: 50% 40%;
-  will-change: transform, opacity;
 }
+/* The slab's two layers once it is live: the clouding, and the veins (and their grains) multiplied over it */
+.hero-marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
+.hero-marble-veins { mix-blend-mode: multiply; }
+.hero-marble-slab.is-live { background-image: none !important; }
+.hero-marble-slab.is-live .hero-marble-layer { display: block; }
 .hero-marble.is-ready { opacity: 1; }
 .hero-marble.is-ready .hero-marble-slab { background-image: url('/images/textures/marble-900.webp'); }
 @media (min-width: 768px) {
@@ -661,7 +666,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-marble { transition: none; }
-  .hero-marble-slab { position: static; height: 100%; will-change: auto; }
+  .hero-marble-slab { position: static; height: 100%; }
 }
 
 /* Welcome as an iOS-style chat: bubbles pop in after a typing indicator, the picker slides up like a tray */

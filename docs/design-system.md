@@ -60,7 +60,7 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: the home hero sits on a white marble (`.hero-marble` in `index.css`, made by `scripts/marble-texture.mjs`:
+- Texture: the home hero sits on a white marble (`.hero-marble` in `index.css` and `HeroMarble.tsx`, made by `scripts/marble-texture.mjs`:
   warm grey clouding and hairline veins, no colour). It is the only texture on the site; keep it to the hero. Its
   mask keeps it at about 27–30% behind the copy, so 12px brand-blue text still meets 4.5:1 over the darkest vein; check
   again if you strengthen it or put small text over it elsewhere.
@@ -142,10 +142,12 @@ Other rules:
   (`--hero-lift`), so the page records no shift.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
-- The hero's marble fills the screen and stays pinned while the hero scrolls; as it scrolls away the marble spreads
-  (grows up to 25%) and dissolves (fades out), gone once 85% of the hero has passed. Transform and opacity only. It
-  does not move on its own (it drifted on Dec 21 and was stilled the same day). It loads 2 s after the page and fades
-  in once over 1.2s; reduced motion shows it still, unpinned and without the fade.
+- The hero is at least a screen high and its marble fills the screen, pinned while the hero scrolls. As the hero
+  scrolls away the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain
+  flies outward and up and fades, while the clouding fades out behind them; gone once three quarters of the hero has
+  passed (`components/sections/HeroMarble.tsx`, a canvas built on the first scroll). It follows the scroll both ways and
+  does not move on its own. It loads 2 s after the page and fades in once over 1.2s; reduced motion shows it still,
+  unpinned and without the fade. Grains are never darker than the darkest vein, so the copy keeps its contrast.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.

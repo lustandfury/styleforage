@@ -5,6 +5,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
+import { HeroMarble } from '../components/sections/HeroMarble';
 import { BehindStory } from '../components/variants/BehindStory';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
@@ -126,21 +127,6 @@ function useMarbleReady(): boolean {
 const Hero: React.FC = () => {
   const marbleReady = useMarbleReady();
   const heroRef = useRef<HTMLElement>(null);
-  const slabRef = useRef<HTMLDivElement>(null);
-  // As the hero scrolls away the marble slab (pinned to the screen) grows steadily by up to a quarter and fades, slowly
-  // at first, to nothing, done by the time 85% of the hero has passed; transform and opacity only. Reduced motion leaves it still.
-  useScrollDriven(
-    useReducedMotion(),
-    () => {
-      const el = slabRef.current;
-      const hero = heroRef.current;
-      if (!el || !hero) return;
-      const p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
-      el.style.transform = `scale(${1 + 0.25 * p})`;
-      el.style.opacity = String(1 - p * p);
-    },
-    () => {},
-  );
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const slidesRef = useRef<HTMLDivElement>(null);
   // Stacked (below lg), how far the slideshow starts above its place: just under the headline (index.css: hero-slides-unfold).
@@ -153,13 +139,11 @@ const Hero: React.FC = () => {
     slides.style.setProperty('--hero-lift', `${Math.max(0, lift)}px`);
   }, []);
   return (
-  <section ref={heroRef} id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
-    {/* White marble behind the hero: a screen-high slab pinned while the hero scrolls, spreading and dissolving as it
-        goes (index.css: hero-marble); the content after it is positioned, so it stays on top without
-        a stacking context that would trap the fixed top bar */}
-    <div className={`hero-marble ${marbleReady ? 'is-ready' : ''}`} aria-hidden="true">
-      <div ref={slabRef} className="hero-marble-slab" />
-    </div>
+  <section ref={heroRef} id="d-hero" className="relative flex min-h-svh flex-col justify-center bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
+    {/* At least a screen high, so the marble fills the screen. The marble crumbles into dust as the hero scrolls away
+        (components/sections/HeroMarble.tsx); the content after it is positioned, so it stays on top without a stacking
+        context that would trap the fixed top bar */}
+    <HeroMarble ready={marbleReady} heroRef={heroRef} />
     <TopBar />
     {/* The headline and the slideshow fade up together first, then everything else (index.css: hero-headline,
         hero-with-headline, hero-after). Stacked, the slideshow starts just under the headline and glides down as the
