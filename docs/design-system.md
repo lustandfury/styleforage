@@ -142,8 +142,10 @@ Other rules:
   (`--hero-lift`), so the page records no shift.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
-- The hero's marble is still (it drifted on Dec 21 and was stilled the same day). It loads 2 s after the page and
-  fades in once over 1.2s; reduced motion shows it without the fade.
+- The hero's marble fills the screen and stays pinned while the hero scrolls; as it scrolls away the marble spreads
+  (grows up to 25%) and dissolves (fades out), gone once 85% of the hero has passed. Transform and opacity only. It
+  does not move on its own (it drifted on Dec 21 and was stilled the same day). It loads 2 s after the page and fades
+  in once over 1.2s; reduced motion shows it still, unpinned and without the fade.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
