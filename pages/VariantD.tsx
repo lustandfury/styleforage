@@ -102,7 +102,7 @@ const Hero: React.FC = () => {
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div ref={slidesRef} className="hero-with-headline min-w-0">
-        <HeroOccasions order={['New role', 'Keynote', 'Trip']} slideSeconds={4.55} />
+        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} />
       </div>
     </div>
   </section>
