@@ -172,6 +172,15 @@
         }
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
       } catch (e) {}
+      // Photo edges (utils/edges.ts): a saved Sharp choice, or ?edges=sharp / ?edges=soft, marked before first paint
+      try {
+        if (!/^\/(admin|lookbook|p|book)(\/|$)/.test(location.pathname)) {
+          var sfEdges = (location.search.match(/[?&]edges=(sharp|soft)\b/) || [])[1];
+          if (sfEdges === 'sharp') localStorage.setItem('sf-edges', 'sharp');
+          else if (sfEdges === 'soft') localStorage.removeItem('sf-edges');
+          if (sfEdges === 'sharp' || (!sfEdges && localStorage.getItem('sf-edges') === 'sharp')) document.documentElement.dataset.edges = 'sharp';
+        }
+      } catch (e) {}
     </script>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->
 

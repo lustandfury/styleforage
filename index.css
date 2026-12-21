@@ -795,3 +795,12 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
 }
 .occasion-exchange-in { animation: occasion-exchange-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 @media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in { animation: none; } }
+
+/* Photo edges (utils/edges.ts, the Soft / Sharp switch in the header): Sharp squares off every photo frame, for a
+   sharper fashion look. Mark a photo, or the box that clips it, with .photo-frame; cards, buttons and the phone
+   mock-ups keep their rounding. Outside any layer, so it beats Tailwind's rounded-* utilities. */
+.photo-frame { transition: border-radius 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html[data-edges='sharp'] .photo-frame { border-radius: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame { transition: none; }
+}

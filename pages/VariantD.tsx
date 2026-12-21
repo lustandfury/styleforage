@@ -353,7 +353,7 @@ const How: React.FC = () => {
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
           <figure ref={figRef} className="relative">
-            <div className="overflow-hidden rounded-[24px] bg-stone-100">
+            <div className="photo-frame overflow-hidden rounded-[24px] bg-stone-100">
               <img
                 src={morning.src}
                 srcSet={srcSetFor(morning.src)}
