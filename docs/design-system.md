@@ -61,7 +61,8 @@ Rules:
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: the home hero sits on a white marble (`.hero-marble` in `index.css` and `HeroMarble.tsx`, made by `scripts/marble-texture.mjs`:
-  warm grey clouding and hairline veins, no colour). It is the only texture on the site; keep it to the hero. Its
+  warm grey clouding and hairline veins, no colour). It is the only texture on the site; keep it to the hero. It fades
+  out at its bottom edge and the next section has no top border, so the hero runs into it without a line. Its
   mask keeps it at about 27–30% behind the copy, so 12px brand-blue text still meets 4.5:1 over the darkest vein; check
   again if you strengthen it or put small text over it elsewhere.
 

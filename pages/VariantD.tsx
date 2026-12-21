@@ -243,7 +243,7 @@ const CheckIn: React.FC = () => {
   const show = (from: number) => stepIn(step, from);
 
   return (
-    <section id="checkin" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+    <section id="checkin" className={`${section} scroll-mt-4 bg-sand-200`}>
       <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
         <div>
           <p className={eyebrow}>The monthly check-in</p>
@@ -444,7 +444,7 @@ const Pricing: React.FC = () => {
   return (
   <>
   <div className="membership-runway" aria-hidden="true" />
-  <section id="services" data-variant-pricing className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+  <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
       <h2 className={`${h2} mt-4 max-w-[18ch]`}>Everything on your calendar, or one event.</h2>

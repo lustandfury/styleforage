@@ -647,6 +647,9 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   height: 100vh;
   height: 100lvh;
   background: center / cover no-repeat;
+  /* Fades out at the bottom, so it melts into the section below instead of ending in a line */
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, #000 78%, transparent);
 }
 /* The slab's two layers once it is live: the clouding, and the veins (and their grains) multiplied over it */
 .hero-marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
