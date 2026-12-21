@@ -30,6 +30,7 @@
     "iconoir-react": "^7.11.0",
     "jszip": "^3.10.1",
     "lucide-react": "0.344.0",
+    "posthog-js": "^1.467.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-helmet-async": "^2.0.5",

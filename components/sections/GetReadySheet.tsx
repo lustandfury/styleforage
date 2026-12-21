@@ -219,7 +219,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
           <button className={primary} disabled={!occasion.trim()}>Continue</button>
         </form>}
         {step === 1 && <div className="space-y-4">
-          <p className="text-stone-600 break-words">{occasion}</p>
+          <p className="ph-no-capture text-stone-600 break-words">{occasion}</p>
           {preference.choices.map(label => <button className={button} key={label} onClick={() => { setPriority(label); setMessageDraft(composeMessage(label)); setStep(2); }}>{label}</button>)}
           <label className="block text-sm font-medium text-stone-800">
             Other
@@ -229,7 +229,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         </div>}
         {step === 2 && <div className="space-y-4">
           <div className="rounded-2xl bg-white p-4 text-stone-800 space-y-2">
-            <p><span className="font-semibold">{isGift ? 'Gift request' : 'Occasion'}</span> · {occasion}</p>
+            <p className="ph-no-capture"><span className="font-semibold">{isGift ? 'Gift request' : 'Occasion'}</span> · {occasion}</p>
             <p><span className="font-semibold">Your priority</span> · {priority}</p>
           </div>
           <p className="text-sm text-stone-700">Your first text is free. Roz confirms the scope and timing before sending a payment link.</p>

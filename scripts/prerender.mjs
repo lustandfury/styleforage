@@ -97,7 +97,9 @@ async function main() {
       await page.setRequestInterception(true);
       page.on('request', (req) => {
         const url = new URL(req.url());
-        if (BLOCKED_HOSTS.includes(url.hostname)) {
+        // /ingest is PostHog through the site's own address (public/_redirects); utils/analytics.ts already stays off
+        // in automated browsers, this is the safety net
+        if (BLOCKED_HOSTS.includes(url.hostname) || url.pathname.startsWith('/ingest/')) {
           // Respond empty rather than abort() - an aborted request logs as a
           // "Failed to load resource" console error, which would falsely fail the
           // clean-pass check even though this is intentional analytics suppression.

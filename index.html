@@ -1,35 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R9FM2R0EB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-7R9FM2R0EB');
-    </script>
-    
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self';
-      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googletagmanager.com https://*.google-analytics.com https://js.stripe.com;
-      worker-src 'self' blob:;
-      style-src 'self' 'unsafe-inline';
-      font-src 'self';
-      img-src 'self' data: blob: https:;
-      connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://*.stripe.com;
-      frame-src https://js.stripe.com https://*.stripe.com https://app.netlify.com;
-      object-src 'none';
-      base-uri 'self';
-      form-action 'self';
-    " />
-    
-    <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <!-- The Content-Security-Policy and the other security headers are HTTP headers, written at build time by
+         scripts/security-headers.mjs (dist/_headers): a <meta> policy cannot set frame-ancestors, and nosniff only works as a header -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     
     <!-- Primary Meta Tags -->
@@ -68,58 +44,11 @@
 
     <!-- PWA Manifest - dynamically created as blob URL for lookbook pages -->
     <link rel="manifest" href="/manifest.json" id="pwamanifest" />
-    <script>
-      (function() {
-        var match = /^\/lookbook\/([^/?#]+)/.exec(window.location.pathname);
-        if (!match) return;
-        
-        var slug = match[1];
-        var title = slug.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-        var startUrl = '/lookbook/' + slug;
-        
-        // Detect iOS
-        var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-        
-        if (isIOS) {
-          // On iOS: Remove apple-mobile-web-app-capable so Safari creates a simple
-          // bookmark that opens the exact current URL, not a PWA with cached start_url
-          var appleCapable = document.getElementById('apple-capable');
-          if (appleCapable) appleCapable.remove();
-          
-          // Update the title for the home screen icon
-          var appleTitle = document.getElementById('apple-title');
-          if (appleTitle) appleTitle.content = title;
-          
-          // Remove manifest - iOS doesn't use it reliably for bookmarks anyway
-          var link = document.getElementById('pwamanifest');
-          if (link) link.remove();
-        } else {
-          // On desktop/Android: Use blob manifest with correct start_url for PWA install
-          var manifest = {
-            id: 'styleforage-lookbook-' + slug,
-            name: 'Lookbook - ' + title,
-            short_name: title,
-            description: 'Your personalized style lookbook by Roz',
-            start_url: startUrl,
-            scope: startUrl,
-            display: 'standalone',
-            background_color: '#FAF9F7',
-            theme_color: '#1c1917',
-            orientation: 'portrait-primary',
-            icons: [
-              { src: '/images/favicon.png', sizes: '32x32', type: 'image/png' },
-              { src: '/images/app-icon.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          
-          var blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          var manifestUrl = URL.createObjectURL(blob);
-          
-          var link = document.getElementById('pwamanifest');
-          if (link) link.href = manifestUrl;
-        }
-      })();
-    </script>
+    <!-- Before first paint: the Google Analytics queue, the lookbook manifest (needs the tags above) and the light-only
+         look / first-visit welcome. A file, not inline, so the Content-Security-Policy can forbid inline scripts -->
+    <script src="/head.js"></script>
+    <!-- Google Analytics (queue set up in head.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R9FM2R0EB"></script>
 
     <!-- Sitemap (SEO) -->
     <link rel="sitemap" type="application/xml" href="https://styleforage.com/sitemap.xml" />
@@ -128,17 +57,6 @@
     <meta name="theme-color" content="#1c1917" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     
-    <!-- The site is light only (utils/look.ts); the first-visit welcome is marked before first paint -->
-    <script>
-      try {
-        var sfPath = location.pathname;
-        var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
-        var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
-        if (sfWelcoming) document.documentElement.classList.add('sf-welcoming');
-        else if (sfMainSite) document.documentElement.dataset.theme = 'light';
-      } catch (e) {}
-    </script>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->
 
 
@@ -227,13 +145,5 @@
     </form>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
-    <!-- Service Worker Registration for PWA -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
-        });
-      }
-    </script>
   </body>
 </html>

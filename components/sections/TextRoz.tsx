@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
 import { GetReadySheet, type Answers } from './GetReadySheet';
 import { recordVisit } from '../../utils/visit';
+import { track, intentFor } from '../../utils/analytics';
 
 /**
  * Roz's number for the message boxes until the texting service is set up. Once it is, the number
@@ -102,6 +103,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track.numberSubmitted('text-start-form');
       setStatus('sent');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -132,7 +134,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
   return (
     <div className="space-y-3">
       {canTap && (
-        <a href={smsHref(info.number!)} className={`flex items-center justify-center gap-2 h-14 rounded-full text-base font-medium transition-colors cursor-pointer ${primary}`}>
+        <a href={smsHref(info.number!)} onClick={() => track.textOpened({ route: 'sms_link', device: 'phone' })} className={`flex items-center justify-center gap-2 h-14 rounded-full text-base font-medium transition-colors cursor-pointer ${primary}`}>
           <MessageCircle size={20} /> Text Style Forage - Have It Handled
         </a>
       )}
@@ -275,6 +277,7 @@ export interface StartChat {
   scroll?: 'now' | 'after';
 }
 export function startChat(detail: StartChat) {
+  track.ctaClicked(intentFor(detail.answers?.need));
   window.dispatchEvent(new CustomEvent<StartChat>(START_CHAT_EVENT, { detail }));
 }
 
@@ -357,6 +360,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     // The floating pill too.
     onExpand?.();
     setSheetOpen(true);
+    track.chatStarted(inputId);
   };
 
   const send = (composed: string, answers: Answers, occasion: string) => {
@@ -370,6 +374,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     setPreset(undefined);
     const live = !!info?.enabled;
     const number = (live && info?.number) || ROZ_NUMBER;
+    const device = onPhone ? 'phone' : 'computer';
+    track.textOpened({ route: onPhone || !live ? (onPhone ? 'sms' : 'direct') : 'number_form', device, need: answers.need });
     if (onPhone || !live) {
       // Open a text to Style Forage with their request filled in (Messages on phones and Macs)
       window.location.href = `sms:${number}?&body=${encodeURIComponent(text)}`;
@@ -381,6 +387,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   };
 
   const copyMessage = async () => {
+    track.textFallbackUsed('copy');
     try {
       await navigator.clipboard.writeText(message);
       setCopied(true);
@@ -402,6 +409,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track.numberSubmitted(inputId);
       setStep('sent');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -419,7 +427,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         <Check className="text-brand-600 flex-shrink-0 mt-0.5" size={22} />
         <div>
           <p className="font-medium text-stone-900">Check your phone.</p>
-          <p className="text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
+          <p className="ph-no-capture text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
         </div>
       </div>
     );
@@ -437,11 +445,12 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             Edit
           </button>
         </div>
-        <p className="rounded-2xl bg-stone-50 px-4 py-3 text-stone-800">“{message}”</p>
+        <p className="ph-no-capture rounded-2xl bg-stone-50 px-4 py-3 text-stone-800">“{message}”</p>
         <div className="grid sm:grid-cols-2 gap-3">
           <a
             href={`sms:${ROZ_NUMBER}?&body=${encodeURIComponent(message)}`}
-            className="h-12 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+            onClick={() => track.textFallbackUsed('open_messages')}
+            className="ph-no-capture h-12 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <MessageCircle size={18} />
             Open Messages
@@ -465,7 +474,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-medium text-stone-900">Where should Roz text you?</p>
-            <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
+            <p className="ph-no-capture text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
           </div>
           <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
             Edit

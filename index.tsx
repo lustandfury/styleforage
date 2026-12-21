@@ -21,3 +21,9 @@ root.render(
     </HelmetProvider>
   </React.StrictMode>
 );
+// Service worker for the PWA (was an inline script in index.html; moved so the Content-Security-Policy can forbid them)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

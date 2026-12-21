@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LookWelcome, shouldWelcome } from './components/look/LookWelcome';
 import { applyLightTheme } from './utils/look';
+import { trackRoute } from './utils/analytics';
 // The indexable pages load with the app, not lazily: their HTML is prerendered (scripts/prerender.mjs) and a lazy
 // page would swap that HTML for the Suspense fallback while its code downloads, a blank flash that delays the
 // largest paint. Everything else is split into its own chunk.
@@ -64,9 +65,11 @@ const AppLayout = () => {
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
   // Every main-site page brings its own top bar and footer (components/variants/SiteChrome.tsx); the old site-wide
   // Header and Footer are gone
-  // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
+  // The /c test page and the service pages skip the first-visit welcome (as public/head.js does before first paint): people
   // arriving from search or an AI answer land on the content, not a full-screen choice
   const skipWelcome = /^\/(c|wardrobe-retainer|event-styling)\/?$/.test(location.pathname);
+  // Analytics loads on public pages and pauses on admin, lookbook and private-link pages (utils/analytics.ts)
+  React.useEffect(() => trackRoute(location.pathname), [location.pathname]);
   // The main site is light only; admin, lookbooks and checkout keep the house style
   const [welcoming, setWelcoming] = React.useState(false);
   React.useEffect(() => {

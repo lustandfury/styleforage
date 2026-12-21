@@ -1,7 +1,8 @@
 import path from 'path';
-import { copyFileSync } from 'fs';
+import { copyFileSync, writeFileSync } from 'fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { headersFile } from './scripts/security-headers.mjs';
 
 /**
  * Preloads the two latin font files every page uses (Inter and Cormorant Garamond), so the browser fetches them with
@@ -37,6 +38,15 @@ const appShell = (): Plugin => ({
   },
 });
 
+/** Writes dist/_headers: the Content-Security-Policy and other security headers (scripts/security-headers.mjs) */
+const securityHeaders = (): Plugin => ({
+  name: 'security-headers',
+  apply: 'build',
+  writeBundle(options) {
+    writeFileSync(path.join(options.dir ?? 'dist', '_headers'), headersFile());
+  },
+});
+
 export default defineConfig({
   server: {
     port: 3000,
@@ -44,7 +54,7 @@ export default defineConfig({
     // For local development with Netlify CLI, API requests are handled automatically
     // Run: netlify dev (which starts both Vite and functions)
   },
-  plugins: [react(), preloadFonts(), appShell()],
+  plugins: [react(), preloadFonts(), appShell(), securityHeaders()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

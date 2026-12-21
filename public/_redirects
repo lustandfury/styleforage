@@ -1,6 +1,12 @@
 # API: proxy to Netlify Functions first (must be before the SPA rules)
 /api/*  /.netlify/functions/:splat  200
 
+# Analytics: PostHog through this site's own address (utils/analytics.ts), so the Content-Security-Policy needs no
+# PostHog host and ad blockers don't drop it. US cloud; for an EU project use eu-assets.i.posthog.com and
+# eu.i.posthog.com, and set VITE_POSTHOG_UI_HOST=https://eu.posthog.com. Static files first (the more specific rule).
+/ingest/static/*  https://us-assets.i.posthog.com/static/:splat  200
+/ingest/*         https://us.i.posthog.com/:splat  200
+
 # Retired addresses: permanent redirects to the home page, so search engines move their ranking to it
 # (App.tsx's ToHome does the same for in-app navigation). Query strings are passed along.
 /d          /  301!

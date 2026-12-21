@@ -5,6 +5,7 @@ import { Button } from '../components/ui/Button';
 import { cn } from '../utils/cn';
 import { ClosingComposer } from '../components/sections/TextRoz';
 import { Foot, SERVICE_NAV, TopBar, eyebrow, lede, wrap } from '../components/variants/SiteChrome';
+import { track } from '../utils/analytics';
 
 const FORM_NAME = 'contact';
 const TITLE = 'Contact | Style Forage';
@@ -77,6 +78,7 @@ export const Contact: React.FC = () => {
         body: payload,
       });
       if (res.ok) {
+        track.contactSubmitted();
         setStatus('success');
         setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
