@@ -39,9 +39,9 @@ const ALL_EXAMPLES = [
     menPieces: mensWorkPieces,
   },
   {
-    name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-opening.webp',
-    photoPosition: '50% 40%', menPhotoPosition: '80% top',
-    alt: 'A smiling man unwraps a red polka-dot gift box tied with a white ribbon',
+    name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-couple.webp',
+    photoPosition: '50% 30%', menPhotoPosition: '80% top',
+    alt: 'A woman in a Happy New Year star headband smiles over a man\'s shoulder as he holds a teal gift box with a blue velvet bow',
     menPhoto: '/images/hero-mens/gift.webp',
     menAlt: 'A man holding a wrapped bottle as a holiday gift',
     menOccasion: 'Holiday gifts for three',
