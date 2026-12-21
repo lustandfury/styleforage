@@ -39,9 +39,9 @@ const ALL_EXAMPLES = [
     menPieces: mensWorkPieces,
   },
   {
-    name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-exchange.webp',
-    photoPosition: '50% 70%', menPhotoPosition: '80% top',
-    alt: 'A couple in patterned holiday sweaters share a red gift box tied with a gold ribbon',
+    name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-opening.webp',
+    photoPosition: '50% 40%', menPhotoPosition: '80% top',
+    alt: 'A smiling man unwraps a red polka-dot gift box tied with a white ribbon',
     menPhoto: '/images/hero-mens/gift.webp',
     menAlt: 'A man holding a wrapped bottle as a holiday gift',
     menOccasion: 'Holiday gifts for three',

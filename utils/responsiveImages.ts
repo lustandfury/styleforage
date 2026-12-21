@@ -78,15 +78,15 @@ export const RESPONSIVE_IMAGES: Record<string, { width: number; sizes: { src: st
       }
     ]
   },
-  "/images/gift-exchange.webp": {
+  "/images/gift-opening.webp": {
     "width": 1000,
     "sizes": [
       {
-        "src": "/images/gift-exchange-480w.webp",
+        "src": "/images/gift-opening-480w.webp",
         "width": 480
       },
       {
-        "src": "/images/gift-exchange-800w.webp",
+        "src": "/images/gift-opening-800w.webp",
         "width": 800
       }
     ]
