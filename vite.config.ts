@@ -1,5 +1,5 @@
 import path from 'path';
-import { copyFileSync } from 'fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { welcomePreloads } from './components/look/welcomeSlides';
@@ -50,6 +50,38 @@ const appShell = (): Plugin => ({
   },
 });
 
+/**
+ * Writes 404.html, the same empty shell with the "not found" page's own title, noindex and share image, for
+ * public/_redirects to serve on addresses the site doesn't have. Apps that preview a link read only this HTML, never
+ * the page the app draws (pages/NotFound.tsx). The image comes from scripts/share-404.mjs.
+ */
+const notFoundPage = (): Plugin => ({
+  name: 'not-found-page',
+  apply: 'build',
+  writeBundle(options) {
+    const dir = options.dir ?? 'dist';
+    const title = 'Page not found | Style Forage';
+    const description = 'It may have moved, or the link may be old.';
+    const image = 'https://styleforage.com/images/share-404.jpg?v=1';
+    const alt = 'An old master painting of a snake coiled around a bitten red apple between two gilded 4s, reading 404: Someone took a bite out of this page.';
+    let html = readFileSync(path.join(dir, 'index.html'), 'utf8');
+    const swap = (find: RegExp, to: string) => {
+      if (!find.test(html)) throw new Error(`404.html: nothing in index.html matches ${find}`);
+      html = html.replace(find, () => to);
+    };
+    const meta = (key: string, content: string, attrs = '') =>
+      swap(new RegExp(`<meta (?:name|property)="${key}"[^>]*>`), `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${content}"${attrs} />`);
+    swap(/<title>[^<]*<\/title>/, `<title>${title}</title>\n    <meta property="og:title" content="Someone took a bite out of this page." />\n    <meta property="og:description" content="${description}" />`);
+    meta('description', description, ' data-rh="true"');
+    meta('robots', 'noindex');
+    meta('og:image', image);
+    meta('og:image:alt', alt);
+    meta('twitter:image', image);
+    meta('twitter:image:alt', alt);
+    writeFileSync(path.join(dir, '404.html'), html);
+  },
+});
+
 export default defineConfig({
   server: {
     port: 3000,
@@ -57,7 +89,7 @@ export default defineConfig({
     // For local development with Netlify CLI, API requests are handled automatically
     // Run: netlify dev (which starts both Vite and functions)
   },
-  plugins: [react(), welcomeSlides(), preloadFonts(), appShell()],
+  plugins: [react(), welcomeSlides(), preloadFonts(), appShell(), notFoundPage()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

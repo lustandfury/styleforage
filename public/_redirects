@@ -34,7 +34,8 @@
 /lookbook/*   /app.html  200
 /p/*          /app.html  200
 
-# Anything else is not a page: the app still renders (its "not found" page) but with a 404 status,
+# Anything else is not a page: the app still renders (its "not found" page) but with a 404 status, from 404.html (the
+# same shell with that page's own title and share image, written by vite.config.ts),
 # so search engines don't index made-up or stale addresses as copies of the home page.
 # When you add a route to App.tsx, add it above.
-/*    /app.html   404
+/*    /404.html   404
