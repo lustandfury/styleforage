@@ -5,6 +5,7 @@ import { RozAvatar } from '../ui/RozAvatar';
 import { ImagePreferenceToggle } from '../look/LookMenu';
 import { FoilMark, Wordmark } from './FoilMark';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
+import { FootA, FootB, FootC } from './FootOptions';
 
 /**
  * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
@@ -250,7 +251,16 @@ const FOOT_GROUPS: { title: string; links: { href: string; label: string; extern
   },
 ];
 
-export const Foot: React.FC = () => (
+export const Foot: React.FC = () => {
+  // TEMPORARY, for review: ?footer=a|b|c previews the three options
+  const choice = new URLSearchParams(useLocation().search).get('footer');
+  if (choice === 'a') return <FootA />;
+  if (choice === 'b') return <FootB />;
+  if (choice === 'c') return <FootC />;
+  return <FootCurrent />;
+};
+
+const FootCurrent: React.FC = () => (
   <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-14">
     {/* Signed off with the card's mark in gold foil, over the wordmark */}
     <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
