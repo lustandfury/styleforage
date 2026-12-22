@@ -232,7 +232,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             <p><span className="font-semibold">{isGift ? 'Gift request' : 'Occasion'}</span> · {occasion}</p>
             <p><span className="font-semibold">Your priority</span> · {priority}</p>
           </div>
-          <p className="text-sm text-stone-700">Your first text is free. Roz confirms the scope and timing before sending a payment link.</p>
+          <p className="text-sm text-stone-700">You’ll hear how Roz would approach it first. Nothing goes ahead until you say so.</p>
           <label className="block text-sm font-medium text-stone-800">
             Edit your message to Style Forage
             <textarea
