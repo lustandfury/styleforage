@@ -10,7 +10,7 @@ import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
  * Fruit and hand are cut out of one sheet of foil that never moves, so the gold runs unbroken from one into the other,
  * even while the hand is on its way. The hand's silhouette is cut out of the fruit, so the fruit never shows through it
  * and any background works. The parent must clip whatever hangs below the page's edge, and
- * cut the wrist above the drawing's own end (y 639 in the art), so the arm never looks severed.
+ * cut the arm above the art's own end (y 900), so the arm never looks severed.
  *
  * Reduced motion: the finished mark, still.
  */
@@ -18,10 +18,10 @@ import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
 // FoilMark's foil, along the same 112° line across the whole mark; the bright one is for brand blue, where the browns sink
 const FOIL: [number, string][] = [[0, '#6f561c'], [0.22, '#a98a3a'], [0.4, '#d8bb64'], [0.48, '#f1de9a'], [0.56, '#c9aa52'], [0.72, '#937632'], [0.86, '#6f561c'], [1, '#b3963f']];
 const BRIGHT: [number, string][] = [[0, '#cfa94a'], [0.22, '#e0c169'], [0.4, '#f0d98e'], [0.48, '#fff0b8'], [0.56, '#ecd183'], [0.72, '#d6b255'], [0.86, '#cfa94a'], [1, '#ecd183']];
-const SHEET = { x: -40, y: -40, width: 440, height: 780 };
+const SHEET = { x: -40, y: -40, width: 440, height: 960 };
 
 const DURATION = 1300;
-const HIDDEN = 445; // how far down the hand starts, in art units: out of sight below the page's edge
+const HIDDEN = 580; // how far down the hand starts, in art units: out of sight below the page's edge
 /** The hand's offset, `t` from 0 (out of sight) to 1 (the logo): quick off the mark, then a long settle, like the house easing */
 const dropAt = (t: number) => HIDDEN * (1 - t) ** 4;
 
