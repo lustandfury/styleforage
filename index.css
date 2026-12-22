@@ -805,8 +805,8 @@ html[data-edges='sharp'] .photo-frame { border-radius: 0; }
   .photo-frame { transition: none; }
 }
 
-/* Text links: a thread is drawn under the words. On hover or keyboard focus a line runs in from the left behind a gold
-   tip (the crew line's glint), and leaving pulls it out to the right. `link-thread` goes on the words themselves;
+/* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and
+   leaving pulls it out to the right. `link-thread` goes on the words themselves;
    alone it shows nothing at rest (the footer), with `link-thread-rest` a fine line in the link's colour always shows, so
    links in running text still read as links. `link-arrow` / `link-arrow-out` on the icon after them: a small nudge
    along the way it points. Hover styles wait for a real pointer, so a tap on a phone doesn't leave the line behind. */
@@ -815,7 +815,7 @@ html[data-edges='sharp'] .photo-frame { border-radius: 0; }
     --thread-rest: transparent;
     padding-block: 2px;
     background-image:
-      linear-gradient(90deg, currentColor calc(100% - 18px), var(--color-gold-400) calc(100% - 10px)),
+      linear-gradient(var(--color-brand), var(--color-brand)),
       linear-gradient(var(--thread-rest), var(--thread-rest));
     background-repeat: no-repeat;
     background-position: 100% 100%, 0 100%;

@@ -110,8 +110,8 @@ copy the pattern:
 Other rules:
 
 - Transitions on hover are `transition-colors` or `transition-[translate,background-color] duration-200` (Tailwind v4 moves things with the `translate` property, so a `transform` transition would make the rise jump).
-- Text links use the thread underline (`link-thread` in `index.css`), never a plain `underline`: on hover or focus a line
-  draws in from the left behind a gold tip, and leaves to the right. Put `link-thread` on the words (a `<span>` when the
+- Text links use the thread underline (`link-thread` in `index.css`), never a plain `underline`: on hover or focus a
+  brand-blue line draws in from the left, and leaves to the right. Put `link-thread` on the words (a `<span>` when the
   link also has an icon). Alone it is bare at rest, for lists of links such as the footer; add `link-thread-rest` for a
   line that always shows, which links in running text need: `link-thread link-thread-rest text-brand-600
   hover:text-brand-700`. An arrow after the words takes `link-arrow`, or `link-arrow-out` for a link that leaves the site.
