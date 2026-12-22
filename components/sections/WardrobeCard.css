@@ -740,3 +740,29 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 /* On black the code is a gold foil plate with the squares cut through to the metal (QR_PLATE): dark on light, as phones
    expect. */
 .wardrobe-card.platinum.black .qr-foil::before {-webkit-mask-image:var(--qr-plate);mask-image:var(--qr-plate)}
+
+/* The link over the code (and its caption) on the turned card. The card is centred in the panel and starts its own
+   overhang above it, so the link is placed from the card's width. It waits for the turn, so a quick second click on the
+   card doesn't open it by accident. */
+.membership-feature article {--card-w: min(100cqw - 3rem - 2px, 25rem)}
+@media (min-width: 768px) {.membership-feature article {--card-w: min(100cqw - 5rem - 2px, 25rem)}}
+.card-code {
+  position:absolute;
+  z-index:1;
+  left:calc(50% + var(--card-w) * .165);
+  top:calc(-1 * var(--overhang) + var(--card-w) * .225);
+  width:calc(var(--card-w) * .295);
+  height:calc(var(--card-w) * .345);
+  border-radius:6px;
+  cursor:pointer;
+  animation:card-code-ready 0s .7s both;
+}
+@keyframes card-code-ready {from {visibility:hidden} to {visibility:visible}}
+.card-code:focus-visible {outline:2px solid #fff;outline-offset:0}
+.wardrobe-card .qr-foil {transition:scale .2s ease}
+.wardrobe-card:has(+ .card-code:hover) .qr-foil {scale:1.04}
+.wardrobe-card:has(+ .card-code:active) .qr-foil {scale:1}
+@media (prefers-reduced-motion: reduce) {
+  .card-code {animation:none}
+  .wardrobe-card .qr-foil {transition:none}
+}
