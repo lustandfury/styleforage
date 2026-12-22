@@ -2,9 +2,8 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Instagram, Linkedin, Menu, Plus } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
-import { ImagePreferenceToggle } from '../look/LookMenu';
+import { BrandSwitch } from './BrandSwitch';
 import { isHomePath } from '../../utils/imagePref';
-import { Wordmark } from './FoilMark';
 import { ReachMark } from './ReachMark';
 import { MenuOverlay } from './MenuOverlay';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
@@ -93,8 +92,8 @@ function useTopBarScroll(nav: NavItem[]) {
 
 /** Top bar, fixed to the screen. At the top of the page it sits flat on the hero, on the page's own margins; once you
  *  scroll it tightens into a floating pill (the old site's header) with a thin line showing how far down the page you
- *  are, and the link for the section you're reading is marked. Below 1280px the links and the Women / Men switch fold
- *  into a full-screen menu, MenuOverlay. The bar has no text button: the hero has its own way to text and the floating
+ *  are, and the link for the section you're reading is marked. The Women / Men switch sits beside the
+ *  wordmark at every width (BrandSwitch); below 1280px the links fold into a full-screen menu, MenuOverlay. The bar has no text button: the hero has its own way to text and the floating
  *  button (StickyCta) follows once the hero has scrolled away; the menu keeps its own. */
 /** `textHref`: for a page with no text box of its own (the 404), the menu's "Text Style Forage" goes to the home page's instead.
  *  `onDark`: over a dark picture (the 404) the bar is white until it floats; the floating pill is the same everywhere. */
@@ -117,7 +116,7 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boo
       <div
         className={`pointer-events-auto relative mx-auto flex items-center justify-between transition-[max-width,height,padding,background-color,box-shadow] ${ease} ${
           floating
-            ? 'h-14 max-w-[1120px] rounded-full bg-[#FBF9F5]/85 pl-5 pr-2 shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:pl-6'
+            ? 'h-14 max-w-[1120px] rounded-full bg-[#FBF9F5]/85 pl-4 pr-2 shadow-[0_1px_0_rgb(0_0_0/0.04),0_12px_40px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:pl-6'
             : 'h-16 max-w-[1200px] rounded-full px-5 sm:px-8 md:h-20 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12'
         }`}
       >
@@ -126,13 +125,11 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boo
           <span className="absolute inset-0 bg-stone-900 opacity-[0.08]" />
           <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${progress * 100}%` }} />
         </span>
-        <a href="/" className={`font-serif font-semibold uppercase tracking-[0.14em] transition-[font-size] ${ease} ${white ? 'text-white focus-visible:outline-white!' : 'text-stone-900'} ${floating ? 'text-[1.05rem] sm:text-[1.15rem]' : 'text-[1.15rem] sm:text-[1.35rem]'}`}>
-          {/* The hand reaches for the apples on hover only while the bar sits at the top of the page: on the small
-              floating pill it crowds the bar, so there it stays down */}
-          <Wordmark hand={floating ? false : undefined} />
-        </a>
+        {/* The hand reaches for the apples on hover only while the bar sits at the top of the page: on the small
+            floating pill it crowds the bar, so there it stays down */}
+        <BrandSwitch hand={floating ? false : undefined} floating={floating} dark={white} />
         <nav className={`flex items-center gap-2 text-sm font-medium ${white ? 'text-white/90' : 'text-stone-700'}`} aria-label="Page">
-          <ul className="mr-2 hidden items-center gap-0.5 xl:flex">
+          <ul className="hidden items-center gap-0.5 xl:flex">
             {nav.map((n) => (
               <li key={n.label}>
                 <a href={n.href ?? `#${n.id}`} aria-current={n.id && active === n.id ? 'location' : n.href === currentPath ? 'page' : undefined}
@@ -142,8 +139,6 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boo
               </li>
             ))}
           </ul>
-          {/* Women / Men imagery: the site's own switch, shared with the home page */}
-          <ImagePreferenceToggle className="hidden xl:grid" small dark={white} />
           <button
             type="button"
             aria-expanded={open}

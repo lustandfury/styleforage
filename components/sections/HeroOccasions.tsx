@@ -158,7 +158,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   }, []);
 
   const tabs = (
-        <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full rounded-full bg-stone-100 p-1" style={{ gridTemplateColumns: `repeat(${examples.length}, minmax(0, 1fr))` }}>
+        <div role="group" aria-label="Choose a sample exchange" className="relative isolate z-[1] grid w-full rounded-full bg-stone-100 p-1 shadow-[0_12px_30px_-14px_rgba(28,25,23,0.45)]" style={{ gridTemplateColumns: `repeat(${examples.length}, minmax(0, 1fr))` }}>
           <div aria-hidden className="pointer-events-none absolute inset-1">
             <div className="occ-pill relative h-full rounded-full bg-white text-brand-600 shadow-sm" style={{ width: `${100 / examples.length}%`, transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
@@ -170,7 +170,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           </div>
           {examples.map((item, i) => (
             <button key={item.name} type="button" aria-pressed={i === index} onClick={() => select(i)}
-              className={'relative rounded-full px-2 py-2 text-sm font-medium cursor-pointer lg:py-1.5 lg:text-[12px] ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
+              className={'relative rounded-full whitespace-nowrap px-1 py-2 text-[13px] leading-5 max-[359px]:text-[12px] sm:px-2 sm:text-sm font-medium cursor-pointer lg:py-1.5 lg:text-[12px] ' + (i === index ? 'text-stone-900' : 'text-stone-600 hover:text-stone-900')}>
               {item.name}
             </button>
           ))}
@@ -181,7 +181,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   return (
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 mx-auto w-(--tall-photo) border-t border-stone-200 pt-5 md:max-w-xl lg:mt-0 lg:mr-0 lg:max-w-none lg:border-0 lg:pt-0">
       {/* The photo, Roz's text and the tabs turn together, as one piece, as the page scrolls (index.css: hero-stage) */}
-      <div ref={stage} className="hero-stage grid min-w-0 gap-3 lg:gap-4">
+      <div ref={stage} className="hero-stage grid min-w-0">
       <div
         // One fixed frame, a tall 2:3 magazine crop, for every photo, so switching situations (or women / men) never
         // shifts the layout
@@ -203,10 +203,11 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           pieces={men ? example.menPieces : example.pieces}
           occasion={men ? example.menOccasion : example.occasion}
           className="hero-stage-note left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4 sm:max-w-[calc(100%-2rem)]"
-          style={{ bottom: '0.75rem' }}
+          style={{ bottom: '2.125rem' }} // clear of the tabs, which overlap the photo's bottom edge
         />
       </div>
-      <div className="hero-stage-tabs mx-auto w-full max-w-[38.88rem] lg:max-w-[33rem]">{tabs}</div>
+      {/* Half on the photo, half off: the tabs sit across its bottom edge, in line with Roz's text above them */}
+      <div className="hero-stage-tabs mx-auto -mt-[22px] w-[calc(100%-1.5rem)] md:w-[calc(100%-2rem)] lg:-mt-[19px]">{tabs}</div>
       </div>
     </div>
   );

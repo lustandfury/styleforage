@@ -2,15 +2,14 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { ArrowRight, MessageCircle, X } from 'lucide-react';
 import { cn } from '../../utils/cn';
-import { ImagePreferenceToggle } from '../look/LookMenu';
+import { BrandSwitch } from './BrandSwitch';
 import { CHAT_RETAINER, startChat } from './shared';
-import { Wordmark } from './FoilMark';
 
 export interface MenuItem { href: string; label: string; note?: string; current?: 'location' | 'page' }
 
 /**
- * The top bar's menu below 1280px, and the only one: a full-screen white panel. The Women / Men switch comes first, then
- * the numbered links, with the text button at the foot. The panel fades in while they rise into place one after another
+ * The top bar's menu below 1280px, and the only one: a full-screen white panel. The top row repeats the bar's (the
+ * wordmark with the Women / Men switch beside it, moved there on Dec 22), then the numbered links, with the text button at the foot. The panel fades in while they rise into place one after another
  * (32px, 60ms apart). Closing fades it all at once. Reduced motion: it opens and closes without moving.
  *
  * This design was chosen, and has been lost twice in rewrites and unmerged branches. Don't swap it for a dropdown, a drawer or a
@@ -89,9 +88,7 @@ export const MenuOverlay: React.FC<{
       )}
     >
       <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:px-8 md:h-20 lg:px-10">
-        <a href="/" aria-label="Style Forage, home" className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-80 sm:text-[1.35rem]">
-          <Wordmark hand={false} />
-        </a>
+        <BrandSwitch hand={false} />
         <button
           ref={closeButton}
           type="button"
@@ -103,16 +100,10 @@ export const MenuOverlay: React.FC<{
         </button>
       </div>
 
-      <div {...rise(0)}>
-        <div className="px-5 pt-3 sm:px-8 lg:px-10">
-          <ImagePreferenceToggle className="md:max-w-sm [&_button]:min-h-11" />
-        </div>
-      </div>
-
       <nav aria-label="Menu" className="px-5 pt-3 sm:px-8 lg:px-10">
         <ul>
           {items.map((item, i) => (
-            <li key={item.label} {...rise(i + 1)}>
+            <li key={item.label} {...rise(i)}>
               <a
                 href={item.href}
                 onClick={onClose}
@@ -136,7 +127,7 @@ export const MenuOverlay: React.FC<{
       </nav>
 
       <div className="mt-auto">
-        <div {...rise(items.length + 1)}>
+        <div {...rise(items.length)}>
           <div className="px-5 pt-8 pb-6 sm:px-8 lg:px-10">
             {textHref ? (
               <a href={textHref} onClick={onClose} className={cta}>{ctaText}</a>
