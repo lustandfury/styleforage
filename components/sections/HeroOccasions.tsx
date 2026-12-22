@@ -159,13 +159,13 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 border-t border-stone-200 pt-5 md:mx-auto md:max-w-xl lg:mt-0 lg:max-w-none lg:border-0 lg:pt-0">
       <div
         // One fixed frame for every photo, so switching situations (or women / men) never shifts the layout
-        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc((clamp(28rem,43vw,38rem)+6rem)*0.85)] overflow-hidden rounded-3xl"
+        className="relative min-w-0 h-[clamp(26rem,118vw,34rem)] md:h-[40rem] lg:h-[calc((clamp(28rem,43vw,38rem)+6rem)*0.85)] overflow-hidden rounded-3xl photo-frame"
       >
-        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover rounded-3xl" />}
+        {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo photo-frame absolute inset-0 w-full h-full object-cover rounded-3xl" />}
         {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
           {...(previousIndex === null ? { fetchpriority: 'high' } : {})}
-          className={`absolute inset-0 w-full h-full object-cover rounded-3xl ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+          className={`absolute inset-0 w-full h-full object-cover rounded-3xl photo-frame ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
         {/* Remounted when the welcome leaves, so Roz's first text types in where the visitor can see it */}
         <HeroBubble
           key={welcoming ? 'behind-welcome' : 'shown'}

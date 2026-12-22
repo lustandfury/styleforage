@@ -1,25 +1,15 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Wordmark } from '../variants/FoilMark';
+import { srcSetFor } from '../../utils/srcSet';
+// The photos (and their srcsets, which index.html preloads for the starting pair) live in welcomeSlides.ts
+import { WELCOME_SLIDES, WELCOME_SIZES } from './welcomeSlides';
 
 const IMAGE_PREF_KEY = 'sf-image-preference';
 const SLIDE_MS = 4200;
 const FADE_MS = 1400;
 const ZOOM_MS = 5000;
 
-/** Professional photos from the site's hero, flipping in step on each side (same count for both) */
-const WELCOME_SLIDES = {
-  women: [
-    { src: '/images/keynote/outfit.webp', alt: 'Woman presenting on stage in a tailored ivory blazer', className: 'object-[67%_0%] origin-[55%_17%] scale-[1.15] group-hover:scale-[1.19] sm:origin-center sm:scale-100 sm:object-top sm:group-hover:scale-[1.04]' },
-    { src: '/images/new-role-laptop.webp', alt: 'Woman in a taupe suit holding a laptop', className: 'object-center sm:group-hover:scale-[1.04] group-hover:scale-[1.04]' },
-    { src: '/images/trip-woman.webp', alt: 'A woman in a camel coat pulling a black carry-on along a wet path', className: 'object-top sm:group-hover:scale-[1.04] max-sm:origin-top max-sm:object-[36%_0%] max-sm:-translate-y-[8%] max-sm:scale-[1.4]' },
-  ],
-  men: [
-    { src: '/images/keynote/outfit-mens.webp', alt: 'Man speaking at an event in a camel blazer', className: 'object-[41%_50%] origin-[44%_100%] scale-[1.18] group-hover:scale-[1.22] sm:origin-center sm:scale-100 sm:object-center sm:group-hover:scale-[1.04]' },
-    { src: '/images/hero-mens/new-role.webp', alt: 'Man in a grey wool coat and sunglasses on a city street', className: 'object-[40%_0%] sm:object-[0%_0%] origin-top -translate-y-[23%] scale-[1.25]' },
-    { src: '/images/hero-mens/resort.webp', alt: 'Man in a dark coat with a suitcase, travelling through the city', className: 'object-top sm:group-hover:scale-[1.04] max-sm:origin-top max-sm:object-[88%_0%] max-sm:-translate-y-[38%] max-sm:scale-[1.4]' },
-  ],
-} as const;
 
 /** Show the visual preference welcome once, or whenever ?welcome is present. */
 export function shouldWelcome(): boolean {
@@ -38,13 +28,14 @@ const WELCOME_SLOGAN = 'Personal wardrobe care';
  * Both spans are sized to their own text (w-max), so the slogan sets the width and the
  * wordmark's font size is fitted to match, at every screen width and once fonts load.
  */
-function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, tone = 'ink', hand }: {
+function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, taglineClassName, hand, marker }: {
   wrapperClassName: string;
-  tone?: 'foil' | 'ink';
   hand?: boolean;
   wordmarkClassName: string;
   wordmarkStyle?: React.CSSProperties;
   taglineClassName: string;
+  /** Marks the wordmark for scripts/prerender.mjs, which records its fitted size for the HTML first frame */
+  marker?: string;
 }) {
   const wordmarkRef = useRef<HTMLSpanElement>(null);
   const sloganRef = useRef<HTMLSpanElement>(null);
@@ -70,7 +61,7 @@ function WelcomeWordmark({ wrapperClassName, wordmarkClassName, wordmarkStyle, t
 
   return (
     <div className={wrapperClassName}>
-      <span ref={wordmarkRef} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark tone={tone} hand={hand} /></span>
+      <span ref={wordmarkRef} data-welcome-wordmark={marker} className={`block w-max ${wordmarkClassName}`} style={wordmarkStyle}><Wordmark hand={hand} /></span>
       <span ref={sloganRef} className={`block w-max ${taglineClassName}`}>{WELCOME_SLOGAN}</span>
     </div>
   );
@@ -81,11 +72,23 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   // The transition screen: once the gold lockup is up, the hand rises to pick the apples, then the site appears
   const [handUp, setHandUp] = useState(false);
   const [picked, setPicked] = useState<'women' | 'men' | null>(null);
-  // Each visit starts on a random pair, so returning visitors don't always see the same first photo
+  // Each visit starts on a random pair, so returning visitors don't always see the same first photo. index.html's
+  // pre-paint script picks it (window.sfWelcomeStart) and preloads that pair, so the photos download alongside the app
   const [slides, setSlides] = useState(() => {
-    const start = Math.floor(Math.random() * WELCOME_SLIDES.women.length);
+    const picked = (window as Window & { sfWelcomeStart?: number }).sfWelcomeStart;
+    const start = typeof picked === 'number' && picked >= 0 && picked < WELCOME_SLIDES.women.length
+      ? picked : Math.floor(Math.random() * WELCOME_SLIDES.women.length);
     return { women: start, men: start };
   });
+  // Only the photos already shown, and the next pair once the first has had time to arrive, are in the page: the
+  // first pair downloads alone rather than sharing the connection with four photos nobody sees yet
+  const [mounted, setMounted] = useState<number[]>(() => [slides.women]);
+  useEffect(() => {
+    const next = (slides.women + 1) % WELCOME_SLIDES.women.length;
+    if (mounted.includes(next)) return;
+    const id = window.setTimeout(() => setMounted((m) => (m.includes(next) ? m : [...m, next])), 1200);
+    return () => window.clearTimeout(id);
+  }, [slides.women, mounted]);
 
   // Both sides change together, in sets (a still image for reduced motion)
   useEffect(() => {
@@ -129,14 +132,39 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     }, reduced ? 0 : 3800);
   };
 
+  // A first visit paints the welcome's first frame from plain HTML before the app's code arrives (#sf-welcome-static,
+  // written by scripts/prerender.mjs from this component). A tap on it is kept (sfWelcomePick) and carried out here;
+  // the copy goes once this welcome's own photos are ready over it, so the handover never shows a gap.
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const early = (window as Window & { sfWelcomePick?: string }).sfWelcomePick;
+    if (early === 'women' || early === 'men') choosePreference(early);
+    const staticFrame = document.getElementById('sf-welcome-static');
+    if (!staticFrame) return;
+    const remove = () => staticFrame.remove();
+    const timer = window.setTimeout(remove, 4000);
+    const images = Array.from(root.current?.querySelectorAll('img') ?? []);
+    Promise.all(images.map((img) => img.decode().catch(() => undefined))).then(() => {
+      window.clearTimeout(timer);
+      remove();
+    });
+    return () => {
+      window.clearTimeout(timer);
+      remove();
+    };
+    // Once, on mount: choosePreference guards against a second pick itself
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div className="fixed inset-0 z-[80]" style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div ref={root} className="fixed inset-0 z-[80]" style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }} role="dialog" aria-modal="true" aria-labelledby="welcome-title" data-welcome>
       <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex flex-col items-start text-white px-5 py-5 md:px-10 md:py-8 transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] ${picked ? '-translate-x-full' : ''}`}>
         <WelcomeWordmark
           wrapperClassName="flex flex-col items-start"
           wordmarkClassName="text-xl font-semibold uppercase tracking-[0.14em] lg:text-2xl"
           wordmarkStyle={{ fontFamily: 'var(--font-serif)' }}
           taglineClassName="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/65 md:text-[10px]"
+          marker="top"
         />
       </div>
       <main className="relative grid h-full grid-cols-2 grid-rows-1 overflow-hidden" aria-labelledby="welcome-title">
@@ -145,10 +173,12 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           { id: 'women' as const, label: 'For Woman' },
           { id: 'men' as const, label: 'For Man' },
         ]).map((option) => (
-          <button key={option.id} type="button" onClick={() => choosePreference(option.id)} disabled={!!picked}
+          <button key={option.id} type="button" data-side={option.id} onClick={() => choosePreference(option.id)} disabled={!!picked}
             className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden text-left text-white transition-transform duration-[1100ms] ease-[cubic-bezier(.76,0,.24,1)] focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-8px] focus-visible:outline-white ${picked && option.id === 'women' ? '-translate-x-full' : ''} ${picked && option.id === 'men' ? 'translate-x-full' : ''}`}>
             {WELCOME_SLIDES[option.id].map((photo, i) => {
               const active = slides[option.id] === i;
+              if (!mounted.includes(i)) return null;
+              const first = i === mounted[0];
               return (
                 <div key={photo.src} aria-hidden={!active} className="absolute inset-0"
                   style={{
@@ -157,7 +187,8 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                     transform: active ? 'scale(1)' : 'scale(1.05)',
                     transition: `opacity ${FADE_MS}ms ease-in-out, transform ${ZOOM_MS}ms ease-out`,
                   }}>
-                  <img src={photo.src} alt={active ? photo.alt : ''} className={`h-full w-full object-cover transition-transform duration-[1200ms] ease-out ${photo.className}`} />
+                  <img src={photo.src} srcSet={srcSetFor(photo.src)} sizes={WELCOME_SIZES} alt={active ? photo.alt : ''}
+                    {...(first ? { fetchpriority: 'high' } : {})} className={`h-full w-full object-cover transition-transform duration-[1200ms] ease-out ${photo.className}`} />
                 </div>
               );
             })}
@@ -174,7 +205,6 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-center transition-opacity duration-500 [will-change:opacity] ${picked && !brandFade ? 'opacity-100 delay-[700ms]' : 'opacity-0'}`} style={{ backgroundColor: '#f5f5f4', color: '#1c1917' }}>
           <div className="px-6">
             <WelcomeWordmark
-              tone="foil"
               hand={handUp}
               wrapperClassName="flex flex-col items-center"
               wordmarkClassName="text-[clamp(2.5rem,7vw,6rem)] leading-none font-semibold uppercase tracking-[0.14em]"
