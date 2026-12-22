@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, extname } from 'node:path';
 import { createServer } from 'node:http';
 import puppeteer from 'puppeteer';
-import { getPublicRoutes } from './routes.mjs';
+import { getPrerenderRoutes } from './routes.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
@@ -28,12 +28,12 @@ const MIME_TYPES = {
 // trips the page's CSP connect-src allowlist and shows up as a console error otherwise.
 const BLOCKED_HOSTS = ['www.googletagmanager.com', 'www.google-analytics.com', 'www.google.com'];
 
-// Pages that can open on the first-visit welcome (the same rule as index.html's pre-paint script and App.tsx)
-const HAS_WELCOME = /^\/(contact\/?)?$/;
+// The one page that can open on the welcome, from /?welcome (the same rule as index.html's pre-paint script and App.tsx)
+const HAS_WELCOME = /^\/$/;
 
 /**
- * The first-visit welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the
- * app, so a first visit used to wait for all of its code before the photos, the largest paint, could appear. Here the
+ * The welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the
+ * app, so a welcome link used to wait for all of its code before the photos, the largest paint, could appear. Here the
  * real component is rendered once and copied: its first frame, minus the photos (index.html's pre-paint script picks
  * a random pair, and the small script below fills it in), plus the wordmark's fitted sizes, which the component
  * measures at run time. It goes at the top of <body>, shown only while <html> has .sf-welcoming. The app's welcome
@@ -152,14 +152,16 @@ async function main() {
   const server = await startStaticServer();
   const browser = await puppeteer.launch({ headless: true });
 
-  const routes = getPublicRoutes();
+  const routes = getPrerenderRoutes();
   const results = [];
 
   try {
     const welcome = await captureWelcome(browser);
 
     for (const { path } of routes) {
-      const page = await browser.newPage();
+      // Its own context: /men saves the choice, which must not leak into the pages rendered after it
+      const context = await browser.createBrowserContext();
+      const page = await context.newPage();
       const consoleErrors = [];
       page.on('console', (msg) => {
         if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -251,11 +253,8 @@ async function main() {
       writeFileSync(join(outDir, 'index.html'), HAS_WELCOME.test(path) ? withWelcome(html, welcome) : html);
 
       results.push({ path, ok: rootHasContent && helmetCommitted, rootHasContent, helmetCommitted, consoleErrors });
-      await page.close();
+      await context.close();
     }
-    // The app shell (lookbooks, admin and the 404 never show the welcome, but other main-site addresses can), last, so
-    // the pages above were rendered from the shell without it
-    writeFileSync(SHELL, withWelcome(readFileSync(SHELL, 'utf8'), welcome));
   } finally {
     await browser.close();
     server.close();

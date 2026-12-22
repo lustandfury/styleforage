@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Pause, Play, PhoneOff, RotateCcw, Video } from 'lucide-react';
 import { keynotePieces } from '../sections/KeynotePieces';
 import { mensKeynotePieces } from '../../data/occasionPieces';
+import { useImagePref } from '../../utils/imagePref';
 import { useReducedMotion } from '../sections/year/yearData';
 
 /**
@@ -10,20 +11,6 @@ import { useReducedMotion } from '../sections/year/yearData';
  * like a video. Still images stand in for real footage for now: swap FRAMES' images (or the whole tile for
  * a <video>) once it's filmed. Follows the site's Women / Men image switch.
  */
-
-type Pref = 'women' | 'men';
-
-function useImagePreference(): Pref {
-  const [pref, setPref] = useState<Pref>(() => {
-    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
-  });
-  useEffect(() => {
-    const update = (e: Event) => setPref((e as CustomEvent<Pref>).detail === 'men' ? 'men' : 'women');
-    window.addEventListener('sf-image-preference-change', update);
-    return () => window.removeEventListener('sf-image-preference-change', update);
-  }, []);
-  return pref;
-}
 
 /** What the camera shows on Roz's side: her selfie-camera still, framed a little differently per beat so the
  *  sequence feels like moving video. */
@@ -47,7 +34,7 @@ const FRAME_MS = 3400;
 const RUNTIME = '0:14';
 
 export const CallMock: React.FC = () => {
-  const pref = useImagePreference();
+  const pref = useImagePref();
   const reduced = useReducedMotion();
   const pieces = (pref === 'men' ? mensKeynotePieces : keynotePieces).slice(0, 3);
   // idle: the poster · playing / paused: in the sequence · ended: the summary card

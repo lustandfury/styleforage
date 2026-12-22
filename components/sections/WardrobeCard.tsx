@@ -5,24 +5,9 @@ import './WardrobeCard.css';
 import { OrbitChips, paintOrbit } from './StatusOrbit';
 import {
   SAMPLE_MEMBER, SAMPLE_PREVIOUS_SAVINGS, changeMessage, dollars, memberNumber, sampleMember, statusLabel,
-  type ImagePreference, type MemberCardData,
+  type MemberCardData,
 } from './memberCard';
-
-const IMAGE_PREF_KEY = 'sf-image-preference';
-const IMAGE_PREF_EVENT = 'sf-image-preference-change';
-
-/** The visitor's Women / Men imagery choice, kept in step with the toggle. */
-function useImagePreference(): ImagePreference {
-  const [preference, setPreference] = useState<ImagePreference>(() => {
-    try { return localStorage.getItem(IMAGE_PREF_KEY) === 'men' ? 'men' : 'women'; } catch { return 'women'; }
-  });
-  useEffect(() => {
-    const update = (event: Event) => setPreference((event as CustomEvent<ImagePreference>).detail === 'men' ? 'men' : 'women');
-    window.addEventListener(IMAGE_PREF_EVENT, update);
-    return () => window.removeEventListener(IMAGE_PREF_EVENT, update);
-  }, []);
-  return preference;
-}
+import { useImagePref } from '../../utils/imagePref';
 
 /** The words printed on the card. The retainer pages (/c, /d) avoid "membership": it fell flat in the field (Dec 18). */
 type Program = 'membership' | 'retainer';
@@ -48,7 +33,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [flipped, setFlipped] = useState(false);
-  const member = sampleMember(useImagePreference());
+  const member = sampleMember(useImagePref());
   const [savings, setSavings] = useState(SAMPLE_PREVIOUS_SAVINGS);
   const [toast, setToast] = useState(false);
   /** Starts the savings update; called once the card has settled in view. */

@@ -1,23 +1,20 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Wordmark } from '../variants/FoilMark';
+import { chooseImagePref } from '../../utils/imagePref';
 import { srcSetFor } from '../../utils/srcSet';
 // The photos (and their srcsets, which index.html preloads for the starting pair) live in welcomeSlides.ts
 import { WELCOME_SLIDES, WELCOME_SIZES } from './welcomeSlides';
 
-const IMAGE_PREF_KEY = 'sf-image-preference';
 const SLIDE_MS = 4200;
 const FADE_MS = 1400;
 const ZOOM_MS = 5000;
 
 
-/** Show the visual preference welcome once, or whenever ?welcome is present. */
+/** The visual preference welcome opens only on links that ask for it (/?welcome), never by default: see App.tsx. */
 export function shouldWelcome(): boolean {
   if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  if (params.has('welcome')) return true;
-  if (navigator.webdriver) return false;
-  try { return !localStorage.getItem(IMAGE_PREF_KEY); } catch { return true; }
+  return new URLSearchParams(window.location.search).has('welcome');
 }
 
 const WELCOME_SLOGAN = 'Personal wardrobe care';
@@ -118,8 +115,8 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const choosePreference = (choice: 'women' | 'men') => {
     if (picked) return;
     setPicked(choice);
-    try { localStorage.setItem(IMAGE_PREF_KEY, choice); } catch { /* keep the choice for this visit */ }
-    window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
+    // Also takes ?welcome out of the address, so a reload or a shared link opens the page itself
+    chooseImagePref(choice);
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) window.setTimeout(() => setHandUp(true), 1500);
@@ -132,7 +129,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     }, reduced ? 0 : 3800);
   };
 
-  // A first visit paints the welcome's first frame from plain HTML before the app's code arrives (#sf-welcome-static,
+  // A welcome link paints the welcome's first frame from plain HTML before the app's code arrives (#sf-welcome-static,
   // written by scripts/prerender.mjs from this component). A tap on it is kept (sfWelcomePick) and carried out here;
   // the copy goes once this welcome's own photos are ready over it, so the handover never shows a gap.
   const root = useRef<HTMLDivElement>(null);

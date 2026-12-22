@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useImagePref } from '../utils/imagePref';
 import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
 import { ClosingComposer, type StartChat } from '../components/sections/TextRoz';
 import { RozAvatar } from '../components/ui/RozAvatar';
@@ -7,7 +8,7 @@ import { Button } from '../components/ui/Button';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
+  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';

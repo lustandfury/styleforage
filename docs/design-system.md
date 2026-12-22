@@ -128,6 +128,7 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
+- The hero slideshow's tabs sit across the photo's bottom edge, half on it and half off, in line with Roz's text.
 - The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat. As the page scrolls past it,
   at every width, it turns to the left (26° as the fading starts, 40° by the end) and its layers pull apart: the photo and its thin pale edge sink back,
   Roz's text comes forward and lifts away, the tabs hold the middle (less far apart below `lg`). Just past halfway,
@@ -208,7 +209,9 @@ Other rules:
   Never set "Style Forage" in type as a logo.
 - `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
-- Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it. `onDark` turns it
+- Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
+  (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address
+  (`/women`, `/men`), so the link can be shared; read the choice with `useImagePref()` (`utils/imagePref.ts`). No text button: the floating one covers it. `onDark` turns it
   white over a dark picture (the 404) until it floats.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
@@ -242,13 +245,12 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
 | Part | Pattern |
 | --- | --- |
 | Panel | Covers the whole screen, plain `white`; no leather, texture or navy (the old look) |
-| Top row | The black wordmark and a close button, where the bar has its wordmark and menu button |
-| 1. Women / Men switch | First, above the links, with no label over it (it has a name for screen readers). 44px tall |
-| 2. Links | One per row, at least 72px tall, with `stone-200` lines between: number (`brand-600`, 01, 02…), serif label (`stone-900`, 28–38px), a small line under it (`stone-600`, 14px), arrow (`brand-600`) |
+| Top row | The same as the bar's: the black wordmark with the Women / Men switch beside it (`BrandSwitch`; moved here from its own row on Dec 22), and a close button where the bar has its menu button |
+| 1. Links | One per row, at least 72px tall, with `stone-200` lines between: number (`brand-600`, 01, 02…), serif label (`stone-900`, 28–38px), a small line under it (`stone-600`, 14px), arrow (`brand-600`) |
 | Current page or section, and hover | The label turns `brand-600`; on hover the arrow also moves 4px |
-| 3. Text Style Forage | At the foot of the screen: the solid brand pill, 56px, the only filled button |
+| 2. Text Style Forage | At the foot of the screen: the solid brand pill, 56px, the only filled button |
 
-- Motion: the panel fades in over 300ms while the switch, each link and the button rise 32px into place one after
+- Motion: the panel fades in over 300ms while each link and the button rise 32px into place one after
   another, 60ms apart, 500ms each on the house easing. This rise is what makes the menu; a plain fade is not enough. Closing
   fades everything together. Reduced motion shows it in place at once.
 - Behaviour: the page behind stays still (`overflow` on `<html>`, never the body, which would break sticky parts); focus
