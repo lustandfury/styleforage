@@ -1,28 +1,66 @@
 import React from 'react';
 
 /**
- * Three leaves that sprout from the foot of the last letter of a headline (the home hero's "full"): the three that
- * stand up on the logo's fruit (a tall one, a small one tucked behind, a wide one leaning right), redrawn to sit with
- * Cormorant: they taper to one point, and each line runs from a hairline to a thick stroke as the letters do.
+ * Three leaves that grow out from behind the last l of a headline (the home hero's "full"): the three that stand up on
+ * the logo's fruit. The leaves are the logo's own paths and coordinates (/images/mark/two-apples.svg, as in
+ * markArt.ts), tilted as a group, so don't redraw them. Only the stems are added: where the logo's leaves stop at the
+ * fruit, their lines run on to one point behind the letter.
+ * They are cut along the l's own right edge, stem and foot, set off by an even gap (CLEAR), so they read as passing
+ * behind it. That edge is Cormorant Garamond's l at weight 600 with the headline's -0.02em tracking: a different font,
+ * weight, tracking or last letter needs a new one.
  * Drawn in the text colour and sized in ems, so they follow the headline. They take no width (nothing re-wraps) and
- * hang off a zero-size box on the baseline: put it straight after the last letter, inside a `whitespace-nowrap` span
- * with the word, at the end of a line. Each leaf grows from its base after the headline is in (index.css: hero-leaf).
+ * hang off a zero-size box on the baseline: put it straight after the l, inside a `whitespace-nowrap` span with the
+ * word, at the end of a line. Each leaf grows from behind the stem once the headline is in (index.css: hero-leaf).
  */
+
+/** Everything to the right of the l, 0.042em clear of it. In the svg's units: 1000 to the em, baseline at y 1000 */
+const CLEAR = 'M-27 0V936Q-27 945 -18 945L-9 946A42 48 0 0 1 33 994V1300H1200V0Z';
+
+/** Each leaf: the logo's path, the lines that carry it on behind the letter, and when it starts */
 const LEAVES = [
-  // Tall leaf
-  'M0,0c-20.1,-33.3 -5.6,-85.6 30.7,-114c17.3,44.8 2.7,97.1 -30.7,114zM25.3,-98.4c-25.9,19.3 -35.5,55.6 -20,79c18.3,-13.1 27.9,-49.4 20,-79z',
-  // Small leaf, cut away where the other two pass in front of it
-  'M0,0c1.3,-7.5 4.6,-15.2 9.4,-22.8c3.2,-3.2 6.1,-7.1 8.6,-11.5c15.2,-17.7 37.8,-33 60.9,-39.4c-6.1,17.2 -17.3,33.8 -30.6,46.9c-13.2,3.7 -24.6,11.2 -30.7,21.7c-6,2.7 -12,4.4 -17.7,5zM67.7,-63.6c-24.7,8.4 -49.8,31.8 -54.5,50.8c16.6,-6.3 41.6,-29.7 54.5,-50.8z',
-  // Wide leaf
-  'M0,0c17.1,-29.6 64.2,-42.3 102.2,-28.7c-26.2,37.1 -73.4,49.8 -102.2,28.7zM87.6,-25.9c-26.1,-8.8 -58.4,0.5 -70.1,21.3c18.8,9.7 51.1,0.5 70.1,-21.3z',
+  {
+    // Tall leaf
+    d: 'M59.7 83.1C54.4 39.6 84.4 0 84.4 0C84.5 0.1 123.5 35.3 128.3 74.8C129.7 86.1 129.8 97.6 128.8 108.2C128.1 107.8 127.5 107.4 126.8 107.1C127.3 102.4 127.6 97.7 127.6 92.9C127.7 87 127.4 81 126.8 75C125.8 69.2 124 63.5 121.8 58.1C113.5 38.4 100 21.1 85 6.2C70.3 28.8 60.5 56 63.4 82.7C63.9 87 64.5 91.3 65.3 95.5L61.7 96C60.9 91.8 60.2 87.5 59.7 83.1Z',
+    stem: 'M61.5 92C64 110 75 130 93 146M128.3 104C128 118 114 136 93 146',
+    delay: '0.8s',
+  },
+  {
+    // Small leaf, tucked behind the other two
+    d: 'M121 55.6C124.1 32.7 141.6 17.4 141.6 17.4C141.6 17.4 152.2 36.4 149.1 59.3L149.1 64.7L145.3 68.4L145.1 67.9C146 65 146.8 62.1 147.6 59.2C147.8 56.3 147.9 53.4 147.8 50.5C147.3 41 144.9 31.5 141 23C137.2 28.6 133.3 29.6 130.9 35.7C130 37.9 128 42 127.4 44.2C126.2 48 124.3 54.5 123.9 58.2L121 55.6Z',
+    delay: '1.15s',
+  },
+  {
+    // Wide leaf
+    d: 'M209.9 33.2C209.9 33.2 151.4 46.2 129.3 85.7L129.3 88.5C129.3 88.5 148.1 65.8 159.9 58.2C171.7 50.7 188.5 47 202.5 41.7C201.1 59.3 195.7 77.2 186 93.2C183.1 98 179.8 102.7 176 107.1L179.2 108.8C210.7 74.6 209.9 33.2 209.9 33.2Z',
+    stem: 'M177.5 108C160 126 128 143 93 146',
+    delay: '0.95s',
+  },
 ];
 
 export const HeadlineSprig: React.FC = () => (
   <span aria-hidden className="relative inline-block h-0 w-0">
-    {/* 120 units to 0.37em; the leaves' base is the box's bottom left corner */}
-    <svg viewBox="0 0 120 120" className="pointer-events-none absolute bottom-[0.045em] left-[0.08em] h-[0.37em] w-[0.37em] max-w-none overflow-visible" fill="currentColor">
-      <g transform="translate(0 120)">
-        {LEAVES.map((d) => <path key={d} className="hero-leaf" fillRule="evenodd" d={d} />)}
+    <svg
+      viewBox="0 0 1000 1000"
+      className="pointer-events-none absolute bottom-0 left-0 h-[1em] w-[1em] max-w-none overflow-visible"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth={8.5}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <clipPath id="hero-leaves-clear">
+        <path d={CLEAR} />
+      </clipPath>
+      <g clipPath="url(#hero-leaves-clear)">
+        {/* The leaves' shared root, (93, 146) in the logo's coordinates, sits behind the l's stem */}
+        <g transform="translate(-52 915) rotate(29) scale(2.9) translate(-93 -146)">
+          {LEAVES.map(({ d, stem, delay }) => (
+            <g key={d} className="hero-leaf" style={{ animationDelay: delay }}>
+              <path d={d} />
+              {stem && <path d={stem} fill="none" strokeWidth={11} />}
+            </g>
+          ))}
+        </g>
       </g>
     </svg>
   </span>
