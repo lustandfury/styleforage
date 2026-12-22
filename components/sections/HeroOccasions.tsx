@@ -74,8 +74,8 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  // As the page scrolls past, the whole piece turns (index.css: --part, 0 flat to 1 at its peak, just past
-  // halfway); from the peak, Roz's text and the tabs fade out (--gone, 0 to 1).
+  // As the page scrolls past, the piece turns and its layers pull apart (index.css: --part, 0 flat to 1 at its peak, just past
+  // halfway); from the peak, Roz's text and the tabs fade out (--gone, 0 to 1), then the photo (--photo-gone).
   // It starts from wherever the slideshow rests at the top of the page or, stacked below the copy, once its top is a
   // fifth of the way down the screen. Set on the element, so scrolling never re-renders.
   useScrollDriven(
@@ -89,11 +89,13 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
       const gone = between(0.55, 0.72);
       stage.current?.style.setProperty('--part', between(0, 0.55).toFixed(3));
       stage.current?.style.setProperty('--gone', gone.toFixed(3));
+      stage.current?.style.setProperty('--photo-gone', between(0.62, 0.85).toFixed(3));
       stage.current?.toggleAttribute('data-gone', gone > 0.9); // too faint to see: not clickable either
     },
     () => {
       stage.current?.style.removeProperty('--part');
       stage.current?.style.removeProperty('--gone');
+      stage.current?.style.removeProperty('--photo-gone');
       stage.current?.removeAttribute('data-gone');
     },
   );
@@ -191,7 +193,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
         className="relative min-w-0 aspect-[2/3] hero-stage-photo"
       >
         <div aria-hidden className="hero-stage-back" />
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="hero-stage-image absolute inset-0 overflow-hidden">
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover" />}
         {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
