@@ -62,7 +62,7 @@ Rules:
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: How it works on the home page sits on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
+  site besides the hidden `/eden` page; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
   (`--marble-strength`). Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
   the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
@@ -129,9 +129,10 @@ Other rules:
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
 - The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat. As the page scrolls past it,
-  at every width, it turns up to 26° to the left and its layers pull apart: the photo and its thin pale edge sink back,
-  Roz's text comes forward and lifts away, the tabs hold the middle (less far apart below `lg`). At the peak, just past
-  halfway, the text and the tabs fade out, then the photo. It follows the scroll both ways; reduced motion keeps it flat
+  at every width, it turns to the left (26° as the fading starts, 40° by the end) and its layers pull apart: the photo and its thin pale edge sink back,
+  Roz's text comes forward and lifts away, the tabs hold the middle (less far apart below `lg`). Just past halfway,
+  the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
+  fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
@@ -159,6 +160,15 @@ Other rules:
   passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
+- The Evergreen card (`WardrobeCard`, `finish="black"`): matte graphite with a fine grain and a thin bright rim, EVERGREEN
+  under the Style Forage name, the hand in gold foil, the lettering pressed in gloss black, tone on tone. The metal is lighter
+  behind the words so they can be made out (below 4.5:1, an exception for this sample card; its content is in the button's
+  label). The back holds only "It's handled", the code (a gold plate with dark squares: it is real and must scan) and "Reach us any time". The hand, the client's number
+  and the code are its only gold, and despite the name nothing on it is green.
+- `/eden`, the page behind the card's QR code (`pages/Eden.tsx`, `components/eden.css`), is art, outside the usual palette
+  and light look. On computers (1024px up) the film hangs in a carved gilt frame on blue damask, and glides aside as the message
+  appears on the wall; below that the film fills the screen with the message over it. Reduced motion shows the last frame
+  and the message in place. Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
@@ -188,7 +198,7 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Ongoing's price on
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).

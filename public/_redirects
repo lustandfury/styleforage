@@ -13,16 +13,18 @@
 # WordPress-era dated archive paths (retired): the home page takes over their ranking.
 /2015/*     /  301!
 
-# The offer pages' first addresses (Dec 20): renamed the same day with the offers (Ongoing, One event)
-/wardrobe-retainer   /ongoing    301!
+# The offer pages' first addresses (Dec 20): renamed the same day with the offers; Ongoing became Evergreen on Dec 22
+/wardrobe-retainer   /evergreen  301!
+/ongoing             /evergreen  301!
 /event-styling       /one-event  301!
 
 # The app's real routes (App.tsx): served by the single-page app with a 200. app.html is the empty app shell
 # (vite.config.ts writes it); index.html is the prerendered home page, which would flash before these pages.
-# /, /contact, /ongoing and /one-event are prerendered files (scripts/prerender.mjs), so Netlify serves them before these rules.
+# /, /contact, /evergreen and /one-event are prerendered files (scripts/prerender.mjs), so Netlify serves them before these rules.
 /c            /app.html  200
 /contact      /app.html  200
-/ongoing      /app.html  200
+/evergreen    /app.html  200
+/eden         /app.html  200
 /one-event    /app.html  200
 /admin        /app.html  200
 /admin/*      /app.html  200

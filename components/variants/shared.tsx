@@ -23,7 +23,7 @@ export const CHAT = {
 };
 
 /**
- * The live offers (home page and /c): Ongoing, $1,500 a quarter, and One event, $195
+ * The live offers (home page and /c): Evergreen, $1,500 a quarter, and One event, $195
  * (credited in full toward the first quarter within 30 days). On the page they're named by what they cover, not
  * by the billing model: never "the Wardrobe Retainer" or "Event Styling" (feedback, Dec 20). The text assistant quotes the same figures
  * (netlify/functions/lib/onboarding.ts): change both together.
