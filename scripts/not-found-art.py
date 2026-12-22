@@ -6,7 +6,7 @@ apple is the 0 between them.
 The 4s are the site's own serif, given a rounded face, lit from the upper left like the apple, and dimmed and cracked
 like the canvas around them. The leaves, the snake and the mossy branch are cut out of the painting by their brightness
 (it is near black behind them) and laid back over the 4s with a soft shadow, so the numerals stand among them.
-The tongue is lifted out onto its own small picture, so the page can flick it.
+The tongue is lifted out onto its own small picture, so the page can move it.
 
 Reads design/not-found/serpent-apple.webp; writes public/images/not-found/serpent.webp and tongue.webp. If the tongue's
 box (TONGUE) changes, change its numbers in components/notFound.css. Then run scripts/responsive-images.mjs.

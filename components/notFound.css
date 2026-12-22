@@ -37,7 +37,7 @@
 /* The words start just under the snake's tail (81% down the painting) */
 .nf-words {padding-top: calc(var(--nf-w) * .5628 * (.835 - var(--nf-up)) + var(--nf-drop, 0px))}
 
-/* The tongue is its own small picture, in the box the script cut it from (TONGUE), and flicks from the lips */
+/* The tongue is its own small picture, in the box the script cut it from (TONGUE), and wiggles slightly from the lips, always out */
 .nf-tongue {
   position: absolute;
   left: calc(764 / 1672 * 100%);
@@ -45,14 +45,15 @@
   width: calc(52 / 1672 * 100%);
   height: auto;
   transform-origin: 14% 12%;
-  animation: nf-flick 5s ease-in-out 1.2s infinite both;
+  animation: nf-wiggle 2.8s ease-in-out infinite;
 }
-@keyframes nf-flick {
-  0%, 62%, 100% {transform: scale(0); opacity: 0}
-  5%, 12%, 19%, 30% {transform: none; opacity: 1}
-  8.5% {transform: rotate(-9deg) scale(.86); opacity: 1}
-  15.5% {transform: rotate(7deg) scale(.9); opacity: 1}
-  35% {transform: scale(0); opacity: 0}
+/* Uneven swings, so it looks alive rather than like a pendulum */
+@keyframes nf-wiggle {
+  0%, 100% {transform: none}
+  18% {transform: rotate(-6deg) skewX(3deg)}
+  36% {transform: rotate(4deg) skewX(-2deg)}
+  52% {transform: rotate(-3deg)}
+  74% {transform: rotate(6deg) skewX(-3deg)}
 }
 /* The painting comes up out of the dark, then the words rise */
 .nf-painting {animation: nf-lit 1s cubic-bezier(.2, .8, .2, 1) both}

@@ -176,7 +176,7 @@ Other rules:
   branch, and the apple is the 0. `scripts/not-found-art.py` paints them in; the source is `design/not-found/serpent-apple.webp`.
   The painting sinks into its own dark, which carries the words (white, 85% for the lede, 70% at least for small text), and
   is sized so the headline and both buttons fit on the first screen. It comes up over 1s, the words rise after it, and the
-  snake's tongue flicks about every five seconds; reduced motion shows it still, tongue out.
+  snake's tongue stays out and wiggles slightly; reduced motion shows it still.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
