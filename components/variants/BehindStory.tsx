@@ -7,7 +7,8 @@ import { RozStory } from './RozStory';
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
  * sideways as the page scrolls, with Roz's footwear Reel floating in front of it in the middle, the headline on the
- * left and her story on the right, signed by Roz, with a link to more on Instagram under the Reel; the AI crew cards follow. Stacked on phones,
+ * left and her story on the right, signed by Roz, with a link to more on Instagram under the Reel; the AI crew cards follow, joined to
+ * the Reel by a fine line (CrewLine). Stacked on phones,
  * ROZ sits behind the headline and the Reel floats in below it.
  *
  * The Reel sits in a plain rounded frame at iPhone proportions (393×852) at every screen size: no phone body, one
@@ -68,6 +69,7 @@ const RozReel: React.FC<{ width?: string; shadow?: string }> = ({
 
   return (
     <div
+      data-crew-from
       className="relative mx-auto shrink-0"
       style={{ width: `min(${width}, calc((100svh - 7rem) * ${IPHONE.toFixed(4)}))` }}
     >
@@ -111,6 +113,7 @@ const RozReel: React.FC<{ width?: string; shadow?: string }> = ({
 const SIGNATURE = "url('/images/roz/roz-signature.svg')";
 const RozSignature: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span
+    data-crew-clear
     role="img"
     aria-label="Roz"
     className={`inline-block aspect-[5/2] bg-stone-900 ${className}`}
@@ -151,7 +154,7 @@ export const BehindStory: React.FC = () => {
   }, [reduced]);
 
   return (
-    <section id="behind" className="overflow-hidden border-t border-stone-200 py-20 md:py-28">
+    <section id="behind" className="relative overflow-hidden border-t border-stone-200 py-20 md:py-28">
       <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
       <div ref={stage} className="relative mt-10 md:mt-14">
         {/* ROZ, behind everything: behind the headline on phones, across the middle side by side (lg) */}
@@ -172,6 +175,7 @@ export const BehindStory: React.FC = () => {
             <RozReel width="17rem" shadow="shadow-[0_40px_80px_-40px_rgba(28,25,23,0.45)]" />
             {/* More of Roz's Reels on Instagram, right under the clip */}
             <a
+              data-crew-gap
               href="https://www.instagram.com/styleforage/"
               target="_blank"
               rel="noopener noreferrer"
