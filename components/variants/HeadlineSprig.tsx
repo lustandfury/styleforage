@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 /**
  * Three leaves that grow out from behind the last l of a headline (the home hero's "full"): the three that stand up on
@@ -78,3 +79,12 @@ export const HeadlineSprig: React.FC = () => (
     </svg>
   </span>
 );
+
+/** The whole headline with the leaves: the backup to HeroHeadline, switched in pages/VariantD.tsx (HEADLINE). The 12ch
+ *  keeps "full" at the end of its line, where the leaves have clear space after it. */
+export const LeavesHeadline = React.forwardRef<HTMLHeadingElement, { className?: string }>(({ className }, ref) => (
+  <h1 ref={ref} className={cn('hero-headline max-w-[12ch] font-serif font-semibold tracking-[-0.02em] text-stone-900', className, 'leading-[0.98]')}>
+    Your life is <span className="whitespace-nowrap">full<HeadlineSprig /></span> by design.
+  </h1>
+));
+LeavesHeadline.displayName = 'LeavesHeadline';
