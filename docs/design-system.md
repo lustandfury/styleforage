@@ -160,6 +160,9 @@ Other rules:
   passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
+- The Evergreen card (`WardrobeCard`, `finish="black"`): matte graphite with a fine grain and a thin bright rim, EVERGREEN
+  under the Style Forage name, the hand pressed in gloss black, pale lettering. The client's number is its only gold, and
+  despite the name nothing on it is green.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
@@ -189,7 +192,7 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Ongoing's price on
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).

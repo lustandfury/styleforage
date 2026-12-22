@@ -83,7 +83,7 @@ const FAQS = [
     a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
   },
   {
-    q: 'How does ongoing help work?',
+    q: 'How does Evergreen work?',
     a: 'You pay one fee each quarter and Style Forage looks after everything on your calendar for that stretch. It starts with one quarter; after that, you can cancel any time before it renews. The longer we work together, the better we know what works for you.',
   },
   {
@@ -96,7 +96,7 @@ const FAQS = [
   },
   {
     q: 'Can I start with just one event?',
-    a: `Yes. One event is $${RETAINER.event}. If you continue with ongoing help within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
+    a: `Yes. One event is $${RETAINER.event}. If you continue with Evergreen within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
   },
 ];
 
@@ -352,7 +352,7 @@ const How: React.FC = () => {
           </figure>
 
           <div>
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What ongoing help takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What Evergreen takes care of</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
@@ -391,11 +391,11 @@ const Pricing: React.FC = () => {
       </p>
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
-        {/* The white retainer panel with a platinum card: the all-light look for this audience */}
+        {/* The white Evergreen panel with the black Evergreen card */}
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
-          {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>}
-          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
+          {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
+          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your whole calendar, quarter by quarter.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="text-[15px] text-stone-500">from</span>
@@ -421,9 +421,9 @@ const Pricing: React.FC = () => {
           </ul>
           <div className="flex-1" />
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
-            <MessageCircle size={17} aria-hidden /> Ask about ongoing help
+            <MessageCircle size={17} aria-hidden /> Ask about Evergreen
           </Button>
-          <a href="/ongoing" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+          <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
             <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </article>
@@ -437,7 +437,7 @@ const Pricing: React.FC = () => {
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-600">Continue with ongoing help within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
+          <p className="mt-2 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {['How to come across in that room, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready in 24 to 48 hours'].map((item) => (
               <li key={item} className="flex gap-3">
@@ -490,7 +490,7 @@ const ANCHOR_ALIASES: Record<string, string> = {
 };
 
 // The search title leads with what people search for; the tagline stays the social share title
-// /ongoing owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
+// /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
 // Search results: keeps "personal stylist" and Toronto for local search

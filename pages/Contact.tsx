@@ -8,7 +8,7 @@ import { Foot, SERVICE_NAV, TopBar, eyebrow, lede, wrap } from '../components/va
 
 const FORM_NAME = 'contact';
 const TITLE = 'Contact | Style Forage';
-const DESCRIPTION = 'Contact Style Forage, a personal stylist in Toronto and worldwide. Ask Roz about ongoing help or one event.';
+const DESCRIPTION = 'Contact Style Forage, a personal stylist in Toronto and worldwide. Ask Roz about Evergreen or one event.';
 
 /** The form's fields, in the home page's style (docs/design-system.md): white, a stone hairline that darkens on hover,
  *  and the brand ring on focus */
@@ -112,7 +112,7 @@ export const Contact: React.FC = () => {
               Get in touch.
             </h1>
             <p className={`${lede} mt-6 max-w-[40ch]`}>
-              A question about ongoing help or one event? Send a note here and Roz will reply, or text her below.
+              A question about Evergreen or one event? Send a note here and Roz will reply, or text her below.
             </p>
             <dl className="mt-10 divide-y divide-stone-200 border-y border-stone-200">
               {DETAILS.map(([term, detail]) => (

@@ -28,22 +28,23 @@ function useImagePreference(): ImagePreference {
 type Program = 'membership' | 'retainer';
 const WORDS: Record<Program, { program: string; founding: string; member: string; since: string; card: string }> = {
   membership: { program: 'Executive Membership', founding: 'Founding Member', member: 'Member', since: 'Member since', card: 'Membership card only' },
-  retainer: { program: 'Private Client', founding: 'Founding Client', member: 'Client', since: 'Since', card: 'Client card only' },
+  retainer: { program: 'Evergreen', founding: 'Founding Client', member: 'Client', since: 'Since', card: 'Client card only' },
 };
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
 
 /**
- * `finish`: the card's metal. Gunmetal is the original; platinum is the light card for the all-light /d.
+ * `finish`: the card's metal. Gunmetal is the original; platinum is a light card; black (the
+ * home page) is platinum's thin build in matte graphite, with a gloss-black hand.
  * `motion`: 'full' flips the card end over end on its way in; 'subtle' (/d) lets it rise tilted and settle,
  * and pairs with a quiet border (.membership-feature.subtle in the CSS).
  */
-export function WardrobeCard({ program = 'membership', finish = 'gunmetal', motion = 'full' }: { program?: Program; finish?: 'gunmetal' | 'platinum'; motion?: 'full' | 'subtle' } = {}) {
+export function WardrobeCard({ program = 'membership', finish = 'gunmetal', motion = 'full' }: { program?: Program; finish?: 'gunmetal' | 'platinum' | 'black'; motion?: 'full' | 'subtle' } = {}) {
   const words = WORDS[program];
   // The retainer card (/c, /d) is the clean one: hand medallion centred, no savings figure or savings update,
   // since the long-hours client buys time and taste, not trade discounts.
   const clean = program === 'retainer';
-  const cardClass = ['wardrobe-card', finish === 'platinum' && 'platinum', clean && 'clean'].filter(Boolean).join(' ');
+  const cardClass = ['wardrobe-card', finish !== 'gunmetal' && 'platinum', finish === 'black' && 'black', clean && 'clean'].filter(Boolean).join(' ');
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [flipped, setFlipped] = useState(false);
@@ -243,7 +244,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       className={cardClass}
       aria-label={flipped
         ? "It's handled. Show card front"
-        : `Style Forage ${clean ? 'client' : words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
+        : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
@@ -354,8 +355,7 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
             <span className="line">
               <span className="card-brand">
                 <span className="logo">Style Forage</span>
-                {/* The clean (retainer) card prints no programme name: just the house, the holder and the date */}
-                {!clean && (
+                {clean ? <span className="program">{words.program}</span> : (
                   <svg viewBox="0 0 160 16" fill="currentColor">
                     <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">{words.program}</text>
                   </svg>

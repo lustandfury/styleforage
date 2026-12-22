@@ -10,7 +10,7 @@ import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
 import './SiteFoot.css';
 
 /**
- * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
+ * The marketing pages' shared frame and type (the home page, /evergreen, /one-event): the floating top
  * bar, the footer, the floating "Text Style Forage" button, the questions list and the section styles. Moved out of
  * pages/VariantD.tsx so the service pages look and behave exactly like the home page.
  *
@@ -40,7 +40,7 @@ export interface NavItem { id?: string; href?: string; label: string; note?: str
 export const HOME_NAV: NavItem[] = [
   { id: 'how', label: 'How it works', note: 'From first text to the day itself' },
   { id: 'behind', label: 'About', note: 'Meet Roz' },
-  { id: 'services', label: 'Price', note: 'Ongoing, or one event' },
+  { id: 'services', label: 'Price', note: 'Evergreen, or one event' },
   { id: 'questions', label: 'Questions', note: 'Good to know before you text' },
   // Another page: never marked as the section you're in
   { href: '/contact', label: 'Contact', note: 'Send a note' },
@@ -48,7 +48,7 @@ export const HOME_NAV: NavItem[] = [
 
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
-  { href: '/ongoing', label: 'Ongoing', note: 'Every occasion, planned ahead' },
+  { href: '/evergreen', label: 'Evergreen', note: 'Every occasion, planned ahead' },
   { href: '/one-event', label: 'One event', note: 'Ready in 24 to 48 hours' },
   { href: '/#behind', label: 'About Roz', note: 'The stylist behind Style Forage' },
   { href: '/contact', label: 'Contact', note: 'Send a note' },
@@ -217,7 +217,7 @@ const FOOT_GROUPS = [
   {
     title: 'Get it handled',
     links: [
-      { href: '/ongoing', label: 'Ongoing' },
+      { href: '/evergreen', label: 'Evergreen' },
       { href: '/one-event', label: 'One event' },
       // The two offers side by side, with their prices, on the home page
       { href: '/#services', label: 'Compare the two' },

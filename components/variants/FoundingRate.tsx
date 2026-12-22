@@ -3,7 +3,7 @@ import { cn } from '../../utils/cn';
 import { FOUNDING_MEMBERS, FOUNDING_OPEN } from '../sections/memberCard';
 
 /**
- * Founding membership on Ongoing's price panels (home page and /ongoing), with whether it's open or closed
+ * Founding membership on Evergreen's price panels (home page and /evergreen), with whether it's open or closed
  * (FOUNDING_OPEN in components/sections/memberCard.ts). It is a promise about the price, so it sits directly under the
  * price, set in type between hairlines rather than in a box, with the benefit as the headline. The gold label matches
  * "Founding Client" on the member card above it. The reason is Roz's own business and the clients who help shape it,
@@ -24,7 +24,7 @@ export const FoundingRate: React.FC<{ className?: string }> = ({ className }) =>
     <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.55] text-stone-600">
       {FOUNDING_OPEN
         ? `For the first ${FOUNDING_MEMBERS} clients, who help shape Roz’s business. In return, the rate you start at is yours for as long as you stay.`
-        : 'You can still join Ongoing at the rate above.'}
+        : 'You can still join Evergreen at the rate above.'}
     </p>
   </div>
 );
