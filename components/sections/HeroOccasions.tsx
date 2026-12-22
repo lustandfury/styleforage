@@ -203,11 +203,11 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           pieces={men ? example.menPieces : example.pieces}
           occasion={men ? example.menOccasion : example.occasion}
           className="hero-stage-note left-3 right-3 sm:right-auto sm:w-[24rem] md:left-4 sm:max-w-[calc(100%-2rem)]"
-          style={{ bottom: '2.125rem' }} // clear of the tabs, which overlap the photo's bottom edge
+          style={{ bottom: '4.5rem' }} // clear of the tabs, which sit on the photo below it
         />
       </div>
-      {/* Half on the photo, half off: the tabs sit across its bottom edge, in line with Roz's text above them */}
-      <div className="hero-stage-tabs mx-auto -mt-[22px] w-[calc(100%-1.5rem)] md:w-[calc(100%-2rem)] lg:-mt-[19px]">{tabs}</div>
+      {/* On the photo, with the same gap below as at the sides, in line with Roz's text above them */}
+      <div className="hero-stage-tabs absolute inset-x-3 bottom-3 md:inset-x-4 md:bottom-4">{tabs}</div>
       </div>
     </div>
   );

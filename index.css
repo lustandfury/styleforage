@@ -814,7 +814,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 .hero-stage[data-gone] .hero-stage-tabs { pointer-events: none; }
 
 /* The width of a tall 2:3 photo: its column, or less so the whole photo fits on the screen
-   (13rem leaves room for the top bar and the tabs under the home slideshow) */
+   (13rem leaves room for the top bar and some space under the photo) */
 :root { --tall-photo: min(100%, max(22rem, (100svh - 13rem) * 2 / 3)); }
 
 /* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and

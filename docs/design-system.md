@@ -128,7 +128,7 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
-- The hero slideshow's tabs sit across the photo's bottom edge, half on it and half off, in line with Roz's text.
+- The hero slideshow's tabs sit on the photo, with the same gap below as at the sides, in line with Roz's text above them.
 - The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat. As the page scrolls past it,
   at every width, it turns to the left (26° as the fading starts, 40° by the end) and its layers pull apart: the photo and its thin pale edge sink back,
   Roz's text comes forward and lifts away, the tabs hold the middle (less far apart below `lg`). Just past halfway,
