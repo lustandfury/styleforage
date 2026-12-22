@@ -28,7 +28,7 @@ function useImagePreference(): ImagePreference {
 type Program = 'membership' | 'retainer';
 const WORDS: Record<Program, { program: string; founding: string; member: string; since: string; card: string }> = {
   membership: { program: 'Executive Membership', founding: 'Founding Member', member: 'Member', since: 'Member since', card: 'Membership card only' },
-  retainer: { program: 'Private Client', founding: 'Founding Client', member: 'Client', since: 'Client since', card: 'Client card only' },
+  retainer: { program: 'Private Client', founding: 'Founding Client', member: 'Client', since: 'Since', card: 'Client card only' },
 };
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
@@ -243,7 +243,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       className={cardClass}
       aria-label={flipped
         ? "It's handled. Show card front"
-        : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
+        : `Style Forage ${clean ? 'client' : words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
@@ -354,14 +354,19 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
             <span className="line">
               <span className="card-brand">
                 <span className="logo">Style Forage</span>
-                <svg viewBox="0 0 160 16" fill="currentColor">
-                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">{words.program}</text>
-                </svg>
+                {/* The clean (retainer) card prints no programme name: just the house, the holder and the date */}
+                {!clean && (
+                  <svg viewBox="0 0 160 16" fill="currentColor">
+                    <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">{words.program}</text>
+                  </svg>
+                )}
               </span>
-              <span className="field end">
-                <span className="label">{status(member.number, words)}</span>
-                <span className="value number gold-text">{memberNumber(member.number)}</span>
-              </span>
+              {!clean && (
+                <span className="field end">
+                  <span className="label">{status(member.number, words)}</span>
+                  <span className="value number gold-text">{memberNumber(member.number)}</span>
+                </span>
+              )}
             </span>
             {!clean && (
               <span className="field savings">
@@ -371,7 +376,18 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
             )}
             <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" width={329} height={693} /></span>
             <span className="line">
-              <span className="value name">{member.name}</span>
+              {clean ? (
+                // On the clean card the status and number sit just above the holder's name
+                <span className="holder">
+                  <span className="field">
+                    <span className="label">{status(member.number, words)}</span>
+                    <span className="value number gold-text">{memberNumber(member.number)}</span>
+                  </span>
+                  <span className="value name">{member.name}</span>
+                </span>
+              ) : (
+                <span className="value name">{member.name}</span>
+              )}
               <span className="field end">
                 <span className="label">{words.since}</span>
                 <span className="value">{member.memberSince}</span>
