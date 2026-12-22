@@ -60,9 +60,9 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: How it works on the home page sits on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
+- Texture: How it works on the home page and the footer on every page sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site besides the hidden `/eden` page; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
+  site besides the hidden `/eden` page; keep it to those two. The footer's stays still, runs to the page's bottom edge, and its small print is `stone-600`, its link hover `brand-700`. Any vein can lie behind any line of text: it is held at 25%
   (`--marble-strength`). Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
   the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
