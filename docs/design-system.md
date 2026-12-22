@@ -136,7 +136,7 @@ Other rules:
   over at the end. It plays once per page load; coming back from another page just fades the headline up, and reduced
   motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
-- Kept as a backup while the headline is being chosen: the version whose "full" sprouts three leaves (`LeavesHeadline`
+- Kept as a backup to the blue headline (the chosen one): the version whose "full" sprouts three leaves (`LeavesHeadline`
   in `HeadlineSprig.tsx`, `hero-leaf`). Set `HEADLINE` to `'leaves'` in `pages/VariantD.tsx` to use it; never show both.
   The leaves are the logo's own, lines in the text colour and filled white. Don't redraw them. They are cut along the
   l's right edge with an even gap, so they pass behind it; that cut fits this font, weight and tracking only. The tall
