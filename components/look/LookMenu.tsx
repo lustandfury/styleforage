@@ -30,7 +30,7 @@ export function ImagePreferenceToggle({ dark = false, className = 'mb-3', small 
   );
 }
 
-/** Photo edges: Soft (rounded, the default) or Sharp (square-cut, in tall 2:3 crops). Same look as the Women / Men switch. */
+/** Photo edges: Sharp (square-cut, in tall 2:3 crops, the default) or Soft (rounded). Same look as the Women / Men switch. */
 export function EdgesToggle({ className = '', small = false }: { className?: string; small?: boolean }) {
   const edges = useEdges();
   return (

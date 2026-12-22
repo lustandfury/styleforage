@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Photo edges, the site's one theme option: 'soft' (rounded photos, the default) or 'sharp' (square-cut photos
- * in tall 2:3 magazine crops). The choice is kept in localStorage ('sf-edges') and marked on <html> as data-edges="sharp";
- * index.html marks it before first paint, so a saved choice never flashes the other style. `?edges=sharp` (or
- * `?edges=soft`) in the address picks it too, for sharing a look. index.css squares off every `.photo-frame`;
+ * Photo edges, the site's one theme option: 'sharp' (square-cut photos in tall 2:3 magazine
+ * crops, the default) or 'soft' (rounded photos). The choice is kept in localStorage ('sf-edges') and <html> carries
+ * data-edges="sharp" from index.html, which takes it off before first paint for a saved Soft choice, so it never flashes. `?edges=soft` (or
+ * `?edges=sharp`) in the address picks it too, for sharing a look. index.css squares off every `.photo-frame`;
  * the crops use Tailwind's `sharp:` variant and `--tall-photo`, both in index.css.
  */
 export type Edges = 'soft' | 'sharp';
@@ -20,8 +20,7 @@ export function setEdges(next: Edges): void {
   if (next === 'sharp') document.documentElement.dataset.edges = 'sharp';
   else delete document.documentElement.dataset.edges;
   try {
-    if (next === 'sharp') localStorage.setItem(KEY, 'sharp');
-    else localStorage.removeItem(KEY);
+    localStorage.setItem(KEY, next);
   } catch {
     /* storage blocked: keep it for this visit */
   }

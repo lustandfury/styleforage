@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-edges="sharp">
   <head>
     <!-- First: browsers want the charset within the first 1024 bytes -->
     <meta charset="UTF-8" />
@@ -172,13 +172,14 @@
         }
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
       } catch (e) {}
-      // Photo edges (utils/edges.ts): a saved Sharp choice, or ?edges=sharp / ?edges=soft, marked before first paint
+      // Photo edges (utils/edges.ts): Sharp is the default, set on <html> above; a saved Soft choice, or
+      // ?edges=soft / ?edges=sharp, is applied before first paint
       try {
         if (!/^\/(admin|lookbook|p|book)(\/|$)/.test(location.pathname)) {
           var sfEdges = (location.search.match(/[?&]edges=(sharp|soft)\b/) || [])[1];
-          if (sfEdges === 'sharp') localStorage.setItem('sf-edges', 'sharp');
-          else if (sfEdges === 'soft') localStorage.removeItem('sf-edges');
-          if (sfEdges === 'sharp' || (!sfEdges && localStorage.getItem('sf-edges') === 'sharp')) document.documentElement.dataset.edges = 'sharp';
+          if (sfEdges === 'soft') delete document.documentElement.dataset.edges;
+          if (sfEdges) localStorage.setItem('sf-edges', sfEdges);
+          else if (localStorage.getItem('sf-edges') === 'soft') delete document.documentElement.dataset.edges;
         }
       } catch (e) {}
     </script>
