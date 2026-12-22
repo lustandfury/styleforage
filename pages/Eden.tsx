@@ -56,6 +56,8 @@ const quiet =
 
 export const Eden: React.FC = () => {
   const film = useRef<HTMLVideoElement>(null);
+  /** The frame a replay starts from, held over the film while it goes back to its start */
+  const held = useRef<HTMLCanvasElement>(null);
   const [told, setTold] = useState(false);
   /** The film is not playing and won't without a tap */
   const [resting, setResting] = useState(false);
@@ -73,6 +75,33 @@ export const Eden: React.FC = () => {
     setResting(false);
     v.currentTime = 0;
     v.play().catch((e: DOMException) => { if (e.name !== 'AbortError') rest(); });
+  };
+  /**
+   * Watch again: only the film starts over, its last frame dissolving into the first. On a computer the painting and
+   * the message stay where they are; on phones and tablets the message lies over the film, so it steps back until Eve looks up.
+   */
+  const replay = () => {
+    const [v, c] = [film.current, held.current];
+    const pen = c?.getContext('2d');
+    if (v && c && pen && !resting && v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      c.width = v.videoWidth;
+      c.height = v.videoHeight;
+      pen.drawImage(v, 0, 0);
+      c.style.transition = 'none';
+      c.style.opacity = '1';
+      let done = false;
+      const dissolve = () => {
+        if (done) return;
+        done = true;
+        c.style.transition = 'opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1)';
+        c.style.opacity = '0';
+      };
+      v.addEventListener('seeked', dissolve, { once: true });
+      // Never leave it covering the film if the seek doesn't report back
+      window.setTimeout(dissolve, 1500);
+    }
+    play();
+    if (window.matchMedia(COMPUTER).matches) setTold(true);
   };
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,6 +151,7 @@ export const Eden: React.FC = () => {
             className="absolute inset-0 h-full w-full object-cover object-[35%_50%]"
             aria-label="An old master painting comes to life. Eve picks an apple as Adam looks on; light runs from it through her clothes, which mend and fit themselves to her, then through his. She looks up at you and smiles."
           />
+          <canvas ref={held} aria-hidden style={{ opacity: 0 }} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[35%_50%]" />
         </div>
         <div aria-hidden className="eden-frame" />
       </div>
@@ -150,7 +180,7 @@ export const Eden: React.FC = () => {
           </a>
           {/* A computer may have no Messages app: the number itself */}
           <p className="mt-3 hidden text-[14px] text-white/85 sm:block">or text “The apple sent me” to {label(number)}</p>
-          <button type="button" onClick={play} className={cn(quiet, 'mt-1')}>
+          <button type="button" onClick={replay} className={cn(quiet, 'mt-1')}>
             {resting ? <><Play size={14} aria-hidden /> Play the film</> : <><RotateCcw size={14} aria-hidden /> Watch again</>}
           </button>
         </div>

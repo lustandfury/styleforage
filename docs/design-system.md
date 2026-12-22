@@ -173,6 +173,8 @@ Other rules:
   appears on the wall; below that the film fills the screen with the message over it. Reduced motion shows the last frame
   and the message in place. On computers the page stays dark until the frame, wall and film
   have loaded (8s at most), then appears whole.
+  "Watch again" restarts only the film, its last frame dissolving into the first (900ms); on computers the painting and the
+  message stay put, and on phones and tablets the message, which lies over the film, fades until Eve looks up again.
   Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
 - The 404 (`pages/NotFound.tsx`, `components/notFound.css`) is art too, and dark: an old master painting of the serpent and
   the bitten apple that says 404 itself. Two gilded 4s stand among its leaves, behind the leaf, the coils and the
