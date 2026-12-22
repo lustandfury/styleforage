@@ -40,7 +40,7 @@ foil and gradients is the exception).
 
 | Role | Token | Use |
 | --- | --- | --- |
-| Brand blue | `brand` = `brand-600` (#1F5FD6) | Primary buttons, eyebrows, links, check marks, focus ring |
+| Brand blue | `brand` = `brand-600` (#1F5FD6) | Primary buttons, eyebrows (the home hero's is `stone-600`: its headline carries the blue), links, check marks, focus ring |
 | Brand blue, pressed | `brand-dark` = `brand-700` (#174AAE) | Hover on brand fills and links |
 | Brand tints | `brand-50` to `brand-300` | Soft fills (secondary button, selected chips' hover, progress tracks) |
 | Brand shades | `brand-800`, `brand-900` | Dark panels and text on pale blue |
@@ -125,16 +125,24 @@ Other rules:
 - Easing: `cubic-bezier(0.2, 0.8, 0.2, 1)` for almost everything (`ease-[cubic-bezier(0.2,0.8,0.2,1)]`).
 - Durations: 200ms for hover, 300ms for small layout changes, 500–700ms for elements arriving, 1s for the hero.
 - Distance: things rise 8–24px as they arrive; nothing slides in from off screen except sheets.
-- Page load (home): the headline and the hero slideshow fade up together, then the rest of the hero (`hero-headline`,
-  `hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
+- Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
+  (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow first sits just under the headline, then glides down as the intro, message box and checks fade
   in one by one above it (`hero-slides-unfold`, `hero-after-late`).
-- The hero's "full" sprouts three leaves from behind its last l (`HeadlineSprig.tsx`, `hero-leaf`): the logo's own
-  three upright leaves, lines in the text colour and filled white. Don't redraw them. They are cut along the l's right edge with an even gap,
-  so they pass behind it; that cut fits this font, weight and tracking only. The tall and the wide one grow out from
-  behind the stem as the headline settles, then the little one comes up last, behind them both, swinging in
-  from the other side. Each goes slightly past its place and settles (timings chosen by eye: keep them); reduced motion shows them grown. They take no width, so "full" must end its line.
-  Once per page, on this headline only.
+- The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
+  fills with brand blue from the bottom like water, and stays blue; "by design." follows, and its period comes out of
+  the n's shoulder and rolls down the letter's edge to its place (4.7s in all, readable at about 2.3s). Letters only
+  move up and down, never tilt or stretch. The moving letters are a decoration over the real, unsplit text, which takes
+  over at the end. It plays once per page load; coming back from another page just fades the headline up, and reduced
+  motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
+  leading and wording only. Once on the site, on this headline only.
+- Kept as a backup while the headline is being chosen: the version whose "full" sprouts three leaves (`LeavesHeadline`
+  in `HeadlineSprig.tsx`, `hero-leaf`). Set `HEADLINE` to `'leaves'` in `pages/VariantD.tsx` to use it; never show both.
+  The leaves are the logo's own, lines in the text colour and filled white. Don't redraw them. They are cut along the
+  l's right edge with an even gap, so they pass behind it; that cut fits this font, weight and tracking only. The tall
+  and the wide one grow first, then the little one comes up last, behind them both, swinging in from the other side.
+  Each goes slightly past its place and settles (timings chosen by eye: keep them); reduced motion shows them grown.
+  They take no width, so "full" must end its line.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking. The hero slideshow is offset by a measured transform
   (`--hero-lift`), so the page records no shift.

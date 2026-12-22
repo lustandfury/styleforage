@@ -1,0 +1,119 @@
+/* The home hero's headline, "Your life is full by design." (HeroHeadline.tsx): how its letters, the water and the
+   period move. Times are from the start of the page, less --hh-skip: the part already played by the prerendered copy. */
+
+.hh-play { position: relative; isolation: isolate; --hh-skip: 0ms; }
+
+/* The real text waits in the hero's background colour and takes its own the moment the moving letters go */
+@keyframes hh-text-in { from, to { color: var(--color-sand-50); } }
+.hh-play .hh-text { animation: hh-text-in calc(4.7s + var(--hh-skip)); }
+@keyframes hh-show-out { to { visibility: hidden; } }
+.hh-show { position: absolute; inset: 0; white-space: pre; pointer-events: none; animation: hh-show-out 0s calc(4.7s + var(--hh-skip)) forwards; }
+
+/* Letters: 45ms apart, straight up and down only, each settling in 0.4s */
+.hh-letter, .hh-period { position: relative; display: inline-block; }
+.hh-letter::before, .hh-period::before { content: attr(data-c); }
+.hh-letter { --hh-in: calc(0.1s + var(--i) * 45ms + var(--hh-skip)); animation: hh-rise 0.4s linear var(--hh-in) both; }
+.hh-second .hh-letter { --hh-in: calc(1.8s + var(--i) * 45ms + var(--hh-skip)); }
+@keyframes hh-rise {
+  0% { opacity: 0; transform: translateY(.1em); }
+  1.67% { opacity: .14; transform: translateY(.0965em); }
+  5% { opacity: .42; transform: translateY(.0857em); }
+  8.33% { opacity: .69; transform: translateY(.0708em); }
+  11.67% { opacity: .97; transform: translateY(.0532em); }
+  20% { transform: translateY(.0065em); }
+  25% { transform: translateY(-.0169em); }
+  30% { transform: translateY(-.0335em); }
+  33.33% { transform: translateY(-.04em); }
+  35% { transform: translateY(-.0419em); }
+  38.33% { transform: translateY(-.0431em); }
+  43.33% { transform: translateY(-.0393em); }
+  48.33% { transform: translateY(-.0308em); }
+  61.67% { transform: translateY(-.0033em); }
+  66.67% { transform: translateY(.0034em); }
+  70% { transform: translateY(.0061em); }
+  76.67% { transform: translateY(.0075em); }
+  91.67% { transform: translateY(.0015em); }
+  100% { transform: translateY(0em); }
+}
+
+/* Water: one wave drawn behind the letters of the first line, showing through their shapes. Each letter shifts it by its
+   own place in the line (--x), so it runs through them unbroken. The padding makes room for strokes that overhang. The
+   blue is the brand blue; a data URI can't read the token. */
+.hh-water {
+  padding: 0.12em 0.2em; margin: -0.12em -0.2em;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-color: var(--color-stone-900); background-repeat: repeat-x; background-size: 1.3em 2em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 200' preserveAspectRatio='none'%3E%3Cpath fill='%231F5FD6' d='M0 6C21.7 0 43.3 0 65 6S108.3 12 130 6V200H0Z'/%3E%3C/svg%3E");
+  animation: hh-rise 0.4s linear var(--hh-in) both, hh-fill 1.1s cubic-bezier(0.4, 0.05, 0.3, 1) calc(1.1s + var(--hh-skip)) both;
+}
+/* The font tucks the o under the Y; separate letters lose that, so it is put back */
+.hh-water[data-c='Y'] + .hh-water { margin-left: -0.309em; }
+@keyframes hh-fill {
+  from { background-position: calc(0em - var(--x)) 0.95em; }
+  to { background-position: calc(-2.64em - var(--x)) -0.13em; }
+}
+
+/* The period is only ever seen outside the n: this shape is everything but the letter, along the outline of its arch
+   and right-hand stem, so the period comes out from behind the edge */
+.hh-outside-n {
+  position: absolute; left: 0.503em; top: 0;
+  clip-path: polygon(-1.503em -1.1915em, 2.497em -1.1915em, 2.497em 1.8085em, -1.503em 1.8085em, -1.503em .6585em, -.0617em .6585em, -.0619em .5252em, -.0642em .504em, -.0692em .4844em, -.0766em .4675em, -.0831em .4569em, -.0996em .439em, -.1088em .4323em, -.1243em .4244em, -.149em .418em, -.1769em .4163em, -.2052em .4198em, -.2316em .4281em, -.2519em .4382em, -1.503em .4382em);
+}
+/* Its path: out of the shoulder, then along the n's own outline under gravity, past its place and back. It rests at 0, 0. */
+.hh-period { transform-origin: 0.103em 0.766em; animation: hh-ride 2.30s linear calc(2.355s + var(--hh-skip)) both; }
+@keyframes hh-ride {
+  0% { transform: translate(-.2378em, -.2876em) rotate(0rad); }
+  2.03% { transform: translate(-.2352em, -.2909em) rotate(0rad); }
+  4.06% { transform: translate(-.2282em, -.2997em) rotate(0rad); }
+  6.38% { transform: translate(-.2165em, -.3143em) rotate(0rad); }
+  11.88% { transform: translate(-.1845em, -.3544em) rotate(0rad); }
+  13.62% { transform: translate(-.1763em, -.3646em) rotate(0rad); }
+  15.07% { transform: translate(-.1713em, -.3709em) rotate(0rad); }
+  16.81% { transform: translate(-.1681em, -.3748em) rotate(0rad); }
+  19.13% { transform: translate(-.1679em, -.3751em) rotate(0rad); }
+  20.58% { transform: translate(-.1635em, -.3715em) rotate(.08rad); }
+  22.03% { transform: translate(-.156em, -.3646em) rotate(.21rad); }
+  23.77% { transform: translate(-.1442em, -.3516em) rotate(.45rad); }
+  25.22% { transform: translate(-.1331em, -.3359em) rotate(.71rad); }
+  26.96% { transform: translate(-.1201em, -.3107em) rotate(1.08rad); }
+  28.7% { transform: translate(-.1104em, -.2785em) rotate(1.54rad); }
+  30.43% { transform: translate(-.1059em, -.2401em) rotate(2.05rad); }
+  32.46% { transform: translate(-.1057em, -.1893em) rotate(2.73rad); }
+  34.49% { transform: translate(-.1057em, -.1339em) rotate(3.47rad); }
+  37.1% { transform: translate(-.105em, -.0574em) rotate(4.5rad); }
+  37.39% { transform: translate(-.1031em, -.0488em) rotate(4.61rad); }
+  37.97% { transform: translate(-.0952em, -.0332em) rotate(4.85rad); }
+  38.55% { transform: translate(-.0828em, -.0208em) rotate(5.09rad); }
+  39.42% { transform: translate(-.0611em, -.0072em) rotate(5.43rad); }
+  39.71% { transform: translate(-.0535em, -.0038em) rotate(5.54rad); }
+  40.29% { transform: translate(-.0379em, -.0004em) rotate(5.76rad); }
+  41.16% { transform: translate(-.0136em, 0em) rotate(6.08rad); }
+  41.74% { transform: translate(.0007em, 0em) rotate(6.27rad); }
+  42.61% { transform: translate(.0187em, 0em) rotate(6.51rad); }
+  43.48% { transform: translate(.0332em, 0em) rotate(6.71rad); }
+  44.64% { transform: translate(.048em, 0em) rotate(6.9rad); }
+  45.8% { transform: translate(.0585em, 0em) rotate(7.04rad); }
+  46.96% { transform: translate(.0655em, 0em) rotate(7.14rad); }
+  48.41% { transform: translate(.0705em, 0em) rotate(7.2rad); }
+  50.43% { transform: translate(.0724em, 0em) rotate(7.23rad); }
+  53.04% { transform: translate(.0693em, 0em) rotate(7.19rad); }
+  66.09% { transform: translate(.0322em, 0em) rotate(6.69rad); }
+  70.43% { transform: translate(.0228em, 0em) rotate(6.57rad); }
+  74.78% { transform: translate(.0158em, 0em) rotate(6.47rad); }
+  84.35% { transform: translate(.0066em, 0em) rotate(6.35rad); }
+  99.71% { transform: translate(.0015em, 0em) rotate(6.28rad); }
+  100% { transform: translate(0em, 0em) rotate(6.28rad); }
+}
+
+/* Held at the start while the welcome is up, like the rest of the hero (index.css) */
+html.sf-welcoming .hh-play, html.sf-welcoming .hh-play * { animation-play-state: paused; }
+
+/* Still versions: just the finished headline */
+@media (prefers-reduced-motion: reduce) {
+  .hh-play .hh-text { animation: none; }
+  .hh-show { display: none; }
+}
+@media (forced-colors: active), print {
+  .hh-play .hh-text { animation: none; }
+  .hh-show { display: none; }
+}
