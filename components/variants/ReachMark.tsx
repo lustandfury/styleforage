@@ -19,7 +19,7 @@ const FOIL: [number, string][] = [[0, '#6f561c'], [0.22, '#a98a3a'], [0.4, '#d8b
 const BRIGHT: [number, string][] = [[0, '#cfa94a'], [0.22, '#e0c169'], [0.4, '#f0d98e'], [0.48, '#fff0b8'], [0.56, '#ecd183'], [0.72, '#d6b255'], [0.86, '#cfa94a'], [1, '#ecd183']];
 const SHEET = { x: -40, y: -40, width: 440, height: 780 };
 
-const DURATION = 2300;
+const DURATION = 1600;
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const inOut = (t: number) => t * t * (3 - 2 * t);
 const out = (t: number) => 1 - (1 - t) ** 3;
