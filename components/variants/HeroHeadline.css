@@ -106,6 +106,21 @@
   100% { transform: translate(0em, 0em) rotate(6.28rad); }
 }
 
+/* Clicking "design." (HeroHeadline.tsx): a second period stands in for the real one, rolls away along the line, fades,
+   and then takes the same path out of the n. The n is a box of its own, as in the moving letters, to place it by. */
+.hh-design { cursor: pointer; }
+.hh-n { position: relative; display: inline-block; }
+.hh-replay .hh-dot { color: transparent; }
+/* No fill on the first, and only forwards on the second, so the ride takes over the moment the roll ends */
+.hh-replay .hh-period { animation: hh-away 0.95s linear, hh-ride 2.30s linear 0.95s forwards; }
+/* It turns as far as it travels (its radius is about 0.077em), gathering speed; the last part is a pause, out of sight */
+@keyframes hh-away {
+  0% { transform: translate(0em, 0em) rotate(0rad); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
+  55% { transform: translate(1.05em, 0em) rotate(13.6rad); opacity: 1; }
+  82% { transform: translate(1.9em, 0em) rotate(24.7rad); opacity: 0; }
+  100% { transform: translate(1.9em, 0em) rotate(24.7rad); opacity: 0; }
+}
+
 /* Held at the start while the welcome is up, like the rest of the hero (index.css) */
 html.sf-welcoming .hh-play, html.sf-welcoming .hh-play * { animation-play-state: paused; }
 
@@ -113,6 +128,7 @@ html.sf-welcoming .hh-play, html.sf-welcoming .hh-play * { animation-play-state:
 @media (prefers-reduced-motion: reduce) {
   .hh-play .hh-text { animation: none; }
   .hh-show { display: none; }
+  .hh-design { cursor: inherit; }
 }
 @media (forced-colors: active), print {
   .hh-play .hh-text { animation: none; }

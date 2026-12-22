@@ -139,8 +139,9 @@ Other rules:
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
-  move up and down, never tilt or stretch. The moving letters are a decoration over the real, unsplit text, which takes
-  over at the end. It plays once per page load; coming back from another page just fades the headline up, and reduced
+  move up and down, never tilt or stretch. The moving letters are a decoration over the real text, which takes
+  over at the end. Clicking "design." replays the period: it rolls away to the right, fades, and comes out of the n again.
+  The entrance plays once per page load; coming back from another page just fades the headline up, and reduced
   motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
 - Kept as a backup to the blue headline (the chosen one): the version whose "full" sprouts three leaves (`LeavesHeadline`
