@@ -243,7 +243,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       type="button"
       className={cardClass}
       aria-label={flipped
-        ? "It's handled. Show card front"
+        ? `It's handled.${clean ? ' Reach us any time.' : ''} Show card front`
         : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
@@ -399,29 +399,12 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
               <span className="message">It's handled</span>
               <span className="lookbook">
                 <QrMark />
-                <span className="label">Opens your lookbook</span>
+                <span className="label">{clean ? 'Reach us any time' : 'Opens your lookbook'}</span>
               </span>
             </span>
-            {clean ? (
-            <span className="back-fields">
-              <span className="field">
-                <span className="label">Reach us</span>
-                <span className="value">Text or call Style Forage</span>
-              </span>
-              <span className="field">
-                <span className="label">Next up</span>
-                <span className="value">Board meeting, look planned</span>
-              </span>
-              <span className="field">
-                <span className="label">This season</span>
-                <span className="value">Winter plan ready</span>
-              </span>
-              <span className="field">
-                <span className="label">Renewal</span>
-                <span className="value">{member.renews}{statusLabel(member.number) === 'Founding Member' && ', at the founding rate'}</span>
-              </span>
-            </span>
-            ) : (
+            {/* The clean card's back is only the line, the code and how to reach us */}
+            {!clean && (
+              <>
             <span className="back-fields">
               <span className="field">
                 <span className="label">Renewal</span>
@@ -440,8 +423,9 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
                 <span className="value">Text the Style Forage thread</span>
               </span>
             </span>
-            )}
             <span className="terms">{words.card}. No payment value.</span>
+              </>
+            )}
           </span>
         </span>
       </span>
