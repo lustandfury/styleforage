@@ -186,6 +186,10 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
+- `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the top bar's menu below 1280px, on every main-site page. A
+  full-screen dark blue leather panel (`.mobile-menu-leather`) with numbered serif links, the Women / Men switch and the
+  text button. The panel fades in over 300ms while the rows rise 32px one after another, 60ms apart; reduced motion
+  shows it in place. Each link's small line is `note` in the page's nav list. Don't go back to a small dropdown.
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
   drawing (`markArt.ts`); don't redraw it. The lower apple's line has square ends,
