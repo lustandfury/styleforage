@@ -149,6 +149,10 @@ Other rules:
 - `RozAvatar` (`components/ui/RozAvatar.tsx`): Roz's photo wherever a message is from Style Forage.
 - `Wordmark` (`components/variants/FoilMark.tsx`): the logo lockup, "STYLE", the gold sprig, "FORAGE"; the hand
   appears on hover. Never set "Style Forage" in type as a logo.
+- `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
+  wordmark at page width: the hand rises from the page's bottom edge to hold the fruit, both cut from one sheet of foil.
+  The hand is the logo's own drawing (`markArt.ts`); don't redraw it. The page's edge must cut the wrist before the
+  drawing's own end shows (`.foot-stage` in `SiteFoot.css`).
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
 - `cn()` (`utils/cn.ts`): merge class names so a `className` prop overrides cleanly.

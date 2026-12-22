@@ -1,5 +1,4 @@
 import React, { useEffect, useId, useRef } from 'react';
-import { cn } from '../../utils/cn';
 import { useReducedMotion } from '../sections/year/yearData';
 import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
 
@@ -15,9 +14,8 @@ import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
  * Reduced motion: the finished mark, still.
  */
 
-// FoilMark's foil, along the same 112° line across the whole mark; the bright one is for brand blue, where the browns sink
+// FoilMark's foil, along the same 112° line across the whole mark
 const FOIL: [number, string][] = [[0, '#6f561c'], [0.22, '#a98a3a'], [0.4, '#d8bb64'], [0.48, '#f1de9a'], [0.56, '#c9aa52'], [0.72, '#937632'], [0.86, '#6f561c'], [1, '#b3963f']];
-const BRIGHT: [number, string][] = [[0, '#cfa94a'], [0.22, '#e0c169'], [0.4, '#f0d98e'], [0.48, '#fff0b8'], [0.56, '#ecd183'], [0.72, '#d6b255'], [0.86, '#cfa94a'], [1, '#ecd183']];
 const SHEET = { x: -40, y: -40, width: 440, height: 780 };
 
 const DURATION = 1300;
@@ -25,7 +23,7 @@ const HIDDEN = 470; // how far down the hand starts, in art units: out of sight 
 /** The hand's offset, `t` from 0 (out of sight) to 1 (the logo): quick off the mark, then a long settle, like the house easing */
 const dropAt = (t: number) => HIDDEN * (1 - t) ** 4;
 
-export const ReachMark: React.FC<{ bright?: boolean; className?: string }> = ({ bright, className }) => {
+export const ReachMark: React.FC = () => {
   const id = useId().replace(/:/g, '');
   const reduced = useReducedMotion();
   const box = useRef<HTMLSpanElement>(null);
@@ -68,14 +66,14 @@ export const ReachMark: React.FC<{ bright?: boolean; className?: string }> = ({ 
 
   return (
     // The same optical spacing as Wordmark (FoilMark.tsx)
-    <span ref={box} className={cn('flex items-center whitespace-nowrap', className)}>
+    <span ref={box} className="flex items-center whitespace-nowrap">
       <span className="mr-[-0.14em]">Style</span>
       <span className="sr-only"> </span>
       <span aria-hidden className="relative mx-[0.24em] inline-block aspect-[245/329] h-[1.38em] -translate-y-[0.04em] translate-x-[0.05em]">
         <svg viewBox="-5 -5 245 329" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
           <defs>
             <linearGradient id={`${id}f`} gradientUnits="userSpaceOnUse" x1="-98" y1="240" x2="426" y2="452">
-              {(bright ? BRIGHT : FOIL).map(([at, color]) => <stop key={at} offset={at} stopColor={color} />)}
+              {FOIL.map(([at, color]) => <stop key={at} offset={at} stopColor={color} />)}
             </linearGradient>
             <pattern id={`${id}g`} patternUnits="userSpaceOnUse" width="170" height="170">
               <image href="/images/mark/foil-grain.png" width="170" height="170" />
