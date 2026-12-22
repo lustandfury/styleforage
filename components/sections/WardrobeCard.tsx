@@ -418,14 +418,14 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
               </span>
               <span className="field">
                 <span className="label">Renewal</span>
-                <span className="value">{member.renews}, at the founding rate</span>
+                <span className="value">{member.renews}{statusLabel(member.number) === 'Founding Member' && ', at the founding rate'}</span>
               </span>
             </span>
             ) : (
             <span className="back-fields">
               <span className="field">
                 <span className="label">Renewal</span>
-                <span className="value">{member.renews}, at the founding rate</span>
+                <span className="value">{member.renews}{statusLabel(member.number) === 'Founding Member' && ', at the founding rate'}</span>
               </span>
               <span className="field">
                 <span className="label">Lifetime trade savings</span>

@@ -45,7 +45,7 @@ export const NotFound: React.FC = () => (
       @media (prefers-reduced-motion: reduce) { .nf-tongue { animation: none; transform: none; opacity: 1; } }
     `}</style>
     {/* The marketing pages' top bar and footer (components/variants/SiteChrome.tsx). There's no text box here, so the
-        bar's Text Style Forage goes to the one at the top of the home page */}
+        menu's Text Style Forage goes to the one at the top of the home page */}
     <TopBar nav={SERVICE_NAV} textHref="/#start" />
     <section className="bg-sand-50 pt-28 pb-20 md:pt-36 md:pb-28">
       <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16`}>

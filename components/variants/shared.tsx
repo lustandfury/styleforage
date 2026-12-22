@@ -30,10 +30,11 @@ export const CHAT = {
  */
 export const RETAINER = { quarter: 1500, monthly: 500, event: 195 };
 
+// An empty request opens the sheet on "What’s coming up?"; one that already says enough goes to the follow-up
 export const CHAT_RETAINER = {
-  general: { request: 'Here’s what’s coming up for me.', scroll: 'after' } satisfies StartChat,
+  general: { request: '', scroll: 'after' } satisfies StartChat,
   retainer: { request: 'I’d like ongoing help, for everything on my calendar.', answers: { need: 'year' } } satisfies StartChat,
-  event: { request: 'I’d like help with one upcoming event first.', answers: { need: 'occasion' } } satisfies StartChat,
+  event: { request: '', answers: { need: 'occasion' } } satisfies StartChat,
 };
 
 /** Variants are a test, not pages to rank: keep them out of search and point canonical at the home page. */
