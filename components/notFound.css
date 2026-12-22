@@ -1,0 +1,65 @@
+/* The 404's painting (pages/NotFound.tsx): the serpent and the bitten apple, with two gilded 4s set among the leaves
+   by scripts/not-found-art.py. Art, outside the site's usual light look, like /eden. */
+.nf {
+  /* The dark the painting is painted on: the page carries on in it below */
+  --nf-dark: #0b0805;
+  /* The painting's width. On phones it is wider than the screen, so 4, apple, 4 fill it; on short, wide screens it is
+     narrower, so the headline and the buttons still fit under the snake */
+  --nf-w: 148vw;
+  /* How much of the painting's top is off the screen */
+  --nf-up: 0;
+  background: var(--nf-dark);
+}
+@media (min-width: 640px) {.nf {--nf-w: 124vw}}
+@media (min-width: 1024px) {.nf {--nf-w: clamp(60rem, 170svh, 100vw); --nf-up: .07}}
+
+.nf-painting {
+  position: absolute;
+  /* 4, apple, 4 is centred a little left of the painting's middle (47% across): this puts it in the middle of the screen */
+  left: calc(50% + var(--nf-w) * .03);
+  top: calc(var(--nf-w) * -.5628 * var(--nf-up) + var(--nf-drop, 0px));
+  width: var(--nf-w);
+  aspect-ratio: 1672 / 941;
+  translate: -50% 0;
+}
+/* Clear of the top bar on phones */
+@media (max-width: 1023.98px) {.nf {--nf-drop: 1.25rem}}
+/* The painting sinks into the page's dark at its foot, and at its sides where it is narrower than the screen */
+.nf-painting::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background:
+    linear-gradient(to bottom, transparent 66%, rgb(11 8 5 / .8) 84%, var(--nf-dark) 97%),
+    linear-gradient(to bottom, var(--nf-dark), transparent 16%),
+    linear-gradient(to right, var(--nf-dark), transparent 9%, transparent 91%, var(--nf-dark));
+}
+/* The words start just under the snake's tail (81% down the painting) */
+.nf-words {padding-top: calc(var(--nf-w) * .5628 * (.835 - var(--nf-up)) + var(--nf-drop, 0px))}
+
+/* The tongue is its own small picture, in the box the script cut it from (TONGUE), and flicks from the lips */
+.nf-tongue {
+  position: absolute;
+  left: calc(764 / 1672 * 100%);
+  top: calc(274 / 941 * 100%);
+  width: calc(52 / 1672 * 100%);
+  height: auto;
+  transform-origin: 14% 12%;
+  animation: nf-flick 5s ease-in-out 1.2s infinite both;
+}
+@keyframes nf-flick {
+  0%, 62%, 100% {transform: scale(0); opacity: 0}
+  5%, 12%, 19%, 30% {transform: none; opacity: 1}
+  8.5% {transform: rotate(-9deg) scale(.86); opacity: 1}
+  15.5% {transform: rotate(7deg) scale(.9); opacity: 1}
+  35% {transform: scale(0); opacity: 0}
+}
+/* The painting comes up out of the dark, then the words rise */
+.nf-painting {animation: nf-lit 1s cubic-bezier(.2, .8, .2, 1) both}
+.nf-rise {animation: nf-rise .7s cubic-bezier(.2, .8, .2, 1) .25s both}
+@keyframes nf-lit {from {opacity: 0}}
+@keyframes nf-rise {from {opacity: 0; transform: translateY(16px)}}
+html.sf-welcoming .nf :is(.nf-painting, .nf-rise) {animation-play-state: paused}
+@media (prefers-reduced-motion: reduce) {
+  .nf-painting, .nf-rise, .nf-tongue {animation: none}
+}

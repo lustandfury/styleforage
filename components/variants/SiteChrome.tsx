@@ -95,8 +95,9 @@ function useTopBarScroll(nav: NavItem[]) {
  *  are, and the link for the section you're reading is marked. Below 1280px the links and the Women / Men switch fold
  *  into a full-screen menu, MenuOverlay. The bar has no text button: the hero has its own way to text and the floating
  *  button (StickyCta) follows once the hero has scrolled away; the menu keeps its own. */
-/** `textHref`: for a page with no text box of its own (the 404), the menu's "Text Style Forage" goes to the home page's instead */
-export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav = HOME_NAV, textHref }) => {
+/** `textHref`: for a page with no text box of its own (the 404), the menu's "Text Style Forage" goes to the home page's instead.
+ *  `onDark`: over a dark picture (the 404) the bar is white until it floats; the floating pill is the same everywhere. */
+export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boolean }> = ({ nav = HOME_NAV, textHref, onDark = false }) => {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { floating, active, progress } = useTopBarScroll(nav);
@@ -109,6 +110,7 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav =
     menuButton.current?.focus({ preventScroll: true });
   }, []);
   const ease = 'duration-300 ease-out motion-reduce:transition-none';
+  const white = onDark && !floating;
   return (
     <header className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[padding] ${ease} ${floating ? 'px-3 pt-3 sm:px-5' : ''}`}>
       <div
@@ -123,24 +125,24 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav =
           <span className="absolute inset-0 bg-stone-900 opacity-[0.08]" />
           <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${progress * 100}%` }} />
         </span>
-        <a href="/" className={`font-serif font-semibold uppercase tracking-[0.14em] text-stone-900 transition-[font-size] ${ease} ${floating ? 'text-[1.05rem] sm:text-[1.15rem]' : 'text-[1.15rem] sm:text-[1.35rem]'}`}>
+        <a href="/" className={`font-serif font-semibold uppercase tracking-[0.14em] transition-[font-size] ${ease} ${white ? 'text-white focus-visible:outline-white!' : 'text-stone-900'} ${floating ? 'text-[1.05rem] sm:text-[1.15rem]' : 'text-[1.15rem] sm:text-[1.35rem]'}`}>
           {/* The hand reaches for the apples on hover only while the bar sits at the top of the page: on the small
               floating pill it crowds the bar, so there it stays down */}
           <Wordmark hand={floating ? false : undefined} />
         </a>
-        <nav className="flex items-center gap-2 text-sm font-medium text-stone-700" aria-label="Page">
+        <nav className={`flex items-center gap-2 text-sm font-medium ${white ? 'text-white/90' : 'text-stone-700'}`} aria-label="Page">
           <ul className="mr-2 hidden items-center gap-0.5 xl:flex">
             {nav.map((n) => (
               <li key={n.label}>
                 <a href={n.href ?? `#${n.id}`} aria-current={n.id && active === n.id ? 'location' : n.href === currentPath ? 'page' : undefined}
-                  className={`block whitespace-nowrap rounded-full px-3 py-2 transition-colors duration-200 ${(n.id && active === n.id) || n.href === currentPath ? 'bg-stone-900/[0.06] text-stone-900' : 'hover:bg-stone-900/[0.05] hover:text-stone-900'}`}>
+                  className={`block whitespace-nowrap rounded-full px-3 py-2 transition-colors duration-200 ${(n.id && active === n.id) || n.href === currentPath ? 'bg-stone-900/[0.06] text-stone-900' : white ? 'hover:bg-white/10 hover:text-white focus-visible:outline-white!' : 'hover:bg-stone-900/[0.05] hover:text-stone-900'}`}>
                   {n.label}
                 </a>
               </li>
             ))}
           </ul>
           {/* Women / Men imagery: the site's own switch, shared with the home page */}
-          <ImagePreferenceToggle className="hidden xl:grid" small />
+          <ImagePreferenceToggle className="hidden xl:grid" small dark={white} />
           <button
             type="button"
             aria-expanded={open}
@@ -149,7 +151,7 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav =
             aria-label="Open menu"
             ref={menuButton}
             onClick={() => setOpen(true)}
-            className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full text-stone-900 transition-colors hover:bg-stone-900/[0.05] xl:hidden ${floating ? '-mr-1' : '-mr-2'}`}
+            className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors xl:hidden ${white ? 'text-white hover:bg-white/10 focus-visible:outline-white!' : 'text-stone-900 hover:bg-stone-900/[0.05]'} ${floating ? '-mr-1' : '-mr-2'}`}
           >
             <Menu size={22} aria-hidden />
           </button>

@@ -171,6 +171,12 @@ Other rules:
   and the message in place. On computers the page stays dark until the frame, wall and film
   have loaded (8s at most), then appears whole.
   Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
+- The 404 (`pages/NotFound.tsx`, `components/notFound.css`) is art too, and dark: an old master painting of the serpent and
+  the bitten apple that says 404 itself. Two gilded 4s stand among its leaves, behind the leaf, the coils and the
+  branch, and the apple is the 0. `scripts/not-found-art.py` paints them in; the source is `design/not-found/serpent-apple.webp`.
+  The painting sinks into its own dark, which carries the words (white, 85% for the lede, 70% at least for small text), and
+  is sized so the headline and both buttons fit on the first screen. It comes up over 1s, the words rise after it, and the
+  snake's tongue flicks about every five seconds; reduced motion shows it still, tongue out.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
@@ -202,7 +208,8 @@ Other rules:
   Never set "Style Forage" in type as a logo.
 - `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
-- Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it.
+- Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it. `onDark` turns it
+  white over a dark picture (the 404) until it floats.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
@@ -261,6 +268,7 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
 ## Accessibility basics
 
 - Contrast at least 4.5:1 for text, 3:1 for icons and large text (numbers above).
-- Every control is reachable and usable by keyboard, with a visible focus ring.
+- Every control is reachable and usable by keyboard, with a visible focus ring. On dark art the ring is white:
+  `focus-visible:outline-white!` (the `!` is needed, or the global blue ring wins).
 - Icon-only buttons have an `aria-label`; decorative icons have `aria-hidden`.
 - Headings go in order; each page has one `h1`.

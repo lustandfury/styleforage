@@ -129,5 +129,18 @@ export const RESPONSIVE_IMAGES: Record<string, { width: number; sizes: { src: st
         "width": 800
       }
     ]
+  },
+  "/images/not-found/serpent.webp": {
+    "width": 1672,
+    "sizes": [
+      {
+        "src": "/images/not-found/serpent-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/not-found/serpent-800w.webp",
+        "width": 800
+      }
+    ]
   }
 };
