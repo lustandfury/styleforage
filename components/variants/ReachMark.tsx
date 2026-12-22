@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { useReducedMotion } from '../sections/year/yearData';
-import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
+import { FRONT_FRUIT, FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE, SEEDS } from './markArt';
 
 /**
  * The wordmark at page width, for the footer. As it comes on screen the hand rises from the page's bottom edge to
@@ -70,9 +70,12 @@ export const ReachMark: React.FC = () => {
         <svg viewBox="-5 -5 245 329" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
           <defs>
             <mask id={`${id}m`} maskUnits="userSpaceOnUse" {...SHEET}>
-              <g strokeLinejoin="round" strokeLinecap="round" stroke="#fff">
-                <path d={FRUIT} fill="#fff" strokeWidth="10" />
-                <path d={FRUIT_STROKE} fill="none" strokeWidth="19" />
+              {/* Back to front: the lower fruit, cut off where the upper one covers it, then the upper fruit and seeds */}
+              <path d={FRUIT_STROKE} fill="none" stroke="#fff" strokeWidth="18" />
+              <path d={FRONT_FRUIT} fill="#000" />
+              <g fill="#fff" stroke="#fff" strokeLinejoin="round">
+                <path d={FRUIT} strokeWidth="10" />
+                <path d={SEEDS} strokeWidth="4" />
               </g>
               <g ref={hand} transform={`translate(0 ${HIDDEN})`}>
                 <path d={HAND_SILHOUETTE} fill="#000" />

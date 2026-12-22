@@ -1,6 +1,8 @@
 /**
  * The logo's art as live paths, for the footer's page-wide mark (ReachMark.tsx). Same drawings and coordinates as
- * /images/mark/two-apples.svg and hand.svg, rounded to a tenth of a unit.
+ * /images/mark/two-apples.svg and hand.svg, rounded to a tenth of a unit. Those files are thickened for
+ * header size, with round line ends; at page width the round ends show, so the lower fruit and the seeds here follow
+ * the original illustration (/images/illustrations/pick-the-ripe-apple.svg) more closely.
  */
 
 /** The fruit's filled line work, drawn with a 10-unit outline */
@@ -9,10 +11,17 @@ export const FRUIT = [
   'M121 55.6C124.1 32.7 141.6 17.4 141.6 17.4C141.6 17.4 152.2 36.4 149.1 59.3L149.1 64.7L145.3 68.4L145.1 67.9C146 65 146.8 62.1 147.6 59.2C147.8 56.3 147.9 53.4 147.8 50.5C147.3 41 144.9 31.5 141 23C137.2 28.6 133.3 29.6 130.9 35.7C130 37.9 128 42 127.4 44.2C126.2 48 124.3 54.5 123.9 58.2L121 55.6Z',
   'M209.9 33.2C209.9 33.2 151.4 46.2 129.3 85.7L129.3 88.5C129.3 88.5 148.1 65.8 159.9 58.2C171.7 50.7 188.5 47 202.5 41.7C201.1 59.3 195.7 77.2 186 93.2C183.1 98 179.8 102.7 176 107.1C171.2 111.2 173.8 110.4 168.9 114.2L173.9 114.2L177.7 110.4L179.2 108.8C210.7 74.6 209.9 33.2 209.9 33.2Z',
   'M91.8 97.4C91.9 96.3 91.9 95.2 91.9 94.1C84.2 93.6 76.3 93.5 68.4 95C60 96.5 51.9 100.3 45.1 105.5C25.2 121.3 22.1 147.5 20.6 169.7C20 179.4 20.1 189.4 18.9 198.4L18.9 199.2C21.4 217.4 39.6 221.8 52.1 222.4L48.1 216.8C45.6 225.6 52 233.7 58.3 236.6C64.6 239.9 71.2 240.8 77.6 241.3C112.5 245.2 147.1 222.4 161.5 191.7C175.2 167.9 176.5 127.6 146.5 114.7C135.8 109.8 126.1 103.6 115 98.3C107.8 95 99.6 94 91.9 94.1C91.9 95.2 91.9 96.3 91.8 97.4C99.4 97.6 106.7 98.8 113.3 102.1C123.5 107.3 133.5 114.1 144.2 119.3C170.1 131.2 168.4 166.1 155.3 188.4C140.6 217.3 110.3 236.4 78.1 232.8C67.1 232.5 54.2 226.9 56.6 219.3L58.1 213.9L52.6 213.6C41.2 213.4 28.5 207.6 27.8 198.9L27.8 199.7C29.1 189.4 29 179.8 29.6 170.2C31 148.5 33.7 124.9 49.6 111C55.4 106 62.1 102.2 69.6 100.2C76.7 98.3 84.2 97.7 91.8 97.4ZM91.9 94.1L91.8 97.4L91.9 94.1V94.1Z',
-  'M197.3 270.2C196.9 270.9 196.7 276.5 196.7 279.1C197 280.1 198 280.5 199 280.8C199.5 280.9 199.8 280.9 200.2 280.9C200.8 280.8 202 280.6 201.9 279.8C201.8 277.8 202.2 273.6 200.4 271.4C199.5 270.4 198.7 269.8 198.1 269.8C197.8 269.8 197.4 269.9 197.3 270.2Z',
+].join('');
+/** The two seeds, drawn with a 4-unit outline. The lower one sits 5 units higher than in the original, to keep the
+ *  original's gap above the notch, which the thicker line makes taller */
+export const SEEDS = [
+  'M197.3 265.2C196.9 265.9 196.7 271.5 196.7 274.1C197 275.1 198 275.5 199 275.8C199.5 275.9 199.8 275.9 200.2 275.9C200.8 275.8 202 275.6 201.9 274.8C201.8 272.8 202.2 268.6 200.4 266.4C199.5 265.4 198.7 264.8 198.1 264.8C197.8 264.8 197.4 264.9 197.3 265.2Z',
   'M63.2 203.7C62.9 205.6 63 206.9 63 207L63.2 207.4C64.1 208.1 63.8 206.6 64 206.9C64.9 208 66.3 209.1 68 209.7C68.4 209.7 69 209.6 68.4 208.5C67.8 207.4 66.2 205.3 65.1 204.2C64 203.2 63.3 203.1 63.2 203.7Z',
 ].join('');
-/** The lower fruit's outline, a 19-unit stroke */
+/** The upper fruit's outer edge. The lower fruit sits behind it, so its line is cut away inside this shape. */
+export const FRONT_FRUIT =
+  'M91.9 94.1C84.2 93.6 76.3 93.5 68.4 95C60 96.5 51.9 100.3 45.1 105.5C25.2 121.3 22.1 147.5 20.6 169.7C20 179.4 20.1 189.4 18.9 198.4L18.9 199.2C21.4 217.4 39.6 221.8 52.1 222.4L48.1 216.8C45.6 225.6 52 233.7 58.3 236.6C64.6 239.9 71.2 240.8 77.6 241.3C112.5 245.2 147.1 222.4 161.5 191.7C175.2 167.9 176.5 127.6 146.5 114.7C135.8 109.8 126.1 103.6 115 98.3C107.8 95 99.6 94 91.9 94.1Z';
+/** The lower fruit's outline, an 18-unit stroke (the upper fruit's weight) with square ends and sharp corners, as in the original illustration */
 export const FRUIT_STROKE = 'M94.4 237.2C91 243.1 90.5 251 100.9 271.7C111.2 292.5 146.9 320.7 184.4 313.2M198.9 306.6C199.4 304.2 199.6 298.4 203.4 293.7C208.1 297.3 223.6 286.1 225.9 277.2C229.9 261.7 239.1 213.1 212.4 193.7C194.4 180.7 174.4 178.2 162.4 178.9';
 
 /** The hand's outlines. The first is its silhouette, the rest are the shapes inside the lines. */

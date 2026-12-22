@@ -168,7 +168,8 @@ Other rules:
   Never set "Style Forage" in type as a logo.
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
-  drawing (`markArt.ts`); don't redraw it. The page's edge must cut the wrist before the drawing's own end shows
+  drawing (`markArt.ts`); don't redraw it. The lower apple's line has square ends,
+  tucked behind the upper apple; round ends bulge at this size. The page's edge must cut the wrist before the drawing's own end shows
   (`.foot-stage` in `SiteFoot.css`).
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
