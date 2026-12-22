@@ -359,7 +359,7 @@ export const WardrobeRetainer: React.FC = () => {
           ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
           ['For', 'Professionals with visible, full calendars'],
-          ['Clothing', 'Separate, and you approve every cost'],
+          ['Clothing & Gifts', 'Separate, and you approve every cost'],
         ]}
       />
 
