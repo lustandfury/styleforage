@@ -125,6 +125,10 @@ Other rules:
   `hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow first sits just under the headline, then glides down as the intro, message box and checks fade
   in one by one above it (`hero-slides-unfold`, `hero-after-late`).
+- The hero's "full" sprouts three leaves from the foot of its last l (`HeadlineSprig.tsx`, `hero-leaf`): the ones on
+  the logo's fruit, redrawn with the serif's thick and thin strokes, in the text colour. They grow from their base one
+  by one as the headline settles; reduced motion shows them grown. They take no width, so "full" must end its line.
+  Once per page, on this headline only.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking. The hero slideshow is offset by a measured transform
   (`--hero-lift`), so the page records no shift.
