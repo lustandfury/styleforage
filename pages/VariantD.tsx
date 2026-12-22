@@ -29,7 +29,7 @@ import {
  *  - from A: the spacing and type scale, the finished look in the thread, Roz and her crew,
  *    the pricing layout with the flying member card, the sticky phone bar
  *  - from C: "Your life is full by design", the monthly check-in (animated), the way Roz works, Roz herself, retainer pricing
- *    (from $1,500 a quarter, $195 to start), the FAQ and the close; always light
+ *    ($1,500 a quarter, $195 to start), the FAQ and the close; always light
  *  - copy takes the research's meaning, not its wording: no lines lifted from the field notes
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
  */
@@ -381,6 +381,7 @@ const How: React.FC = () => {
 // come up in order (.land-settle in WardrobeCard.css).
 const Pricing: React.FC = () => {
   const showCard = useAfterLoad();
+  const panelRef = useRef<HTMLElement>(null);
   return (
   <>
   <div className="membership-runway" aria-hidden="true" />
@@ -393,18 +394,18 @@ const Pricing: React.FC = () => {
       </p>
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
-        {/* The white Evergreen panel with the black Evergreen card */}
+        {/* The Evergreen panel, white marble, with the black Evergreen card. Over the marble: stone-600, gold-700 and
+            brand-700 or darker (--marble-strength in index.css) */}
         <div className={`membership-feature platinum quiet land-settle flex`}>
-        <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
+        <article ref={panelRef} className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-white p-6 text-stone-900 shadow-xl md:p-10">
           {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Ongoing wardrobe care for the year.</p>
           <p className="mt-8 flex items-baseline gap-2">
-            <span className="text-[15px] text-stone-500">from</span>
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
-            <span className="text-[15px] text-stone-500">a quarter</span>
+            <span className="text-[15px] text-stone-600">a quarter</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
+          <p className="mt-2 text-[14px] text-stone-600">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
           <FoundingRate className="mt-8" />
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
@@ -425,9 +426,11 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about Evergreen
           </Button>
-          <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+          <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
             <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
+          {/* Last, so the order the details come up in (.land-settle, nth-child) stays as it is */}
+          <MarbleBackdrop sectionRef={panelRef} still />
         </article>
         </div>
 

@@ -604,7 +604,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The white marble behind the home page's How it works and the footer (scripts/marble-texture.mjs; components/sections/
+/* The white marble behind the home page's How it works, its Evergreen price panel and the footer (scripts/marble-texture.mjs; components/sections/
    MarbleBackdrop.tsx). .marble covers the section and clips; the slab inside it fills the whole section and scrolls
    with it, like a printed background. At rest the slab shows the texture as a
    CSS background. As the section scrolls away MarbleBackdrop swaps in its two layers (.is-live hides the CSS copy):
@@ -637,7 +637,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
   mask-image: linear-gradient(180deg, #000 calc(100% - 120px), transparent);
 }
 /* The slab's two layers once it is live: the clouding, and the veins (and their grains) multiplied over it */
-/* The footer's: it ends at the page's edge, so there is nothing to melt into */
+/* The footer's and the Evergreen panel's: they end at an edge, so there is nothing to melt into */
 .marble-still .marble-slab { -webkit-mask-image: none; mask-image: none; }
 .marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
 .marble-veins { mix-blend-mode: multiply; }

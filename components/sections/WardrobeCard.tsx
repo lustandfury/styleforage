@@ -20,7 +20,7 @@ const status = (number: number, words: Words) => (statusLabel(number) === 'Found
 
 /**
  * `finish`: the card's metal. Gunmetal is the original; platinum is a light card; black (the
- * home page) is platinum's thin build in matte graphite, with gloss-black lettering and a gold foil hand.
+ * home page) is platinum's thin build in brushed near-black metal, with gloss-black lettering and a gold foil hand.
  * `motion`: 'full' flips the card end over end on its way in; 'subtle' (/d) lets it rise tilted and settle,
  * and pairs with a quiet border (.membership-feature.subtle in the CSS).
  */
