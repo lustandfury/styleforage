@@ -79,7 +79,7 @@ Rules:
 | Element | Radius | Shadow |
 | --- | --- | --- |
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
-| Photos and their frames | `rounded-[24px]`, plus `photo-frame` (square with Sharp edges, the default) | None |
+| Photos and their frames | `rounded-[24px]`, plus `photo-frame` (square with Sharp edges, the default) | None (the angled hero slideshow has a soft warm one) |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
 | Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
 
@@ -135,6 +135,10 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
+- From `lg` the hero slideshow stands at an angle, 14° to the left so it faces the headline (`hero-stage` in `index.css`).
+  The photo, Roz's text and the tabs turn as one piece; the text floats in front, and a thin pale edge shows on the
+  right. It loads flat and turns into place once in 1.2s; reduced motion shows it already turned. Below `lg` it is flat.
+  It is the only tilted photo on the site.
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only

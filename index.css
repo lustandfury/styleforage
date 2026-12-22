@@ -792,6 +792,33 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 .occasion-exchange-in { animation: occasion-exchange-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 @media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in { animation: none; } }
 
+/* The home slideshow, beside the headline (from lg), stands at an angle: photo, Roz's text and tabs share one plane,
+   turned 14deg to the left so it faces the copy. The photo has a pale stone back 32px behind it, which shows as a
+   thin edge on the right, and Roz's text floats in front, past the photo's left side. It loads flat and turns into
+   place once. Nothing between .hero-stage and these parts may clip or fade (that flattens the 3D), so the photos are
+   clipped by a box of their own. Stacked, it stays flat. */
+.hero-stage-shadow, .hero-stage-back { display: none; }
+@media (min-width: 1024px) {
+  .hero-stage {
+    transform-style: preserve-3d;
+    transform: perspective(1500px) rotateX(1deg) rotateY(-14deg);
+    animation: hero-stage-turn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
+  }
+  .hero-stage-photo { transform-style: preserve-3d; }
+  .hero-stage-back, .hero-stage-shadow { display: block; position: absolute; pointer-events: none; }
+  .hero-stage-back { inset: 0; background: var(--color-stone-300); transform: translateZ(-32px); }
+  .hero-stage-shadow {
+    inset: 4% 2% 0 4%;
+    background: rgb(28 25 23 / 0.26);
+    filter: blur(32px);
+    transform: translateZ(-56px);
+  }
+  .hero-stage-note { transform: translate3d(-32px, 0, 36px); }
+}
+@keyframes hero-stage-turn { from { transform: perspective(1500px) rotateX(0deg) rotateY(0deg); } }
+html.sf-welcoming .hero-stage { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hero-stage { animation: none; } }
+
 /* The width of a tall 2:3 photo with Sharp edges: its column, or less so the whole photo fits on the screen
    (13rem leaves room for the top bar and the tabs under the home slideshow) */
 :root { --tall-photo: min(100%, max(22rem, (100svh - 13rem) * 2 / 3)); }
