@@ -332,7 +332,7 @@ export const Lookbook: React.FC = () => {
         orientation: 'portrait-primary',
         icons: [
           { src: '/images/favicon.png', sizes: '32x32', type: 'image/png' },
-          { src: '/images/app-icon.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
+          { src: '/images/app-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
         ]
       };
       

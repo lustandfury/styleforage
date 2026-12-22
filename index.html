@@ -1,16 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R9FM2R0EB"></script>
+    <!-- First: browsers want the charset within the first 1024 bytes -->
+    <meta charset="UTF-8" />
+    <!-- Google Analytics: the page view is queued now, but gtag.js (about 150 KB) loads only on the first interaction
+         or 4 s after the page has loaded, so it never competes with the first paint (Dec 21 PageSpeed pass) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-7R9FM2R0EB');
+      (function () {
+        var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (e) { removeEventListener(e, load, true); });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7R9FM2R0EB';
+          document.head.appendChild(s);
+        }
+        events.forEach(function (e) { addEventListener(e, load, { capture: true, passive: true }); });
+        addEventListener('load', function () { setTimeout(load, 4000); });
+      })();
     </script>
-    
-    <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Content Security Policy -->
@@ -59,7 +75,7 @@
     <!-- App icons (favicon + Apple touch icon) -->
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/app-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/app-icon-180.png" />
     
     <!-- iOS Web App meta tags -->
     <meta name="apple-mobile-web-app-capable" content="yes" id="apple-capable" />
@@ -108,7 +124,7 @@
             orientation: 'portrait-primary',
             icons: [
               { src: '/images/favicon.png', sizes: '32x32', type: 'image/png' },
-              { src: '/images/app-icon.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
+              { src: '/images/app-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
             ]
           };
           
@@ -135,8 +151,35 @@
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
         var sfVariant = /^\/(c|ongoing|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
-        if (sfWelcoming) document.documentElement.classList.add('sf-welcoming');
+        if (sfWelcoming) {
+          document.documentElement.classList.add('sf-welcoming');
+          // The welcome's photos are its largest paint, but the app draws it only once its code has run: pick the
+          // starting pair here (LookWelcome reads sfWelcomeStart) and preload it now. vite.config.ts fills in the
+          // srcsets from components/look/welcomeSlides.ts.
+          var sfSlides = __SF_WELCOME_SLIDES__;
+          var sfStart = Math.floor(Math.random() * sfSlides.women.length);
+          window.sfWelcomeStart = sfStart;
+          ['women', 'men'].forEach(function (side) {
+            var photo = sfSlides[side][sfStart];
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.href = photo.src;
+            if (photo.srcset) { link.setAttribute('imagesrcset', photo.srcset); link.setAttribute('imagesizes', sfSlides.sizes); }
+            link.setAttribute('fetchpriority', 'high');
+            document.head.appendChild(link);
+          });
+        }
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+      // Photo edges (utils/edges.ts): a saved Sharp choice, or ?edges=sharp / ?edges=soft, marked before first paint
+      try {
+        if (!/^\/(admin|lookbook|p|book)(\/|$)/.test(location.pathname)) {
+          var sfEdges = (location.search.match(/[?&]edges=(sharp|soft)\b/) || [])[1];
+          if (sfEdges === 'sharp') localStorage.setItem('sf-edges', 'sharp');
+          else if (sfEdges === 'soft') localStorage.removeItem('sf-edges');
+          if (sfEdges === 'sharp' || (!sfEdges && localStorage.getItem('sf-edges') === 'sharp')) document.documentElement.dataset.edges = 'sharp';
+        }
       } catch (e) {}
     </script>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->

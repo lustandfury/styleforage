@@ -248,6 +248,8 @@ html[data-theme='light'] .wardrobe-card .back {
   text-shadow:none;
 }
 .wardrobe-card .value.name {font-size:3.4cqw;letter-spacing:.09em}
+/* The clean card: status and number below the holder's name, bottom left */
+.wardrobe-card .holder {display:grid;justify-items:start;gap:1.1cqw}
 .wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-50%);gap:.9em}
 .wardrobe-card .value.amount {
   font-size:8.5cqw;
@@ -282,7 +284,14 @@ html[data-theme='light'] .wardrobe-card .back {
 .wardrobe-card .back-head {display:flex;justify-content:space-between;align-items:flex-start;width:100%}
 .wardrobe-card .lookbook {display:flex;flex-direction:column;align-items:center;gap:1cqw}
 .wardrobe-card .lookbook .label {font-size:1.6cqw;letter-spacing:.12em}
-.wardrobe-card .qr {width:13cqw;height:13cqw;fill:#d9ad4d}
+.wardrobe-card .qr {
+  display:block;
+  width:13cqw;
+  height:13cqw;
+  background-color:#d9ad4d;
+  -webkit-mask:var(--qr-mask) center / contain no-repeat;
+  mask:var(--qr-mask) center / contain no-repeat;
+}
 .wardrobe-card .back-fields {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -298,7 +307,7 @@ html[data-theme='light'] .wardrobe-card .back {
 html[data-theme='light'] .wardrobe-card .back .value {color:#1d262d}
 html[data-theme='light'] .wardrobe-card .back .label {color:#8e6826}
 html[data-theme='light'] .wardrobe-card .back .terms {color:#4b5862}
-html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
+html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 
 /* The change message, as it arrives on a phone when savings update. */
 .wardrobe-card .savings-toast {
@@ -556,7 +565,7 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
   filter:drop-shadow(0 -.5px 0 rgb(60 45 10 / .45)) drop-shadow(0 1px 0 rgb(255 255 255 / .85));
 }
 .wardrobe-card .qr-foil {display:contents}
-/* The QR in the same stamped foil as the lettering: the foil drawn through the code as a mask (the SVG keeps the
+/* The QR in the same stamped foil as the lettering: the foil drawn through the code as a mask (the .qr box keeps the
    space), with the grain and the hairline pressed edge. Deeper bands, like the small lettering, so it stays legible. */
 .wardrobe-card.platinum .qr-foil {
   display:block;
@@ -610,3 +619,45 @@ html[data-theme='light'] .wardrobe-card .qr {fill:#8e6826}
 .wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 20px 30px -16px #0004}
 /* The same shadow in flight as at rest, so nothing changes at the hand-off from the flying card to the panel's */
 .membership-stage .wardrobe-card.platinum .face:is(:not(.back), .back) {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 20px 30px -16px #0004}
+
+/* The status updates that swirl around the flying card (StatusOrbit.tsx). The card sits between the chips behind it
+   (z-index 0) and those in front (2); paintOrbit places each chip from the stage's centre every frame. */
+.membership-stage .wardrobe-card {position: relative; z-index: 1}
+.status-chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 212px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / .92);
+  border: 1px solid rgb(231 229 228 / .9);
+  box-shadow: 0 18px 40px -20px rgb(28 25 23 / .45);
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.status-chip-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+}
+.status-chip-icon.gold {background: #f7f0e1; color: var(--color-gold-700)}
+.status-chip-icon svg {width: 16px; height: 16px}
+.status-chip-title {display: block; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--color-stone-900)}
+.status-chip-meta {display: block; margin-top: 1px; font-size: 12px; line-height: 1.3; color: var(--color-stone-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+@media (max-width: 640px) {
+  .status-chip {width: 176px; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 14px}
+  .status-chip-icon {width: 28px; height: 28px; border-radius: 9px}
+  .status-chip-title {font-size: 12px}
+  .status-chip-meta {font-size: 11px}
+}

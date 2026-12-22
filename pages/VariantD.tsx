@@ -5,6 +5,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
+import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
@@ -28,6 +29,36 @@ import {
 
 // The member card (and GSAP, which flies it in) is far below the fold: it loads in its own chunk after the page
 const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').then((m) => ({ default: m.WardrobeCard })));
+
+/**
+ * True once the page has loaded and the browser is idle. The member card waits for it, so its code and styles stay
+ * out of the chain of requests the first paint waits on (Dec 21 PageSpeed pass). The card handles being mounted with
+ * its place already on or above the screen (a restored scroll, a #services link).
+ */
+function useAfterLoad(): boolean {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    // Safari has no requestIdleCallback: a short timeout stands in
+    const w = window as Window & { requestIdleCallback?: Window['requestIdleCallback'] };
+    let cancel = () => {};
+    const schedule = () => {
+      if (w.requestIdleCallback) {
+        const id = w.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(() => setReady(true), 200);
+        cancel = () => window.clearTimeout(id);
+      }
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      cancel();
+    };
+  }, []);
+  return ready;
+}
 
 const RITUALS = [
   { title: 'A clear sense of how you come across', body: 'It starts with where your work is going and the rooms you’ll be in. What still fits that stays; what doesn’t is replaced as the calendar calls for it.' },
@@ -178,7 +209,7 @@ const CheckIn: React.FC = () => {
   const show = (from: number) => stepIn(step, from);
 
   return (
-    <section id="checkin" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+    <section id="checkin" className={`${section} scroll-mt-4 bg-sand-200`}>
       <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
         <div>
           <p className={eyebrow}>The monthly check-in</p>
@@ -268,6 +299,7 @@ const MORNING = {
 const How: React.FC = () => {
   const morning = MORNING[useImagePref()];
   const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const figRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const [noteIn, setNoteIn] = useState(false);
@@ -302,11 +334,15 @@ const How: React.FC = () => {
     },
   );
   return (
-    <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200`}>
-      <div className={wrap}>
+    <section ref={sectionRef} id="how" className={`${section} relative scroll-mt-4 border-t border-stone-200`}>
+      {/* White marble behind the section, crumbling into grains as it scrolls away (MarbleBackdrop); the content after
+          it is positioned, so it stays on top without a stacking context that would trap the fixed top bar */}
+      <MarbleBackdrop sectionRef={sectionRef} />
+      <div className={`${wrap} relative`}>
         <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <div>
-            <p className={eyebrow}>How it works</p>
+            {/* The deeper brand blue here: the label sits over the marble's veins (see --marble-strength) */}
+            <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>How it works</p>
             <h2 className="mt-4 max-w-[14ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">Fewer decisions, better mornings.</h2>
           </div>
           <p className={`${lede} mt-6 md:mt-0`}>
@@ -317,7 +353,7 @@ const How: React.FC = () => {
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
           <figure ref={figRef} className="relative">
-            <div className="overflow-hidden rounded-[24px] bg-stone-100">
+            <div className="photo-frame overflow-hidden rounded-[24px] bg-stone-100">
               <img
                 src={morning.src}
                 srcSet={srcSetFor(morning.src)}
@@ -349,7 +385,7 @@ const How: React.FC = () => {
           </figure>
 
           <div>
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">What ongoing help takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What ongoing help takes care of</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
@@ -375,10 +411,11 @@ const How: React.FC = () => {
 // When the card plugs in, the card itself does nothing more: the panel's hairline edge fades in and its contents
 // come up in order (.land-settle in WardrobeCard.css).
 const Pricing: React.FC = () => {
+  const showCard = useAfterLoad();
   return (
   <>
   <div className="membership-runway" aria-hidden="true" />
-  <section id="services" data-variant-pricing className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
+  <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
       <h2 className={`${h2} mt-4 max-w-[18ch]`}>Everything on your calendar, or one event.</h2>
@@ -390,7 +427,7 @@ const Pricing: React.FC = () => {
         {/* The white retainer panel with a platinum card: the all-light look for this audience */}
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
-          <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>
+          {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your whole calendar, quarter by quarter.</p>
           <p className="mt-8 flex items-baseline gap-2">

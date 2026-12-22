@@ -6,16 +6,13 @@ import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
  * The wordmark at page width, for the footer. As it comes on screen the hand rises from the page's bottom edge to
  * take hold of the fruit. Off screen it resets, so it plays again next time.
  *
- * Fruit and hand are cut out of one sheet of foil that never moves, so the gold runs unbroken from one into the other,
- * even while the hand is on its way. The hand's silhouette is cut out of the fruit, so the fruit never shows through it
- * and any background works. The parent must clip whatever hangs below the page's edge, and
- * cut the arm where the drawing's own end starts to close (y 639 in the art), so it never looks severed.
+ * The mark takes the letters' colour, like Wordmark's. The hand's silhouette is cut out of the fruit, so the fruit never
+ * shows through it and any background works. The parent must clip whatever hangs below the page's edge, and cut the arm
+ * where the drawing's own end starts to close (y 639 in the art), so it never looks severed.
  *
  * Reduced motion: the finished mark, still.
  */
 
-// FoilMark's foil, along the same 112° line across the whole mark
-const FOIL: [number, string][] = [[0, '#6f561c'], [0.22, '#a98a3a'], [0.4, '#d8bb64'], [0.48, '#f1de9a'], [0.56, '#c9aa52'], [0.72, '#937632'], [0.86, '#6f561c'], [1, '#b3963f']];
 const SHEET = { x: -40, y: -40, width: 440, height: 780 };
 
 const DURATION = 1300;
@@ -72,12 +69,6 @@ export const ReachMark: React.FC = () => {
       <span aria-hidden className="relative mx-[0.24em] inline-block aspect-[245/329] h-[1.38em] -translate-y-[0.04em] translate-x-[0.05em]">
         <svg viewBox="-5 -5 245 329" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
           <defs>
-            <linearGradient id={`${id}f`} gradientUnits="userSpaceOnUse" x1="-98" y1="240" x2="426" y2="452">
-              {FOIL.map(([at, color]) => <stop key={at} offset={at} stopColor={color} />)}
-            </linearGradient>
-            <pattern id={`${id}g`} patternUnits="userSpaceOnUse" width="170" height="170">
-              <image href="/images/mark/foil-grain.png" width="170" height="170" />
-            </pattern>
             <mask id={`${id}m`} maskUnits="userSpaceOnUse" {...SHEET}>
               <g strokeLinejoin="round" strokeLinecap="round" stroke="#fff">
                 <path d={FRUIT} fill="#fff" strokeWidth="10" />
@@ -89,10 +80,7 @@ export const ReachMark: React.FC = () => {
               </g>
             </mask>
           </defs>
-          <g mask={`url(#${id}m)`}>
-            <rect {...SHEET} fill={`url(#${id}f)`} />
-            <rect {...SHEET} fill={`url(#${id}g)`} />
-          </g>
+          <rect {...SHEET} fill="currentColor" mask={`url(#${id}m)`} />
         </svg>
       </span>
       <span>Forage</span>

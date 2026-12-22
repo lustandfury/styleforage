@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import './WardrobeCard.css';
+import { OrbitChips, paintOrbit } from './StatusOrbit';
 import {
   SAMPLE_MEMBER, SAMPLE_PREVIOUS_SAVINGS, changeMessage, dollars, memberNumber, sampleMember, statusLabel,
   type ImagePreference, type MemberCardData,
@@ -27,7 +28,7 @@ function useImagePreference(): ImagePreference {
 type Program = 'membership' | 'retainer';
 const WORDS: Record<Program, { program: string; founding: string; member: string; since: string; card: string }> = {
   membership: { program: 'Executive Membership', founding: 'Founding Member', member: 'Member', since: 'Member since', card: 'Membership card only' },
-  retainer: { program: 'Private Client', founding: 'Founding Client', member: 'Client', since: 'Client since', card: 'Client card only' },
+  retainer: { program: 'Private Client', founding: 'Founding Client', member: 'Client', since: 'Since', card: 'Client card only' },
 };
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
@@ -127,6 +128,8 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       const overlay = stage.current!;
       const floating = overlay.querySelector<HTMLElement>('.wardrobe-card')!;
       const plate = floating.querySelector<HTMLElement>('.plate')!;
+      // The status updates that swirl around the card (StatusOrbit.tsx)
+      const chips = Array.from(overlay.querySelectorAll<HTMLElement>('.status-chip'));
       const pricing = element.closest('#services')!;
       const runway = pricing.previousElementSibling!;
       const subtle = motion === 'subtle';
@@ -194,6 +197,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
         plate.style.setProperty('--sweep', pose.light + '%');
         plate.style.setProperty('--card-reflection', 'var(--sweep)');
         element.style.visibility = 'hidden';
+        paintOrbit(chips, progress, x, y, width);
       };
       const queue = () => {
         if (!frame) frame = requestAnimationFrame(paint);
@@ -239,7 +243,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       className={cardClass}
       aria-label={flipped
         ? "It's handled. Show card front"
-        : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
+        : `Style Forage ${clean ? 'client' : words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
         if (event.pointerType !== 'mouse') return;
@@ -265,6 +269,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
         <div className={cardClass}><CardFaces member={member} savings={savings} words={words} clean={clean} />{!clean && <SavingsToast shown={toast} />}</div>
+        <OrbitChips />
       </div>,
       document.body,
     )}
@@ -349,14 +354,19 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
             <span className="line">
               <span className="card-brand">
                 <span className="logo">Style Forage</span>
-                <svg viewBox="0 0 160 16" fill="currentColor">
-                  <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">{words.program}</text>
-                </svg>
+                {/* The clean (retainer) card prints no programme name: just the house, the holder and the date */}
+                {!clean && (
+                  <svg viewBox="0 0 160 16" fill="currentColor">
+                    <text y="12" fontSize="12" textLength="160" lengthAdjust="spacingAndGlyphs">{words.program}</text>
+                  </svg>
+                )}
               </span>
-              <span className="field end">
-                <span className="label">{status(member.number, words)}</span>
-                <span className="value number gold-text">{memberNumber(member.number)}</span>
-              </span>
+              {!clean && (
+                <span className="field end">
+                  <span className="label">{status(member.number, words)}</span>
+                  <span className="value number gold-text">{memberNumber(member.number)}</span>
+                </span>
+              )}
             </span>
             {!clean && (
               <span className="field savings">
@@ -366,7 +376,18 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
             )}
             <span className="medallion"><img src="/images/illustrations/pick-the-ripe-apple.svg" alt="" width={329} height={693} /></span>
             <span className="line">
-              <span className="value name">{member.name}</span>
+              {clean ? (
+                // On the clean card the status and number sit just below the holder's name
+                <span className="holder">
+                  <span className="value name">{member.name}</span>
+                  <span className="field">
+                    <span className="label">{status(member.number, words)}</span>
+                    <span className="value number gold-text">{memberNumber(member.number)}</span>
+                  </span>
+                </span>
+              ) : (
+                <span className="value name">{member.name}</span>
+              )}
               <span className="field end">
                 <span className="label">{words.since}</span>
                 <span className="value">{member.memberSince}</span>
@@ -445,7 +466,7 @@ const QR_CELLS = (() => {
 })();
 
 const QR_FINDERS = [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]];
-/** The same mark as an image, so the platinum card can stamp its gold foil through it as a mask */
+/** The mark as an image: drawn in gold through it as a mask, and on the platinum card with the foil stamped through it */
 const QR_MASK = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${QR_SIZE} ${QR_SIZE}' shape-rendering='crispEdges'>` +
     QR_FINDERS.map(([x, y]) => `<path fill-rule='evenodd' d='M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z'/><rect x='${x + 2}' y='${y + 2}' width='3' height='3'/>`).join('') +
@@ -455,17 +476,10 @@ const QR_MASK = `url("data:image/svg+xml,${encodeURIComponent(
 
 function QrMark() {
   return (
-    // .qr-foil lays out as if absent except on the platinum card, where it carries the foil (see the CSS)
+    // .qr-foil lays out as if absent except on the platinum card, where it carries the foil (see the CSS). The code
+    // itself is one masked box, not an SVG of some 200 squares: those were most of the home page's DOM (Dec 21)
     <span className="qr-foil" style={{ '--qr-mask': QR_MASK } as React.CSSProperties}>
-      <svg className="qr" viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} shapeRendering="crispEdges" aria-hidden="true">
-        {QR_FINDERS.map(([x, y]) => (
-          <g key={`${x}-${y}`}>
-            <path fillRule="evenodd" d={`M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z`} />
-            <rect x={x + 2} y={y + 2} width="3" height="3" />
-          </g>
-        ))}
-        {QR_CELLS.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />)}
-      </svg>
+      <span className="qr" aria-hidden="true" />
     </span>
   );
 }
