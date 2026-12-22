@@ -28,12 +28,12 @@ const MIME_TYPES = {
 // trips the page's CSP connect-src allowlist and shows up as a console error otherwise.
 const BLOCKED_HOSTS = ['www.googletagmanager.com', 'www.google-analytics.com', 'www.google.com'];
 
-// Pages that can open on the first-visit welcome (the same rule as index.html's pre-paint script and App.tsx)
-const HAS_WELCOME = /^\/(contact\/?)?$/;
+// The one page that can open on the welcome, from /?welcome (the same rule as index.html's pre-paint script and App.tsx)
+const HAS_WELCOME = /^\/$/;
 
 /**
- * The first-visit welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the
- * app, so a first visit used to wait for all of its code before the photos, the largest paint, could appear. Here the
+ * The welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the
+ * app, so a welcome link used to wait for all of its code before the photos, the largest paint, could appear. Here the
  * real component is rendered once and copied: its first frame, minus the photos (index.html's pre-paint script picks
  * a random pair, and the small script below fills it in), plus the wordmark's fitted sizes, which the component
  * measures at run time. It goes at the top of <body>, shown only while <html> has .sf-welcoming. The app's welcome
@@ -253,9 +253,6 @@ async function main() {
       results.push({ path, ok: rootHasContent && helmetCommitted, rootHasContent, helmetCommitted, consoleErrors });
       await page.close();
     }
-    // The app shell (lookbooks, admin and the 404 never show the welcome, but other main-site addresses can), last, so
-    // the pages above were rendered from the shell without it
-    writeFileSync(SHELL, withWelcome(readFileSync(SHELL, 'utf8'), welcome));
   } finally {
     await browser.close();
     server.close();

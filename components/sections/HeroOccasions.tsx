@@ -101,7 +101,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
       stage.current?.removeAttribute('data-gone');
     },
   );
-  // The first-visit welcome covers the page: hold the slideshow on its first photo until the welcome has gone
+  // The welcome (/?welcome) covers the page: hold the slideshow on its first photo until the welcome has gone
   const [welcoming, setWelcoming] = useState(() => typeof document !== 'undefined' && isWelcoming());
   const [imagePreference, setImagePreference] = useState<'women' | 'men'>(() => {
     try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }

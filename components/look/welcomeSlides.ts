@@ -1,7 +1,7 @@
 import { srcSetFor } from '../../utils/srcSet';
 
 /**
- * The first-visit welcome's photos (LookWelcome), from the site's hero, flipping in step on each side (same count
+ * The welcome's photos (LookWelcome), from the site's hero, flipping in step on each side (same count
  * for both). Kept free of React so vite.config.ts can read it: it writes the srcsets into index.html, whose pre-paint
  * script preloads the starting pair before the app's code has loaded.
  */

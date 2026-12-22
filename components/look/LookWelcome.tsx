@@ -11,13 +11,18 @@ const FADE_MS = 1400;
 const ZOOM_MS = 5000;
 
 
-/** Show the visual preference welcome once, or whenever ?welcome is present. */
+/** The visual preference welcome opens only on links that ask for it (/?welcome), never by default: see App.tsx. */
 export function shouldWelcome(): boolean {
   if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  if (params.has('welcome')) return true;
-  if (navigator.webdriver) return false;
-  try { return !localStorage.getItem(IMAGE_PREF_KEY); } catch { return true; }
+  return new URLSearchParams(window.location.search).has('welcome');
+}
+
+/** Once a side is picked, take ?welcome out of the address (keeping any campaign tags), so a reload, the back button or
+ *  a shared link opens the page itself */
+function clearWelcomeParam(): void {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('welcome');
+  window.history.replaceState(window.history.state, '', url);
 }
 
 const WELCOME_SLOGAN = 'Personal wardrobe care';
@@ -120,6 +125,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     setPicked(choice);
     try { localStorage.setItem(IMAGE_PREF_KEY, choice); } catch { /* keep the choice for this visit */ }
     window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
+    clearWelcomeParam();
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) window.setTimeout(() => setHandUp(true), 1500);
@@ -132,7 +138,7 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     }, reduced ? 0 : 3800);
   };
 
-  // A first visit paints the welcome's first frame from plain HTML before the app's code arrives (#sf-welcome-static,
+  // A welcome link paints the welcome's first frame from plain HTML before the app's code arrives (#sf-welcome-static,
   // written by scripts/prerender.mjs from this component). A tap on it is kept (sfWelcomePick) and carried out here;
   // the copy goes once this welcome's own photos are ready over it, so the handover never shows a gap.
   const root = useRef<HTMLDivElement>(null);

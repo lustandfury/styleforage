@@ -144,13 +144,13 @@
     <meta name="theme-color" content="#1c1917" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     
-    <!-- The site is light only (utils/look.ts); the first-visit welcome is marked before first paint -->
+    <!-- The site is light only (utils/look.ts); the welcome (/?welcome) is marked before first paint -->
     <script>
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfWelcomes = /^\/(contact\/?)?$/.test(sfPath); // the only pages with the welcome (App.tsx)
-        var sfWelcoming = sfWelcomes && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
+        // Only on links that ask for it, never by default: it hides the page, from search engines too (App.tsx)
+        var sfWelcoming = sfPath === '/' && /[?&]welcome(=|&|$)/.test(location.search);
         if (sfWelcoming) {
           document.documentElement.classList.add('sf-welcoming');
           // The welcome's photos are its largest paint, but the app draws it only once its code has run: pick the

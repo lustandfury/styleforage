@@ -25,7 +25,7 @@ const preloadFonts = (): Plugin => ({
 });
 
 /**
- * Fills in index.html's pre-paint script with the first-visit welcome's photos and srcsets
+ * Fills in index.html's pre-paint script with the welcome's photos and srcsets
  * (components/look/welcomeSlides.ts), so it can preload the starting pair before the app's code arrives.
  */
 const welcomeSlides = (): Plugin => ({
