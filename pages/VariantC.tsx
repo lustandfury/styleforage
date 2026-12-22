@@ -13,7 +13,7 @@ import { Foot, TopBar, type NavItem } from '../components/variants/SiteChrome';
  *  - "Your life is full by design" (the line that held the room) leads, instead of "Your wardrobe, handled"
  *  - Roz as a person you retain, like the gardener or the laundry service, not a membership or a tool
  *  - the service as four rituals: capsule, 90-day check-ins, seasonal alterations, pooled shopping
- *  - test pricing: from $1,500 a quarter, with the $195 single event as the way in. This is a market
+ *  - test pricing: $1,500 a quarter, with the $195 single event as the way in. This is a market
  *    test; the response sets the price. The live offers ($2,000/year) are unchanged elsewhere.
  *  - the member card flies in and plugs into the retainer panel, printed as a client card, not a membership
  *  - always light: in Bert's words, light mode "seems to un-SaaSify it" (App.tsx forces it on /c)
@@ -267,7 +267,6 @@ const Retainer: React.FC = () => (
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Roz, on retainer</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-white/80">Your wardrobe, looked after every season.</p>
           <p className="mt-8 flex items-baseline gap-2">
-            <span className="text-[15px] text-white/75">from</span>
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-white/75">a quarter</span>
           </p>

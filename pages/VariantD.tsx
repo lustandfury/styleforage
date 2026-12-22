@@ -29,7 +29,7 @@ import {
  *  - from A: the spacing and type scale, the finished look in the thread, Roz and her crew,
  *    the pricing layout with the flying member card, the sticky phone bar
  *  - from C: "Your life is full by design", the monthly check-in (animated), the way Roz works, Roz herself, retainer pricing
- *    (from $1,500 a quarter, $195 to start), the FAQ and the close; always light
+ *    ($1,500 a quarter, $195 to start), the FAQ and the close; always light
  *  - copy takes the research's meaning, not its wording: no lines lifted from the field notes
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
  */
@@ -400,7 +400,6 @@ const Pricing: React.FC = () => {
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Ongoing wardrobe care for the year.</p>
           <p className="mt-8 flex items-baseline gap-2">
-            <span className="text-[15px] text-stone-500">from</span>
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
