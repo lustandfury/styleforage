@@ -736,4 +736,7 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 .wardrobe-card.clean .back-head {height:100%}
 .wardrobe-card.clean .lookbook {align-self:flex-end;gap:1.8cqw}
 .wardrobe-card.clean .lookbook .label {font-size:2.3cqw;letter-spacing:.1em}
-.wardrobe-card.clean .qr {width:21cqw;height:21cqw}
+.wardrobe-card.clean .qr {width:26cqw;height:26cqw}
+/* On black the code is a gold foil plate with the squares cut through to the metal (QR_PLATE): dark on light, as phones
+   expect. */
+.wardrobe-card.platinum.black .qr-foil::before {-webkit-mask-image:var(--qr-plate);mask-image:var(--qr-plate)}

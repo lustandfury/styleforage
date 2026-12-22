@@ -432,37 +432,33 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
   );
 }
 
-/** A sample QR mark in gold, with no ground or quiet zone (finder squares and a fixed scatter), standing in for the pass's lookbook code. */
-const QR_SIZE = 21;
-const QR_CELLS = (() => {
-  const finder = (x: number, y: number) =>
-    (x < 7 && y < 7) || (x >= QR_SIZE - 7 && y < 7) || (x < 7 && y >= QR_SIZE - 7);
-  const cells: [number, number][] = [];
-  let seed = 7;
-  for (let y = 0; y < QR_SIZE; y++) {
-    for (let x = 0; x < QR_SIZE; x++) {
-      seed = (seed * 9301 + 49297) % 233280;
-      if (finder(x, y) || (x === 7 || y === 7) && (x < 8 && y < 8 || x > QR_SIZE - 9 && y < 8 || x < 8 && y > QR_SIZE - 9)) continue;
-      if (seed / 233280 < 0.48) cells.push([x, y]);
-    }
-  }
-  return cells;
-})();
-
-const QR_FINDERS = [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]];
-/** The mark as an image: drawn in gold through it as a mask, and on the platinum card with the foil stamped through it */
-const QR_MASK = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${QR_SIZE} ${QR_SIZE}' shape-rendering='crispEdges'>` +
-    QR_FINDERS.map(([x, y]) => `<path fill-rule='evenodd' d='M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z'/><rect x='${x + 2}' y='${y + 2}' width='3' height='3'/>`).join('') +
-    QR_CELLS.map(([x, y]) => `<rect x='${x}' y='${y}' width='1' height='1'/>`).join('') +
-    '</svg>',
-)}")`;
+/**
+ * The card's QR code: https://styleforage.com/eden, the Easter egg (pages/Eden.tsx). A real code (29 modules, error
+ * correction M), one hex number per row, most significant bit first. To point it elsewhere, generate a new one (for
+ * example with the `qrcode` npm package) and scan it before shipping.
+ */
+const QR_SIZE = 29;
+const QR_ROWS = '1fcfef7f 104cf141 1754a35d 175b6e5d 175d3f5d 10590941 1fd5557f 00115200 17c3187c 02b1e7f1 0f52f010 18a1a32a 004e6a0c 13a836f1 0c50013c 180a55c2 0af6182c 1722e7f5 11edf154 111da372 12ca69f7 001d3d1f 1fc40b5c 105a5712 175615f5 17546e2c 1755f87e 104eedaa 1fd222dc'.split(' ');
+const QR_PATH = QR_ROWS.flatMap((row, y) =>
+  Array.from(parseInt(row, 16).toString(2).padStart(QR_SIZE, '0'), (bit, x) => (bit === '1' ? `M${x} ${y}h1v1h-1z` : '')),
+).join('');
+const mask = (viewBox: string, path: string) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${viewBox}' shape-rendering='crispEdges'><path fill-rule='evenodd' d='${path}'/></svg>`,
+  )}")`;
+/** The code itself, for a light card */
+const QR_MASK = mask(`0 0 ${QR_SIZE} ${QR_SIZE}`, QR_PATH);
+/** A plate with the code cut out of it and a quiet edge, for the black card: gold with dark squares. Gold squares on
+ *  black would be a reversed code, which some phones won't read. */
+const QR_EDGE = 3;
+const QR_FULL = QR_SIZE + 2 * QR_EDGE;
+const QR_PLATE = mask(`-${QR_EDGE} -${QR_EDGE} ${QR_FULL} ${QR_FULL}`, `M-${QR_EDGE} -${QR_EDGE}h${QR_FULL}v${QR_FULL}h-${QR_FULL}z${QR_PATH}`);
 
 function QrMark() {
   return (
     // .qr-foil lays out as if absent except on the platinum card, where it carries the foil (see the CSS). The code
-    // itself is one masked box, not an SVG of some 200 squares: those were most of the home page's DOM (Dec 21)
-    <span className="qr-foil" style={{ '--qr-mask': QR_MASK } as React.CSSProperties}>
+    // itself is one masked box, not an SVG of some 400 squares: those were most of the home page's DOM (Dec 21)
+    <span className="qr-foil" style={{ '--qr-mask': QR_MASK, '--qr-plate': QR_PLATE } as React.CSSProperties}>
       <span className="qr" aria-hidden="true" />
     </span>
   );

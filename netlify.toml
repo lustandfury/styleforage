@@ -53,6 +53,12 @@
     Referrer-Policy = "no-referrer"
 
 [[headers]]
+  # The Easter egg behind the card's QR code: a find, not a search result (don't list it in robots.txt, which is public)
+  for = "/eden"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
   for = "/p/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"

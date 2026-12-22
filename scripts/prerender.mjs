@@ -29,7 +29,7 @@ const MIME_TYPES = {
 const BLOCKED_HOSTS = ['www.googletagmanager.com', 'www.google-analytics.com', 'www.google.com'];
 
 // Pages that can open on the first-visit welcome (index.html's pre-paint script and App.tsx skip it on these)
-const SKIPS_WELCOME = /^\/(c|evergreen|one-event)\/?$/;
+const SKIPS_WELCOME = /^\/(c|eden|evergreen|one-event)\/?$/;
 
 /**
  * The first-visit welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the

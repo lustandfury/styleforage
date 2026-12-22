@@ -149,7 +149,7 @@
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/(c|evergreen|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
+        var sfVariant = /^\/(c|eden|evergreen|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) {
           document.documentElement.classList.add('sf-welcoming');

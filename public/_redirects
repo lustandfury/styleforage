@@ -24,6 +24,7 @@
 /c            /app.html  200
 /contact      /app.html  200
 /evergreen    /app.html  200
+/eden         /app.html  200
 /one-event    /app.html  200
 /admin        /app.html  200
 /admin/*      /app.html  200

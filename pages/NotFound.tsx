@@ -7,8 +7,8 @@ import { RETAINER } from '../components/variants/shared';
 
 /** Where someone on a dead link most likely meant to go */
 const WAYS_ON = [
-  { href: '/wardrobe-retainer', title: 'The Wardrobe Retainer', note: `Your wardrobe, looked after every season. $${RETAINER.quarter.toLocaleString()} a quarter.` },
-  { href: '/event-styling', title: 'Event Styling', note: `One to three outfits for a date that matters. $${RETAINER.event}.` },
+  { href: '/evergreen', title: 'Evergreen', note: `Your whole calendar, quarter by quarter. $${RETAINER.quarter.toLocaleString()} a quarter.` },
+  { href: '/one-event', title: 'One event', note: `One to three outfits for a date that matters. $${RETAINER.event}.` },
   { href: '/contact', title: 'Contact', note: 'Send Roz a note.' },
 ];
 
