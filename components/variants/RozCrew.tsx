@@ -1,11 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Package, Search, Shirt } from 'lucide-react';
+import { cn } from '../../utils/cn';
+import { RozAvatar } from '../ui/RozAvatar';
 import { useReducedMotion } from '../sections/year/yearData';
 import { useCollectAndSpread } from '../useCollectAndSpread';
 
 /**
  * The Forager / Planner / Concierge cards in /d's Roz section. Each card shows a small mock of that agent's work
- * (finds, a calendar, an order tracker) above a live status line that changes every few seconds: a quiet hint that
- * the crew is AI, always at work. Everything ends with Roz: each vignette closes on what waits for her say.
+ * (finds, a calendar, an order tracker) above a status footer that steps through three states: working (the job's icon
+ * in a turning ring), done (a solid tick) and with Roz (Roz's photo), so every story ends on Roz's decision. The row
+ * the footer is talking about lights up in the mock: blue while the crew has it, gold once it is with Roz. The cards
+ * take turns, one changing at a time, only while the row is on screen; reduced motion rests every card on Roz.
  * On wider screens (768px+) the cards start as a layered stack, squared up with each card's top edge showing above the
  * one in front, and deal out into place front card first as the row scrolls into view (useCollectAndSpread's
  * 'layered' stack); scrolling back up gathers them again.
@@ -15,29 +20,38 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
 const gold = 'var(--color-gold-400)';
 
 const CSS = `
-@keyframes crew-breathe { 0%,100% { opacity:.35; transform:scale(1) } 50% { opacity:1; transform:scale(1.35) } }
-@keyframes crew-in { from { opacity:0; transform:translateY(3px) } to { opacity:1; transform:none } }
-.crew-breathe { animation: crew-breathe 2.8s ease-in-out infinite }
-.crew-in { animation: crew-in .45s ease-out both }
-@media (prefers-reduced-motion: reduce) { .crew-breathe, .crew-in { animation: none } }
+@keyframes crew-in { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
+@keyframes crew-ring { to { transform:rotate(1turn) } }
+.crew-in { animation: crew-in .5s cubic-bezier(.2,.8,.2,1) both }
+.crew-ring { animation: crew-ring 2.4s linear infinite }
+@media (prefers-reduced-motion: reduce) { .crew-in, .crew-ring { animation: none } }
 `;
 const Styles = () => <style>{CSS}</style>;
 
 /* Shared bits of the mini screens */
 const screen = 'rounded-xl border border-stone-200 bg-stone-50 p-3';
 const rowText = 'text-[12.5px] font-medium leading-tight text-stone-900';
-const metaText = 'mt-0.5 text-[11px] leading-tight text-stone-500';
+const metaText = 'mt-0.5 text-[11px] leading-tight text-stone-600';
 const pill = 'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]';
 
-const ForagerMock = () => (
+/** Which of a mock's rows the status is about, and whose hands it is in */
+type Lit = { rows: readonly number[]; roz: boolean };
+/** A mock row's surface: plain, or lit blue (the crew has it) or gold (it is with Roz) */
+const rowSurface = (lit: Lit, i: number) =>
+  cn(
+    'ring-[1.5px] ring-transparent transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none',
+    lit.rows.includes(i) && (lit.roz ? 'bg-[color-mix(in_srgb,var(--color-gold-400)_7%,white)] ring-gold-400' : 'bg-brand-50 ring-brand-600'),
+  );
+
+const ForagerMock: React.FC<{ lit: Lit }> = ({ lit }) => (
   <div className={screen}>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">14 stores · your sizes</p>
     <ul className="space-y-2">
       {[
         { img: '/images/hero-items/cashmere-knit.webp', name: 'Navy cashmere knit', meta: 'Size M · 2 stores', tag: 'In stock', on: true },
         { img: '/images/hero-items/camel-coat.webp', name: 'Camel wool coat', meta: 'Size 8 · sold out', tag: 'Watching', on: false },
-      ].map((p) => (
-        <li key={p.name} className="flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2">
+      ].map((p, i) => (
+        <li key={p.name} className={cn('flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2', rowSurface(lit, i))}>
           <img src={p.img} alt="" className="h-10 w-10 shrink-0 rounded-md bg-stone-100 object-cover" loading="lazy" />
           <span className="min-w-0 flex-1">
             <span className={`block truncate ${rowText}`}>{p.name}</span>
@@ -47,11 +61,10 @@ const ForagerMock = () => (
         </li>
       ))}
     </ul>
-    <p className="mt-2.5 text-[11px] italic text-stone-500">Shortlist sent to Roz</p>
   </div>
 );
 
-const PlannerMock = () => (
+const PlannerMock: React.FC<{ lit: Lit }> = ({ lit }) => (
   <div className={screen}>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">Coming up</p>
     <ul className="space-y-2">
@@ -59,8 +72,8 @@ const PlannerMock = () => (
         { mon: 'Feb', day: '27', name: 'Board meeting', meta: 'Outfit ready', flag: false },
         { mon: 'Mar', day: '14', name: 'Industry awards', meta: 'Black tie · 3 weeks', flag: true },
         { mon: 'Mar', day: '22', name: 'Lisbon, 5 days', meta: 'Packing list started', flag: false },
-      ].map((e) => (
-        <li key={e.name} className="flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2">
+      ].map((e, i) => (
+        <li key={e.name} className={cn('flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2', rowSurface(lit, i))}>
           <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-md border border-stone-200 leading-none">
             <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-gold-700">{e.mon}</span>
             <span className="mt-0.5 font-serif text-[1.05rem] font-semibold text-stone-900">{e.day}</span>
@@ -69,14 +82,14 @@ const PlannerMock = () => (
             <span className={`block truncate ${rowText}`}>{e.name}</span>
             <span className={`block ${metaText}`}>{e.meta}</span>
           </span>
-          {e.flag && <span className={`${pill} bg-gold-400/15 text-gold-700`}>Flagged</span>}
+          {e.flag && <span className={`${pill} bg-[color-mix(in_srgb,var(--color-gold-400)_15%,white)] text-gold-700`}>Flagged</span>}
         </li>
       ))}
     </ul>
   </div>
 );
 
-const ConciergeMock = () => {
+const ConciergeMock: React.FC<{ lit: Lit }> = ({ lit }) => {
   const steps = [
     { name: 'Loafers returned', meta: 'Refund on its way', done: true },
     { name: 'Blazer at the tailor', meta: 'Pickup Tuesday', done: true },
@@ -85,10 +98,10 @@ const ConciergeMock = () => {
   return (
     <div className={screen}>
       <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">This week</p>
-      <ol className="rounded-lg bg-white px-2.5 py-2">
+      <ol className="rounded-lg bg-white p-1">
         {steps.map((s, i) => (
-          <li key={s.name} className="relative flex gap-2.5 pb-2.5 last:pb-0">
-            {i < steps.length - 1 && <span className="absolute left-[6.5px] top-4 h-[calc(100%-10px)] w-px bg-stone-200" />}
+          <li key={s.name} className={cn('relative flex gap-2.5 rounded-md p-1.5', rowSurface(lit, i))}>
+            {i < steps.length - 1 && <span className="absolute left-[12.5px] top-[22px] h-[calc(100%-14px)] w-px bg-stone-200" />}
             <span
               className="relative mt-[2px] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border"
               style={s.done ? { backgroundColor: gold, borderColor: gold } : { borderColor: gold }}
@@ -110,32 +123,70 @@ const ConciergeMock = () => {
   );
 };
 
+/** Each status is [the line, the mock rows it lights], in order: working, done, with Roz */
+const WITH_ROZ = 2;
 const CREW = [
-  { role: 'Forager', job: 'Sources pieces', Mock: ForagerMock, live: ['Checking 14 stores in your sizes', 'Found a navy knit, in stock', 'Watching two pieces for restock'] },
-  { role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, live: ['Flagged the awards dinner, 3 weeks out', 'Added Lisbon to March', 'Reminder set for the board meeting'] },
-  { role: 'Concierge', job: 'Orders and tailoring', Mock: ConciergeMock, live: ['Tailor pickup, Tuesday', 'Return sent for the loafers', 'Order arriving Thursday'] },
+  {
+    role: 'Forager', job: 'Sources pieces', Mock: ForagerMock, Icon: Search,
+    status: [['Checking 14 stores in your size', []], ['Navy knit found in M', [0]], ['Roz is reviewing the shortlist', [0, 1]]],
+  },
+  {
+    role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, Icon: Shirt,
+    status: [['Checking the dress code for the awards', [1]], ['Lisbon added to March', [2]], ['Roz is choosing your awards outfit', [1]]],
+  },
+  {
+    role: 'Concierge', job: 'Orders and tailoring', Mock: ConciergeMock, Icon: Package,
+    status: [['Tracking your wrap dress', [2]], ['Loafers returned', [0]], ['Roz is checking the blazer’s fit', [1]]],
+  },
 ] as const;
+
+/** One card changes every TURN ms, so with three cards each line holds for about five seconds */
+const TURN = 1700;
+
+const StatusIcon: React.FC<{ state: number; Icon: typeof Search }> = ({ state, Icon }) => {
+  if (state === WITH_ROZ) return <RozAvatar className="crew-in h-8 w-8 ring-[1.5px] ring-gold-400 ring-offset-[1.5px]" />;
+  const done = state === 1;
+  return (
+    <span className={cn('crew-in relative grid h-8 w-8 shrink-0 place-items-center rounded-full', done ? 'bg-brand-600 text-white' : 'bg-brand-100 text-brand-600')}>
+      {done ? <Check className="h-4 w-4" strokeWidth={2.4} /> : <Icon className="h-4 w-4" />}
+      {!done && <span className="crew-ring absolute -inset-[3px] rounded-full border-[1.5px] border-brand-100 border-t-brand-600" />}
+    </span>
+  );
+};
 
 export const RozCrew: React.FC = () => {
   const reduced = useReducedMotion();
   // A layered stack (Forager in front) that deals out into the row as it scrolls into view
   const listRef = useCollectAndSpread<HTMLUListElement>('layered');
+  const rootRef = useRef<HTMLDivElement>(null);
   const [tick, setTick] = useState(0);
+  // The cards take turns only while the section is on screen
   useEffect(() => {
-    if (reduced) return;
-    const t = window.setInterval(() => setTick((n) => n + 1), 3200);
-    return () => window.clearInterval(t);
+    const root = rootRef.current;
+    if (reduced || !root) return;
+    let timer = 0;
+    const io = new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer);
+      if (entry.isIntersecting) timer = window.setInterval(() => setTick((n) => n + 1), TURN);
+    });
+    io.observe(root);
+    return () => {
+      io.disconnect();
+      window.clearInterval(timer);
+    };
   }, [reduced]);
   return (
-    <div className="mt-10 border-t border-stone-300 pt-8 md:mt-12">
+    <div ref={rootRef} className="mt-10 border-t border-stone-300 pt-8 md:mt-12">
       <Styles />
       <p className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600">The crew</p>
       <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] leading-snug text-stone-700 md:text-[1.6rem]">
         A small AI crew takes care of the legwork. The decisions stay with Roz.
       </p>
       <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-5rem))] xl:w-[min(1240px,calc(100vw-5rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:max-w-none lg:grid-cols-3 lg:gap-5">
-        {CREW.map(({ role, job, Mock, live }, i) => {
-          const line = live[(tick + i) % live.length];
+        {CREW.map(({ role, job, Mock, Icon, status }, i) => {
+          // Card i starts on state i, then moves on at every third tick, one card after another
+          const state = reduced ? WITH_ROZ : (i + Math.floor((tick + CREW.length - 1 - i) / CREW.length)) % status.length;
+          const [line, rows] = status[state];
           return (
             <li
               key={role}
@@ -148,14 +199,12 @@ export const RozCrew: React.FC = () => {
                 <p className="mt-1 text-[12.5px] text-stone-500">{job}</p>
               </div>
               <div className="flex flex-1 flex-col [&>div]:flex-1" aria-hidden>
-                <Mock />
+                <Mock lit={{ rows, roz: state === WITH_ROZ }} />
               </div>
-              <p className="flex min-h-[2.5em] items-start gap-1.5 px-1 pt-3 text-[11.5px] leading-snug text-stone-500" aria-hidden>
-                <span className="relative mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: gold }}>
-                  <span className="crew-breathe absolute inset-0 rounded-full" style={{ backgroundColor: gold }} />
-                </span>
-                <span key={line} className="crew-in italic">{line}</span>
-              </p>
+              <div key={state} className="flex min-h-[50px] items-center gap-2.5 px-1.5 pt-3.5" aria-hidden>
+                <StatusIcon state={state} Icon={Icon} />
+                <p className="crew-in text-[13px] font-medium leading-snug text-stone-900">{line}</p>
+              </div>
             </li>
           );
         })}

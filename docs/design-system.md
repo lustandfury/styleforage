@@ -142,6 +142,10 @@ Other rules:
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
   orbit and fades, so all are gone before the card docks (`components/sections/StatusOrbit.tsx`, styles in
   `WardrobeCard.css`). Decorative and off with reduced motion, like the fly-in itself.
+- The crew cards (`components/variants/RozCrew.tsx`) step through three states in a footer: working (the job's icon in
+  a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The row the footer names lights
+  up at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
+  line holds for about five; it runs only while the section is on screen, and reduced motion rests every card on Roz.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
