@@ -231,7 +231,7 @@ const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-
 const RETAINER_FAQS: Faq[] = [
   {
     q: 'How much does a personal stylist on retainer cost?',
-    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
+    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
   },
   {
     q: 'Is there a minimum commitment?',
@@ -340,7 +340,7 @@ export const WardrobeRetainer: React.FC = () => {
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="font-serif text-[2.75rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
-            <span className="text-[15px] text-stone-500">a quarter · about ${RETAINER.monthly} a month</span>
+            <span className="text-[15px] text-stone-500">a quarter · ${RETAINER.monthly} a month</span>
           </p>
         }
         cta={{ label: 'Ask about Evergreen', chat: CHAT_RETAINER.retainer }}
@@ -355,7 +355,7 @@ export const WardrobeRetainer: React.FC = () => {
       />
       <AtAGlance
         facts={[
-          ['Price', `$${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month`],
+          ['Price', `$${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month`],
           ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
           ['For', 'Professionals with visible, full calendars'],
@@ -435,7 +435,7 @@ export const WardrobeRetainer: React.FC = () => {
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
               <span className="text-[15px] text-stone-500">a quarter</span>
             </p>
-            <p className="mt-2 text-[14px] text-stone-500">That’s about ${RETAINER.monthly} a month, billed each quarter.</p>
+            <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
             <FoundingRate className="mt-8" />
             <Ticks
               tone="gold"
