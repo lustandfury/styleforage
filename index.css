@@ -597,22 +597,9 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @keyframes hero-with-headline-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .hero-with-headline { animation: hero-with-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
 html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
-/* Phones and tablets (stacked): the slideshow first rises in just under the headline, so the two read as one, then
-   glides down to its place as the intro, message box and checks fade in above it. --hero-lift (set by the Hero in
-   pages/VariantD.tsx) is how far above its place it starts; it moves by transform only, so nothing shifts the layout.
-   Without the measurement (before the script runs) the lift is 0 and it simply fades up in place. */
-@keyframes hero-slides-unfold {
-  0% { opacity: 0; transform: translateY(calc(14px - var(--hero-lift, 0px))); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  45%, 55% { opacity: 1; transform: translateY(calc(-1 * var(--hero-lift, 0px))); }
-  55% { animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
-  100% { opacity: 1; transform: none; }
-}
+/* Phones and tablets (stacked): the slideshow is below the copy, so it fades up with it, in its place */
 @media (max-width: 1023.98px) {
-  .hero-with-headline { animation: hero-slides-unfold 2.2s linear 0.1s both; }
-  /* Each piece fades in as the slideshow uncovers it: the intro, then the message box, then the checks */
-  .hero-after-late { animation-delay: 1.35s; }
-  .hero-after-late + .hero-after-late { animation-delay: 1.6s; }
-  .hero-after-late + .hero-after-late + .hero-after-late { animation-delay: 1.85s; }
+  .hero-with-headline { animation: hero-after-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
