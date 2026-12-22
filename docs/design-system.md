@@ -233,6 +233,7 @@ Other rules:
   `aspect-*` so nothing jumps while loading.
 - Any large photo shown on phones gets a smaller copy and `srcSetFor()` with `sizes` (see `AGENTS.md`).
 - Every image has alt text that says what's in it; decorative images use `alt=""`.
+- The 404 has its own share image, `share-404.jpg`: its painting and headline (`scripts/share-404.mjs`), set in `404.html` by `vite.config.ts`.
 - The share image is `public/images/share-home.jpg` (1200×630); update its alt text and `?v=` in `index.html` when
   it changes.
 
