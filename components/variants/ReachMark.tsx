@@ -10,7 +10,7 @@ import { FRUIT, FRUIT_STROKE, handAt } from './markArt';
  * Fruit and hand are cut out of one sheet of foil that never moves, so the gold runs unbroken from one into the other,
  * even while the hand is on its way. The hand's silhouette is cut out of the fruit, so the fruit never shows through it
  * and any background works. The parent must clip whatever hangs below the page's edge, and
- * cut the hand above its cuff (y 575 in the art), so the arm never looks severed.
+ * cut the wrist above its cuff (y 586 in the art), so the arm never looks severed.
  *
  * Reduced motion: the finished mark, still.
  */
@@ -27,7 +27,7 @@ const out = (t: number) => 1 - (1 - t) ** 3;
 
 /** Where everything is, `t` from 0 (hand out of sight) to 1 (the logo) */
 const frameAt = (t: number) => ({
-  drop: 330 * (1 - out(part(t, 0, 0.6))) + 30 * (1 - inOut(part(t, 0.58, 0.9))),
+  drop: 360 * (1 - out(part(t, 0, 0.6))) + 30 * (1 - inOut(part(t, 0.58, 0.9))),
   open: inOut(part(t, 0.22, 0.56)) * (1 - inOut(part(t, 0.66, 0.92))),
   lift: Math.sin(Math.PI * part(t, 0.84, 1)) * 5,
 });
