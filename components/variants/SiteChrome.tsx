@@ -5,7 +5,7 @@ import { RozAvatar } from '../ui/RozAvatar';
 import { ImagePreferenceToggle } from '../look/LookMenu';
 import { FoilMark, Wordmark } from './FoilMark';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
-import { FootA, FootB, FootC } from './FootOptions';
+import { FOOT_OPTIONS } from './FootOptions';
 
 /**
  * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
@@ -252,11 +252,9 @@ const FOOT_GROUPS: { title: string; links: { href: string; label: string; extern
 ];
 
 export const Foot: React.FC = () => {
-  // TEMPORARY, for review: ?footer=a|b|c previews the three options
-  const choice = new URLSearchParams(useLocation().search).get('footer');
-  if (choice === 'a') return <FootA />;
-  if (choice === 'b') return <FootB />;
-  if (choice === 'c') return <FootC />;
+  // TEMPORARY, for review: ?footer=1 to ?footer=5 previews the options in FootOptions.tsx
+  const Option = FOOT_OPTIONS[new URLSearchParams(useLocation().search).get('footer') ?? ''];
+  if (Option) return <Option />;
   return <FootCurrent />;
 };
 
