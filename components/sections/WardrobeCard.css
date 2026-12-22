@@ -32,6 +32,10 @@
     --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
   }
 }
+/* White marble behind the Evergreen panel's details (MarbleBackdrop, still): over the panel's own white, under the card
+   and the words. The panel isolates, so the marble's negative layer stays inside it */
+.membership-feature article {isolation:isolate}
+.membership-feature article > .marble {z-index:-1;border-radius:inherit;translate:none !important}
 .membership-feature .wardrobe-card {
   margin-top: calc(-1 * var(--overhang));
 }
@@ -670,26 +674,26 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
   letter-spacing:.65em;
 }
 
-/* Black finish (the Evergreen card on the home page): platinum's thin build in matte graphite with an even, fine grain
-   and a thin bright rim. The lettering is pressed in gloss black, tone on tone, each letter with a lit lower edge; the hand,
-   the client's number and the code on the back are stamped in gold foil. Black on black needs the light behind the words, so the metal is charcoal
+/* Black finish (the Evergreen card on the home page): platinum's thin build in brushed near-black metal (long, fine
+   horizontal strokes) with a thin bright rim. The lettering is pressed in gloss black, tone on tone, each letter with a lit lower edge; the hand,
+   the client's number and the code on the back are stamped in gold foil. Black on black needs the light behind the words, so the metal is a dark charcoal
    where the lettering sits and falls to black in the one empty corner: top right on the front, bottom left on the back. */
 .wardrobe-card.platinum.black .face:is(:not(.back), .back) {
   --dark-corner:to top right;
   color:#000;
   background:linear-gradient(var(--dark-corner),
-    #48484b calc(var(--card-reflection) - 44%),
-    #505053 calc(var(--card-reflection) - 14%),
-    #454548 calc(var(--card-reflection) + 10%),
-    #1d1d1f calc(var(--card-reflection) + 34%),
-    #080809 calc(var(--card-reflection) + 56%));
+    #2a2a2c calc(var(--card-reflection) - 44%),
+    #313134 calc(var(--card-reflection) - 14%),
+    #28282a calc(var(--card-reflection) + 10%),
+    #121213 calc(var(--card-reflection) + 34%),
+    #060607 calc(var(--card-reflection) + 56%));
   box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 1px 1px #ffffff4d,inset -1px -1px 1px #ffffff8c,0 20px 30px -16px #0008;
 }
 .wardrobe-card.platinum.black .face.back {--dark-corner:to bottom left}
 .wardrobe-card.platinum.black .face::before {
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 200px 200px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 400px 400px;
   mix-blend-mode:overlay;
-  opacity:.4;
+  opacity:.55;
 }
 /* Gloss black, pressed in: every letter has a lit lower edge, which is what makes it out on the dark metal. The large
    marks (the name, "It's handled") also carry a soft shine that follows the light. */
@@ -703,7 +707,7 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
   background:none;
   -webkit-text-fill-color:currentColor;
   filter:none;
-  text-shadow:.5px 1px 0 rgb(255 255 255 / .34);
+  text-shadow:.5px 1px 0 rgb(255 255 255 / .46);
 }
 .wardrobe-card.platinum.black .logo,
 .wardrobe-card.platinum.black .back .message {
@@ -717,7 +721,7 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 .wardrobe-card.platinum.black :is(.medallion, .qr-foil) {filter:drop-shadow(0 -.6px 0 rgb(0 0 0 / .85)) drop-shadow(.4px .8px 0 rgb(255 255 255 / .22))}
 .wardrobe-card.platinum.black .logo,
 .wardrobe-card.platinum.black .back .message {
-  filter:drop-shadow(.5px 1px 0 rgb(255 255 255 / .38));
+  filter:drop-shadow(.5px 1px 0 rgb(255 255 255 / .5));
 }
 .wardrobe-card.platinum.black .field .value.number.gold-text {
   -webkit-text-fill-color:transparent;

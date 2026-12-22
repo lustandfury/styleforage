@@ -3,8 +3,8 @@ import { useReducedMotion } from './year/yearData';
 
 /**
  * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
- * page's How it works and, as `still`, by the footer: the same texture that never crumbles, since nothing scrolls past
- * the end of the page, and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. Once the
+ * page's How it works and, as `still`, by the footer and the Evergreen price panel: the same texture that never crumbles
+ * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. Once the
  * section's top reaches the top of the screen and the page scrolls on, it is swapped for its two layers, which together
  * look the same: the clouding, and the veins on a canvas. As the section scrolls away the veins break up into grains,
  * a drifting patch at a time and roughly top to bottom, and each grain flies outward and up and fades; the clouding
