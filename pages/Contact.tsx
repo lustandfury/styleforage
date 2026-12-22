@@ -169,7 +169,7 @@ export const Contact: React.FC = () => {
         </div>
       </section>
 
-      {/* The text box the top bar's "Text Style Forage" opens, as on every other page */}
+      {/* The text box the menu's "Text Style Forage" opens, as on every other page */}
       <section className="border-t border-stone-200 bg-sand-200 py-16 md:py-24">
         <div className={wrap}>
           <p className={eyebrow}>Prefer to text?</p>

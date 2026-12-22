@@ -22,10 +22,19 @@ export interface MemberCardData {
   renews: string;
 }
 
+export const FOUNDING_MEMBERS = 25;
+
+/**
+ * Is founding membership still open? Set to false when client 25 joins: the price panels then say it has closed, the
+ * sample card stops being a founding one, and the text assistant stops offering the founding rate. Nothing counts
+ * sign-ups automatically. Clients who joined while it was open keep their rate.
+ */
+export const FOUNDING_OPEN: boolean = true;
+
 /** Sample values, shared with the PRD's pass mockup. */
 export const SAMPLE_MEMBER: MemberCardData = {
   name: 'Fidelia H.',
-  number: 7,
+  number: FOUNDING_OPEN ? 7 : 31,
   memberSince: 'Jan 2027',
   savingsThisYear: 1140,
   lifetimeSavings: 1140,
@@ -36,7 +45,7 @@ export const SAMPLE_MEMBER: MemberCardData = {
 export const SAMPLE_MEMBER_MEN: MemberCardData = {
   ...SAMPLE_MEMBER,
   name: 'Bertrand K.',
-  number: 1,
+  number: FOUNDING_OPEN ? 1 : 32,
 };
 
 export type ImagePreference = 'women' | 'men';
@@ -48,7 +57,6 @@ export function sampleMember(preference: ImagePreference): MemberCardData {
 /** Where the site card's savings figure starts before the "update" lands (an eligible purchase). */
 export const SAMPLE_PREVIOUS_SAVINGS = 860;
 
-export const FOUNDING_MEMBERS = 25;
 
 /** "FOUNDING MEMBER" for members 1 to 25, "MEMBER" from 26 (PRD R4). */
 export function statusLabel(number: number): string {

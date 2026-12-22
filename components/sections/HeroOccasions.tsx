@@ -5,6 +5,8 @@ import {
   mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
 } from '../../data/occasionPieces';
 import { keynotePieces } from './KeynotePieces';
+import { useScrollDriven } from '../useScrollDriven';
+import { useReducedMotion } from './year/yearData';
 import { HeroBubble, type BubbleKind } from './HeroBubble';
 
 const ALL_EXAMPLES = [
@@ -70,7 +72,22 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const [motion, setMotion] = useState(true);
   const example = examples[index];
   const container = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  // As the page scrolls, the photo sinks back and Roz's text comes forward (index.css: --part, 0 together to 1 apart).
+  // It starts from wherever the slideshow rests at the top of the page or, stacked below the copy, once its top is a
+  // fifth of the way down the screen, and ends as it leaves. Set on the element, so scrolling never re-renders.
+  useScrollDriven(
+    useReducedMotion(),
+    () => {
+      if (!container.current) return;
+      const { top, height } = container.current.getBoundingClientRect(); // the container: the stage's own box is tilted
+      const start = Math.min(top + window.scrollY, window.innerHeight * 0.2);
+      const part = Math.min(1, Math.max(0, (start - top) / (height * 0.85)));
+      stage.current?.style.setProperty('--part', part.toFixed(3));
+    },
+    () => stage.current?.style.removeProperty('--part'),
+  );
   // The first-visit welcome covers the page: hold the slideshow on its first photo until the welcome has gone
   const [welcoming, setWelcoming] = useState(() => typeof document !== 'undefined' && isWelcoming());
   const [imagePreference, setImagePreference] = useState<'women' | 'men'>(() => {
@@ -158,7 +175,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   return (
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 mx-auto w-(--tall-photo) border-t border-stone-200 pt-5 md:max-w-xl lg:mt-0 lg:mr-0 lg:max-w-none lg:border-0 lg:pt-0">
       {/* From lg the photo, Roz's text and the tabs turn together, as one piece, to face the headline (index.css: hero-stage) */}
-      <div className="hero-stage grid min-w-0 gap-3 lg:gap-4">
+      <div ref={stage} className="hero-stage grid min-w-0 gap-3 lg:gap-4">
       <div
         // One fixed frame, a tall 2:3 magazine crop, for every photo, so switching situations (or women / men) never
         // shifts the layout
@@ -166,7 +183,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
       >
         <div aria-hidden className="hero-stage-shadow" />
         <div aria-hidden className="hero-stage-back" />
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="hero-stage-image absolute inset-0 overflow-hidden">
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover" />}
         {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}

@@ -132,6 +132,10 @@ Other rules:
   The photo, Roz's text and the tabs turn as one piece; the text floats in front, and a thin pale edge shows on the
   right. It loads flat and turns into place once in 1.2s; reduced motion shows it already turned. Below `lg` it is flat.
   It is the only tilted photo on the site.
+- As the page scrolls, that slideshow slowly pulls apart (`--part`, set in `HeroOccasions.tsx`): the photo sinks back
+  and Roz's text comes forward and lifts away, while the tabs hold the middle. It follows the scroll both ways. Stacked,
+  the photo shrinks slightly and the text rises; reduced motion keeps them together.
+- On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
@@ -186,8 +190,9 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding-client promise, directly under Ongoing's price on
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Ongoing's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
+- Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
