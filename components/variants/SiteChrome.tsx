@@ -1,10 +1,12 @@
 import React, { useEffect, useId, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Instagram, MessageCircle, Menu, Plus, X } from 'lucide-react';
+import { Instagram, Linkedin, MessageCircle, Menu, Plus, X } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { EdgesToggle, ImagePreferenceToggle } from '../look/LookMenu';
-import { FoilMark, Wordmark } from './FoilMark';
+import { Wordmark } from './FoilMark';
+import { ReachMark } from './ReachMark';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
+import './SiteFoot.css';
 
 /**
  * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
@@ -232,57 +234,85 @@ export const Questions: React.FC<{ faqs: Faq[]; title?: string; eyebrowText?: st
   </section>
 );
 
-/** The footer's links, stacked one per line in two groups: the offers, then Style Forage itself. The home page's sections are linked by
- *  address (/#behind) so they work from every page; on the home page they scroll to the section. */
-const FOOT_GROUPS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+/** The footer's links: the offers, then Style Forage itself. The home page's sections are linked by address (/#behind)
+ *  so they work from every page; on the home page they scroll to the section. */
+const FOOT_GROUPS = [
   {
-    title: 'Work with Style Forage',
+    title: 'Get it handled',
     links: [
       { href: '/ongoing', label: 'Ongoing' },
       { href: '/one-event', label: 'One event' },
-      { href: '/#services', label: 'Price' },
+      // The two offers side by side, with their prices, on the home page
+      { href: '/#services', label: 'Compare the two' },
     ],
   },
   {
-    title: 'About',
+    title: 'Get to know us',
     links: [
       { href: '/#behind', label: 'About Roz' },
       { href: '/#questions', label: 'Questions' },
       { href: '/contact', label: 'Contact' },
-      { href: 'https://instagram.com/styleforage', label: 'Instagram', external: true },
     ],
   },
 ];
+const FOOT_SOCIAL = [
+  { href: 'https://instagram.com/styleforage', label: 'Instagram', Icon: Instagram, whose: '' },
+  { href: 'https://www.linkedin.com/in/roslyn-costanzo-12a12649/', label: 'LinkedIn', Icon: Linkedin, whose: 'Roz’s profile, ' },
+];
 
+/** The footer: the links, then the wordmark across the page as the last thing on it, its hand rising from the page's
+ *  bottom edge to take the fruit (ReachMark), with the small print either side of the wrist. */
 export const Foot: React.FC = () => (
-  <footer data-variant-footer className="border-t border-stone-200 bg-sand-50 py-14">
-    {/* Signed off with the full mark in black, over the wordmark */}
-    <div className={`${wrap} flex flex-col items-center text-center text-[13px] text-stone-500`}>
-      <FoilMark className="h-[96px]" />
-      <p className="mt-5 font-serif text-[1.1rem] font-semibold uppercase tracking-[0.14em] text-stone-900">Style Forage</p>
-      <nav aria-label="Footer" className="mt-8 grid gap-8 sm:grid-cols-2 sm:items-start sm:gap-24">
-        {FOOT_GROUPS.map((g) => (
-          <div key={g.title}>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">{g.title}</h2>
-            <ul className="mt-3 flex flex-col items-center text-[14px] text-stone-700">
-              {g.links.map((l) => (
-                <li key={l.href}>
+  <footer data-variant-footer className="overflow-hidden border-t border-stone-200 bg-sand-50 pt-14 md:pt-20">
+    <div className={wrap}>
+      <div className="[container-type:inline-size]">
+        <div className="foot">
+          <nav aria-label="Footer" className="foot-links">
+            {FOOT_GROUPS.map((g) => (
+              <div key={g.title} className="last:text-right">
+                <h2 className="mb-1 font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{g.title}</h2>
+                <ul className="foot-list">
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        className="inline-flex min-h-[44px] items-center text-[16px] text-stone-700 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 lg:pointer-fine:min-h-[34px]"
+                      >
+                        <span className="link-thread">{l.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <div className="foot-stage">
+            <a href="/" aria-label="Style Forage, home" className="foot-mark block font-serif font-semibold uppercase tracking-[0.14em] text-stone-900">
+              <ReachMark />
+            </a>
+          </div>
+          <div className="foot-print text-[13px] text-stone-500">
+            <p>Toronto<span className="hidden md:inline"> &amp; worldwide</span> · © {new Date().getFullYear()}</p>
+            {/* Side by side on phones, where the strip beside the wrist is one row tall */}
+            <ul className="flex gap-x-3.5 md:block">
+              {FOOT_SOCIAL.map(({ href, label, Icon, whose }) => (
+                <li key={href}>
                   <a
-                    href={l.href}
-                    {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 transition-colors duration-200 hover:text-stone-900"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 md:pointer-fine:min-h-[26px]"
                   >
-                    {l.external && <Instagram size={14} aria-hidden />}
-                    <span className="link-thread">{l.label}</span>
-                    {l.external && <span className="sr-only"> (opens in a new tab)</span>}
+                    <Icon size={13} aria-hidden className="hidden md:block" />
+                    <span className="link-thread">{label}</span>
+                    <span className="sr-only"> ({whose}opens in a new tab)</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-        ))}
-      </nav>
-      <p className="mt-6">Personal wardrobe care · Toronto &amp; worldwide · © {new Date().getFullYear()}</p>
+        </div>
+      </div>
     </div>
   </footer>
 );

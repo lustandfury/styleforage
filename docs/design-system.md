@@ -129,6 +129,10 @@ Other rules:
   `hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow first sits just under the headline, then glides down as the intro, message box and checks fade
   in one by one above it (`hero-slides-unfold`, `hero-after-late`).
+- The hero's "full" sprouts three leaves from the foot of its last l (`HeadlineSprig.tsx`, `hero-leaf`): the ones on
+  the logo's fruit, redrawn with the serif's thick and thin strokes, in the text colour. They grow from their base one
+  by one as the headline settles; reduced motion shows them grown. They take no width, so "full" must end its line.
+  Once per page, on this headline only.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking. The hero slideshow is offset by a measured transform
   (`--hero-lift`), so the page records no shift.
@@ -165,11 +169,16 @@ Other rules:
 - `RozAvatar` (`components/ui/RozAvatar.tsx`): Roz's photo wherever a message is from Style Forage.
 - `Wordmark` (`components/variants/FoilMark.tsx`): the logo lockup, "STYLE", the two-apple sprig, "FORAGE"; the hand
   appears on hover. The sprig and hand take the letters' colour: black (`stone-900`) everywhere, white only where the
-  wordmark is white over the welcome's photos. The footer's full mark (`FoilMark`) is black too. The logo is not gold
+  wordmark is white over the welcome's photos. The footer's mark is black too. The logo is not gold
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
+- `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
+  wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
+  drawing (`markArt.ts`); don't redraw it. The lower apple's line has square ends,
+  tucked behind the upper apple; round ends bulge at this size. The page's edge must cut the wrist before the drawing's own end shows
+  (`.foot-stage` in `SiteFoot.css`).
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
 - `cn()` (`utils/cn.ts`): merge class names so a `className` prop overrides cleanly.

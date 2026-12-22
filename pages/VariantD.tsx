@@ -7,6 +7,7 @@ import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
+import { HeadlineSprig } from '../components/variants/HeadlineSprig';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
@@ -117,8 +118,10 @@ const Hero: React.FC = () => {
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
         <p className={`${eyebrow} hero-after`}>Personal image and wardrobe · Toronto</p>
-        <h1 ref={h1Ref} className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
-          Your life is full by design.
+        {/* From lg the size eases down just enough on the narrowest screens that "full" always ends its line: the leaves
+            need the clear space after it */}
+        <h1 ref={h1Ref} className="hero-headline mt-4 max-w-[12ch] font-serif text-[clamp(3rem,13vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900 lg:text-[min(5.75rem,8.4vw)]">
+          Your life is <span className="whitespace-nowrap">full<HeadlineSprig /></span> by design.
         </h1>
         <p className="hero-after hero-after-late mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
           Style Forage works out how you want to come across, then plans what you wear around your calendar. You just say yes.

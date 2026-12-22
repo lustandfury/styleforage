@@ -2,25 +2,6 @@ import React from 'react';
 import { cn } from '../../utils/cn';
 
 /**
- * The full hand-and-apple mark, in black (stone-900, the wordmark's colour), for use on the page (the footer). The line
- * art is thin, so keep it at least ~80px tall; below that it turns to a smudge. Decorative: size it with a height
- * class. It was gold foil until Dec 21; the logo is black everywhere now.
- */
-const ART = "url('/images/illustrations/pick-the-ripe-apple.svg')";
-
-export const FoilMark: React.FC<{ className?: string }> = ({ className = 'h-24' }) => (
-  <span
-    aria-hidden
-    className={`inline-block aspect-[329/693] text-stone-900 ${className}`}
-    style={{
-      backgroundColor: 'currentColor',
-      WebkitMask: `${ART} center / contain no-repeat`,
-      mask: `${ART} center / contain no-repeat`,
-    }}
-  />
-);
-
-/**
  * The wordmark with the two-apple sprig set between the words, in the letters' colour (black, or white over photos),
  * standing a little taller than the caps.
  * Spacing is optical: the tracking after STYLE is cancelled (letter-spacing also pads the last letter), and the
