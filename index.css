@@ -583,23 +583,20 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @keyframes sf-toast-down { from { opacity: 0; transform: translateY(-12px) scale(0.96); } to { opacity: 1; transform: none; } }
 .sf-toast-down { animation: sf-toast-down 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
 
-/* Home hero: "Your life is full by design." and the photo slideshow beside it fade up first, together, then the rest
-   of the hero follows.
+/* Home hero: the headline and the photo slideshow beside it come in first, together, then the rest of the hero follows.
+   On the first showing the headline plays its own entrance (components/variants/HeroHeadline.css); hero-headline, a plain
+   fade up, is for coming back to the page.
    Held at the start while the welcome is up, so it plays when the page is actually seen.
    The headline starts in the hero's background colour rather than at zero opacity: it is painted (and counts as the
    page's main content for load-speed measures) from the first frame, just not visible until it darkens in. */
 @keyframes hero-headline-in { from { color: var(--color-sand-50); transform: translateY(14px); } to { transform: none; } }
 @keyframes hero-after-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .hero-headline { animation: hero-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
-/* The leaves on "full" (components/variants/HeadlineSprig.tsx): as the headline settles, each grows out from behind the
-   l, from the root they share (in the logo's coordinates; the delays are set on the leaves) */
-@keyframes hero-leaf-in { from { transform: rotate(-24deg) scale(0); } to { transform: none; } }
-.hero-leaf { transform-box: view-box; transform-origin: 93px 146px; animation: hero-leaf-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .hero-after { animation: hero-after-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
 /* The slideshow keeps the headline's timing and rise, fading in from transparent (a photo can't start in a colour) */
 @keyframes hero-with-headline-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .hero-with-headline { animation: hero-with-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
-html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
+html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
 /* Phones and tablets (stacked): the slideshow first rises in just under the headline, so the two read as one, then
    glides down to its place as the intro, message box and checks fade in above it. --hero-lift (set by the Hero in
    pages/VariantD.tsx) is how far above its place it starts; it moves by transform only, so nothing shifts the layout.
@@ -619,7 +616,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-rise, .hero-headline, .hero-leaf, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-rise, .hero-headline, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
