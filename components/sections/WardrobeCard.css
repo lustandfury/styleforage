@@ -671,8 +671,8 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 }
 
 /* Black finish (the Evergreen card on the home page): platinum's thin build in matte graphite with an even, fine grain
-   and a thin bright rim. The hand and all the lettering are pressed in gloss black, tone on tone, each with a lit lower
-   edge; the only gold is the client's number. Black on black needs the light behind the words, so the metal is charcoal
+   and a thin bright rim. The lettering is pressed in gloss black, tone on tone, each letter with a lit lower edge; the hand
+   and the client's number are stamped in gold foil. Black on black needs the light behind the words, so the metal is charcoal
    where the lettering sits and falls to black in the one empty corner: top right on the front, bottom right on the back
    (the code is top right there). */
 .wardrobe-card.platinum.black .face:is(:not(.back), .back) {
@@ -693,7 +693,7 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
   opacity:.4;
 }
 /* Gloss black, pressed in: every letter has a lit lower edge, which is what makes it out on the dark metal. The large
-   marks (the name, the hand, "It's handled", the code) also carry a soft shine that follows the light. */
+   marks (the name, "It's handled", the code) also carry a soft shine that follows the light. */
 .wardrobe-card.platinum.black {
   --gloss:linear-gradient(112deg,#000 calc(var(--card-reflection) - 10%),#1c1c1e var(--card-reflection),#000 calc(var(--card-reflection) + 10%));
 }
@@ -713,8 +713,10 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
   -webkit-text-fill-color:transparent;
   text-shadow:none;
 }
-.wardrobe-card.platinum.black .medallion::before, .wardrobe-card.platinum.black .qr-foil::before {background:var(--gloss)}
-.wardrobe-card.platinum.black :is(.logo, .medallion, .qr-foil),
+.wardrobe-card.platinum.black .qr-foil::before {background:var(--gloss)}
+/* The hand keeps platinum's stamped gold foil (its ::before, above), pressed in with a dark upper edge */
+.wardrobe-card.platinum.black .medallion {filter:drop-shadow(0 -.6px 0 rgb(0 0 0 / .85)) drop-shadow(.4px .8px 0 rgb(255 255 255 / .22))}
+.wardrobe-card.platinum.black :is(.logo, .qr-foil),
 .wardrobe-card.platinum.black .back .message {
   filter:drop-shadow(.5px 1px 0 rgb(255 255 255 / .38));
 }

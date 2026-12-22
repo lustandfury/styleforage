@@ -161,9 +161,9 @@ Other rules:
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
 - The Evergreen card (`WardrobeCard`, `finish="black"`): matte graphite with a fine grain and a thin bright rim, EVERGREEN
-  under the Style Forage name, the hand and all the lettering pressed in gloss black, tone on tone. The metal is lighter
+  under the Style Forage name, the hand in gold foil, the lettering pressed in gloss black, tone on tone. The metal is lighter
   behind the words so they can be made out (below 4.5:1, an exception for this sample card; its content is in the button's
-  label). The client's number is its only gold, and despite the name nothing on it is green.
+  label). The hand and the client's number are its only gold, and despite the name nothing on it is green.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
