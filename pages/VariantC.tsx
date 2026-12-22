@@ -287,7 +287,7 @@ const Retainer: React.FC = () => (
           </ul>
           <p className="mt-8 rounded-xl border border-white/20 bg-white/10 p-4 text-[14px] leading-[1.55] text-white/90">
             <span className="block font-semibold text-white">Founding clients</span>
-            Style Forage is Roz’s own business. Founding clients help shape how it works, and keep their first rate for as long as they stay.
+            Style Forage is Roz’s own business. The first 25 clients help shape how it works, and keep their first rate for as long as they stay.
           </p>
           <div className="flex-1" />
           <button
