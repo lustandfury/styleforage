@@ -128,10 +128,11 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
-- The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat and turns up to 26° to the
-  left as the page scrolls past it, at every width. The photo, Roz's text and the tabs turn as one piece; the text floats
-  off the photo and a thin pale edge shows on the right. At the peak, just past halfway, the text and the tabs fade out.
-  It follows the scroll both ways; reduced motion keeps it flat and visible. It is the only photo on the site that turns.
+- The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat. As the page scrolls past it,
+  at every width, it turns up to 26° to the left and its layers pull apart: the photo and its thin pale edge sink back,
+  Roz's text comes forward and lifts away, the tabs hold the middle (less far apart below `lg`). At the peak, just past
+  halfway, the text and the tabs fade out, then the photo. It follows the scroll both ways; reduced motion keeps it flat
+  and visible. It is the only photo on the site that turns.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
