@@ -101,7 +101,7 @@ copy the pattern:
 | State | Solid brand button | Outline / text button | Raised pill |
 | --- | --- | --- | --- |
 | Rest | `bg-brand text-white` | `.brand-outline-button`, or `text-brand-600` | `bg-brand` + brand shadow |
-| Hover | `hover:bg-brand-dark` | 8% blue wash / `hover:text-brand-700` + underline | `hover:-translate-y-0.5 hover:bg-brand-dark` |
+| Hover | `hover:bg-brand-dark` | 8% blue wash / `hover:text-brand-700` + thread underline | `hover:-translate-y-0.5 hover:bg-brand-dark` |
 | Focus | Global brand ring (2px, offset 2px) | Same | Same |
 | Pressed | Same as hover | Same as hover | `active:translate-y-0` |
 | Disabled | `disabled:opacity-50 disabled:pointer-events-none` | Same | Same |
@@ -110,7 +110,11 @@ copy the pattern:
 Other rules:
 
 - Transitions on hover are `transition-colors` or `transition-[translate,background-color] duration-200` (Tailwind v4 moves things with the `translate` property, so a `transform` transition would make the rise jump).
-- Links in running text are `text-brand-600 underline underline-offset-4`, `hover:text-brand-700`.
+- Text links use the thread underline (`link-thread` in `index.css`), never a plain `underline`: on hover or focus a
+  brand-blue line draws in from the left, and leaves to the right. Put `link-thread` on the words (a `<span>` when the
+  link also has an icon). Alone it is bare at rest, for lists of links such as the footer; add `link-thread-rest` for a
+  line that always shows, which links in running text need: `link-thread link-thread-rest text-brand-600
+  hover:text-brand-700`. An arrow after the words takes `link-arrow`, or `link-arrow-out` for a link that leaves the site.
 - Elements that are hidden but still in the DOM (faded-out floating bars, collapsed panels) take
   `pointer-events-none`, `aria-hidden` and `tabIndex={-1}` so they can't be clicked or tabbed to.
 - Open and closed things (FAQ `details`, menus) show their state with an icon that turns (`group-open:rotate-45`)

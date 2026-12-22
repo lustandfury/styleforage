@@ -276,9 +276,9 @@ export const Foot: React.FC = () => (
                     <li key={l.href}>
                       <a
                         href={l.href}
-                        className="inline-flex min-h-[44px] items-center text-[16px] text-stone-700 underline-offset-[6px] transition-colors hover:text-brand-600 hover:underline active:text-brand-700 lg:pointer-fine:min-h-[34px]"
+                        className="inline-flex min-h-[44px] items-center text-[16px] text-stone-700 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 lg:pointer-fine:min-h-[34px]"
                       >
-                        {l.label}
+                        <span className="link-thread">{l.label}</span>
                       </a>
                     </li>
                   ))}
@@ -301,10 +301,10 @@ export const Foot: React.FC = () => (
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 transition-colors hover:text-brand-600 hover:underline active:text-brand-700 md:pointer-fine:min-h-[26px]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 md:pointer-fine:min-h-[26px]"
                   >
                     <Icon size={13} aria-hidden className="hidden md:block" />
-                    {label}
+                    <span className="link-thread">{label}</span>
                     <span className="sr-only"> ({whose}opens in a new tab)</span>
                   </a>
                 </li>

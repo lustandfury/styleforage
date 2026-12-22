@@ -149,11 +149,11 @@ const AboutRoz: React.FC = () => (
           and is honest about what works.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-stone-900">
-          <a href="/#behind" className="inline-flex items-center gap-1.5 text-brand-600 underline underline-offset-4 hover:text-brand-700">
-            More about Roz <ArrowRight size={15} aria-hidden />
+          <a href="/#behind" className="inline-flex items-center gap-1.5 text-brand-600 transition-colors duration-200 hover:text-brand-700">
+            <span className="link-thread link-thread-rest">More about Roz</span> <ArrowRight size={15} aria-hidden className="link-arrow" />
           </a>
-          <a href="https://instagram.com/styleforage" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 underline underline-offset-4 hover:text-brand-700">
-            <Instagram size={15} aria-hidden /> @styleforage
+          <a href="https://instagram.com/styleforage" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-600 transition-colors duration-200 hover:text-brand-700">
+            <Instagram size={15} aria-hidden /> <span className="link-thread link-thread-rest">@styleforage</span>
           </a>
         </div>
       </div>
@@ -222,7 +222,7 @@ const useOpenAtTop = () => {
   }, []);
 };
 
-const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700';
+const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700';
 
 /* ------------------------------------------------------------------ /ongoing */
 
@@ -342,7 +342,7 @@ export const WardrobeRetainer: React.FC = () => {
           </p>
         }
         cta={{ label: 'Ask about ongoing help', chat: CHAT_RETAINER.retainer }}
-        aside={<a href="/one-event" className={textLink}>Or start with one event <ArrowRight size={15} aria-hidden /></a>}
+        aside={<a href="/one-event" className={textLink}><span className="link-thread link-thread-rest">Or start with one event</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
           women: '/images/morning-women.webp',
           men: '/images/morning-men.webp',
@@ -438,7 +438,7 @@ export const WardrobeRetainer: React.FC = () => {
               <MessageCircle size={17} aria-hidden /> Ask about ongoing help
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Not ready for a quarter? Start with <a href="/one-event" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">one event</a> for
+              Not ready for a quarter? Start with <a href="/one-event" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">one event</a> for
               ${RETAINER.event}. Continue within 30 days and the full ${RETAINER.event} counts toward your first quarter.
             </p>
           </article>
@@ -546,7 +546,7 @@ export const EventStyling: React.FC = () => {
           </p>
         }
         cta={{ label: 'Start with one event', chat: CHAT_RETAINER.event }}
-        aside={<a href="/ongoing" className={textLink}>Or get ongoing help <ArrowRight size={15} aria-hidden /></a>}
+        aside={<a href="/ongoing" className={textLink}><span className="link-thread link-thread-rest">Or get ongoing help</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
           women: '/images/keynote/outfit.webp',
           men: '/images/keynote/outfit-mens.webp',
@@ -608,7 +608,7 @@ export const EventStyling: React.FC = () => {
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
               Clothing and alterations are separate. Want this for everything on your calendar?{' '}
-              <a href="/ongoing" className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">Ongoing help</a> is
+              <a href="/ongoing" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Ongoing help</a> is
               ${RETAINER.quarter.toLocaleString()} a quarter, and your ${RETAINER.event} counts toward it if you join within 30 days.
             </p>
           </article>

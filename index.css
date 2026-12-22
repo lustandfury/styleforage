@@ -808,3 +808,38 @@ html[data-edges='sharp'] .photo-frame { border-radius: 0; }
 @media (prefers-reduced-motion: reduce) {
   .photo-frame { transition: none; }
 }
+
+/* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and
+   leaving pulls it out to the right. `link-thread` goes on the words themselves;
+   alone it shows nothing at rest (the footer), with `link-thread-rest` a fine line in the link's colour always shows, so
+   links in running text still read as links. `link-arrow` / `link-arrow-out` on the icon after them: a small nudge
+   along the way it points. Hover styles wait for a real pointer, so a tap on a phone doesn't leave the line behind. */
+@layer components {
+  .link-thread {
+    --thread-rest: transparent;
+    padding-block: 2px;
+    background-image:
+      linear-gradient(var(--color-brand), var(--color-brand)),
+      linear-gradient(var(--thread-rest), var(--thread-rest));
+    background-repeat: no-repeat;
+    background-position: 100% 100%, 0 100%;
+    background-size: 0 1.5px, 100% 1px;
+    transition: background-size 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .link-thread-rest { --thread-rest: color-mix(in srgb, currentColor 70%, transparent); }
+  .link-arrow, .link-arrow-out { flex-shrink: 0; transition: translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+  @media (hover: hover) {
+    .link-thread:hover, :is(a, button):hover .link-thread { background-position: 0 100%, 0 100%; background-size: 100% 1.5px, 100% 1px; }
+    :is(a, button):hover .link-arrow { translate: 3px 0; }
+    :is(a, button):hover .link-arrow-out { translate: 2px -2px; }
+  }
+  .link-thread:is(:focus-visible, :active), :is(a, button):is(:focus-visible, :active) .link-thread { background-position: 0 100%, 0 100%; background-size: 100% 1.5px, 100% 1px; }
+  :is(a, button):focus-visible .link-arrow { translate: 3px 0; }
+  :is(a, button):focus-visible .link-arrow-out { translate: 2px -2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-thread, .link-arrow, .link-arrow-out { transition: none; }
+    :is(a, button) :is(.link-arrow, .link-arrow-out) { translate: none; }
+  }
+}
