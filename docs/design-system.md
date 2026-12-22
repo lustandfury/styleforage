@@ -130,11 +130,12 @@ Other rules:
   `lg`), the slideshow fades up in its place together with the copy above it.
 - From `lg` the hero slideshow stands at an angle, 14° to the left so it faces the headline (`hero-stage` in `index.css`).
   The photo, Roz's text and the tabs turn as one piece; the text floats in front, and a thin pale edge shows on the
-  right. It loads flat and turns into place once in 1.2s; reduced motion shows it already turned. Below `lg` it is flat.
+  right. It loads flat and turns into place once in 1.2s; reduced motion shows it already turned. Below `lg` it rests flat.
   It is the only tilted photo on the site.
-- As the page scrolls, that slideshow slowly pulls apart (`--part`, set in `HeroOccasions.tsx`): the photo sinks back
-  and Roz's text comes forward and lifts away, while the tabs hold the middle. It follows the scroll both ways. Stacked,
-  the photo shrinks slightly and the text rises; reduced motion keeps them together.
+- As the page scrolls past, that slideshow slowly pulls apart (`--part`, set in `HeroOccasions.tsx`): the photo sinks back
+  and Roz's text comes forward and lifts away, while the tabs hold the middle. Below `lg`, where it rests flat, it turns
+  instead, up to 26° to the left. At the peak, just past halfway, the text and the tabs fade out (`--gone`). It all
+  follows the scroll both ways; reduced motion keeps it still and visible.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of

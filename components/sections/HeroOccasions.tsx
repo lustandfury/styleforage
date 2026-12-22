@@ -74,19 +74,28 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  // As the page scrolls, the photo sinks back and Roz's text comes forward (index.css: --part, 0 together to 1 apart).
+  // As the page scrolls past, the layers pull apart, or below lg the whole piece turns (index.css: --part, 0 at rest to
+  // 1 at its peak, just past halfway); from the peak, Roz's text and the tabs fade out (--gone, 0 to 1).
   // It starts from wherever the slideshow rests at the top of the page or, stacked below the copy, once its top is a
-  // fifth of the way down the screen, and ends as it leaves. Set on the element, so scrolling never re-renders.
+  // fifth of the way down the screen. Set on the element, so scrolling never re-renders.
   useScrollDriven(
     useReducedMotion(),
     () => {
       if (!container.current) return;
       const { top, height } = container.current.getBoundingClientRect(); // the container: the stage's own box is tilted
       const start = Math.min(top + window.scrollY, window.innerHeight * 0.2);
-      const part = Math.min(1, Math.max(0, (start - top) / (height * 0.85)));
-      stage.current?.style.setProperty('--part', part.toFixed(3));
+      const scrolled = (start - top) / height;
+      const between = (from: number, to: number) => Math.min(1, Math.max(0, (scrolled - from) / (to - from)));
+      const gone = between(0.55, 0.72);
+      stage.current?.style.setProperty('--part', between(0, 0.55).toFixed(3));
+      stage.current?.style.setProperty('--gone', gone.toFixed(3));
+      stage.current?.toggleAttribute('data-gone', gone > 0.9); // too faint to see: not clickable either
     },
-    () => stage.current?.style.removeProperty('--part'),
+    () => {
+      stage.current?.style.removeProperty('--part');
+      stage.current?.style.removeProperty('--gone');
+      stage.current?.removeAttribute('data-gone');
+    },
   );
   // The first-visit welcome covers the page: hold the slideshow on its first photo until the welcome has gone
   const [welcoming, setWelcoming] = useState(() => typeof document !== 'undefined' && isWelcoming());
@@ -201,7 +210,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           style={{ bottom: '0.75rem' }}
         />
       </div>
-      <div className="mx-auto w-full max-w-[38.88rem] lg:max-w-[33rem]">{tabs}</div>
+      <div className="hero-stage-tabs mx-auto w-full max-w-[38.88rem] lg:max-w-[33rem]">{tabs}</div>
       </div>
     </div>
   );

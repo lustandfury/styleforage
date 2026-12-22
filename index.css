@@ -792,24 +792,34 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
    turned 14deg to the left so it faces the copy. The photo has a pale stone back 32px behind it, which shows as a
    thin edge on the right, and Roz's text floats in front, past the photo's left side. It loads flat and turns into
    place once. Nothing between .hero-stage and these parts may clip or fade (that flattens the 3D), so the photos are
-   clipped by a box of their own. Stacked, it stays flat.
-   --part (0 to 1, set by HeroOccasions as the page scrolls) pulls the layers apart: the photo, its edge and its shadow
-   sink back while Roz's text comes forward and lifts away; the tabs hold the middle. Stacked, with no depth to move in,
-   the photo shrinks a little and the text rises. */
-.hero-stage { --part: 0; }
-.hero-stage-image { transform: scale(calc(1 - 0.06 * var(--part))); }
-.hero-stage-note { transform: translateY(calc(-28px * var(--part))) scale(calc(1 + 0.03 * var(--part))); }
-.hero-stage-shadow, .hero-stage-back { display: none; }
+   clipped by a box of their own.
+   HeroOccasions sets two numbers as the page scrolls past. --part (0 at rest, 1 at the peak) pulls the layers apart: the
+   photo, its edge and its shadow sink back while Roz's text comes forward and lifts away; the tabs hold the middle.
+   Stacked, the piece rests flat, so --part turns it the same way instead. --gone (0 to 1, from the peak on) fades
+   Roz's text and the tabs, which come back if they take keyboard focus. */
+.hero-stage {
+  --part: 0;
+  --gone: 0;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateY(calc(-26deg * var(--part)));
+}
+.hero-stage-photo { transform-style: preserve-3d; }
+.hero-stage-back { position: absolute; inset: 0; pointer-events: none; background: var(--color-stone-300); transform: translateZ(calc(-24px * var(--part))); }
+.hero-stage-shadow { display: none; }
+.hero-stage-note { opacity: calc(1 - var(--gone)); transform: translateZ(calc(36px * var(--part))); }
+.hero-stage-tabs { opacity: calc(1 - var(--gone)); }
+.hero-stage-tabs:has(:focus-visible) { opacity: 1; }
+.hero-stage[data-gone] .hero-stage-tabs { pointer-events: none; }
 @media (min-width: 1024px) {
   .hero-stage {
-    transform-style: preserve-3d;
     transform: perspective(1500px) rotateX(1deg) rotateY(-14deg);
     animation: hero-stage-turn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
   }
-  .hero-stage-photo { transform-style: preserve-3d; }
-  .hero-stage-back, .hero-stage-shadow { display: block; position: absolute; pointer-events: none; }
-  .hero-stage-back { inset: 0; background: var(--color-stone-300); transform: translateZ(calc(-32px - 160px * var(--part))); }
+  .hero-stage-back { transform: translateZ(calc(-32px - 160px * var(--part))); }
   .hero-stage-shadow {
+    display: block;
+    position: absolute;
+    pointer-events: none;
     inset: 4% 2% 0 4%;
     background: rgb(28 25 23 / 0.26);
     filter: blur(32px);
