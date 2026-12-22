@@ -127,8 +127,7 @@ Other rules:
 - Distance: things rise 8–24px as they arrive; nothing slides in from off screen except sheets.
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
-  `lg`), the slideshow first sits just under the headline, then glides down as the intro, message box and checks fade
-  in one by one above it (`hero-slides-unfold`, `hero-after-late`).
+  `lg`), the slideshow fades up in its place together with the copy above it.
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.7s in all, readable at about 2.3s). Letters only
@@ -144,8 +143,7 @@ Other rules:
   Each goes slightly past its place and settles (timings chosen by eye: keep them); reduced motion shows them grown.
   They take no width, so "full" must end its line.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
-  counts as a layout shift (CLS) and hurts search ranking. The hero slideshow is offset by a measured transform
-  (`--hero-lift`), so the page records no shift.
+  counts as a layout shift (CLS) and hurts search ranking.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - The How it works marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
