@@ -21,8 +21,10 @@ export const SEEDS = [
 /** The upper fruit's outer edge. The lower fruit sits behind it, so its line is cut away inside this shape. */
 export const FRONT_FRUIT =
   'M91.9 94.1C84.2 93.6 76.3 93.5 68.4 95C60 96.5 51.9 100.3 45.1 105.5C25.2 121.3 22.1 147.5 20.6 169.7C20 179.4 20.1 189.4 18.9 198.4L18.9 199.2C21.4 217.4 39.6 221.8 52.1 222.4L48.1 216.8C45.6 225.6 52 233.7 58.3 236.6C64.6 239.9 71.2 240.8 77.6 241.3C112.5 245.2 147.1 222.4 161.5 191.7C175.2 167.9 176.5 127.6 146.5 114.7C135.8 109.8 126.1 103.6 115 98.3C107.8 95 99.6 94 91.9 94.1Z';
-/** The lower fruit's outline, an 18-unit stroke (the upper fruit's weight) with square ends and sharp corners, as in the original illustration */
-export const FRUIT_STROKE = 'M94.4 237.2C91 243.1 90.5 251 100.9 271.7C111.2 292.5 146.9 320.7 184.4 313.2M198.9 306.6C199.4 304.2 199.6 298.4 203.4 293.7C208.1 297.3 223.6 286.1 225.9 277.2C229.9 261.7 239.1 213.1 212.4 193.7C194.4 180.7 174.4 178.2 162.4 178.9';
+/** The lower fruit's outline, an 18-unit stroke (the upper fruit's weight) with square ends and sharp corners, as in the original illustration.
+ *  The original breaks this line where the thumb covers it (184,313 to 199,307); here it is joined, because the fruit shows
+ *  before the hand arrives. The join stays inside the hand's silhouette, so the finished logo looks the same. */
+export const FRUIT_STROKE = 'M94.4 237.2C91 243.1 90.5 251 100.9 271.7C111.2 292.5 146.9 320.7 184.4 313.2C191 311.9 197.4 313.8 198.9 306.6C199.4 304.2 199.6 298.4 203.4 293.7C208.1 297.3 223.6 286.1 225.9 277.2C229.9 261.7 239.1 213.1 212.4 193.7C194.4 180.7 174.4 178.2 162.4 178.9';
 
 /** The hand's outlines. The first is its silhouette, the rest are the shapes inside the lines. */
 const HAND = [
