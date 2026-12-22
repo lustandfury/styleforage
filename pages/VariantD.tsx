@@ -10,11 +10,11 @@ import { BehindStory } from '../components/variants/BehindStory';
 import { cn } from '../utils/cn';
 import { HeroHeadline } from '../components/variants/HeroHeadline';
 import { LeavesHeadline } from '../components/variants/HeadlineSprig';
+import { FoundingRate } from '../components/variants/FoundingRate';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
 import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
-import { useEdges } from '../utils/edges';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
@@ -295,7 +295,6 @@ const MORNING = {
  */
 const How: React.FC = () => {
   const morning = MORNING[useImagePref()];
-  const sharp = useEdges() === 'sharp';
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const figRef = useRef<HTMLElement>(null);
@@ -348,17 +347,17 @@ const How: React.FC = () => {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16 sharp:lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
-          <figure ref={figRef} className="relative sharp:mx-auto sharp:aspect-[2/3] sharp:w-(--tall-photo) sharp:max-w-xl sharp:lg:ml-0">
-            <div className="photo-frame h-full overflow-hidden rounded-[24px] bg-stone-100">
+          <figure ref={figRef} className="relative mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl lg:ml-0">
+            <div className="h-full overflow-hidden bg-stone-100">
               <img
                 src={morning.src}
                 srcSet={srcSetFor(morning.src)}
-                sizes={sharp ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 55vw, 100vw'}
+                sizes={WIDE_IN_TALL_SIZES}
                 alt="A Style Forage client at home on a relaxed morning, checking their phone."
                 style={{ objectPosition: morning.position }}
-                className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] sharp:aspect-auto sharp:h-full"
+                className="h-full w-full object-cover"
                 loading="lazy"
               />
             </div>
@@ -434,13 +433,15 @@ const Pricing: React.FC = () => {
             <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
           <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
-          <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
+          <FoundingRate className="mt-8" />
+          <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'How you want to come across, worked out together',
               'What to wear planned ahead for what’s on your calendar',
               'A wardrobe edited to match: what stays, what goes, what’s missing',
               'Tailoring and alterations taken care of',
               'Shopping, orders and returns handled, with every cost approved by you',
+              'Preferred pricing at partner brands, passed on to you in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
@@ -448,10 +449,6 @@ const Pricing: React.FC = () => {
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
-            <span className="block font-semibold text-stone-900">Founding clients</span>
-            The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
-          </p>
           <div className="flex-1" />
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about ongoing help

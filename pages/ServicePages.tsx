@@ -4,13 +4,13 @@ import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
 import { ClosingComposer, type StartChat } from '../components/sections/TextRoz';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
+import { FoundingRate } from '../components/variants/FoundingRate';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
-import { useEdges } from '../utils/edges';
 import { cn } from '../utils/cn';
 
 /**
@@ -52,7 +52,6 @@ const Hero: React.FC<{
   photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string }; landscape?: boolean };
 }> = ({ id, kicker, title, summary, price, cta, aside, photo }) => {
   const pref = useImagePref();
-  const sharp = useEdges() === 'sharp';
   const src = photo[pref];
   return (
     <section id={id} className="relative bg-sand-50 pt-24 pb-14 md:pt-32 md:pb-20" aria-label="Introduction">
@@ -80,13 +79,13 @@ const Hero: React.FC<{
           <img
             src={src}
             srcSet={srcSetFor(src)}
-            sizes={sharp && photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
+            sizes={photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
             alt={photo.alt[pref]}
             width={1200}
             height={1500}
             {...{ fetchpriority: 'high' }}
             decoding="async"
-            className="photo-frame aspect-[4/5] w-full sharp:mx-auto sharp:aspect-[2/3] sharp:w-(--tall-photo) sharp:max-w-xl sharp:lg:mr-0 rounded-[20px] object-cover shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
+            className="mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl object-cover lg:mr-0 shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
             style={{ objectPosition: photo.position?.[pref] ?? 'center' }}
           />
         </div>
@@ -394,6 +393,17 @@ export const WardrobeRetainer: React.FC = () => {
                 <p className="mt-2 text-[16px] leading-[1.6] text-stone-600">{r.body}</p>
               </li>
             ))}
+            {/* The perk closes the list across the full width, so the grid doesn't end on a lone seventh cell */}
+            <li className="border-t border-stone-200 pt-5 sm:col-span-full lg:grid lg:grid-cols-3 lg:gap-x-10">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-700">A client perk</p>
+                <h3 className="mt-2 font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">Preferred pricing at partner brands</h3>
+              </div>
+              <p className="mt-2 max-w-[60ch] text-[16px] leading-[1.6] text-stone-600 lg:col-span-2 lg:mt-0">
+                When Roz orders from a brand Style Forage partners with, you get our preferred price, passed on to you in
+                full. She still chooses what’s right for you first, whoever makes it.
+              </p>
+            </li>
           </ul>
         </div>
       </section>
@@ -425,18 +435,16 @@ export const WardrobeRetainer: React.FC = () => {
               <span className="text-[15px] text-stone-500">a quarter</span>
             </p>
             <p className="mt-2 text-[14px] text-stone-500">That’s about ${RETAINER.monthly} a month, billed each quarter.</p>
+            <FoundingRate className="mt-8" />
             <Ticks
               tone="gold"
-              className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
+              className="mt-6 border-t border-stone-200 pt-6 text-[15px]"
               items={[
                 'Clothing and alterations are separate, and you approve every cost first',
+                'Preferred pricing at partner brands, passed on to you in full',
                 'One quarter to start, then cancel any time before renewal',
               ]}
             />
-            <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
-              <span className="block font-semibold text-stone-900">Founding clients</span>
-              The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
-            </p>
             <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-8">
               <MessageCircle size={17} aria-hidden /> Ask about ongoing help
             </Button>

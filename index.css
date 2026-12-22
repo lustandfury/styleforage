@@ -8,8 +8,6 @@ html, body {
   overflow-x: clip;
 }
 
-/* Sharp photo edges (utils/edges.ts): `sharp:` styles apply only with that option on */
-@custom-variant sharp (html[data-edges='sharp'] &);
 
 @theme {
   /* Brand action colour: Roz's cobalt, used for primary buttons only */
@@ -56,15 +54,6 @@ html, body {
 }
 
 /* Dark brand-blue texture — used on ThoughtfulApproach section, footer, mobile menu */
-.mobile-menu-leather {
-  background-color: var(--color-brand-900);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.2 0 0 0 0.08 0.2 0 0 0 0.08 0.2 0 0 0 0.08 0 0 0 0.32 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.038' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='0.05'/%3E%3C/svg%3E");
-  background-size: 400px 400px, 800px 800px;
-  background-repeat: repeat, repeat;
-}
-
 /* Leather texture overlay only — apply over a custom background-color */
 .leather-texture {
   background-image:
@@ -792,18 +781,36 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 .occasion-exchange-in { animation: occasion-exchange-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 @media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in { animation: none; } }
 
-/* The width of a tall 2:3 photo with Sharp edges: its column, or less so the whole photo fits on the screen
+/* The home slideshow, beside the headline (from lg), stands at an angle: photo, Roz's text and tabs share one plane,
+   turned 14deg to the left so it faces the copy. The photo has a pale stone back 32px behind it, which shows as a
+   thin edge on the right, and Roz's text floats in front, past the photo's left side. It loads flat and turns into
+   place once. Nothing between .hero-stage and these parts may clip or fade (that flattens the 3D), so the photos are
+   clipped by a box of their own. Stacked, it stays flat. */
+.hero-stage-shadow, .hero-stage-back { display: none; }
+@media (min-width: 1024px) {
+  .hero-stage {
+    transform-style: preserve-3d;
+    transform: perspective(1500px) rotateX(1deg) rotateY(-14deg);
+    animation: hero-stage-turn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
+  }
+  .hero-stage-photo { transform-style: preserve-3d; }
+  .hero-stage-back, .hero-stage-shadow { display: block; position: absolute; pointer-events: none; }
+  .hero-stage-back { inset: 0; background: var(--color-stone-300); transform: translateZ(-32px); }
+  .hero-stage-shadow {
+    inset: 4% 2% 0 4%;
+    background: rgb(28 25 23 / 0.26);
+    filter: blur(32px);
+    transform: translateZ(-56px);
+  }
+  .hero-stage-note { transform: translate3d(-32px, 0, 36px); }
+}
+@keyframes hero-stage-turn { from { transform: perspective(1500px) rotateX(0deg) rotateY(0deg); } }
+html.sf-welcoming .hero-stage { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hero-stage { animation: none; } }
+
+/* The width of a tall 2:3 photo: its column, or less so the whole photo fits on the screen
    (13rem leaves room for the top bar and the tabs under the home slideshow) */
 :root { --tall-photo: min(100%, max(22rem, (100svh - 13rem) * 2 / 3)); }
-
-/* Photo edges (utils/edges.ts, the Soft / Sharp switch in the header): Sharp squares off every photo frame, for a
-   sharper fashion look. Mark a photo, or the box that clips it, with .photo-frame; cards, buttons and the phone
-   mock-ups keep their rounding. Outside any layer, so it beats Tailwind's rounded-* utilities. */
-.photo-frame { transition: border-radius 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-html[data-edges='sharp'] .photo-frame { border-radius: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-frame { transition: none; }
-}
 
 /* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and
    leaving pulls it out to the right. `link-thread` goes on the words themselves;

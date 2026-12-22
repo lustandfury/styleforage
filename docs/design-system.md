@@ -79,20 +79,18 @@ Rules:
 | Element | Radius | Shadow |
 | --- | --- | --- |
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
-| Photos and their frames | `rounded-[24px]`, plus `photo-frame` (square with Sharp edges) | None |
+| Photos and their frames | Square, never rounded | None (the angled hero slideshow has a soft warm one) |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
 | Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
 
 Shadows are warm (stone-900 at low alpha) or brand blue under a blue pill; never grey-black.
 
-Photo edges is the site's one theme option, a Soft / Sharp switch in the header (from 1280px) and the menu
-(`EdgesToggle` in `components/look/LookMenu.tsx`, `utils/edges.ts`). Soft, the default, keeps the radii above. Sharp
-(`data-edges="sharp"` on `<html>`) squares off every photo, with a 0.45s ease (none with reduced motion), and crops it tall, 2:3 like a magazine page. Only photos change; cards, buttons, notes over photos and the phone mock-ups keep their rounding. Give
-any new photo, or the box that clips it, the `photo-frame` class, and a large one `sharp:aspect-[2/3]
-sharp:w-(--tall-photo)` too: `sharp:` is the Tailwind variant for this option, and `--tall-photo` (`index.css`) narrows
+Large photos are cut square and cropped tall, 2:3 like a magazine page. (A Soft / Sharp switch for this was removed on
+Dec 22; don't bring back rounded photos.) Cards, buttons, notes over photos and the phone mock-ups keep their rounding.
+
+Give a new large photo, or the box that clips it, `aspect-[2/3] w-(--tall-photo)`: `--tall-photo` (`index.css`) narrows
 the photo so all of it fits on the screen. Keep the face and the outfit in the tall crop, and give a landscape source
-`WIDE_IN_TALL_SIZES` (`utils/srcSet.ts`) so it stays crisp. Soft keeps each photo's own proportions. The choice is saved (`sf-edges`) and marked before
-first paint in `index.html`; `?edges=sharp` or `?edges=soft` in the address picks it too.
+`WIDE_IN_TALL_SIZES` (`utils/srcSet.ts`) so it stays crisp.
 
 ## Interaction states
 
@@ -130,6 +128,10 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
+- From `lg` the hero slideshow stands at an angle, 14° to the left so it faces the headline (`hero-stage` in `index.css`).
+  The photo, Roz's text and the tabs turn as one piece; the text floats in front, and a thin pale edge shows on the
+  right. It loads flat and turns into place once in 1.2s; reduced motion shows it already turned. Below `lg` it is flat.
+  It is the only tilted photo on the site.
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
@@ -184,10 +186,13 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding-client promise, directly under Ongoing's price on
+  every price panel. Type between hairlines with a gold label, not a box inside the panel.
+- `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
   drawing (`markArt.ts`); don't redraw it. The lower apple's line has square ends,
-  tucked behind the upper apple; round ends bulge at this size. The page's edge must cut the wrist before the drawing's own end shows
+  tucked behind the upper apple; round ends bulge at this size. It is one unbroken line, because the apple shows before the thumb covers it. The page's edge must cut the wrist before the drawing's own end shows
   (`.foot-stage` in `SiteFoot.css`).
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
@@ -198,12 +203,36 @@ Other rules:
 
 ## Imagery
 
-- Photos are warm, natural light, real clothes. Frames are `rounded-[24px]` with `object-cover` and a set
+- Photos are warm, natural light, real clothes. Frames are square-cornered with `object-cover` and a set
   `aspect-*` so nothing jumps while loading.
 - Any large photo shown on phones gets a smaller copy and `srcSetFor()` with `sizes` (see `AGENTS.md`).
 - Every image has alt text that says what's in it; decorative images use `alt=""`.
 - The share image is `public/images/share-home.jpg` (1200×630); update its alt text and `?v=` in `index.html` when
   it changes.
+
+## The phone menu
+
+`MenuOverlay` (`components/variants/MenuOverlay.tsx`), opened by the menu button in `TopBar`, on every main-site page
+below 1280px (phones, tablets, small laptops). **This is a settled design: keep it.** It has been lost twice, when the home
+page was rewritten and when the branch that restored it was never merged, and put back each time. Don't replace it with a dropdown, a side drawer or a dark panel, and
+after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px and check it against this list.
+
+| Part | Pattern |
+| --- | --- |
+| Panel | Covers the whole screen, plain `white`; no leather, texture or navy (the old look) |
+| Top row | The black wordmark and a close button, where the bar has its wordmark and menu button |
+| 1. Women / Men switch | First, above the links, with no label over it (it has a name for screen readers). 44px tall |
+| 2. Links | One per row, at least 72px tall, with `stone-200` lines between: number (`brand-600`, 01, 02…), serif label (`stone-900`, 28–38px), a small line under it (`stone-600`, 14px), arrow (`brand-600`) |
+| Current page or section, and hover | The label turns `brand-600`; on hover the arrow also moves 4px |
+| 3. Text Style Forage | At the foot of the screen: the solid brand pill, 56px, the only filled button |
+
+- Motion: the panel fades in over 300ms while the switch, each link and the button rise 32px into place one after
+  another, 60ms apart, 500ms each on the house easing. This rise is what makes the menu; a plain fade is not enough. Closing
+  fades everything together. Reduced motion shows it in place at once.
+- Behaviour: the page behind stays still (`overflow` on `<html>`, never the body, which would break sticky parts); focus
+  moves to Close, stays inside, and goes back to the menu button; Escape closes it; so does widening past 1280px.
+- Content: the links are the page's own nav list (`HOME_NAV`, `SERVICE_NAV`). A new link needs a `note`, its small line:
+  under about 30 characters, so it stays on one line.
 
 ## Voice and copy
 
