@@ -252,7 +252,7 @@ const FOOT_GROUPS: { title: string; links: { href: string; label: string; extern
 ];
 
 export const Foot: React.FC = () => {
-  // TEMPORARY, for review: ?footer=1 to ?footer=5 previews the options in FootOptions.tsx
+  // TEMPORARY, for review: ?footer=1, 2 or 12 previews the options in FootOptions.tsx
   const Option = FOOT_OPTIONS[new URLSearchParams(useLocation().search).get('footer') ?? ''];
   if (Option) return <Option />;
   return <FootCurrent />;
