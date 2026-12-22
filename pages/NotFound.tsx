@@ -11,7 +11,7 @@ const PAINTING = '/images/not-found/serpent.webp';
 
 /** Where someone on a dead link most likely meant to go */
 const WAYS_ON = [
-  { href: '/evergreen', title: 'Evergreen', note: `Your whole calendar, quarter by quarter. $${RETAINER.quarter.toLocaleString()} a quarter.` },
+  { href: '/evergreen', title: 'Evergreen', note: `Ongoing wardrobe care for the year. $${RETAINER.quarter.toLocaleString()} a quarter.` },
   { href: '/one-event', title: 'One event', note: `One to three outfits for a date that matters. $${RETAINER.event}.` },
   { href: '/contact', title: 'Contact', note: 'Send Roz a note.' },
 ];
