@@ -788,15 +788,11 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 .occasion-typing-in { animation: occasion-photo-in 0.2s ease both; }
 @media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in, .occasion-exchange-out, .occasion-typing-in { animation: none; } }
 
-/* The home slideshow, beside the headline (from lg), stands at an angle: photo, Roz's text and tabs share one plane,
-   turned 14deg to the left so it faces the copy. The photo has a pale stone back 32px behind it, which shows as a
-   thin edge on the right, and Roz's text floats in front, past the photo's left side. It loads flat and turns into
-   place once. Nothing between .hero-stage and these parts may clip or fade (that flattens the 3D), so the photos are
-   clipped by a box of their own.
-   HeroOccasions sets two numbers as the page scrolls past. --part (0 at rest, 1 at the peak) pulls the layers apart: the
-   photo, its edge and its shadow sink back while Roz's text comes forward and lifts away; the tabs hold the middle.
-   Stacked, the piece rests flat, so --part turns it the same way instead. --gone (0 to 1, from the peak on) fades
-   Roz's text and the tabs, which come back if they take keyboard focus. */
+/* The home slideshow rests flat and turns to the left as the page scrolls past it, at every width: photo, Roz's text and
+   tabs share one plane. HeroOccasions sets two numbers: --part (0 flat, 1 at the peak) turns the piece, floats Roz's text
+   off the photo and shows a pale stone edge behind it; --gone (0 to 1, from the peak on) fades Roz's text and the tabs,
+   which come back if they take keyboard focus. Nothing between .hero-stage and these parts may clip or fade (that
+   flattens the 3D), so the photos are clipped by a box of their own. */
 .hero-stage {
   --part: 0;
   --gone: 0;
@@ -805,32 +801,10 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 }
 .hero-stage-photo { transform-style: preserve-3d; }
 .hero-stage-back { position: absolute; inset: 0; pointer-events: none; background: var(--color-stone-300); transform: translateZ(calc(-24px * var(--part))); }
-.hero-stage-shadow { display: none; }
 .hero-stage-note { opacity: calc(1 - var(--gone)); transform: translateZ(calc(36px * var(--part))); }
 .hero-stage-tabs { opacity: calc(1 - var(--gone)); }
 .hero-stage-tabs:has(:focus-visible) { opacity: 1; }
 .hero-stage[data-gone] .hero-stage-tabs { pointer-events: none; }
-@media (min-width: 1024px) {
-  .hero-stage {
-    transform: perspective(1500px) rotateX(1deg) rotateY(-14deg);
-    animation: hero-stage-turn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
-  }
-  .hero-stage-back { transform: translateZ(calc(-32px - 160px * var(--part))); }
-  .hero-stage-shadow {
-    display: block;
-    position: absolute;
-    pointer-events: none;
-    inset: 4% 2% 0 4%;
-    background: rgb(28 25 23 / 0.26);
-    filter: blur(32px);
-    transform: translateZ(calc(-56px - 200px * var(--part)));
-  }
-  .hero-stage-image { transform: translateZ(calc(-160px * var(--part))); }
-  .hero-stage-note { transform: translate3d(calc(-32px - 24px * var(--part)), calc(-32px * var(--part)), calc(36px + 130px * var(--part))); }
-}
-@keyframes hero-stage-turn { from { transform: perspective(1500px) rotateX(0deg) rotateY(0deg); } }
-html.sf-welcoming .hero-stage { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hero-stage { animation: none; } }
 
 /* The width of a tall 2:3 photo: its column, or less so the whole photo fits on the screen
    (13rem leaves room for the top bar and the tabs under the home slideshow) */
