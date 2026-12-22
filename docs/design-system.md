@@ -125,6 +125,7 @@ Other rules:
 - Easing: `cubic-bezier(0.2, 0.8, 0.2, 1)` for almost everything (`ease-[cubic-bezier(0.2,0.8,0.2,1)]`).
 - Durations: 200ms for hover, 300ms for small layout changes, 500–700ms for elements arriving, 1s for the hero.
 - Distance: things rise 8–24px as they arrive; nothing slides in from off screen except sheets.
+  The questions before a text move 24px sideways instead, because they go on and back (see [The questions](#the-questions)).
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
@@ -259,6 +260,25 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
   moves to Close, stays inside, and goes back to the menu button; Escape closes it; so does widening past 1280px.
 - Content: the links are the page's own nav list (`HOME_NAV`, `SERVICE_NAV`). A new link needs a `note`, its small line:
   under about 30 characters, so it stays on one line.
+
+## The questions
+
+`GetReadySheet` (`components/sections/GetReadySheet.tsx`, `GetReadySheet.css`): what every "Text Style Forage" path opens
+before the text. Full screen at every width (Dec 22; before that a bottom sheet on phones and a box on desktop).
+
+| Part | Pattern |
+| --- | --- |
+| Screen | Plain white over the whole page, one question at a time in a 560px column. The question always starts at the same height, so it doesn't jump between screens |
+| Top row | Back (hidden on the first question), the wordmark, Close; under it a 3px brand-blue progress line on `brand-100`. Stays at the top when a short screen scrolls |
+| Answers | One per row, at least 60px tall, `rounded-2xl` with a `stone-300` border, `stone-700` on hover (blue is only for the chosen one). A tap shows a tick on `brand-50` for 220ms, then moves on: no Continue button. Going back shows the answer they gave |
+| Their own words | The last row opens a text box and Continue under it |
+| Last screen | The drafted note, editable, and the solid Text Style Forage button |
+
+- Motion: the answered screen leaves 24px to the left (200ms), then the next arrives from the right, line by line, 40ms
+  apart, 500ms each; Back runs the other way. The whole thing fades in and out over 300ms, sending included. Reduced
+  motion swaps screens in place.
+- Behaviour: as the phone menu (the page behind stays still, focus stays inside and goes back after, Escape closes). Focus moves to
+  each question, never to a text box, so a phone's keyboard doesn't jump up; it comes only when they tap to write.
 
 ## Voice and copy
 

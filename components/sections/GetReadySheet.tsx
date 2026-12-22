@@ -1,6 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MessageCircle, X } from 'lucide-react';
+import { cn } from '../../utils/cn';
+import { Button } from '../ui/Button';
+import { RozAvatar } from '../ui/RozAvatar';
+import { Wordmark } from '../variants/FoilMark';
+import './GetReadySheet.css';
 
 interface Option {
   id: string;
@@ -164,65 +169,218 @@ interface Props {
   onClose: () => void;
   /** Called with the finished text and the answers when they tap "Text Style Forage" */
   onDone: (message: string, answers: Answers, occasion: string) => void;
-  /** Is the AI assistant answering texts yet? (Changes the expectation line.) */
-  assistant?: boolean;
   /** Answers already known (e.g. "what do you need most" from the membership card): those questions are skipped */
   preset?: Answers;
 }
 
-export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, assistant = false, preset }) => {
+const STEPS = 3;
+/** How long a chosen answer shows its tick before the screen moves on */
+const PICK_MS = 220;
+/** How long a screen takes to leave (.is-leaving in GetReadySheet.css) */
+const LEAVE_MS = 200;
+/** How long the whole thing takes to fade out */
+const CLOSE_MS = 300;
+
+const stillMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Lines arrive one after another */
+const line = (i: number) => ({ '--i': i }) as React.CSSProperties;
+const endSentence = (text: string) => text.replace(/[.!?]?$/, (end) => end || '.');
+
+const row = 'group flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border px-5 py-3.5 text-left text-[16px] font-medium leading-snug text-stone-900 transition-colors duration-200';
+const rowRest = 'border-stone-300 bg-white hover:border-stone-700';
+const rowChosen = 'border-brand-600 bg-brand-50';
+
+/** One screen of answers: a tap picks one and moves on; the last row opens a box for their own words */
+const Choices: React.FC<{
+  options: string[];
+  chosen: string;
+  onPick: (label: string) => void;
+  ownLabel: string;
+  own: string;
+  onOwn: (value: string) => void;
+  onOwnSubmit: () => void;
+  maxLength: number;
+  placeholder?: string;
+}> = ({ options, chosen, onPick, ownLabel, own, onOwn, onOwnSubmit, maxLength, placeholder }) => {
+  const [ownOpen, setOwnOpen] = useState(own.trim() !== '');
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <div className="mt-8 space-y-3">
+      {options.map((label, i) => {
+        const on = !ownOpen && label === chosen;
+        return (
+          <div key={label} className="quiz-in" style={line(i + 1)}>
+            <button type="button" aria-pressed={on} className={cn(row, on ? rowChosen : rowRest)} onClick={() => { setOwnOpen(false); onPick(label); }}>
+              {label}
+              {on
+                ? <Check size={20} aria-hidden className="shrink-0 text-brand-600" />
+                : <ArrowRight size={20} aria-hidden className="shrink-0 text-stone-500 transition-[translate,color] duration-200 group-hover:translate-x-1 group-hover:text-brand-600 motion-reduce:group-hover:translate-x-0" />}
+            </button>
+          </div>
+        );
+      })}
+      <div className="quiz-in" style={line(options.length + 1)}>
+        <button
+          type="button"
+          aria-expanded={ownOpen}
+          aria-controls="get-ready-own"
+          className={cn(row, ownOpen ? rowChosen : rowRest)}
+          onClick={() => {
+            const next = !ownOpen;
+            setOwnOpen(next);
+            // Straight away, inside the tap, or phones don't bring up the keyboard
+            if (next) input.current?.focus({ preventScroll: true });
+          }}
+        >
+          {ownLabel}
+          <ArrowRight size={20} aria-hidden className={cn('shrink-0 transition-[rotate,color] duration-300 motion-reduce:transition-none', ownOpen ? 'rotate-90 text-brand-600' : 'text-stone-500 group-hover:text-brand-600')} />
+        </button>
+        <div
+          id="get-ready-own"
+          className={cn(
+            'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none',
+            ownOpen ? 'grid-rows-[1fr] opacity-100' : 'pointer-events-none grid-rows-[0fr] opacity-0',
+          )}
+          aria-hidden={!ownOpen}
+        >
+          {/* The margins leave room for the focus ring, which this box would otherwise clip */}
+          <form className="-mx-1 min-h-0 overflow-hidden px-1" onSubmit={(e) => { e.preventDefault(); if (own.trim()) onOwnSubmit(); }}>
+            <input
+              ref={input}
+              aria-label={ownLabel}
+              value={own}
+              maxLength={maxLength}
+              tabIndex={ownOpen ? undefined : -1}
+              onChange={(e) => onOwn(e.target.value)}
+              placeholder={placeholder}
+              className="mt-3 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-[16px] text-stone-900 placeholder:text-stone-500 hover:border-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/25"
+            />
+            <Button type="submit" size="xl" fullWidth className="mt-3 mb-1" disabled={!own.trim()} tabIndex={ownOpen ? undefined : -1}>Continue</Button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * The questions before a text to Roz, full screen: one question at a time, a tap moves on, and the last screen is the
+ * drafted note. Its pattern is in docs/design-system.md, "The questions". Change both together.
+ */
+export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, preset }) => {
   const [occasion, setOccasion] = useState('');
+  const [ownOccasion, setOwnOccasion] = useState('');
   const [priority, setPriority] = useState('');
-  const [customPriority, setCustomPriority] = useState('');
+  const [ownPriority, setOwnPriority] = useState('');
   const [messageDraft, setMessageDraft] = useState('');
   const [step, setStep] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [leaving, setLeaving] = useState(false);
+  // Stays on the page while it fades out
+  const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const timers = useRef<number[]>([]);
+  const moving = useRef(false);
+  const latestClose = useRef(onClose);
+  latestClose.current = onClose;
 
-  // Start fresh each time it opens; slide in on the next frame
-  useEffect(() => {
-    if (!open) return;
-    setOccasion(request);
-    setCustomPriority('');
+  const stopTimers = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+    moving.current = false;
+  };
+  useEffect(() => stopTimers, []);
+
+  // Start fresh each time it opens, then fade in; fade out before leaving the page
+  useLayoutEffect(() => {
+    if (!open) {
+      setShown(false);
+      const t = window.setTimeout(() => setMounted(false), CLOSE_MS);
+      return () => window.clearTimeout(t);
+    }
+    const about = request.trim();
+    setOccasion(about);
+    setOwnOccasion(OCCASIONS.includes(about) ? '' : about);
     setPriority('');
+    setOwnPriority('');
     setMessageDraft('');
-    setStep(request.trim() ? 1 : 0);
-    const id = requestAnimationFrame(() => setShown(true));
-    const scrollY = window.scrollY;
-    const body = document.body.style;
-    const prev = { position: body.position, top: body.top, left: body.left, right: body.right, width: body.width, overflow: body.overflow };
-    Object.assign(body, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0', width: '100%', overflow: 'hidden' });
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
-    window.addEventListener('keydown', onKey);
+    setStep(about ? 1 : 0);
+    setDir(1);
+    setLeaving(false);
+    setMounted(true);
+    // Two frames, so it is painted transparent once and has something to fade from
+    let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setShown(true)); });
     return () => {
       cancelAnimationFrame(id);
-      Object.assign(body, prev);
-      // Put the page back exactly where it was (instantly, not with the site's smooth scrolling)
-      const html = document.documentElement;
-      const prevBehavior = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      window.scrollTo(0, scrollY);
-      html.style.scrollBehavior = prevBehavior;
-      window.removeEventListener('keydown', onKey);
+      stopTimers();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Move focus into the sheet on each step, for keyboard and screen reader users
+  // The page behind stays put. On <html>, not <body>, as in MenuOverlay; the padding stands in for the scrollbar
+  useLayoutEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const before = { overflow: root.style.overflow, paddingRight: root.style.paddingRight };
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    return () => { Object.assign(root.style, before); };
+  }, [open]);
+
+  // Escape closes, Tab stays inside, and focus goes back to where it was
   useEffect(() => {
     if (!open) return;
-    const target = step === 2
-      ? panelRef.current?.querySelector<HTMLTextAreaElement>('textarea[aria-label="Message to Style Forage"]')
-      : panelRef.current?.querySelector<HTMLElement>('[data-autofocus]');
-    target?.focus();
-  }, [open, step, shown]);
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') latestClose.current();
+      if (e.key !== 'Tab' || !panel.current) return;
+      const stops = [...panel.current.querySelectorAll<HTMLElement>('button:not(:disabled), input, textarea')].filter((el) => el.tabIndex >= 0);
+      const [first, last] = [stops[0], stops[stops.length - 1]];
+      const at = document.activeElement;
+      const outside = !panel.current.contains(at);
+      if (outside || (e.shiftKey ? at === first || at === heading.current : at === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      // Unless the next step (the number to text) has already taken it
+      const at = document.activeElement;
+      if (opener?.isConnected && (!at || at === document.body || panel.current?.contains(at))) opener.focus({ preventScroll: true });
+    };
+  }, [open]);
 
-  const close = () => {
-    setShown(false);
-    window.setTimeout(onClose, 250);
+  // Each screen starts at its top with focus on its question, so screen readers say it. Never on a text box: on a
+  // phone the keyboard would jump up in the middle of the change
+  useEffect(() => {
+    if (!open || !mounted) return;
+    panel.current?.scrollTo({ top: 0, behavior: 'instant' });
+    heading.current?.focus({ preventScroll: true });
+  }, [open, mounted, step]);
+
+  if (!mounted) return null;
+
+  /** Let this screen leave, then bring the next one in. Taps during the change are ignored. */
+  const go = (next: number, wait = 0) => {
+    if (moving.current) return;
+    moving.current = true;
+    const still = stillMotion();
+    const later = (run: () => void, ms: number) => timers.current.push(window.setTimeout(run, ms));
+    later(() => {
+      setDir(next > step ? 1 : -1);
+      setLeaving(true);
+      later(() => {
+        setStep(next);
+        setLeaving(false);
+        moving.current = false;
+      }, still ? 0 : LEAVE_MS);
+    }, wait);
   };
-
-  if (!open) return null;
 
   const topic = topicFor(occasion);
   /** The drafted note: what's coming up, then the choice's sentence */
@@ -231,83 +389,132 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     // "A new role" reads as something to help with; a full sentence stands as they wrote it
     const opening = /^(an?|my|our|the)\b/i.test(about) && !/[.!?]/.test(about)
       ? `I’d like help with ${about[0].toLowerCase()}${about.slice(1)}.`
-      : about.replace(/[.!?]?$/, (end) => end || '.');
+      : endSentence(about);
     return `Hi Roz! ${opening} ${detail}`;
   };
-  const choose = (label: string, sentence: string) => {
+  const pickOccasion = (value: string, wait = 0) => {
+    if (moving.current) return;
+    if (value !== occasion) { setPriority(''); setOwnPriority(''); }
+    setOccasion(value);
+    go(1, wait);
+  };
+  const pickPriority = (label: string, sentence: string, wait = 0) => {
+    if (moving.current) return;
     setPriority(label);
     setMessageDraft(composeMessage(sentence));
-    setStep(2);
+    go(2, wait);
   };
-  const ownWords = customPriority.trim();
-  const title = ['What’s coming up?', topic.question, 'Your note to Roz'][step];
-  const button = 'w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-left font-medium text-stone-900 hover:border-stone-700 transition-colors duration-200 cursor-pointer';
-  const primary = 'w-full rounded-full bg-brand px-4 py-3 font-semibold text-white transition-colors duration-200 hover:bg-brand-dark cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand';
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="get-ready-title">
-      <button
-        type="button"
-        aria-label="Close"
-        onClick={close}
-        className={`absolute inset-0 touch-none bg-stone-900/40 backdrop-blur-[2px] cursor-pointer transition-opacity duration-300 motion-reduce:transition-none ${shown ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <div
-        ref={panelRef}
-        className={`relative w-full md:max-w-lg max-h-[92svh] overflow-y-auto overscroll-contain bg-sand-50 rounded-t-[2rem] md:rounded-[2rem] shadow-2xl px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-8 transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          shown ? 'translate-y-0' : 'translate-y-full md:translate-y-8'
-        }`}
-      >
-        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-stone-300 md:hidden" aria-hidden />
 
-        <div className="flex items-center justify-between mb-5">
-          <span className="text-sm font-semibold">Style Forage</span>
-          <div className="flex gap-2">
-            {step > 0 && <button aria-label="Back" onClick={() => setStep(step - 1)} className="p-2 cursor-pointer"><ArrowLeft size={20} /></button>}
-            <button aria-label="Close" onClick={close} className="p-2 cursor-pointer"><X size={20} /></button>
-          </div>
+  const title = ['What’s coming up?', topic.question, 'Your note to Roz'][step];
+  const iconButton = 'grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-[background-color,opacity] duration-200 hover:bg-stone-900/[0.05]';
+
+  return createPortal(
+    <div
+      ref={panel}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="get-ready-title"
+      className={cn(
+        'fixed inset-0 z-[100] flex flex-col overflow-y-auto overscroll-contain bg-white text-stone-900 transition-opacity duration-300 ease-out motion-reduce:transition-none',
+        shown ? 'opacity-100' : 'opacity-0',
+        !open && 'pointer-events-none',
+      )}
+    >
+      <div className="sticky top-0 z-10 shrink-0 bg-white">
+        <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6 md:h-20">
+          <button
+            type="button"
+            aria-label="Back"
+            aria-hidden={step === 0}
+            tabIndex={step === 0 ? -1 : undefined}
+            onClick={() => go(step - 1)}
+            className={cn(iconButton, step === 0 && 'pointer-events-none opacity-0')}
+          >
+            <ArrowLeft size={22} aria-hidden />
+          </button>
+          <span className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.14em] sm:text-[1.35rem]"><Wordmark hand={false} /></span>
+          <button type="button" aria-label="Close" onClick={onClose} className={cn(iconButton, 'justify-self-end')}>
+            <X size={22} aria-hidden />
+          </button>
         </div>
-        <h2 id="get-ready-title" tabIndex={-1} data-autofocus="" className="font-serif text-3xl text-stone-900 mb-5">{title}</h2>
-        {step === 0 && <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (occasion.trim()) setStep(1); }}>
-          {OCCASIONS.map(item => <button type="button" key={item} className={button} onClick={() => { setOccasion(item); setStep(1); }}>{item}</button>)}
-          <label className="block text-sm font-medium text-stone-800">
-            Something else
-            <input
-              aria-label="Something else coming up"
-              value={occasion}
-              maxLength={500}
-              onChange={event => setOccasion(event.target.value)}
-              placeholder="A dinner, a trip, a photo shoot"
-              className={button + ' mt-2'}
-            />
-          </label>
-          <button className={primary} disabled={!occasion.trim()}>Continue</button>
-        </form>}
-        {step === 1 && <div className="space-y-4">
-          <p className="text-stone-600 break-words">{occasion}</p>
-          {topic.choices.map(([label, sentence]) => <button type="button" className={button} key={label} onClick={() => choose(label, sentence)}>{label}</button>)}
-          <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (ownWords) choose(ownWords, `${topic.own} ${ownWords.replace(/[.!?]?$/, (end) => end || '.')}`); }}>
-            <label className="block text-sm font-medium text-stone-800">
-              In your own words
-              <input value={customPriority} maxLength={120} onChange={event => setCustomPriority(event.target.value)} className={button + ' mt-2'} />
-            </label>
-            <button className={primary} disabled={!ownWords}>Continue</button>
-          </form>
-        </div>}
-        {step === 2 && <div className="space-y-4">
-          <p className="text-sm text-stone-700">You’ll hear how Roz would approach it first. Nothing goes ahead until you say so.</p>
-          <label className="block text-sm font-medium text-stone-800">
-            Change anything you like
-            <textarea
-              aria-label="Message to Style Forage"
-              value={messageDraft}
-              maxLength={700}
-              onChange={event => setMessageDraft(event.target.value)}
-              className="mt-2 min-h-28 w-full rounded-2xl border border-stone-300 bg-white p-4 text-base font-normal leading-relaxed text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
-            />
-          </label>
-          <button className={primary} disabled={!messageDraft.trim()} onClick={() => onDone(messageDraft.trim(), { ...preset, priority }, occasion.trim())}>Text Style Forage</button>
-        </div>}
+        <div
+          role="progressbar"
+          aria-label="Progress"
+          aria-valuemin={1}
+          aria-valuemax={STEPS}
+          aria-valuenow={step + 1}
+          aria-valuetext={`Step ${step + 1} of ${STEPS}`}
+          className="h-[3px] overflow-hidden bg-brand-100"
+        >
+          <div
+            className="h-full origin-left bg-brand transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"
+            style={{ transform: `scaleX(${(step + 1) / STEPS})` }}
+          />
+        </div>
       </div>
-    </div>, document.body
+
+      {/* overflow-x-clip: the lines come in from the side */}
+      <div className="flex-1 overflow-x-clip px-5 pt-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pt-[clamp(2.5rem,9vh,6rem)]">
+        <div key={step} className={cn('quiz-step mx-auto w-full max-w-[560px]', leaving && 'is-leaving')} style={{ '--dir': dir } as React.CSSProperties}>
+          <div className="quiz-in" style={line(0)}>
+            <h2 ref={heading} id="get-ready-title" tabIndex={-1} className="text-balance font-serif text-[clamp(2.1rem,8vw,3rem)] font-semibold leading-[1.05] outline-none">{title}</h2>
+            {step === 1 && <p className="mt-3 break-words text-[15px] leading-snug text-stone-600">{occasion}</p>}
+          </div>
+
+          {step === 0 && (
+            <Choices
+              options={OCCASIONS}
+              chosen={occasion}
+              onPick={(label) => { setOwnOccasion(''); pickOccasion(label, PICK_MS); }}
+              ownLabel="Something else"
+              own={ownOccasion}
+              onOwn={setOwnOccasion}
+              onOwnSubmit={() => pickOccasion(ownOccasion.trim())}
+              maxLength={500}
+              placeholder="A dinner, a trip, a photo shoot"
+            />
+          )}
+
+          {step === 1 && (
+            <Choices
+              options={topic.choices.map(([label]) => label)}
+              chosen={priority}
+              onPick={(label) => { setOwnPriority(''); pickPriority(label, topic.choices.find(([l]) => l === label)![1], PICK_MS); }}
+              ownLabel="In your own words"
+              own={ownPriority}
+              onOwn={setOwnPriority}
+              onOwnSubmit={() => pickPriority(ownPriority.trim(), `${topic.own} ${endSentence(ownPriority.trim())}`)}
+              maxLength={120}
+            />
+          )}
+
+          {step === 2 && (
+            <>
+              <div className="quiz-in mt-5 flex items-center gap-3" style={line(1)}>
+                <RozAvatar className="h-10 w-10" />
+                <p className="text-[15px] leading-relaxed text-stone-700">You’ll hear how Roz would approach it first. Nothing goes ahead until you say so.</p>
+              </div>
+              <label className="quiz-in mt-8 block text-[14px] font-semibold" style={line(2)}>
+                Change anything you like
+                <textarea
+                  aria-label="Message to Style Forage"
+                  value={messageDraft}
+                  maxLength={700}
+                  onChange={(e) => setMessageDraft(e.target.value)}
+                  className="mt-2 block min-h-40 w-full rounded-2xl border border-stone-300 bg-white p-4 text-[16px] font-normal leading-relaxed hover:border-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/25"
+                />
+              </label>
+              <div className="quiz-in mt-4" style={line(3)}>
+                <Button size="xl" fullWidth disabled={!messageDraft.trim()} onClick={() => onDone(messageDraft.trim(), { ...preset, priority }, occasion.trim())}>
+                  <MessageCircle size={18} aria-hidden />
+                  Text Style Forage
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 };

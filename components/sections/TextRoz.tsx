@@ -260,7 +260,7 @@ interface ComposerProps {
   buttonLabel?: string;
 }
 
-/** Ask the page to start a chat (the three quick questions, then the text), e.g. from a membership card */
+/** Ask the page to start a chat (two quick questions, then the drafted note), e.g. from a membership card */
 export const START_CHAT_EVENT = 'sf-start-chat';
 export interface StartChat {
   /** Their first line, e.g. "Help me get ready for the year ahead." */
@@ -353,7 +353,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
 
   const launch = (e: React.FormEvent) => {
     e.preventDefault();
-    // Always straight to the three quick taps (who, when, what they need most), then the text opens.
+    // Always straight to the questions (what's coming up, how they want to come across), then the drafted note.
     // The floating pill too.
     onExpand?.();
     setSheetOpen(true);
@@ -413,148 +413,156 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   const field =
     'w-full h-12 px-5 rounded-full border border-stone-200 bg-white text-base text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500';
 
-  if (step === 'sent') {
-    return (
-      <div {...marker} className="flex items-start gap-3 rounded-3xl bg-white border border-stone-200 p-5 shadow-lg" role="status">
-        <Check className="text-brand-600 flex-shrink-0 mt-0.5" size={22} />
-        <div>
-          <p className="font-medium text-stone-900">Check your phone.</p>
-          <p className="text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === 'direct') {
-    return (
-      <div {...marker} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3">
-        <div className="flex items-start justify-between gap-3">
+  const view = () => {
+    if (step === 'sent') {
+      return (
+        <div {...marker} className="flex items-start gap-3 rounded-3xl bg-white border border-stone-200 p-5 shadow-lg" role="status">
+          <Check className="text-brand-600 flex-shrink-0 mt-0.5" size={22} />
           <div>
-            <p className="font-medium text-stone-900">Text Style Forage at {ROZ_NUMBER_LABEL}</p>
-            <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
+            <p className="font-medium text-stone-900">Check your phone.</p>
+            <p className="text-sm text-stone-500 mt-1">We just texted you about “{message.length > 60 ? `${message.slice(0, 60)}…` : message}”</p>
           </div>
-          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 flex-shrink-0 cursor-pointer">
-            <span className="link-thread link-thread-rest">Edit</span>
-          </button>
         </div>
-        <p className="rounded-2xl bg-stone-50 px-4 py-3 text-stone-800">“{message}”</p>
-        <div className="grid sm:grid-cols-2 gap-3">
-          <a
-            href={`sms:${ROZ_NUMBER}?&body=${encodeURIComponent(message)}`}
-            className="h-12 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <MessageCircle size={18} />
-            Open Messages
-          </a>
-          <button
-            type="button"
-            onClick={copyMessage}
-            className="site-outline-button h-12 text-base"
-          >
-            {copied ? <Check size={18} /> : <Copy size={18} />}
-            {copied ? 'Copied' : 'Copy message'}
-          </button>
-        </div>
-      </div>
-    );
-  }
+      );
+    }
 
-  if (step === 'number') {
-    return (
-      <form {...marker} onSubmit={submitNumber} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3" noValidate>
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-medium text-stone-900">Where should Roz text you?</p>
-            <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
-          </div>
-          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 flex-shrink-0 cursor-pointer">
-            <span className="link-thread link-thread-rest">Edit</span>
-          </button>
-        </div>
-        <div className="grid sm:grid-cols-[0.7fr_1fr] gap-3">
-          <input aria-label="First name" className={field} placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" />
-          <input aria-label="Mobile number" className={field} type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} required autoFocus />
-        </div>
-        <label className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-500 cursor-pointer">
-          <input type="checkbox" className="mt-0.5 cursor-pointer accent-brand" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>
-            Text me about my request. Style Forage uses an AI assistant, and Roz reviews its replies. Message and data rates may
-            apply. Reply STOP to opt out anytime.
-          </span>
-        </label>
-        {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-        <button
-          type="submit"
-          disabled={sending || !phone.trim() || !consent}
-          className="w-full h-14 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-        >
-          {sending ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} />}
-          Text me
-        </button>
-      </form>
-    );
-  }
-
-  return (
-    <div {...marker} ref={boxRef} className={collapsed ? '' : 'space-y-4'}>
-      <form
-        onSubmit={launch}
-        className={`rounded-3xl border transition-[background-color,border-color,box-shadow,padding] duration-300 motion-reduce:transition-none ${
-          collapsed
-            ? 'bg-transparent border-transparent shadow-none p-0'
-            : 'bg-white border-stone-200 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] p-2 md:p-2.5'
-        }`}
-      >
-        <div className={`flex flex-col sm:flex-row sm:items-center ${stackOnDesktop ? 'lg:flex-col lg:items-stretch' : ''} ${collapsed ? 'gap-0' : 'gap-2'}`}>
-          {/* Collapses to nothing for the floating pill, then opens up (height on phones, width on wider screens) */}
-          <div
-            className={`grid flex-1 min-w-0 transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
-              collapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
-            }`}
-            aria-hidden={collapsed || undefined}
-          >
-            <div className="relative min-h-0 overflow-hidden">
-              <label htmlFor={inputId} className="sr-only">What do you need help with?</label>
-              <textarea
-                id={inputId}
-                rows={2}
-                tabIndex={collapsed ? -1 : undefined}
-                value={draft}
-                onChange={(e) => setDraft(e.target.value.slice(0, 500))}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    (e.currentTarget.form as HTMLFormElement).requestSubmit();
-                  }
-                }}
-                className="block w-full resize-none bg-transparent px-4 py-3 text-base md:text-lg text-stone-900 leading-snug focus:outline-none cursor-text"
-              />
-              {!typing && (
-                <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
-                  {PREFIX}
-                  <span className="font-semibold text-stone-900">{typed}</span>
-                  <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-brand-600 animate-pulse motion-reduce:animate-none" />
-                </div>
-              )}
+    if (step === 'direct') {
+      return (
+        <div {...marker} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="font-medium text-stone-900">Text Style Forage at {ROZ_NUMBER_LABEL}</p>
+              <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
             </div>
+            <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 flex-shrink-0 cursor-pointer">
+              <span className="link-thread link-thread-rest">Edit</span>
+            </button>
           </div>
+          <p className="rounded-2xl bg-stone-50 px-4 py-3 text-stone-800">“{message}”</p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <a
+              href={`sms:${ROZ_NUMBER}?&body=${encodeURIComponent(message)}`}
+              className="h-12 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <MessageCircle size={18} />
+              Open Messages
+            </a>
+            <button
+              type="button"
+              onClick={copyMessage}
+              className="site-outline-button h-12 text-base"
+            >
+              {copied ? <Check size={18} /> : <Copy size={18} />}
+              {copied ? 'Copied' : 'Copy message'}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (step === 'number') {
+      return (
+        <form {...marker} onSubmit={submitNumber} className="rounded-3xl bg-white border border-stone-200 p-4 md:p-5 shadow-lg space-y-3" noValidate>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="font-medium text-stone-900">Where should Roz text you?</p>
+              <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
+            </div>
+            <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 flex-shrink-0 cursor-pointer">
+              <span className="link-thread link-thread-rest">Edit</span>
+            </button>
+          </div>
+          <div className="grid sm:grid-cols-[0.7fr_1fr] gap-3">
+            <input aria-label="First name" className={field} placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" />
+            <input aria-label="Mobile number" className={field} type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} required autoFocus />
+          </div>
+          <label className="flex items-start gap-2.5 text-xs leading-relaxed text-stone-500 cursor-pointer">
+            <input type="checkbox" className="mt-0.5 cursor-pointer accent-brand" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+            <span>
+              Text me about my request. Style Forage uses an AI assistant, and Roz reviews its replies. Message and data rates may
+              apply. Reply STOP to opt out anytime.
+            </span>
+          </label>
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
           <button
             type="submit"
-            className={`px-3 sm:px-6 rounded-full bg-brand text-white text-sm sm:text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer text-balance ${
-              collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
-            }`}
+            disabled={sending || !phone.trim() || !consent}
+            className="w-full h-14 rounded-full bg-brand text-white text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            <MessageCircle size={18} />
-            <span>{buttonLabel}</span>
+            {sending ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} />}
+            Text me
           </button>
-        </div>
-      </form>
+        </form>
+      );
+    }
+
+    return (
+      <div {...marker} ref={boxRef} className={collapsed ? '' : 'space-y-4'}>
+        <form
+          onSubmit={launch}
+          className={`rounded-3xl border transition-[background-color,border-color,box-shadow,padding] duration-300 motion-reduce:transition-none ${
+            collapsed
+              ? 'bg-transparent border-transparent shadow-none p-0'
+              : 'bg-white border-stone-200 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] p-2 md:p-2.5'
+          }`}
+        >
+          <div className={`flex flex-col sm:flex-row sm:items-center ${stackOnDesktop ? 'lg:flex-col lg:items-stretch' : ''} ${collapsed ? 'gap-0' : 'gap-2'}`}>
+            {/* Collapses to nothing for the floating pill, then opens up (height on phones, width on wider screens) */}
+            <div
+              className={`grid flex-1 min-w-0 transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
+                collapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+              }`}
+              aria-hidden={collapsed || undefined}
+            >
+              <div className="relative min-h-0 overflow-hidden">
+                <label htmlFor={inputId} className="sr-only">What do you need help with?</label>
+                <textarea
+                  id={inputId}
+                  rows={2}
+                  tabIndex={collapsed ? -1 : undefined}
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value.slice(0, 500))}
+                  onFocus={() => setFocused(true)}
+                  onBlur={() => setFocused(false)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      (e.currentTarget.form as HTMLFormElement).requestSubmit();
+                    }
+                  }}
+                  className="block w-full resize-none bg-transparent px-4 py-3 text-base md:text-lg text-stone-900 leading-snug focus:outline-none cursor-text"
+                />
+                {!typing && (
+                  <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
+                    {PREFIX}
+                    <span className="font-semibold text-stone-900">{typed}</span>
+                    <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-brand-600 animate-pulse motion-reduce:animate-none" />
+                  </div>
+                )}
+              </div>
+            </div>
+            <button
+              type="submit"
+              className={`px-3 sm:px-6 rounded-full bg-brand text-white text-sm sm:text-base font-medium hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer text-balance ${
+                collapsed ? 'h-14 w-full shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]' : 'h-14 sm:h-12'
+              }`}
+            >
+              <MessageCircle size={18} />
+              <span>{buttonLabel}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  };
+
+  // Beside the box, not inside it: the box changes as they send, and the questions need to stay to fade out
+  return (
+    <>
+      {view()}
       <GetReadySheet
         open={sheetOpen}
         request={request}
-        assistant={!!info?.enabled}
         preset={preset}
         onClose={() => {
           setSheetOpen(false);
@@ -563,7 +571,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
         }}
         onDone={send}
       />
-    </div>
+    </>
   );
 };
 

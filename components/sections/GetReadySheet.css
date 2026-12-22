@@ -1,0 +1,18 @@
+/* The full-screen questions (GetReadySheet.tsx). Moving on, the answered screen leaves to the left and the next one
+   arrives from the right, line after line; Back runs the other way. --dir is 1 going on and -1 going back, --i is the
+   line's place. The leaving time is LEAVE_MS in GetReadySheet.tsx: change both together. */
+@keyframes quiz-in { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 24px)); } to { opacity: 1; transform: none; } }
+.quiz-in { animation: quiz-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 40ms) both; }
+
+.quiz-step { transition: none; }
+.quiz-step.is-leaving {
+  opacity: 0;
+  transform: translateX(calc(var(--dir, 1) * -24px));
+  pointer-events: none;
+  transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-in { animation: none; }
+  .quiz-step.is-leaving { transition: none; transform: none; }
+}
