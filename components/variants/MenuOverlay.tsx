@@ -9,9 +9,12 @@ import { Wordmark } from './FoilMark';
 export interface MenuItem { href: string; label: string; note?: string; current?: 'location' | 'page' }
 
 /**
- * The top bar's menu below 1280px: a full-screen leather panel. The panel fades in while its rows rise into place one
- * after another (32px, 60ms apart), then the Women / Men switch and the text button. Closing fades it all at once.
- * Reduced motion: it opens and closes without moving.
+ * The top bar's menu below 1280px, and the only one: a full-screen white panel. The Women / Men switch comes first, then
+ * the numbered links, with the text button at the foot. The panel fades in while they rise into place one after another
+ * (32px, 60ms apart). Closing fades it all at once. Reduced motion: it opens and closes without moving.
+ *
+ * This design was chosen, and has been lost twice in rewrites and unmerged branches. Don't swap it for a dropdown, a drawer or a
+ * dark panel; its pattern is in docs/design-system.md, "The phone menu". Change both together.
  */
 export const MenuOverlay: React.FC<{
   id: string;
@@ -69,7 +72,7 @@ export const MenuOverlay: React.FC<{
     ),
     style: open ? { transitionDelay: `${50 + i * 60}ms` } : undefined,
   });
-  const cta = 'flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-white/40 text-[16px] font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-brand-900 active:bg-brand-100 md:max-w-sm';
+  const cta = 'flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-brand text-[16px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)] transition-[translate,background-color] duration-200 hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-0 motion-reduce:hover:translate-y-0 md:max-w-sm';
   const ctaText = <><MessageCircle size={18} aria-hidden />Text Style Forage</>;
 
   return (
@@ -81,7 +84,7 @@ export const MenuOverlay: React.FC<{
       aria-label="Menu"
       aria-hidden={!open}
       className={cn(
-        'mobile-menu-leather fixed inset-0 flex flex-col overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] text-white duration-300 ease-out motion-reduce:transition-none xl:hidden',
+        'fixed inset-0 flex flex-col overflow-y-auto overscroll-contain bg-white pb-[env(safe-area-inset-bottom)] text-stone-900 duration-300 ease-out motion-reduce:transition-none xl:hidden',
         open ? 'pointer-events-auto visible opacity-100 transition-opacity' : 'pointer-events-none invisible opacity-0 transition-[opacity,visibility]',
       )}
     >
@@ -94,44 +97,43 @@ export const MenuOverlay: React.FC<{
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="-mr-2 grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors hover:bg-white/10"
+          className="-mr-2 grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors hover:bg-stone-900/[0.05]"
         >
           <X size={22} aria-hidden />
         </button>
       </div>
 
+      <div {...rise(0)}>
+        <div className="px-5 pt-3 sm:px-8 lg:px-10">
+          <ImagePreferenceToggle className="md:max-w-sm [&_button]:min-h-11" />
+        </div>
+      </div>
+
       <nav aria-label="Menu" className="px-5 pt-3 sm:px-8 lg:px-10">
         <ul>
           {items.map((item, i) => (
-            <li key={item.label} {...rise(i)}>
+            <li key={item.label} {...rise(i + 1)}>
               <a
                 href={item.href}
                 onClick={onClose}
                 aria-current={item.current}
-                className="group flex min-h-[72px] items-center gap-4 border-b border-white/15 py-3.5"
+                className="group flex min-h-[72px] items-center gap-4 border-b border-stone-200 py-3.5"
               >
-                <span aria-hidden className="w-6 shrink-0 text-[12px] font-medium tabular-nums tracking-[0.12em] text-brand-300">
+                <span aria-hidden className="w-6 shrink-0 text-[12px] font-medium tabular-nums tracking-[0.12em] text-brand-600">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={cn('block font-serif text-[clamp(1.75rem,7vw,2.4rem)] font-semibold leading-none transition-colors duration-200', item.current ? 'text-white' : 'text-white/85 group-hover:text-white')}>
+                  <span className={cn('block font-serif text-[clamp(1.75rem,7vw,2.4rem)] font-semibold leading-none transition-colors duration-200', item.current ? 'text-brand-600' : 'text-stone-900 group-hover:text-brand-600')}>
                     {item.label}
                   </span>
-                  {item.note && <span className="mt-1.5 block text-[14px] leading-snug text-brand-200">{item.note}</span>}
+                  {item.note && <span className="mt-1.5 block text-[14px] leading-snug text-stone-600">{item.note}</span>}
                 </span>
-                <ArrowRight size={20} aria-hidden className="shrink-0 text-brand-300 transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-white motion-reduce:group-hover:translate-x-0" />
+                <ArrowRight size={20} aria-hidden className="shrink-0 text-brand-600 transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-brand-700 motion-reduce:group-hover:translate-x-0" />
               </a>
             </li>
           ))}
         </ul>
       </nav>
-
-      <div {...rise(items.length)}>
-        <div className="px-5 pt-7 sm:px-8 lg:px-10">
-          <p className="mb-2.5 text-[14px] text-brand-200">Show photos of</p>
-          <ImagePreferenceToggle dark className="max-w-sm [&_button]:min-h-11" />
-        </div>
-      </div>
 
       <div className="mt-auto">
         <div {...rise(items.length + 1)}>

@@ -186,10 +186,7 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
-- `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the top bar's menu below 1280px, on every main-site page. A
-  full-screen dark blue leather panel (`.mobile-menu-leather`) with numbered serif links, the Women / Men switch and the
-  text button. The panel fades in over 300ms while the rows rise 32px one after another, 60ms apart; reduced motion
-  shows it in place. Each link's small line is `note` in the page's nav list. Don't go back to a small dropdown.
+- `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
   drawing (`markArt.ts`); don't redraw it. The lower apple's line has square ends,
@@ -210,6 +207,30 @@ Other rules:
 - Every image has alt text that says what's in it; decorative images use `alt=""`.
 - The share image is `public/images/share-home.jpg` (1200×630); update its alt text and `?v=` in `index.html` when
   it changes.
+
+## The phone menu
+
+`MenuOverlay` (`components/variants/MenuOverlay.tsx`), opened by the menu button in `TopBar`, on every main-site page
+below 1280px (phones, tablets, small laptops). **This is a settled design: keep it.** It has been lost twice, when the home
+page was rewritten and when the branch that restored it was never merged, and put back each time. Don't replace it with a dropdown, a side drawer or a dark panel, and
+after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px and check it against this list.
+
+| Part | Pattern |
+| --- | --- |
+| Panel | Covers the whole screen, plain `white`; no leather, texture or navy (the old look) |
+| Top row | The black wordmark and a close button, where the bar has its wordmark and menu button |
+| 1. Women / Men switch | First, above the links, with no label over it (it has a name for screen readers). 44px tall |
+| 2. Links | One per row, at least 72px tall, with `stone-200` lines between: number (`brand-600`, 01, 02…), serif label (`stone-900`, 28–38px), a small line under it (`stone-600`, 14px), arrow (`brand-600`) |
+| Current page or section, and hover | The label turns `brand-600`; on hover the arrow also moves 4px |
+| 3. Text Style Forage | At the foot of the screen: the solid brand pill, 56px, the only filled button |
+
+- Motion: the panel fades in over 300ms while the switch, each link and the button rise 32px into place one after
+  another, 60ms apart, 500ms each on the house easing. This rise is what makes the menu; a plain fade is not enough. Closing
+  fades everything together. Reduced motion shows it in place at once.
+- Behaviour: the page behind stays still (`overflow` on `<html>`, never the body, which would break sticky parts); focus
+  moves to Close, stays inside, and goes back to the menu button; Escape closes it; so does widening past 1280px.
+- Content: the links are the page's own nav list (`HOME_NAV`, `SERVICE_NAV`). A new link needs a `note`, its small line:
+  under about 30 characters, so it stays on one line.
 
 ## Voice and copy
 
