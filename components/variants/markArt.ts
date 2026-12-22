@@ -1,9 +1,6 @@
 /**
- * The logo's art as live paths, for the footer's page-wide mark (ReachMark.tsx): the fruit, and the hand in two poses.
- * Same drawings and coordinates as /images/mark/two-apples.svg and hand.svg, rounded to a tenth of a unit.
- *
- * The hand opens by bending, not by swapping drawings: each point of the outline belongs to a finger, and turns about
- * that finger's knuckle by more the nearer it is to the tip. handAt(0) is the logo's own drawing, untouched.
+ * The logo's art as live paths, for the footer's page-wide mark (ReachMark.tsx). Same drawings and coordinates as
+ * /images/mark/two-apples.svg and hand.svg, rounded to a tenth of a unit.
  */
 
 /** The fruit's filled line work, drawn with a 10-unit outline */
@@ -26,48 +23,5 @@ const HAND = [
   'M187.2 303.7C185.6 302.9 184.6 305.3 184.1 307C179.9 321.7 240.3 340.9 251.4 348.3C254.9 350.5 262.9 349.7 269.7 355.8C275 360.7 306.6 397.7 309.4 398.3L309.9 397.7C313.2 390.6 314.7 383.3 312 375.6C308.5 365.7 298 351.4 283.9 338.7C275.7 331.5 267 324.1 256 320.2C233.9 312.2 212.4 315.2 187.2 303.7Z',
   'M237.2 214.2C225.4 239.2 259.9 274.7 266.2 279C263.9 302.2 264.4 304.2 268.1 321.4C280.4 327.7 285.9 336.2 294 344L295.8 345.6L298.6 347.5C299.4 344.7 299.2 307.5 291.2 283.2C282 255.6 258.8 233.2 248.7 222.1C247.2 220.4 239.2 215.6 237.2 214.2Z',
 ];
-
-type Finger = { knuckle: [number, number]; turn: number; reach: (x: number, y: number) => number };
-const smooth = (from: number, to: number, v: number) => {
-  const t = Math.min(1, Math.max(0, (v - from) / (to - from)));
-  return t * t * (3 - 2 * t);
-};
-// `turn`: degrees at the fingertip when open, clockwise. `reach`: 0 at the knuckle, 1 at the tip.
-const thumb: Finger = { knuckle: [168, 440], turn: -11, reach: (_x, y) => smooth(430, 325, y) };
-const index: Finger = { knuckle: [262, 348], turn: 9, reach: (x) => smooth(262, 190, x) };
-const long: Finger = { knuckle: [288, 345], turn: 11, reach: (_x, y) => smooth(345, 235, y) };
-
-/** Which finger each point belongs to, by outline and position along it; the rest of the hand stays still */
-const fingerOf = (outline: number, i: number): Finger | null => {
-  if (outline === 0) return i <= 3 || i >= 26 ? long : i >= 14 && i <= 17 ? thumb : i >= 19 && i <= 25 ? index : null;
-  if (outline === 1) return i <= 1 || i >= 34 ? thumb : null;
-  if (outline === 3) return index;
-  if (outline === 4) return long;
-  return null;
-};
-
-type Point = { x: number; y: number; dx: number; dy: number };
-const OUTLINES = HAND.map((d, outline) =>
-  (d.match(/[MLC][^MLCZ]*/g) ?? []).map((seg, i) => {
-    const n = (seg.match(/-?[\d.]+/g) ?? []).map(Number);
-    const points: Point[] = [];
-    for (let k = 0; k < n.length; k += 2) {
-      const [x, y] = [n[k], n[k + 1]];
-      // A curve's first handle moves with the point it leaves from
-      const f = fingerOf(outline, n.length === 6 && k === 0 ? i - 1 : i);
-      const a = f ? (f.turn * f.reach(x, y) * Math.PI) / 180 : 0;
-      const [cx, cy] = f ? f.knuckle : [x, y];
-      const [rx, ry] = [x - cx, y - cy];
-      points.push({ x, y, dx: rx * Math.cos(a) - ry * Math.sin(a) - rx, dy: rx * Math.sin(a) + ry * Math.cos(a) - ry });
-    }
-    return { cmd: seg[0], points };
-  }),
-);
-
-/** The hand `open` from 0 (holding, the logo) to 1 (open), moved down by `drop` units. */
-export const handAt = (open: number, drop = 0): { silhouette: string; lines: string } => {
-  const paths = OUTLINES.map((o) =>
-    `${o.map(({ cmd, points }) => cmd + points.map((p) => `${(p.x + p.dx * open).toFixed(1)} ${(p.y + p.dy * open + drop).toFixed(1)}`).join(' ')).join('')}Z`,
-  );
-  return { silhouette: paths[0], lines: paths.join('') };
-};
+export const HAND_SILHOUETTE = HAND[0];
+export const HAND_LINES = HAND.join('');

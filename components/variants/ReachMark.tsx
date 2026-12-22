@@ -1,11 +1,11 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { cn } from '../../utils/cn';
 import { useReducedMotion } from '../sections/year/yearData';
-import { FRUIT, FRUIT_STROKE, handAt } from './markArt';
+import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
 
 /**
- * The wordmark at page width, for the footer. As it comes on screen the hand rises from the page's bottom edge, opens as
- * it nears the fruit, and closes to touch it; the fruit gives a little. Off screen it resets, so it plays again next time.
+ * The wordmark at page width, for the footer. As it comes on screen the hand rises from the page's bottom edge to
+ * take hold of the fruit. Off screen it resets, so it plays again next time.
  *
  * Fruit and hand are cut out of one sheet of foil that never moves, so the gold runs unbroken from one into the other,
  * even while the hand is on its way. The hand's silhouette is cut out of the fruit, so the fruit never shows through it
@@ -20,34 +20,19 @@ const FOIL: [number, string][] = [[0, '#6f561c'], [0.22, '#a98a3a'], [0.4, '#d8b
 const BRIGHT: [number, string][] = [[0, '#cfa94a'], [0.22, '#e0c169'], [0.4, '#f0d98e'], [0.48, '#fff0b8'], [0.56, '#ecd183'], [0.72, '#d6b255'], [0.86, '#cfa94a'], [1, '#ecd183']];
 const SHEET = { x: -40, y: -40, width: 440, height: 780 };
 
-const DURATION = 1600;
-const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
-const inOut = (t: number) => t * t * (3 - 2 * t);
-const out = (t: number) => 1 - (1 - t) ** 3;
-
-/** Where everything is, `t` from 0 (hand out of sight) to 1 (the logo) */
-const frameAt = (t: number) => ({
-  drop: 360 * (1 - out(part(t, 0, 0.6))) + 30 * (1 - inOut(part(t, 0.58, 0.9))),
-  open: inOut(part(t, 0.22, 0.56)) * (1 - inOut(part(t, 0.66, 0.92))),
-  lift: Math.sin(Math.PI * part(t, 0.84, 1)) * 5,
-});
+const DURATION = 1300;
+const HIDDEN = 400; // how far down the hand starts, in art units: out of sight below the page's edge
+/** The hand's offset, `t` from 0 (out of sight) to 1 (the logo): quick off the mark, then a long settle, like the house easing */
+const dropAt = (t: number) => HIDDEN * (1 - t) ** 4;
 
 export const ReachMark: React.FC<{ bright?: boolean; className?: string }> = ({ bright, className }) => {
   const id = useId().replace(/:/g, '');
   const reduced = useReducedMotion();
   const box = useRef<HTMLSpanElement>(null);
-  const fruit = useRef<SVGGElement>(null);
-  const silhouette = useRef<SVGPathElement>(null);
-  const lines = useRef<SVGPathElement>(null);
+  const hand = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const draw = (t: number) => {
-      const { drop, open, lift } = frameAt(t);
-      const hand = handAt(open, drop);
-      silhouette.current?.setAttribute('d', hand.silhouette);
-      lines.current?.setAttribute('d', hand.lines);
-      fruit.current?.setAttribute('transform', `translate(0 ${(-lift).toFixed(2)})`);
-    };
+    const draw = (t: number) => hand.current?.setAttribute('transform', `translate(0 ${dropAt(t).toFixed(2)})`);
     if (reduced) {
       draw(1);
       return;
@@ -81,7 +66,6 @@ export const ReachMark: React.FC<{ bright?: boolean; className?: string }> = ({ 
     };
   }, [reduced]);
 
-  const start = handAt(0, frameAt(0).drop);
   return (
     // The same optical spacing as Wordmark (FoilMark.tsx)
     <span ref={box} className={cn('flex items-center whitespace-nowrap', className)}>
@@ -97,12 +81,14 @@ export const ReachMark: React.FC<{ bright?: boolean; className?: string }> = ({ 
               <image href="/images/mark/foil-grain.png" width="170" height="170" />
             </pattern>
             <mask id={`${id}m`} maskUnits="userSpaceOnUse" {...SHEET}>
-              <g ref={fruit} strokeLinejoin="round" strokeLinecap="round" stroke="#fff">
+              <g strokeLinejoin="round" strokeLinecap="round" stroke="#fff">
                 <path d={FRUIT} fill="#fff" strokeWidth="10" />
                 <path d={FRUIT_STROKE} fill="none" strokeWidth="19" />
               </g>
-              <path ref={silhouette} d={start.silhouette} fill="#000" />
-              <path ref={lines} d={start.lines} fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+              <g ref={hand} transform={`translate(0 ${HIDDEN})`}>
+                <path d={HAND_SILHOUETTE} fill="#000" />
+                <path d={HAND_LINES} fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+              </g>
             </mask>
           </defs>
           <g mask={`url(#${id}m)`}>

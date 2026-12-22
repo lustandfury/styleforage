@@ -1,10 +1,10 @@
 /* The footer options' layout (FootOptions.tsx): goes, or moves to index.css, with the option that's chosen. */
 
 /* The page-wide mark, the last thing on the page: links above it, small print either side of the wrist. All sizes follow
-   the wordmark's own size, --m. The stage ends at the wrist's narrowest point, just before the drawing
-   turns out into its cuff (y 586 in the art): any taller and the arm's end shows. */
+   the wordmark's own size, --m. The stage ends a little above the wrist's narrowest point. The drawing
+   turns out into its cuff at y 586 in the art, --m * 2.44: any taller than that and the arm's end shows. */
 .reach { --m: 10.42cqw; position: relative; display: flex; flex-direction: column; }
-.reach-stage { height: calc(var(--m) * 2.42); }
+.reach-stage { height: calc(var(--m) * 2.26); }
 .reach-mark { font-size: var(--m); line-height: 1; margin-right: -0.14em; }
 .reach-links { display: flex; justify-content: space-between; order: -1; margin-bottom: 48px; }
 .reach-minor { display: flex; gap: 28px; order: -1; margin-bottom: 32px; }
