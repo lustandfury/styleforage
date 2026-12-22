@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Instagram } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Instagram, Linkedin } from 'lucide-react';
 import { cn } from '../../utils/cn';
-import { useReducedMotion } from '../sections/year/yearData';
 import { Wordmark } from './FoilMark';
+import { ReachMark } from './ReachMark';
 import { RETAINER } from './shared';
 import './FootOptions.css';
 
@@ -16,7 +16,6 @@ import './FootOptions.css';
  */
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
-const INSTAGRAM = 'https://instagram.com/styleforage';
 const year = new Date().getFullYear();
 const EASE = 'ease-[cubic-bezier(0.2,0.8,0.2,1)]';
 const wordmarkType = 'font-serif font-semibold uppercase tracking-[0.14em]';
@@ -33,37 +32,32 @@ const ABOUT = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const external = { href: INSTAGRAM, target: '_blank', rel: 'noopener noreferrer' };
-const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
-
-/** True while at least `amount` of the element is on screen, so an entrance replays each time the reader comes back to it. */
-function useOnScreen<T extends Element>(amount: number) {
-  const ref = useRef<T>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOn(e.intersectionRatio >= amount), { threshold: [0, amount] });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [amount]);
-  return [ref, on] as const;
-}
+const SOCIAL = [
+  { href: 'https://instagram.com/styleforage', label: 'Instagram', Icon: Instagram, whose: '' },
+  { href: 'https://www.linkedin.com/in/roslyn-costanzo-12a12649/', label: 'LinkedIn', Icon: Linkedin, whose: 'Roz’s profile, ' },
+];
+/** Instagram, with Roz's LinkedIn under it */
+const Social: React.FC<{ className?: string; link: string }> = ({ className, link }) => (
+  <ul className={className}>
+    {SOCIAL.map(({ href, label, Icon, whose }) => (
+      <li key={href}>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+          <Icon size={15} aria-hidden />{label}<span className="sr-only"> ({whose}opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+);
 
 /* ------------------------------------------------------------------ 1 */
 
-/** The page-wide wordmark, its hand rising from the page's bottom edge once the mark is on screen. `fill` is the colour behind it. */
-const ReachMark: React.FC<{ fill: string; bright?: boolean; className: string }> = ({ fill, bright, className }) => {
-  const [ref, on] = useOnScreen<HTMLDivElement>(0.55);
-  const reduced = useReducedMotion();
-  return (
-    <div ref={ref} className="reach-stage">
-      <a href="/" aria-label="Style Forage, home" className={cn(wordmarkType, 'reach-mark block', className)}>
-        <Wordmark tone={bright ? 'foil-bright' : 'foil'} hand={on || reduced} handFill={fill} />
-      </a>
-    </div>
-  );
-};
+const Mark: React.FC<{ bright?: boolean; className: string }> = ({ bright, className }) => (
+  <div className="reach-stage">
+    <a href="/" aria-label="Style Forage, home" className={cn(wordmarkType, 'reach-mark block', className)}>
+      <ReachMark bright={bright} />
+    </a>
+  </div>
+);
 
 export const FootReach: React.FC = () => {
   const link = 'inline-flex min-h-[44px] items-center gap-2 text-[16px] text-stone-700 underline-offset-[6px] transition-colors hover:text-brand-600 hover:underline lg:min-h-[38px]';
@@ -73,7 +67,7 @@ export const FootReach: React.FC = () => {
       <div className={wrap}>
         <div className="[container-type:inline-size]">
           <div className="reach">
-            <ReachMark fill="var(--color-sand-50)" className="text-stone-900" />
+            <Mark className="text-stone-900" />
             <nav aria-label="Footer" className="reach-links">
               <div>
                 <h2 className={title}>Get it handled</h2>
@@ -86,10 +80,8 @@ export const FootReach: React.FC = () => {
             </nav>
             <div className="reach-print text-[13px] text-stone-500">
               <p>Toronto &amp; worldwide<br className="lg:hidden" /><span className="hidden lg:inline"> · </span>© {year}</p>
-              <a {...external} className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 transition-colors hover:text-brand-600 hover:underline">
-                <Instagram size={14} aria-hidden />Instagram<NewTab />
-              </a>
             </div>
+            <Social className="reach-social text-stone-500" link="inline-flex min-h-[44px] items-center gap-1.5 text-[16px] underline-offset-4 transition-colors hover:text-brand-600 hover:underline xl:min-h-[28px] xl:text-[13px]" />
           </div>
         </div>
       </div>
@@ -157,19 +149,21 @@ const IndexList: React.FC<{ size: string }> = ({ size }) => {
 const sheet = 'relative z-10 -mt-8 overflow-hidden rounded-t-[32px] bg-brand text-white md:-mt-10 md:rounded-t-[48px]';
 
 export const FootIndex: React.FC = () => {
-  const small = 'inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 transition-colors hover:text-white hover:underline';
+  const small = 'inline-flex min-h-[44px] lg:min-h-[32px] items-center gap-1.5 underline-offset-4 transition-colors hover:text-white hover:underline';
   return (
     <footer data-variant-footer className={sheet}>
       <div className={cn(wrap, 'pt-10 pb-6 md:pt-16 md:pb-8')}>
         <IndexList size="text-[clamp(3.25rem,10vw,8.5rem)]" />
-        <div className="mt-8 flex flex-col gap-x-8 gap-y-2 text-[14px] text-brand-50 md:mt-12 lg:flex-row lg:items-center">
+        <div className="mt-8 flex flex-col gap-x-8 gap-y-2 text-[14px] text-brand-50 md:mt-12 lg:flex-row lg:items-end">
           <a href="/" aria-label="Style Forage, home" className={cn(wordmarkType, 'mr-auto py-2 text-[1.35rem] text-white')}><Wordmark tone="ink" hand={false} /></a>
-          <div className="flex flex-wrap gap-x-7">
-            <a href="/#services" className={small}>What it costs</a>
-            <a href="/#questions" className={small}>Questions</a>
-            <a {...external} className={small}><Instagram size={15} aria-hidden />Instagram<NewTab /></a>
+          <div className="flex gap-x-12">
+            <ul>
+              <li><a href="/#services" className={small}>What it costs</a></li>
+              <li><a href="/#questions" className={small}>Questions</a></li>
+            </ul>
+            <Social link={small} />
           </div>
-          <p>Toronto &amp; worldwide · © {year}</p>
+          <p className="flex min-h-[44px] items-center lg:min-h-[32px]">Toronto &amp; worldwide · © {year}</p>
         </div>
       </div>
     </footer>
@@ -179,24 +173,24 @@ export const FootIndex: React.FC = () => {
 /* ------------------------------------------------------------------ 1 + 2 */
 
 export const FootBoth: React.FC = () => {
-  const small = 'inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 transition-colors hover:text-white hover:underline';
+  const small = 'inline-flex min-h-[44px] lg:min-h-[32px] items-center gap-1.5 underline-offset-4 transition-colors hover:text-white hover:underline';
   return (
     <footer data-variant-footer className={sheet}>
       <div className={cn(wrap, 'pt-8 md:pt-12')}>
         <IndexList size="text-[clamp(2.75rem,7vw,6rem)]" />
         <div className="mt-14 [container-type:inline-size] md:mt-20">
           <div className="reach">
-            <ReachMark bright fill="var(--color-brand)" className="text-white" />
+            <Mark bright className="text-white" />
             {/* Either side of the wrist */}
             <div className="reach-print reach-print-pair text-[14px] text-brand-50">
-              <div>
-                <a href="/#services" className={small}>What it costs</a>
-                <a href="/#questions" className={small}>Questions</a>
+              <div className="lg:flex lg:items-end lg:gap-10">
+                <ul>
+                  <li><a href="/#services" className={small}>What it costs</a></li>
+                  <li><a href="/#questions" className={small}>Questions</a></li>
+                </ul>
+                <p className="flex min-h-[44px] items-center lg:min-h-[32px]">Toronto · © {year}</p>
               </div>
-              <div>
-                <a {...external} className={small}><Instagram size={15} aria-hidden />Instagram<NewTab /></a>
-                <p>Toronto · © {year}</p>
-              </div>
+              <Social link={small} />
             </div>
           </div>
         </div>
