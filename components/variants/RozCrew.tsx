@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Package, Search, Shirt } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { RozAvatar } from '../ui/RozAvatar';
+import { CrewLine } from './CrewLine';
 import { useReducedMotion } from '../sections/year/yearData';
 import { useCollectAndSpread } from '../useCollectAndSpread';
 
@@ -11,6 +12,7 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
  * in a turning ring), done (a solid tick) and with Roz (Roz's photo), so every story ends on Roz's decision. The row
  * the footer is talking about lights up in the mock: blue while the crew has it, gold once it is with Roz. The cards
  * take turns, one changing at a time, only while the row is on screen; reduced motion rests every card on Roz.
+ * A line from Roz's video (her signature, on phones) splits to the cards and carries the same status (CrewLine).
  * On wider screens (768px+) the cards start as a layered stack, squared up with each card's top edge showing above the
  * one in front, and deal out into place front card first as the row scrolls into view (useCollectAndSpread's
  * 'layered' stack); scrolling back up gathers them again.
@@ -24,7 +26,12 @@ const CSS = `
 @keyframes crew-ring { to { transform:rotate(1turn) } }
 .crew-in { animation: crew-in .5s cubic-bezier(.2,.8,.2,1) both }
 .crew-ring { animation: crew-ring 2.4s linear infinite }
-@media (prefers-reduced-motion: reduce) { .crew-in, .crew-ring { animation: none } }
+@keyframes crew-glint-down { 0% { stroke-dashoffset:.07; opacity:1 } 90% { opacity:1 } to { stroke-dashoffset:-1; opacity:0 } }
+@keyframes crew-glint-up { 0% { stroke-dashoffset:-1; opacity:1 } 90% { opacity:1 } to { stroke-dashoffset:.07; opacity:0 } }
+.crew-glint { stroke-width:2.25; stroke-dasharray:.07 1.2; opacity:0 }
+.crew-glint-down { animation: crew-glint-down 1.5s cubic-bezier(.45,.05,.35,1) both }
+.crew-glint-up { animation: crew-glint-up 1.5s cubic-bezier(.45,.05,.35,1) both }
+@media (prefers-reduced-motion: reduce) { .crew-in, .crew-ring, .crew-glint { animation: none } }
 `;
 const Styles = () => <style>{CSS}</style>;
 
@@ -175,25 +182,40 @@ export const RozCrew: React.FC = () => {
       window.clearInterval(timer);
     };
   }, [reduced]);
+  // Card i starts on state i, then moves on at every third tick, one card after another
+  const states = useMemo(
+    () => CREW.map(({ status }, i) => (reduced ? WITH_ROZ : (i + Math.floor((tick + CREW.length - 1 - i) / CREW.length)) % status.length)),
+    [reduced, tick],
+  );
   return (
-    <div ref={rootRef} className="mt-10 border-t border-stone-300 pt-8 md:mt-12">
+    <div ref={rootRef} className="mt-10 pt-8 md:mt-12">
       <Styles />
-      <p className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600">The crew</p>
-      <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] leading-snug text-stone-700 md:text-[1.6rem]">
-        A small AI crew takes care of the legwork. The decisions stay with Roz.
-      </p>
-      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-5rem))] xl:w-[min(1240px,calc(100vw-5rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:max-w-none lg:grid-cols-3 lg:gap-5">
+      <CrewLine listRef={listRef} states={states} withRoz={WITH_ROZ} reduced={reduced} />
+      <div data-crew-gap>
+        <p className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600">The crew</p>
+        <p className="mx-auto mt-3 max-w-[38ch] text-balance text-center font-serif text-[1.35rem] leading-snug text-stone-700 md:text-[1.6rem]">
+          A small AI crew takes care of the legwork. The decisions stay with Roz.
+        </p>
+      </div>
+      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] grid-cols-1 gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-5rem))] xl:w-[min(1240px,calc(100vw-5rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:mt-14 lg:max-w-none lg:grid-cols-3 lg:gap-5">
         {CREW.map(({ role, job, Mock, Icon, status }, i) => {
-          // Card i starts on state i, then moves on at every third tick, one card after another
-          const state = reduced ? WITH_ROZ : (i + Math.floor((tick + CREW.length - 1 - i) / CREW.length)) % status.length;
+          const state = states[i];
           const [line, rows] = status[state];
           return (
             <li
               key={role}
               data-spread-card
-              className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform"
+              className="group/card relative flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform"
               style={{ transformOrigin: '50% 0%' }}
             >
+              {/* Where the line joins the card; shows once the line and the card are both in place */}
+              <span
+                aria-hidden
+                className={cn(
+                  'absolute left-0 top-[34px] h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 ring-[3px] ring-white transition-[opacity,background-color] duration-500 group-data-joined/card:opacity-100 motion-reduce:transition-none lg:left-1/2 lg:top-0',
+                  state === WITH_ROZ ? 'bg-gold-400' : 'bg-stone-300',
+                )}
+              />
               <div className="mb-3 px-1">
                 <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900">{role}</h3>
                 <p className="mt-1 text-[12.5px] text-stone-500">{job}</p>
