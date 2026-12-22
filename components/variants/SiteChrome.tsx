@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Instagram, Linkedin, Menu, Plus } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { BrandSwitch } from './BrandSwitch';
+import { MarbleBackdrop } from '../sections/MarbleBackdrop';
 import { isHomePath } from '../../utils/imagePref';
 import { ReachMark } from './ReachMark';
 import { MenuOverlay } from './MenuOverlay';
@@ -228,9 +229,12 @@ const FOOT_SOCIAL = [
 export const Foot: React.FC = () => {
   // On the home page (also at /women and /men) its own sections are plain anchors: they scroll, not reload
   const onHome = isHomePath(useLocation().pathname);
+  const footer = useRef<HTMLElement>(null);
   return (
-  <footer data-variant-footer className="overflow-hidden border-t border-stone-200 bg-sand-50 pt-14 md:pt-20">
-    <div className={wrap}>
+  <footer ref={footer} data-variant-footer className="relative overflow-hidden border-t border-stone-200 bg-sand-50 pt-14 md:pt-20">
+    {/* Text over the marble: stone-600 and brand-700 or darker, which keep 4.5:1 over its veins (--marble-strength) */}
+    <MarbleBackdrop sectionRef={footer} still />
+    <div className={`${wrap} relative`}>
       <div className="[container-type:inline-size]">
         <div className="foot">
           <nav aria-label="Footer" className="foot-links">
@@ -242,7 +246,7 @@ export const Foot: React.FC = () => {
                     <li key={l.href}>
                       <a
                         href={onHome ? l.href.replace(/^\/#/, '#') : l.href}
-                        className="inline-flex min-h-[44px] items-center text-[16px] text-stone-700 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 lg:pointer-fine:min-h-[34px]"
+                        className="inline-flex min-h-[44px] items-center text-[16px] text-stone-700 transition-colors duration-200 hover:text-brand-700 active:text-brand-800 lg:pointer-fine:min-h-[34px]"
                       >
                         <span className="link-thread">{l.label}</span>
                       </a>
@@ -257,7 +261,7 @@ export const Foot: React.FC = () => {
               <ReachMark />
             </a>
           </div>
-          <div className="foot-print text-[13px] text-stone-500">
+          <div className="foot-print text-[13px] text-stone-600">
             <p>Toronto<span className="hidden md:inline"> &amp; worldwide</span> · © {new Date().getFullYear()}</p>
             {/* Side by side on phones, where the strip beside the wrist is one row tall */}
             <ul className="flex gap-x-3.5 md:block">
@@ -267,7 +271,7 @@ export const Foot: React.FC = () => {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 md:pointer-fine:min-h-[26px]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-200 hover:text-brand-700 active:text-brand-800 md:pointer-fine:min-h-[26px]"
                   >
                     <Icon size={13} aria-hidden className="hidden md:block" />
                     <span className="link-thread">{label}</span>

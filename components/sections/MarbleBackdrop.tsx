@@ -3,7 +3,8 @@ import { useReducedMotion } from './year/yearData';
 
 /**
  * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
- * page's How it works. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. Once the
+ * page's How it works and, as `still`, by the footer: the same texture that never crumbles, since nothing scrolls past
+ * the end of the page, and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. Once the
  * section's top reaches the top of the screen and the page scrolls on, it is swapped for its two layers, which together
  * look the same: the clouding, and the veins on a canvas. As the section scrolls away the veins break up into grains,
  * a drifting patch at a time and roughly top to bottom, and each grain flies outward and up and fades; the clouding
@@ -182,7 +183,7 @@ const loadImage = (src: string) => {
   return img.decode().then(() => img);
 };
 
-export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement | null> }> = ({ sectionRef }) => {
+export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement | null>; still?: boolean }> = ({ sectionRef, still = false }) => {
   const reduced = useReducedMotion();
   const [ready, setReady] = useState(false);
   const slabRef = useRef<HTMLDivElement>(null);
@@ -218,7 +219,7 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
     const cloud = cloudRef.current;
     const veinsEl = veinCanvas.current;
     const dust = dustCanvas.current;
-    if (!ready || reduced || !slab || !cloud || !veinsEl || !dust) return;
+    if (still || !ready || reduced || !slab || !cloud || !veinsEl || !dust) return;
     const vctx = veinsEl.getContext('2d');
     const dctx = dust.getContext('2d');
     if (!vctx || !dctx) return;
@@ -354,14 +355,18 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
       if (frame) cancelAnimationFrame(frame);
       slab.classList.remove('is-live');
     };
-  }, [ready, reduced, sectionRef]);
+  }, [still, ready, reduced, sectionRef]);
 
   return (
-    <div className={`marble ${ready ? 'is-ready' : ''}`} aria-hidden="true">
+    <div className={`marble ${still ? 'marble-still' : ''} ${ready ? 'is-ready' : ''}`} aria-hidden="true">
       <div ref={slabRef} className="marble-slab">
-        <div ref={cloudRef} className="marble-layer" />
-        <canvas ref={veinCanvas} className="marble-layer marble-veins" />
-        <canvas ref={dustCanvas} className="marble-layer marble-veins" />
+        {!still && (
+          <>
+            <div ref={cloudRef} className="marble-layer" />
+            <canvas ref={veinCanvas} className="marble-layer marble-veins" />
+            <canvas ref={dustCanvas} className="marble-layer marble-veins" />
+          </>
+        )}
       </div>
     </div>
   );
