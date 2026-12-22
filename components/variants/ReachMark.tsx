@@ -21,7 +21,7 @@ const BRIGHT: [number, string][] = [[0, '#cfa94a'], [0.22, '#e0c169'], [0.4, '#f
 const SHEET = { x: -40, y: -40, width: 440, height: 780 };
 
 const DURATION = 1300;
-const HIDDEN = 430; // how far down the hand starts, in art units: out of sight below the page's edge
+const HIDDEN = 445; // how far down the hand starts, in art units: out of sight below the page's edge
 /** The hand's offset, `t` from 0 (out of sight) to 1 (the logo): quick off the mark, then a long settle, like the house easing */
 const dropAt = (t: number) => HIDDEN * (1 - t) ** 4;
 

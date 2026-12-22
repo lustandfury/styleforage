@@ -185,7 +185,7 @@ export const FootBoth: React.FC = () => {
     <footer data-variant-footer className={sheet}>
       <div className={cn(wrap, 'pt-8 md:pt-12')}>
         <IndexList size="text-[clamp(2.75rem,7vw,6rem)]" />
-        <div className="mt-14 [container-type:inline-size] md:mt-20">
+        <div className="mt-8 [container-type:inline-size] md:mt-10">
           <div className="reach">
             <Mark bright className="text-white" />
             {/* Either side of the wrist */}
