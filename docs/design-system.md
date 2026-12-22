@@ -186,6 +186,8 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding-client promise, directly under Ongoing's price on
+  every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own

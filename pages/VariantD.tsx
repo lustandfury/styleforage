@@ -10,6 +10,7 @@ import { BehindStory } from '../components/variants/BehindStory';
 import { cn } from '../utils/cn';
 import { HeroHeadline } from '../components/variants/HeroHeadline';
 import { LeavesHeadline } from '../components/variants/HeadlineSprig';
+import { FoundingRate } from '../components/variants/FoundingRate';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
@@ -432,13 +433,15 @@ const Pricing: React.FC = () => {
             <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
           <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
-          <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
+          <FoundingRate className="mt-8" />
+          <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'How you want to come across, worked out together',
               'What to wear planned ahead for what’s on your calendar',
               'A wardrobe edited to match: what stays, what goes, what’s missing',
               'Tailoring and alterations taken care of',
               'Shopping, orders and returns handled, with every cost approved by you',
+              'Preferred pricing at partner brands, passed on to you in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
@@ -446,10 +449,6 @@ const Pricing: React.FC = () => {
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
-            <span className="block font-semibold text-stone-900">Founding clients</span>
-            The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
-          </p>
           <div className="flex-1" />
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about ongoing help
