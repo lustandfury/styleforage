@@ -267,6 +267,9 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       <CardFaces member={member} savings={savings} words={words} clean={clean} />
       {!clean && <SavingsToast shown={toast} />}
     </button>
+    {/* Turned over, the code is also a link to where it points, for anyone who can't scan their own screen. It lies over
+        the card rather than in it, because a button can't hold a link */}
+    {clean && flipped && <a href="/eden" rel="nofollow" className="card-code" aria-label="Open the QR code’s link" />}
     {createPortal(
       <div ref={stage} className="membership-stage" aria-hidden="true">
         <div className={cardClass}><CardFaces member={member} savings={savings} words={words} clean={clean} />{!clean && <SavingsToast shown={toast} />}</div>

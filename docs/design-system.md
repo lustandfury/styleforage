@@ -163,12 +163,14 @@ Other rules:
 - The Evergreen card (`WardrobeCard`, `finish="black"`): matte graphite with a fine grain and a thin bright rim, EVERGREEN
   under the Style Forage name, the hand in gold foil, the lettering pressed in gloss black, tone on tone. The metal is lighter
   behind the words so they can be made out (below 4.5:1, an exception for this sample card; its content is in the button's
-  label). The back holds only "It's handled", the code (a gold plate with dark squares: it is real and must scan) and "Reach us any time". The hand, the client's number
+  label). The back holds only "It's handled", the code (a gold plate with dark squares: it is real and must scan, and is a link once the card is turned) and "Reach us any time". The hand, the client's number
   and the code are its only gold, and despite the name nothing on it is green.
 - `/eden`, the page behind the card's QR code (`pages/Eden.tsx`, `components/eden.css`), is art, outside the usual palette
   and light look. On computers (1024px up) the film hangs in a carved gilt frame on blue damask, and glides aside as the message
   appears on the wall; below that the film fills the screen with the message over it. Reduced motion shows the last frame
-  and the message in place. Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
+  and the message in place. On computers the page stays dark until the frame, wall and film
+  have loaded (8s at most), then appears whole.
+  Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its

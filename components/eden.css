@@ -100,6 +100,13 @@
   }
   .eden-label {color: color-mix(in srgb, var(--color-gold-400), white 38%)}
 }
+/* Dark until everything has loaded, then the whole salon comes up together, as if someone lit it */
+@media (min-width: 1024px) {
+  .eden > * {animation: eden-lit .9s cubic-bezier(.2, .8, .2, 1) backwards}
+  .eden[data-loading] > * {animation: none; visibility: hidden}
+  @keyframes eden-lit {from {opacity: 0}}
+}
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   .eden-hang {transition: none}
+  .eden > * {animation: none}
 }

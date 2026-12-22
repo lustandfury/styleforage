@@ -8,12 +8,14 @@ import '../components/eden.css';
 
 /**
  * The Easter egg behind the QR code on the back of the Evergreen card (components/sections/WardrobeCard.tsx): Eve picks
- * the apple, her clothes come right, and as she looks up the secret message appears. Nothing on the site links here and
- * it is kept out of search (noindex here and in netlify.toml), so it stays a find. The card says "Reach us any time",
+ * the apple, her clothes come right, and as she looks up the secret message appears. The code can be scanned or
+ * clicked; nothing else on the site links here and it is kept out of search (noindex here and in netlify.toml), so it stays a find. The card says "Reach us any time",
  * so the page always ends on a way to text.
  *
  * On a computer the painting hangs in a gilded frame on a salon wall of blue damask (components/eden.css); as she looks
  * up it moves aside and the message appears on the wall beside it. On phones and tablets it is over the painting.
+ *
+ * There, nothing shows until the frame, the wall and the film have loaded (or PATIENCE runs out).
  *
  * The message never depends on the film: it also shows with reduced motion (over the last frame), if the film fails,
  * and if the browser won't start it by itself (low power mode), beside a play button.
@@ -21,10 +23,30 @@ import '../components/eden.css';
 const FILM = '/video/eden.mp4';
 const FIRST = '/images/eden/first.webp';
 const LAST = '/images/eden/last.webp';
+/** The salon on computers (components/eden.css) */
+const SALON = ['/images/eden/frame.webp', '/images/eden/damask.svg'];
+const COMPUTER = '(min-width: 1024px)';
+/** The longest a computer waits for all of it before showing the page anyway */
+const PATIENCE = 8000;
 /** When Eve looks up, in seconds */
 const LOOKS_UP = 6.4;
 /** The password: how Roz knows they found it */
 const TEXT = 'The apple sent me. Here’s what I have coming up: ';
+
+/** Loaded and decoded, or failed: either way, no longer worth waiting for */
+const picture = (src: string) => {
+  const img = new Image();
+  img.src = src;
+  return img.decode().catch(() => {});
+};
+/** Enough of the film to play it through, or 3s: iPads don't load a film ahead of playing it, and its first frame (the
+ *  poster) already fills the painting */
+const filmReady = (v: HTMLVideoElement) => new Promise<void>((done) => {
+  window.setTimeout(done, 3000);
+  if (v.error || v.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) return done();
+  v.addEventListener('canplaythrough', () => done(), { once: true });
+  v.addEventListener('error', () => done(), { once: true });
+});
 
 /** +16472924851 → (647) 292-4851 */
 const label = (number: string) => number.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
@@ -38,6 +60,8 @@ export const Eden: React.FC = () => {
   /** The film is not playing and won't without a tap */
   const [resting, setResting] = useState(false);
   const [poster, setPoster] = useState(FIRST);
+  /** On a computer the salon stays dark until the frame, the wall and the film have all arrived, then appears whole */
+  const [ready, setReady] = useState(() => !window.matchMedia(COMPUTER).matches);
   const info = useTextStart();
   const number = (info?.enabled && info.number) || ROZ_NUMBER;
 
@@ -51,12 +75,30 @@ export const Eden: React.FC = () => {
     v.play().catch((e: DOMException) => { if (e.name !== 'AbortError') rest(); });
   };
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) rest();
-    else play();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => (still ? rest() : play());
+    if (ready) {
+      start();
+      return;
+    }
+    let left = false;
+    let timer = 0;
+    const everything = Promise.all([
+      ...[...SALON, still ? LAST : FIRST].map(picture),
+      document.fonts.ready,
+      ...(still || !film.current ? [] : [filmReady(film.current)]),
+    ]);
+    const enough = new Promise<void>((done) => { timer = window.setTimeout(done, PATIENCE); });
+    Promise.race([everything, enough]).then(() => {
+      if (left) return;
+      setReady(true);
+      start();
+    });
+    return () => { left = true; window.clearTimeout(timer); };
   }, []);
 
   return (
-    <div data-told={told || undefined} className="eden fixed inset-0 z-10 overflow-hidden bg-black font-sans text-white antialiased">
+    <div data-told={told || undefined} data-loading={!ready || undefined} aria-busy={!ready} className="eden fixed inset-0 z-10 overflow-hidden bg-black font-sans text-white antialiased">
       <Helmet>
         <title>You found it | Style Forage</title>
         <meta name="robots" content="noindex, nofollow" />

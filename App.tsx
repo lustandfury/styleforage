@@ -32,7 +32,7 @@ const ToHome: React.FC = () => {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/', search, hash }} replace />;
 };
-// The Easter egg behind the QR code on the back of the Evergreen card: unlisted, reached only by scanning it
+// The Easter egg behind the QR code on the back of the Evergreen card: unlisted, reached only by scanning or clicking it
 const Eden = lazy(() => import('./pages/Eden').then(module => ({ default: module.Eden })));
 const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
