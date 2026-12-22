@@ -8,6 +8,9 @@ html, body {
   overflow-x: clip;
 }
 
+/* Sharp photo edges (utils/edges.ts): `sharp:` styles apply only with that option on */
+@custom-variant sharp (html[data-edges='sharp'] &);
+
 @theme {
   /* Brand action colour: Roz's cobalt, used for primary buttons only */
   --color-brand: #1F5FD6;
@@ -788,6 +791,10 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 }
 .occasion-exchange-in { animation: occasion-exchange-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 @media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in { animation: none; } }
+
+/* The width of a tall 2:3 photo with Sharp edges: its column, or less so the whole photo fits on the screen
+   (13rem leaves room for the top bar and the tabs under the home slideshow) */
+:root { --tall-photo: min(100%, max(22rem, (100svh - 13rem) * 2 / 3)); }
 
 /* Photo edges (utils/edges.ts, the Soft / Sharp switch in the header): Sharp squares off every photo frame, for a
    sharper fashion look. Mark a photo, or the box that clips it, with .photo-frame; cards, buttons and the phone

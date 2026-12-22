@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { EDGES_EVENT, type Edges, readEdges, setEdges } from '../../utils/edges';
+import { setEdges, useEdges } from '../../utils/edges';
 
 /** Women / Men imagery. `className` replaces the default spacing (the header menu's mb-3); `small` is the compact size for /d's top bar. */
 export function ImagePreferenceToggle({ dark = false, className = 'mb-3', small = false }: { dark?: boolean; className?: string; small?: boolean }) {
@@ -30,14 +30,9 @@ export function ImagePreferenceToggle({ dark = false, className = 'mb-3', small 
   );
 }
 
-/** Photo edges: Soft (rounded, the default) or Sharp (square-cut). Same look as the Women / Men switch. */
+/** Photo edges: Soft (rounded, the default) or Sharp (square-cut, in tall 2:3 crops). Same look as the Women / Men switch. */
 export function EdgesToggle({ className = '', small = false }: { className?: string; small?: boolean }) {
-  const [edges, setLocal] = useState<Edges>(readEdges);
-  useEffect(() => {
-    const update = (event: Event) => setLocal((event as CustomEvent<Edges>).detail);
-    window.addEventListener(EDGES_EVENT, update);
-    return () => window.removeEventListener(EDGES_EVENT, update);
-  }, []);
+  const edges = useEdges();
   return (
     <div className={`${className} grid grid-cols-2 gap-1 rounded-full bg-stone-100 p-1`} role="group" aria-label="Photo edges">
       {([{ id: 'soft', label: 'Soft' }, { id: 'sharp', label: 'Sharp' }] as const).map((option) => {

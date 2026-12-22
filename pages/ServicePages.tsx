@@ -9,7 +9,8 @@ import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
-import { srcSetFor } from '../utils/srcSet';
+import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
+import { useEdges } from '../utils/edges';
 import { cn } from '../utils/cn';
 
 /**
@@ -48,9 +49,10 @@ const Hero: React.FC<{
   price: React.ReactNode;
   cta: { label: string; chat: StartChat };
   aside?: React.ReactNode;
-  photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string } };
+  photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string }; landscape?: boolean };
 }> = ({ id, kicker, title, summary, price, cta, aside, photo }) => {
   const pref = useImagePref();
+  const sharp = useEdges() === 'sharp';
   const src = photo[pref];
   return (
     <section id={id} className="relative bg-sand-50 pt-24 pb-14 md:pt-32 md:pb-20" aria-label="Introduction">
@@ -78,13 +80,13 @@ const Hero: React.FC<{
           <img
             src={src}
             srcSet={srcSetFor(src)}
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            sizes={sharp && photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
             alt={photo.alt[pref]}
             width={1200}
             height={1500}
             {...{ fetchpriority: 'high' }}
             decoding="async"
-            className="photo-frame aspect-[4/5] w-full rounded-[20px] object-cover shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
+            className="photo-frame aspect-[4/5] w-full sharp:mx-auto sharp:aspect-[2/3] sharp:w-(--tall-photo) sharp:max-w-xl sharp:lg:mr-0 rounded-[20px] object-cover shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
             style={{ objectPosition: photo.position?.[pref] ?? 'center' }}
           />
         </div>
@@ -348,6 +350,7 @@ export const WardrobeRetainer: React.FC = () => {
           men: '/images/morning-men.webp',
           alt: { women: 'A client at home in the morning, dressed and ready, checking her phone', men: 'A client at home in the morning, dressed and ready, checking his phone' },
           position: { women: '76% 35%', men: '68% 40%' },
+          landscape: true,
         }}
       />
       <AtAGlance

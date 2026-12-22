@@ -13,7 +13,8 @@ import { LeavesHeadline } from '../components/variants/HeadlineSprig';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
-import { srcSetFor } from '../utils/srcSet';
+import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
+import { useEdges } from '../utils/edges';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
@@ -294,6 +295,7 @@ const MORNING = {
  */
 const How: React.FC = () => {
   const morning = MORNING[useImagePref()];
+  const sharp = useEdges() === 'sharp';
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const figRef = useRef<HTMLElement>(null);
@@ -346,17 +348,17 @@ const How: React.FC = () => {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16 sharp:lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
-          <figure ref={figRef} className="relative">
-            <div className="photo-frame overflow-hidden rounded-[24px] bg-stone-100">
+          <figure ref={figRef} className="relative sharp:mx-auto sharp:aspect-[2/3] sharp:w-(--tall-photo) sharp:max-w-xl sharp:lg:ml-0">
+            <div className="photo-frame h-full overflow-hidden rounded-[24px] bg-stone-100">
               <img
                 src={morning.src}
                 srcSet={srcSetFor(morning.src)}
-                sizes="(min-width: 1024px) 55vw, 100vw"
+                sizes={sharp ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 55vw, 100vw'}
                 alt="A Style Forage client at home on a relaxed morning, checking their phone."
                 style={{ objectPosition: morning.position }}
-                className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]"
+                className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] sharp:aspect-auto sharp:h-full"
                 loading="lazy"
               />
             </div>
