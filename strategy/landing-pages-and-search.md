@@ -61,7 +61,7 @@ It works the same way for men and women.
 *Use the board meeting / offsite / wedding / client dinner exchange from the home page here as the example (`CHECKIN_ASK` / `CHECKIN_PLAN`). It shows the service better than any list.*
 
 ### Price
-**$1,500 a quarter.** That's about $500 a month, billed each season.
+**$1,500 a quarter.** That's $500 a month, billed each season.
 - Clothing and alterations are separate, and you approve every cost first.
 - Founding clients keep their starting rate for as long as they stay. **[CONFIRM: still offering this?]**
 - Not ready for a season? Start with **[Event Styling](/event-styling)** for $195. Go on retainer within 30 days and the full $195 counts toward your first quarter, so it costs $1,305.
@@ -71,7 +71,7 @@ It works the same way for men and women.
 Style Forage began as a blog more than a decade ago. The stylist behind it is Roz: she styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. **[CONFIRM: name two or three of the titles. Named publications do more for trust and AI recognition than the general claim.]**
 
 ### Questions (visible on the page, and as FAQPage data)
-- **How much does a personal stylist on retainer cost?** At Style Forage, $1,500 a quarter (about $500 a month), billed each season. Clothing and alterations are separate, and you approve every cost before anything is bought.
+- **How much does a personal stylist on retainer cost?** At Style Forage, $1,500 a quarter ($500 a month), billed each season. Clothing and alterations are separate, and you approve every cost before anything is bought.
 - **How much of my time does it take?** A short check-in each month and a quick yes or no on anything suggested. The first few weeks take a bit more while we get to know your wardrobe.
 - **Do I have to buy a lot of new clothes?** No. The retainer starts with what you own and fills only real gaps, so a wardrobe that works together usually means buying less.
 - **Who will I be talking to?** Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but your looks and your questions go to her.

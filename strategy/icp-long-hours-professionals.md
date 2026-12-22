@@ -58,7 +58,7 @@ From Bert's notes, and "literally her first package idea" according to the owner
 
 Bert: "I'm starting to grow concerned the price is too low," and "I don't think Roz should price lower than her... gardener."
 
-**My read:** he's right that $2,000 a year undersells it to this group. They expect to pay about that per quarter. The `/c` variant tests **from $1,500 a quarter** (about $500 a month), billed quarterly, with the $195 single event kept as the way in. The quarterly rhythm matches the seasonal batches, and it's a smaller commitment than a full year. It's a market test: run `/c` as is and let the response set the price.
+**My read:** he's right that $2,000 a year undersells it to this group. They expect to pay about that per quarter. The `/c` variant tests **from $1,500 a quarter** ($500 a month), billed quarterly, with the $195 single event kept as the way in. The quarterly rhythm matches the seasonal batches, and it's a smaller commitment than a full year. It's a market test: run `/c` as is and let the response set the price.
 
 ## Messaging
 
