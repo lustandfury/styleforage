@@ -28,8 +28,8 @@ const MIME_TYPES = {
 // trips the page's CSP connect-src allowlist and shows up as a console error otherwise.
 const BLOCKED_HOSTS = ['www.googletagmanager.com', 'www.google-analytics.com', 'www.google.com'];
 
-// Pages that can open on the first-visit welcome (index.html's pre-paint script and App.tsx skip it on these)
-const SKIPS_WELCOME = /^\/(c|eden|evergreen|one-event)\/?$/;
+// Pages that can open on the first-visit welcome (the same rule as index.html's pre-paint script and App.tsx)
+const HAS_WELCOME = /^\/(contact\/?)?$/;
 
 /**
  * The first-visit welcome's first frame as plain HTML. The welcome (components/look/LookWelcome.tsx) is drawn by the
@@ -248,7 +248,7 @@ async function main() {
 
       const outDir = path === '/' ? distDir : join(distDir, path);
       mkdirSync(outDir, { recursive: true });
-      writeFileSync(join(outDir, 'index.html'), SKIPS_WELCOME.test(path) ? html : withWelcome(html, welcome));
+      writeFileSync(join(outDir, 'index.html'), HAS_WELCOME.test(path) ? withWelcome(html, welcome) : html);
 
       results.push({ path, ok: rootHasContent && helmetCommitted, rootHasContent, helmetCommitted, consoleErrors });
       await page.close();
