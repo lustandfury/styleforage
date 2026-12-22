@@ -74,8 +74,9 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  // As the page scrolls past, the piece turns and its layers pull apart (index.css: --part, 0 flat to 1 at its peak, just past
-  // halfway); from the peak, Roz's text and the tabs fade out (--gone, 0 to 1), then the photo (--photo-gone).
+  // As the page scrolls past, the piece turns and its layers pull apart (index.css: --part, 0 flat to 1 just past
+  // halfway); from there Roz's text and the tabs fade out (--gone, 0 to 1), then the photo (--photo-gone). --part keeps
+  // growing past 1 at the same pace until the photo has gone, so nothing fades while standing still.
   // It starts from wherever the slideshow rests at the top of the page or, stacked below the copy, once its top is a
   // fifth of the way down the screen. Set on the element, so scrolling never re-renders.
   useScrollDriven(
@@ -86,10 +87,11 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
       const start = Math.min(top + window.scrollY, window.innerHeight * 0.2);
       const scrolled = (start - top) / height;
       const between = (from: number, to: number) => Math.min(1, Math.max(0, (scrolled - from) / (to - from)));
+      const photoGoneAt = 0.85;
       const gone = between(0.55, 0.72);
-      stage.current?.style.setProperty('--part', between(0, 0.55).toFixed(3));
+      stage.current?.style.setProperty('--part', (between(0, photoGoneAt) * (photoGoneAt / 0.55)).toFixed(3));
       stage.current?.style.setProperty('--gone', gone.toFixed(3));
-      stage.current?.style.setProperty('--photo-gone', between(0.62, 0.85).toFixed(3));
+      stage.current?.style.setProperty('--photo-gone', between(0.62, photoGoneAt).toFixed(3));
       stage.current?.toggleAttribute('data-gone', gone > 0.9); // too faint to see: not clickable either
     },
     () => {
