@@ -12,7 +12,7 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
  * in a turning ring), done (a solid tick) and with Roz (Roz's photo), so every story ends on Roz's decision. The row
  * the footer is talking about lights up in the mock: blue while the crew has it, gold once it is with Roz. The cards
  * take turns, one changing at a time, only while the row is on screen; reduced motion rests every card on Roz.
- * A line from Roz's video (her signature, on phones) splits to the cards and carries the same status (CrewLine).
+ * A line from Roz's video splits to the cards and carries the same status (CrewLine).
  * On wider screens (768px+) the cards start as a layered stack, squared up with each card's top edge showing above the
  * one in front, and deal out into place front card first as the row scrolls into view (useCollectAndSpread's
  * 'layered' stack); scrolling back up gathers them again.

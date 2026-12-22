@@ -69,7 +69,7 @@ const RozReel: React.FC<{ width?: string; shadow?: string }> = ({
 
   return (
     <div
-      data-crew-from="reel"
+      data-crew-from
       className="relative mx-auto shrink-0"
       style={{ width: `min(${width}, calc((100svh - 7rem) * ${IPHONE.toFixed(4)}))` }}
     >
@@ -113,7 +113,7 @@ const RozReel: React.FC<{ width?: string; shadow?: string }> = ({
 const SIGNATURE = "url('/images/roz/roz-signature.svg')";
 const RozSignature: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span
-    data-crew-from="signature"
+    data-crew-clear
     role="img"
     aria-label="Roz"
     className={`inline-block aspect-[5/2] bg-stone-900 ${className}`}

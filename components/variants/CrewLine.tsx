@@ -4,15 +4,17 @@ import { cn } from '../../utils/cn';
 /**
  * The line between Roz and her crew (BehindStory + RozCrew). Side by side (lg), one hairline leaves the bottom of
  * Roz's video, passes behind the Instagram link and the crew's heading, and splits to the three cards. Stacked, her
- * story sits between the two, so the line starts from her signature and runs down the cards' left edge instead.
+ * story sits between the two, so the line leaves the video's left side and runs down the margin, past the story, to
+ * the cards' left edges.
  *
  * It follows the scroll: it draws down as the page scrolls, and its ends stay on the cards while they deal out of
  * their stack, so the split opens with them. It also carries the cards' status: a blue glint runs down when Roz hands
  * a card its job, a gold one runs up when the card reaches Roz, and that card's branch stays gold while it is there.
  * Reduced motion shows the finished line without glints. Decorative: hidden from screen readers.
  *
- * It fills the nearest positioned ancestor (the section) and finds its ends by attribute: `data-crew-from="reel"` and
- * `"signature"`, and `data-crew-gap` on anything it should pass behind.
+ * It fills the nearest positioned ancestor (the section) and finds its way by attribute: `data-crew-from` on the
+ * video, `data-crew-gap` on anything it passes behind side by side, `data-crew-clear` on anything the margin line must
+ * stay left of.
  */
 
 /** How far down the screen the drawn end of the line sits, as a share of its height */
@@ -37,7 +39,7 @@ export const CrewLine: React.FC<Props> = ({ listRef, states, withRoz, reduced })
     const section = svg?.closest('section');
     if (!svg || !list || !section) return;
     const wide = window.matchMedia('(min-width: 1024px)').matches;
-    const from = section.querySelector(`[data-crew-from="${wide ? 'reel' : 'signature'}"]`);
+    const from = section.querySelector('[data-crew-from]');
     if (!from) return;
 
     // Read everything first, then write
@@ -57,9 +59,9 @@ export const CrewLine: React.FC<Props> = ({ listRef, states, withRoz, reduced })
           return { y: r.top - o.top, h: r.height };
         })
       : [];
+    const clear = Array.from(section.querySelectorAll('[data-crew-clear]')).map((el) => el.getBoundingClientRect().left);
     const tip = reduced ? o.height : Math.min(o.height, Math.max(0, window.innerHeight * TIP - o.top));
 
-    const y0 = start.bottom - o.top;
     let trunk: string;
     let ends: { x: number; y: number }[];
     let branches: { lead: string; path: string }[];
@@ -67,7 +69,7 @@ export const CrewLine: React.FC<Props> = ({ listRef, states, withRoz, reduced })
       const x = start.left - o.left + start.width / 2;
       const split = listBox.top - o.top - BEND * 2;
       ends = boxes.map((b) => ({ x: b.x + b.w / 2, y: b.y }));
-      trunk = `M${x} ${y0}V${split - BEND}`;
+      trunk = `M${x} ${start.bottom - o.top}V${split - BEND}`;
       branches = ends.map((e) => {
         const dx = e.x - x;
         const r = Math.min(BEND, Math.abs(dx) / 2);
@@ -76,10 +78,11 @@ export const CrewLine: React.FC<Props> = ({ listRef, states, withRoz, reduced })
         return { lead: `M${x} ${split - BEND}`, path };
       });
     } else {
-      const x = listBox.left - o.left - 11; // the rail, in the margin beside the cards
-      const sx = start.left - o.left + 16;
+      const x = Math.min(listBox.left, ...clear) - o.left - 11; // the rail, in the margin beside the story and the cards
+      const sx = start.left - o.left;
+      const sy = start.bottom - o.top - 72;
       ends = boxes.map((b) => ({ x: b.x, y: b.y + 34 }));
-      trunk = `M${sx} ${y0 + 4}C${sx} ${y0 + 30} ${x} ${y0 + 18} ${x} ${y0 + 52}V${Math.max(...ends.map((e) => e.y)) - BEND}`;
+      trunk = `M${sx} ${sy}H${x + BEND}Q${x} ${sy} ${x} ${sy + BEND}V${Math.max(...ends.map((e) => e.y)) - BEND}`;
       branches = ends.map((e) => ({ lead: `M${x} ${e.y - BEND}`, path: `V${e.y - BEND}Q${x} ${e.y} ${e.x} ${e.y}` }));
     }
     const stem = wide ? trunk : trunk.slice(0, trunk.lastIndexOf('V'));
