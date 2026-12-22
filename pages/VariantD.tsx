@@ -458,8 +458,8 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about ongoing help
           </Button>
-          <a href="/ongoing" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
-            What’s included <ArrowRight size={14} aria-hidden />
+          <a href="/ongoing" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+            <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </article>
         </div>
@@ -485,8 +485,8 @@ const Pricing: React.FC = () => {
           <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
           </Button>
-          <a href="/one-event" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700">
-            How one event works <ArrowRight size={14} aria-hidden />
+          <a href="/one-event" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+            <span className="link-thread link-thread-rest">How one event works</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </article>
       </div>
