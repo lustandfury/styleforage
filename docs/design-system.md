@@ -132,7 +132,8 @@ Other rules:
 - The hero's "full" sprouts three leaves from behind its last l (`HeadlineSprig.tsx`, `hero-leaf`): the logo's own
   three upright leaves, lines in the text colour and filled white. Don't redraw them. They are cut along the l's right edge with an even gap,
   so they pass behind it; that cut fits this font, weight and tracking only. The tall and the wide one grow out from
-  behind the stem as the headline settles, then the little one comes up last, behind them both; reduced motion shows them grown. They take no width, so "full" must end its line.
+  behind the stem as the headline settles, then the little one comes up last, behind them both, swinging in
+  from the other side. Each goes slightly past its place and settles (timings chosen by eye: keep them); reduced motion shows them grown. They take no width, so "full" must end its line.
   Once per page, on this headline only.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking. The hero slideshow is offset by a measured transform
