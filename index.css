@@ -591,11 +591,16 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @keyframes hero-headline-in { from { color: var(--color-sand-50); transform: translateY(14px); } to { transform: none; } }
 @keyframes hero-after-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .hero-headline { animation: hero-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+/* The leaves on "full" (components/variants/HeadlineSprig.tsx) unfurl one by one from their shared base, as the headline settles */
+@keyframes hero-leaf-in { from { transform: rotate(-24deg) scale(0); } to { transform: none; } }
+.hero-leaf { transform-origin: 0 0; animation: hero-leaf-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both; }
+.hero-leaf:nth-child(2) { animation-delay: 1.1s; }
+.hero-leaf:nth-child(3) { animation-delay: 0.95s; }
 .hero-after { animation: hero-after-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
 /* The slideshow keeps the headline's timing and rise, fading in from transparent (a photo can't start in a colour) */
 @keyframes hero-with-headline-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .hero-with-headline { animation: hero-with-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
-html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
+html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
 /* Phones and tablets (stacked): the slideshow first rises in just under the headline, so the two read as one, then
    glides down to its place as the intro, message box and checks fade in above it. --hero-lift (set by the Hero in
    pages/VariantD.tsx) is how far above its place it starts; it moves by transform only, so nothing shifts the layout.
@@ -615,7 +620,7 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-rise, .hero-headline, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-rise, .hero-headline, .hero-leaf, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
@@ -805,8 +810,8 @@ html[data-edges='sharp'] .photo-frame { border-radius: 0; }
   .photo-frame { transition: none; }
 }
 
-/* Text links: a thread is drawn under the words. On hover or keyboard focus a line runs in from the left behind a gold
-   tip (the crew line's glint), and leaving pulls it out to the right. `link-thread` goes on the words themselves;
+/* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and
+   leaving pulls it out to the right. `link-thread` goes on the words themselves;
    alone it shows nothing at rest (the footer), with `link-thread-rest` a fine line in the link's colour always shows, so
    links in running text still read as links. `link-arrow` / `link-arrow-out` on the icon after them: a small nudge
    along the way it points. Hover styles wait for a real pointer, so a tap on a phone doesn't leave the line behind. */
@@ -815,7 +820,7 @@ html[data-edges='sharp'] .photo-frame { border-radius: 0; }
     --thread-rest: transparent;
     padding-block: 2px;
     background-image:
-      linear-gradient(90deg, currentColor calc(100% - 18px), var(--color-gold-400) calc(100% - 10px)),
+      linear-gradient(var(--color-brand), var(--color-brand)),
       linear-gradient(var(--thread-rest), var(--thread-rest));
     background-repeat: no-repeat;
     background-position: 100% 100%, 0 100%;
