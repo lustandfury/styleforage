@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '../../utils/cn';
 import './HeroHeadline.css';
 
@@ -10,6 +10,9 @@ import './HeroHeadline.css';
  * The headline itself is plain text, there from the first frame in the hero's background colour (so it is painted, holds
  * the layout, and is what screen readers and search engines get). The moving letters are a decoration laid exactly over
  * it: they are drawn from `data-c` in CSS, and swap for the real text when everything has come to rest.
+ *
+ * Clicking "design." plays the period again: it rolls away along the line and fades, then comes out of the n once more.
+ * A small surprise on the real text, not a control, so it has no button role, and reduced motion leaves it still.
  *
  * All the movement is CSS (HeroHeadline.css), so it starts with the prerendered page, before the app loads. The letter
  * positions, the n's outline and the period's path are measured from Cormorant Garamond at weight 600 with -0.02em
@@ -44,6 +47,14 @@ export const HeroHeadline = React.forwardRef<HTMLHeadingElement, { className?: s
   const [still] = useState(() => played);
   const [skip] = useState(() => (still ? 0 : alreadyPlayed()));
   useEffect(() => { played = true; }, []);
+  const [replaying, setReplaying] = useState(false);
+  const show = useRef<HTMLSpanElement>(null);
+  const replay = () => {
+    // Not until the entrance has finished, when the moving letters are hidden and the real text shows
+    const arriving = show.current && getComputedStyle(show.current).visibility !== 'hidden';
+    if (arriving || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setReplaying(true);
+  };
 
   const line = cn('block whitespace-nowrap', still ? 'hero-headline' : 'hh-text');
 
@@ -56,9 +67,23 @@ export const HeroHeadline = React.forwardRef<HTMLHeadingElement, { className?: s
       style={skip ? { '--hh-skip': `${-skip}ms` } as React.CSSProperties : undefined}
     >
       <span className={cn(line, 'text-brand')}>Your life is full</span>{' '}
-      <span className={line}>by design.</span>
+      <span className={line}>
+        by{' '}
+        <span className={cn('hh-design', replaying && 'hh-replay')} onClick={replay}>
+          desig
+          <span className="hh-n">
+            n
+            {replaying && (
+              <span aria-hidden className="hh-outside-n">
+                <span className="hh-period" data-c="." onAnimationEnd={(e) => { if (e.animationName === 'hh-ride') setReplaying(false); }} />
+              </span>
+            )}
+          </span>
+          <span className="hh-dot">.</span>
+        </span>
+      </span>
       {!still && (
-        <span aria-hidden className="hh-show">
+        <span ref={show} aria-hidden className="hh-show">
           <span className="block">
             {numbered(FIRST, ([c]) => c === ' ').map(({ item: [c, x], i }, k) => (i < 0 ? ' ' : (
               <span key={k} className="hh-letter hh-water" data-c={c} style={{ '--i': i, '--x': `${x}em` } as React.CSSProperties} />
