@@ -10,7 +10,6 @@ import {
   type Faq,
 } from '../components/variants/SiteChrome';
 import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
-import { useEdges } from '../utils/edges';
 import { cn } from '../utils/cn';
 
 /**
@@ -52,7 +51,6 @@ const Hero: React.FC<{
   photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string }; landscape?: boolean };
 }> = ({ id, kicker, title, summary, price, cta, aside, photo }) => {
   const pref = useImagePref();
-  const sharp = useEdges() === 'sharp';
   const src = photo[pref];
   return (
     <section id={id} className="relative bg-sand-50 pt-24 pb-14 md:pt-32 md:pb-20" aria-label="Introduction">
@@ -80,13 +78,13 @@ const Hero: React.FC<{
           <img
             src={src}
             srcSet={srcSetFor(src)}
-            sizes={sharp && photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
+            sizes={photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
             alt={photo.alt[pref]}
             width={1200}
             height={1500}
             {...{ fetchpriority: 'high' }}
             decoding="async"
-            className="photo-frame aspect-[4/5] w-full sharp:mx-auto sharp:aspect-[2/3] sharp:w-(--tall-photo) sharp:max-w-xl sharp:lg:mr-0 rounded-[20px] object-cover shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
+            className="mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl object-cover lg:mr-0 shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
             style={{ objectPosition: photo.position?.[pref] ?? 'center' }}
           />
         </div>

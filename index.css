@@ -8,8 +8,6 @@ html, body {
   overflow-x: clip;
 }
 
-/* Sharp photo edges (utils/edges.ts): `sharp:` styles apply only with that option on */
-@custom-variant sharp (html[data-edges='sharp'] &);
 
 @theme {
   /* Brand action colour: Roz's cobalt, used for primary buttons only */
@@ -819,18 +817,9 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 html.sf-welcoming .hero-stage { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .hero-stage { animation: none; } }
 
-/* The width of a tall 2:3 photo with Sharp edges: its column, or less so the whole photo fits on the screen
+/* The width of a tall 2:3 photo: its column, or less so the whole photo fits on the screen
    (13rem leaves room for the top bar and the tabs under the home slideshow) */
 :root { --tall-photo: min(100%, max(22rem, (100svh - 13rem) * 2 / 3)); }
-
-/* Photo edges (utils/edges.ts, the Soft / Sharp switch in the header): Sharp squares off every photo frame, for a
-   sharper fashion look. Mark a photo, or the box that clips it, with .photo-frame; cards, buttons and the phone
-   mock-ups keep their rounding. Outside any layer, so it beats Tailwind's rounded-* utilities. */
-.photo-frame { transition: border-radius 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-html[data-edges='sharp'] .photo-frame { border-radius: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-frame { transition: none; }
-}
 
 /* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and
    leaving pulls it out to the right. `link-thread` goes on the words themselves;

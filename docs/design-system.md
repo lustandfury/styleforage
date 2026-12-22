@@ -79,25 +79,18 @@ Rules:
 | Element | Radius | Shadow |
 | --- | --- | --- |
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
-| Photos and their frames | `rounded-[24px]`, plus `photo-frame` (square with Sharp edges, the default) | None (the angled hero slideshow has a soft warm one) |
+| Photos and their frames | Square, never rounded | None (the angled hero slideshow has a soft warm one) |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
 | Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
 
 Shadows are warm (stone-900 at low alpha) or brand blue under a blue pill; never grey-black.
 
-Photo edges is the site's one theme option, a Soft / Sharp switch in the header (from 1280px) and the menu
-(`EdgesToggle` in `components/look/LookMenu.tsx`, `utils/edges.ts`). Sharp, the default (`data-edges="sharp"` on
-`<html>`), squares off every photo, with a 0.45s ease (none with reduced motion), and crops it tall, 2:3 like a
-magazine page. Soft keeps the radii above and each photo's own proportions. Only photos change; cards, buttons, notes
-over photos and the phone mock-ups keep their rounding.
+Large photos are cut square and cropped tall, 2:3 like a magazine page. (A Soft / Sharp switch for this was removed on
+Dec 22; don't bring back rounded photos.) Cards, buttons, notes over photos and the phone mock-ups keep their rounding.
 
-Give any new photo, or the box that clips it, the `photo-frame` class, and a large one `sharp:aspect-[2/3]
-sharp:w-(--tall-photo)` too: `sharp:` is the Tailwind variant for this option, and `--tall-photo` (`index.css`)
-narrows the photo so all of it fits on the screen. Keep the face and the outfit in the tall crop, and give a landscape
-source `WIDE_IN_TALL_SIZES` (`utils/srcSet.ts`) so it stays crisp.
-
-The choice is saved (`sf-edges`), and `index.html` applies a saved Soft before first paint; `?edges=soft` or
-`?edges=sharp` in the address picks it too.
+Give a new large photo, or the box that clips it, `aspect-[2/3] w-(--tall-photo)`: `--tall-photo` (`index.css`) narrows
+the photo so all of it fits on the screen. Keep the face and the outfit in the tall crop, and give a landscape source
+`WIDE_IN_TALL_SIZES` (`utils/srcSet.ts`) so it stays crisp.
 
 ## Interaction states
 
@@ -207,7 +200,7 @@ Other rules:
 
 ## Imagery
 
-- Photos are warm, natural light, real clothes. Frames are `rounded-[24px]` with `object-cover` and a set
+- Photos are warm, natural light, real clothes. Frames are square-cornered with `object-cover` and a set
   `aspect-*` so nothing jumps while loading.
 - Any large photo shown on phones gets a smaller copy and `srcSetFor()` with `sizes` (see `AGENTS.md`).
 - Every image has alt text that says what's in it; decorative images use `alt=""`.

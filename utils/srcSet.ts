@@ -1,6 +1,6 @@
 import { RESPONSIVE_IMAGES } from './responsiveImages';
 
-/** `sizes` for a landscape photo cropped to the tall frame of Sharp edges: only its middle shows, so the image itself is
+/** `sizes` for a landscape photo cropped to a tall 2:3 frame: only its middle shows, so the image itself is
  *  drawn about 1.5 times as wide as the frame is tall. */
 export const WIDE_IN_TALL_SIZES = '(min-width: 640px) 68rem, 200vw';
 

@@ -2,7 +2,7 @@ import React, { useEffect, useId, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Instagram, Linkedin, MessageCircle, Menu, Plus, X } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
-import { EdgesToggle, ImagePreferenceToggle } from '../look/LookMenu';
+import { ImagePreferenceToggle } from '../look/LookMenu';
 import { Wordmark } from './FoilMark';
 import { ReachMark } from './ReachMark';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
@@ -138,8 +138,6 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav =
           </ul>
           {/* Women / Men imagery: the site's own switch, shared with the home page */}
           <ImagePreferenceToggle className="hidden xl:grid" small />
-          {/* Photo edges, Soft or Sharp (utils/edges.ts) */}
-          <EdgesToggle className="hidden xl:grid" small />
           {/* At the top of the page only, from tablet width up: once you scroll, the floating button (StickyCta) takes over */}
           {textHref ? (
             <a href={textHref} className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}>
@@ -186,8 +184,6 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav =
         <div className="mt-1 border-t border-stone-100 px-4 pt-4 pb-2">
           <p className="mb-2 text-[13px] text-stone-500">Show photos of</p>
           <ImagePreferenceToggle className="" />
-          <p className="mt-4 mb-2 text-[13px] text-stone-500">Photo edges</p>
-          <EdgesToggle />
         </div>
       </div>
     </header>
