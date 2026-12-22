@@ -62,7 +62,7 @@ Rules:
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: How it works on the home page sits on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
+  site besides the hidden `/eden` page; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
   (`--marble-strength`). Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
   the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
@@ -165,6 +165,10 @@ Other rules:
   behind the words so they can be made out (below 4.5:1, an exception for this sample card; its content is in the button's
   label). The back holds only "It's handled", the code (a gold plate with dark squares: it is real and must scan) and "Reach us any time". The hand, the client's number
   and the code are its only gold, and despite the name nothing on it is green.
+- `/eden`, the page behind the card's QR code (`pages/Eden.tsx`, `components/eden.css`), is art, outside the usual palette
+  and light look. On computers (1024px up) the film hangs in a carved gilt frame on blue damask, and glides aside as the message
+  appears on the wall; below that the film fills the screen with the message over it. Reduced motion shows the last frame
+  and the message in place. Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
