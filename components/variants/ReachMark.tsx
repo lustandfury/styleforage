@@ -10,7 +10,7 @@ import { FRUIT, FRUIT_STROKE, HAND_LINES, HAND_SILHOUETTE } from './markArt';
  * Fruit and hand are cut out of one sheet of foil that never moves, so the gold runs unbroken from one into the other,
  * even while the hand is on its way. The hand's silhouette is cut out of the fruit, so the fruit never shows through it
  * and any background works. The parent must clip whatever hangs below the page's edge, and
- * cut the arm before the drawing's own end closes (y 693 in the art), so it never looks severed.
+ * cut the arm where the drawing's own end starts to close (y 639 in the art), so it never looks severed.
  *
  * Reduced motion: the finished mark, still.
  */
