@@ -270,10 +270,10 @@ export const Foot: React.FC = () => (
                   <a
                     href={l.href}
                     {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 underline-offset-4 hover:text-stone-900 hover:underline"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 transition-colors duration-200 hover:text-stone-900"
                   >
                     {l.external && <Instagram size={14} aria-hidden />}
-                    {l.label}
+                    <span className="link-thread">{l.label}</span>
                     {l.external && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 </li>

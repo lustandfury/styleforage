@@ -179,13 +179,13 @@ export const BehindStory: React.FC = () => {
               href="https://www.instagram.com/styleforage/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-5 inline-flex items-center gap-2 py-2 text-[14px] font-medium text-stone-700 transition-colors hover:text-stone-900"
+              className="mt-5 inline-flex items-center gap-2 py-2 text-[14px] font-medium text-stone-700 transition-colors hover:text-stone-900"
             >
               <Instagram size={16} aria-hidden className="shrink-0" />
-              <span className="underline decoration-stone-300 underline-offset-4 transition-colors group-hover:decoration-stone-700">
+              <span className="link-thread link-thread-rest">
                 See more on Instagram
               </span>
-              <ArrowUpRight size={14} aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight size={14} aria-hidden className="link-arrow-out" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>

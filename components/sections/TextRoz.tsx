@@ -137,8 +137,8 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
         </a>
       )}
       {canTap && !showForm && (
-        <button type="button" onClick={() => setShowForm(true)} className={`block w-full text-center text-sm underline underline-offset-4 cursor-pointer ${muted}`}>
-          Or have us text you first
+        <button type="button" onClick={() => setShowForm(true)} className={`block w-full text-center text-sm cursor-pointer ${muted}`}>
+          <span className="link-thread link-thread-rest">Or have us text you first</span>
         </button>
       )}
       {showForm && (
@@ -433,8 +433,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <p className="font-medium text-stone-900">Text Style Forage at {ROZ_NUMBER_LABEL}</p>
             <p className="text-sm text-stone-500 mt-0.5">If Messages didn't open, send her this from your phone:</p>
           </div>
-          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
-            Edit
+          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 flex-shrink-0 cursor-pointer">
+            <span className="link-thread link-thread-rest">Edit</span>
           </button>
         </div>
         <p className="rounded-2xl bg-stone-50 px-4 py-3 text-stone-800">“{message}”</p>
@@ -467,8 +467,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <p className="font-medium text-stone-900">Where should Roz text you?</p>
             <p className="text-sm text-stone-500 mt-0.5 line-clamp-2">“{message}”</p>
           </div>
-          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 underline underline-offset-4 flex-shrink-0 cursor-pointer">
-            Edit
+          <button type="button" onClick={() => { setOutgoing(''); setStep('compose'); }} className="text-sm text-brand-700 flex-shrink-0 cursor-pointer">
+            <span className="link-thread link-thread-rest">Edit</span>
           </button>
         </div>
         <div className="grid sm:grid-cols-[0.7fr_1fr] gap-3">

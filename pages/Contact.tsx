@@ -47,9 +47,9 @@ const DETAILS: [string, React.ReactNode][] = [
       href="https://instagram.com/styleforage"
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 font-medium text-brand-600 underline underline-offset-4 transition-colors hover:text-brand-700"
+      className="inline-flex items-center gap-1.5 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700"
     >
-      <Instagram size={16} aria-hidden /> @styleforage <ArrowUpRight size={15} aria-hidden />
+      <Instagram size={16} aria-hidden /> <span className="link-thread link-thread-rest">@styleforage</span> <ArrowUpRight size={15} aria-hidden className="link-arrow-out" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>,
   ],
