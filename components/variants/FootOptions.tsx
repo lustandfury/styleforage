@@ -24,7 +24,8 @@ const wordmarkType = 'font-serif font-semibold uppercase tracking-[0.14em]';
 const OFFERS = [
   { href: '/ongoing', label: 'Ongoing' },
   { href: '/one-event', label: 'One event' },
-  { href: '/#services', label: 'Price' },
+  // The two offers side by side, on the home page
+  { href: '/#services', label: 'Compare the two' },
 ];
 const ABOUT = [
   { href: '/#behind', label: 'About Roz' },
@@ -65,7 +66,8 @@ const ReachMark: React.FC<{ fill: string; bright?: boolean; className: string }>
 };
 
 export const FootReach: React.FC = () => {
-  const link = 'inline-flex min-h-[44px] items-center gap-2 text-[16px] font-medium text-stone-900 underline-offset-[6px] transition-colors hover:text-brand-600 hover:underline lg:min-h-[38px]';
+  const link = 'inline-flex min-h-[44px] items-center gap-2 text-[16px] text-stone-700 underline-offset-[6px] transition-colors hover:text-brand-600 hover:underline lg:min-h-[38px]';
+  const title = 'mb-1 font-serif text-[1.4rem] font-semibold leading-tight text-stone-900';
   return (
     <footer data-variant-footer className="overflow-hidden border-t border-stone-200 bg-sand-50 pt-14 md:pt-24">
       <div className={wrap}>
@@ -73,8 +75,14 @@ export const FootReach: React.FC = () => {
           <div className="reach">
             <ReachMark fill="var(--color-sand-50)" className="text-stone-900" />
             <nav aria-label="Footer" className="reach-links">
-              <ul className="reach-list">{OFFERS.map((l) => <li key={l.href}><a href={l.href} className={link}>{l.label}</a></li>)}</ul>
-              <ul className="reach-list text-right">{ABOUT.map((l) => <li key={l.href}><a href={l.href} className={link}>{l.label}</a></li>)}</ul>
+              <div>
+                <h2 className={title}>Get it handled</h2>
+                <ul className="reach-list">{OFFERS.map((l) => <li key={l.href}><a href={l.href} className={link}>{l.label}</a></li>)}</ul>
+              </div>
+              <div className="text-right">
+                <h2 className={title}>Get to know us</h2>
+                <ul className="reach-list">{ABOUT.map((l) => <li key={l.href}><a href={l.href} className={link}>{l.label}</a></li>)}</ul>
+              </div>
             </nav>
             <div className="reach-print text-[13px] text-stone-500">
               <p>Toronto &amp; worldwide<br className="lg:hidden" /><span className="hidden lg:inline"> · </span>© {year}</p>
@@ -157,7 +165,7 @@ export const FootIndex: React.FC = () => {
         <div className="mt-8 flex flex-col gap-x-8 gap-y-2 text-[14px] text-brand-50 md:mt-12 lg:flex-row lg:items-center">
           <a href="/" aria-label="Style Forage, home" className={cn(wordmarkType, 'mr-auto py-2 text-[1.35rem] text-white')}><Wordmark tone="ink" hand={false} /></a>
           <div className="flex flex-wrap gap-x-7">
-            <a href="/#services" className={small}>Price</a>
+            <a href="/#services" className={small}>What it costs</a>
             <a href="/#questions" className={small}>Questions</a>
             <a {...external} className={small}><Instagram size={15} aria-hidden />Instagram<NewTab /></a>
           </div>
@@ -182,7 +190,7 @@ export const FootBoth: React.FC = () => {
             {/* Either side of the wrist */}
             <div className="reach-print reach-print-pair text-[14px] text-brand-50">
               <div>
-                <a href="/#services" className={small}>Price</a>
+                <a href="/#services" className={small}>What it costs</a>
                 <a href="/#questions" className={small}>Questions</a>
               </div>
               <div>

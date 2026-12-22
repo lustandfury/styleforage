@@ -7,11 +7,11 @@
 .reach-mark { font-size: var(--m); line-height: 1; margin-right: -0.14em; }
 .reach-links { display: flex; justify-content: space-between; margin-bottom: 56px; }
 .reach-links { order: -1; }
-.reach-print { display: flex; justify-content: space-between; align-items: flex-end; position: absolute; inset-inline: 0; bottom: 12px; }
-@container (min-width: 860px) {
-  .reach-links { position: absolute; inset-inline: 0; top: calc(var(--m) * 1.62); margin: 0; }
+.reach-print { display: flex; justify-content: space-between; align-items: center; position: absolute; inset-inline: 0; bottom: 12px; }
+@container (min-width: 1040px) {
+  .reach-links { position: absolute; inset-inline: 0; top: calc(var(--m) * 1.5); margin: 0; }
   .reach-list { display: flex; gap: 32px; }
-  .reach-print { bottom: 28px; }
+  .reach-print { bottom: 20px; }
 }
 
 /* 1 + 2: two short links either side of the wrist, stacked on phones where the mark is small */
