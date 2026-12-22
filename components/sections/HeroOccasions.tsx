@@ -74,19 +74,28 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  // As the page scrolls, the photo sinks back and Roz's text comes forward (index.css: --part, 0 together to 1 apart).
+  // As the page scrolls past, the whole piece turns (index.css: --part, 0 flat to 1 at its peak, just past
+  // halfway); from the peak, Roz's text and the tabs fade out (--gone, 0 to 1).
   // It starts from wherever the slideshow rests at the top of the page or, stacked below the copy, once its top is a
-  // fifth of the way down the screen, and ends as it leaves. Set on the element, so scrolling never re-renders.
+  // fifth of the way down the screen. Set on the element, so scrolling never re-renders.
   useScrollDriven(
     useReducedMotion(),
     () => {
       if (!container.current) return;
       const { top, height } = container.current.getBoundingClientRect(); // the container: the stage's own box is tilted
       const start = Math.min(top + window.scrollY, window.innerHeight * 0.2);
-      const part = Math.min(1, Math.max(0, (start - top) / (height * 0.85)));
-      stage.current?.style.setProperty('--part', part.toFixed(3));
+      const scrolled = (start - top) / height;
+      const between = (from: number, to: number) => Math.min(1, Math.max(0, (scrolled - from) / (to - from)));
+      const gone = between(0.55, 0.72);
+      stage.current?.style.setProperty('--part', between(0, 0.55).toFixed(3));
+      stage.current?.style.setProperty('--gone', gone.toFixed(3));
+      stage.current?.toggleAttribute('data-gone', gone > 0.9); // too faint to see: not clickable either
     },
-    () => stage.current?.style.removeProperty('--part'),
+    () => {
+      stage.current?.style.removeProperty('--part');
+      stage.current?.style.removeProperty('--gone');
+      stage.current?.removeAttribute('data-gone');
+    },
   );
   // The first-visit welcome covers the page: hold the slideshow on its first photo until the welcome has gone
   const [welcoming, setWelcoming] = useState(() => typeof document !== 'undefined' && isWelcoming());
@@ -174,16 +183,15 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   const men = imagePreference === 'men';
   return (
     <div ref={container} className="occasion-showcase relative mt-7 grid gap-3 mx-auto w-(--tall-photo) border-t border-stone-200 pt-5 md:max-w-xl lg:mt-0 lg:mr-0 lg:max-w-none lg:border-0 lg:pt-0">
-      {/* From lg the photo, Roz's text and the tabs turn together, as one piece, to face the headline (index.css: hero-stage) */}
+      {/* The photo, Roz's text and the tabs turn together, as one piece, as the page scrolls (index.css: hero-stage) */}
       <div ref={stage} className="hero-stage grid min-w-0 gap-3 lg:gap-4">
       <div
         // One fixed frame, a tall 2:3 magazine crop, for every photo, so switching situations (or women / men) never
         // shifts the layout
         className="relative min-w-0 aspect-[2/3] hero-stage-photo"
       >
-        <div aria-hidden className="hero-stage-shadow" />
         <div aria-hidden className="hero-stage-back" />
-        <div className="hero-stage-image absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover" />}
         {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
         <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
@@ -201,7 +209,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
           style={{ bottom: '0.75rem' }}
         />
       </div>
-      <div className="mx-auto w-full max-w-[38.88rem] lg:max-w-[33rem]">{tabs}</div>
+      <div className="hero-stage-tabs mx-auto w-full max-w-[38.88rem] lg:max-w-[33rem]">{tabs}</div>
       </div>
     </div>
   );

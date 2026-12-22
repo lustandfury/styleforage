@@ -79,7 +79,7 @@ Rules:
 | Element | Radius | Shadow |
 | --- | --- | --- |
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
-| Photos and their frames | Square, never rounded | None (the angled hero slideshow has a soft warm one) |
+| Photos and their frames | Square, never rounded | None |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
 | Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
 
@@ -128,13 +128,10 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
-- From `lg` the hero slideshow stands at an angle, 14° to the left so it faces the headline (`hero-stage` in `index.css`).
-  The photo, Roz's text and the tabs turn as one piece; the text floats in front, and a thin pale edge shows on the
-  right. It loads flat and turns into place once in 1.2s; reduced motion shows it already turned. Below `lg` it is flat.
-  It is the only tilted photo on the site.
-- As the page scrolls, that slideshow slowly pulls apart (`--part`, set in `HeroOccasions.tsx`): the photo sinks back
-  and Roz's text comes forward and lifts away, while the tabs hold the middle. It follows the scroll both ways. Stacked,
-  the photo shrinks slightly and the text rises; reduced motion keeps them together.
+- The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat and turns up to 26° to the
+  left as the page scrolls past it, at every width. The photo, Roz's text and the tabs turn as one piece; the text floats
+  off the photo and a thin pale edge shows on the right. At the peak, just past halfway, the text and the tabs fade out.
+  It follows the scroll both ways; reduced motion keeps it flat and visible. It is the only photo on the site that turns.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
