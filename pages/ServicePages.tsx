@@ -4,17 +4,18 @@ import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
 import { ClosingComposer, type StartChat } from '../components/sections/TextRoz';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
+import { FoundingRate } from '../components/variants/FoundingRate';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
-import { srcSetFor } from '../utils/srcSet';
+import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { cn } from '../utils/cn';
 
 /**
  * The two offers' own pages, for search and answer engines and for anyone sent a link to one offer:
- * /ongoing and /one-event (strategy/landing-pages-and-search.md). They share the home page's frame
+ * /evergreen and /one-event (strategy/landing-pages-and-search.md). They share the home page's frame
  * (components/variants/SiteChrome.tsx) and send every call to action into the same text flow.
  *
  * Each page opens with a short paragraph that says what the offer is, who it's for, where and what it costs, so a
@@ -48,7 +49,7 @@ const Hero: React.FC<{
   price: React.ReactNode;
   cta: { label: string; chat: StartChat };
   aside?: React.ReactNode;
-  photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string } };
+  photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string }; landscape?: boolean };
 }> = ({ id, kicker, title, summary, price, cta, aside, photo }) => {
   const pref = useImagePref();
   const src = photo[pref];
@@ -78,13 +79,13 @@ const Hero: React.FC<{
           <img
             src={src}
             srcSet={srcSetFor(src)}
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            sizes={photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
             alt={photo.alt[pref]}
             width={1200}
             height={1500}
             {...{ fetchpriority: 'high' }}
             decoding="async"
-            className="photo-frame aspect-[4/5] w-full rounded-[20px] object-cover shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
+            className="mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl object-cover lg:mr-0 shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
             style={{ objectPosition: photo.position?.[pref] ?? 'center' }}
           />
         </div>
@@ -224,12 +225,12 @@ const useOpenAtTop = () => {
 
 const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700';
 
-/* ------------------------------------------------------------------ /ongoing */
+/* ------------------------------------------------------------------ /evergreen */
 
 const RETAINER_FAQS: Faq[] = [
   {
     q: 'How much does a personal stylist on retainer cost?',
-    a: `At Style Forage, ongoing help is $${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
+    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, about $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
   },
   {
     q: 'Is there a minimum commitment?',
@@ -257,12 +258,12 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Can I try it first?',
-    a: `Yes. Start with one event, $${RETAINER.event}. If you continue with ongoing help within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
+    a: `Yes. Start with one event, $${RETAINER.event}. If you continue with Evergreen within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
   },
 ];
 
 const RETAINER_SUMMARY =
-  `Ongoing help from Roz, a personal stylist: she works out how you want to come across, then plans what you wear ` +
+  `Evergreen is ongoing help from Roz, a personal stylist: she works out how you want to come across, then plans what you wear ` +
   `around everything on your calendar. Your wardrobe is edited to match, and tailoring, shopping and returns are ` +
   `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else.`;
 
@@ -310,15 +311,15 @@ export const WardrobeRetainer: React.FC = () => {
   return (
     <div className="bg-sand-50 font-sans text-stone-900 antialiased">
       <Head
-        path="/ongoing"
+        path="/evergreen"
         title="Personal Stylist on Retainer in Toronto | Style Forage"
         shareTitle="Your whole calendar, handled | Style Forage"
-        description={`Ongoing help from a personal stylist: how you come across, worked out, then planned around your calendar, with tailoring and shopping handled. $${RETAINER.quarter.toLocaleString()} a quarter.`}
-        name="Ongoing"
+        description={`Evergreen: ongoing help from a personal stylist. How you come across, worked out, then planned around your calendar, with tailoring and shopping handled. $${RETAINER.quarter.toLocaleString()} a quarter.`}
+        name="Evergreen"
         faqs={RETAINER_FAQS}
         schema={{
           '@type': 'Service',
-          name: 'Ongoing personal styling and wardrobe management',
+          name: 'Style Forage Evergreen: personal styling and wardrobe management',
           serviceType: 'Personal styling and wardrobe management',
           description: RETAINER_SUMMARY,
           areaServed: [{ '@type': 'City', name: 'Toronto' }, 'Worldwide'],
@@ -332,7 +333,7 @@ export const WardrobeRetainer: React.FC = () => {
       />
       <Hero
         id="retainer-hero"
-        kicker="Ongoing · Toronto & remote"
+        kicker="Evergreen · Toronto & remote"
         title="Your whole calendar, handled."
         summary={RETAINER_SUMMARY}
         price={
@@ -341,13 +342,14 @@ export const WardrobeRetainer: React.FC = () => {
             <span className="text-[15px] text-stone-500">a quarter · about ${RETAINER.monthly} a month</span>
           </p>
         }
-        cta={{ label: 'Ask about ongoing help', chat: CHAT_RETAINER.retainer }}
+        cta={{ label: 'Ask about Evergreen', chat: CHAT_RETAINER.retainer }}
         aside={<a href="/one-event" className={textLink}><span className="link-thread link-thread-rest">Or start with one event</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
           women: '/images/morning-women.webp',
           men: '/images/morning-men.webp',
           alt: { women: 'A client at home in the morning, dressed and ready, checking her phone', men: 'A client at home in the morning, dressed and ready, checking his phone' },
           position: { women: '76% 35%', men: '68% 40%' },
+          landscape: true,
         }}
       />
       <AtAGlance
@@ -391,6 +393,17 @@ export const WardrobeRetainer: React.FC = () => {
                 <p className="mt-2 text-[16px] leading-[1.6] text-stone-600">{r.body}</p>
               </li>
             ))}
+            {/* The perk closes the list across the full width, so the grid doesn't end on a lone seventh cell */}
+            <li className="border-t border-stone-200 pt-5 sm:col-span-full lg:grid lg:grid-cols-3 lg:gap-x-10">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-700">A client perk</p>
+                <h3 className="mt-2 font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">Preferred pricing at partner brands</h3>
+              </div>
+              <p className="mt-2 max-w-[60ch] text-[16px] leading-[1.6] text-stone-600 lg:col-span-2 lg:mt-0">
+                When Roz orders from a brand Style Forage partners with, you get our preferred price, passed on to you in
+                full. She still chooses what’s right for you first, whoever makes it.
+              </p>
+            </li>
           </ul>
         </div>
       </section>
@@ -416,26 +429,24 @@ export const WardrobeRetainer: React.FC = () => {
             </p>
           </div>
           <article className="mt-10 rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 shadow-xl md:mt-0 md:p-10">
-            <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
+            <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
             <p className="mt-6 flex items-baseline gap-2">
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
               <span className="text-[15px] text-stone-500">a quarter</span>
             </p>
             <p className="mt-2 text-[14px] text-stone-500">That’s about ${RETAINER.monthly} a month, billed each quarter.</p>
+            <FoundingRate className="mt-8" />
             <Ticks
               tone="gold"
-              className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
+              className="mt-6 border-t border-stone-200 pt-6 text-[15px]"
               items={[
                 'Clothing and alterations are separate, and you approve every cost first',
+                'Preferred pricing at partner brands, passed on to you in full',
                 'One quarter to start, then cancel any time before renewal',
               ]}
             />
-            <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
-              <span className="block font-semibold text-stone-900">Founding clients</span>
-              The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
-            </p>
             <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-8">
-              <MessageCircle size={17} aria-hidden /> Ask about ongoing help
+              <MessageCircle size={17} aria-hidden /> Ask about Evergreen
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
               Not ready for a quarter? Start with <a href="/one-event" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">one event</a> for
@@ -487,7 +498,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'What if I need help with more than one event?',
-    a: `Ongoing help covers everything on your calendar for $${RETAINER.quarter.toLocaleString()} a quarter. If you join within 30 days, your $${RETAINER.event} counts in full toward your first quarter.`,
+    a: `Evergreen covers everything on your calendar for $${RETAINER.quarter.toLocaleString()} a quarter. If you join within 30 days, your $${RETAINER.event} counts in full toward your first quarter.`,
   },
 ];
 
@@ -546,7 +557,7 @@ export const EventStyling: React.FC = () => {
           </p>
         }
         cta={{ label: 'Start with one event', chat: CHAT_RETAINER.event }}
-        aside={<a href="/ongoing" className={textLink}><span className="link-thread link-thread-rest">Or get ongoing help</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
+        aside={<a href="/evergreen" className={textLink}><span className="link-thread link-thread-rest">Or see Evergreen</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
           women: '/images/keynote/outfit.webp',
           men: '/images/keynote/outfit-mens.webp',
@@ -608,7 +619,7 @@ export const EventStyling: React.FC = () => {
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
               Clothing and alterations are separate. Want this for everything on your calendar?{' '}
-              <a href="/ongoing" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Ongoing help</a> is
+              <a href="/evergreen" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Evergreen</a> is
               ${RETAINER.quarter.toLocaleString()} a quarter, and your ${RETAINER.event} counts toward it if you join within 30 days.
             </p>
           </article>

@@ -74,7 +74,7 @@ const VisitDetails: React.FC<{ visit: Visit }> = ({ visit }) => {
     const label = q.options.find((o) => o.id === id)?.label;
     if (label) rows.push([q.title, label]);
   }
-  if (visit.answers?.priority) rows.push(['Styling priority', visit.answers.priority]);
+  if (visit.answers?.priority) rows.push(['What matters most', visit.answers.priority]);
   if (visit.answers?.piece) rows.push(['Wants to wear again', visit.answers.piece]);
   // Visits from before the two-theme site recorded 'classic' (light) and 'editorial' (dark)
   const theme = visit.look === 'classic' ? 'light' : visit.look === 'editorial' ? 'dark' : visit.look;
@@ -753,8 +753,8 @@ export const AdminInbox: React.FC = () => {
               <p className={labelClass}>Payment links (Stripe), used in offers</p>
               {([
                 ['eventReadiness', 'One event ($195)'],
-                ['retainerUpgrade', 'Ongoing, first quarter after One event ($1,305)'],
-                ['retainer', 'Ongoing, quarterly ($1,500)'],
+                ['retainerUpgrade', 'Evergreen, first quarter after One event ($1,305)'],
+                ['retainer', 'Evergreen, quarterly ($1,500)'],
               ] as const).map(([key, label]) => (
                 <div key={key}>
                   <label htmlFor={`s-${key}`} className="text-xs text-stone-500">{label}</label>

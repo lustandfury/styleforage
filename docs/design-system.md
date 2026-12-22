@@ -62,7 +62,7 @@ Rules:
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: How it works on the home page sits on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
+  site besides the hidden `/eden` page; keep it to that section. Any vein can lie behind any line of text: it is held at 25%
   (`--marble-strength`). Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
   the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
@@ -79,18 +79,18 @@ Rules:
 | Element | Radius | Shadow |
 | --- | --- | --- |
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
-| Photos and their frames | `rounded-[24px]`, plus `photo-frame` (square with Sharp edges) | None |
+| Photos and their frames | Square, never rounded | None |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
 | Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
 
 Shadows are warm (stone-900 at low alpha) or brand blue under a blue pill; never grey-black.
 
-Photo edges is the site's one theme option, a Soft / Sharp switch in the header (from 1280px) and the menu
-(`EdgesToggle` in `components/look/LookMenu.tsx`, `utils/edges.ts`). Soft, the default, keeps the radii above. Sharp
-(`data-edges="sharp"` on `<html>`) squares off every photo for a sharper fashion look, with a 0.45s ease (none with
-reduced motion). Only photos change; cards, buttons, notes over photos and the phone mock-ups keep their rounding. Give
-any new photo, or the box that clips it, the `photo-frame` class. The choice is saved (`sf-edges`) and marked before
-first paint in `index.html`; `?edges=sharp` or `?edges=soft` in the address picks it too.
+Large photos are cut square and cropped tall, 2:3 like a magazine page. (A Soft / Sharp switch for this was removed on
+Dec 22; don't bring back rounded photos.) Cards, buttons, notes over photos and the phone mock-ups keep their rounding.
+
+Give a new large photo, or the box that clips it, `aspect-[2/3] w-(--tall-photo)`: `--tall-photo` (`index.css`) narrows
+the photo so all of it fits on the screen. Keep the face and the outfit in the tall crop, and give a landscape source
+`WIDE_IN_TALL_SIZES` (`utils/srcSet.ts`) so it stays crisp.
 
 ## Interaction states
 
@@ -128,13 +128,27 @@ Other rules:
 - Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
+- The hero slideshow (`hero-stage` in `index.css`, driven by `HeroOccasions.tsx`) rests flat. As the page scrolls past it,
+  at every width, it turns to the left (26° as the fading starts, 40° by the end) and its layers pull apart: the photo and its thin pale edge sink back,
+  Roz's text comes forward and lifts away, the tabs hold the middle (less far apart below `lg`). Just past halfway,
+  the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
+  fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
+  and visible. It is the only photo on the site that turns.
+- On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
-  fills with brand blue from the bottom like water, and stays blue; "by design." follows, and its period comes out of
-  the n's shoulder and rolls down the letter's edge to its place (4.7s in all, readable at about 2.3s). Letters only
+  fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
+  the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
   move up and down, never tilt or stretch. The moving letters are a decoration over the real, unsplit text, which takes
   over at the end. It plays once per page load; coming back from another page just fades the headline up, and reduced
   motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
+- Kept as a backup to the blue headline (the chosen one): the version whose "full" sprouts three leaves (`LeavesHeadline`
+  in `HeadlineSprig.tsx`, `hero-leaf`). Set `HEADLINE` to `'leaves'` in `pages/VariantD.tsx` to use it; never show both.
+  The leaves are the logo's own, lines in the text colour and filled white. Don't redraw them. They are cut along the
+  l's right edge with an even gap, so they pass behind it; that cut fits this font, weight and tracking only. The tall
+  and the wide one grow first, then the little one comes up last, behind them both, swinging in from the other side.
+  Each goes slightly past its place and settles (timings chosen by eye: keep them); reduced motion shows them grown.
+  They take no width, so "full" must end its line.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
@@ -146,6 +160,17 @@ Other rules:
   passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
+- The Evergreen card (`WardrobeCard`, `finish="black"`): matte graphite with a fine grain and a thin bright rim, EVERGREEN
+  under the Style Forage name, the hand in gold foil, the lettering pressed in gloss black, tone on tone. The metal is lighter
+  behind the words so they can be made out (below 4.5:1, an exception for this sample card; its content is in the button's
+  label). The back holds only "It's handled", the code (a gold plate with dark squares: it is real and must scan, and is a link once the card is turned) and "Reach us any time". The hand, the client's number
+  and the code are its only gold, and despite the name nothing on it is green.
+- `/eden`, the page behind the card's QR code (`pages/Eden.tsx`, `components/eden.css`), is art, outside the usual palette
+  and light look. On computers (1024px up) the film hangs in a carved gilt frame on blue damask, and glides aside as the message
+  appears on the wall; below that the film fills the screen with the message over it. Reduced motion shows the last frame
+  and the message in place. On computers the page stays dark until the frame, wall and film
+  have loaded (8s at most), then appears whole.
+  Frame and damask are made by `scripts/eden-frame.py`. Keep these textures to this page.
 - As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
@@ -175,10 +200,14 @@ Other rules:
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
   Never set "Style Forage" in type as a logo.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
+  every price panel. Type between hairlines with a gold label, not a box inside the panel.
+- Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it.
+- `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the
   wordmark at page width: the hand rises from the page's bottom edge to hold the fruit. The hand is the logo's own
   drawing (`markArt.ts`); don't redraw it. The lower apple's line has square ends,
-  tucked behind the upper apple; round ends bulge at this size. The page's edge must cut the wrist before the drawing's own end shows
+  tucked behind the upper apple; round ends bulge at this size. It is one unbroken line, because the apple shows before the thumb covers it. The page's edge must cut the wrist before the drawing's own end shows
   (`.foot-stage` in `SiteFoot.css`).
 - `HeroComposer` and friends (`components/sections/TextRoz.tsx`): the message box; every "Text Style Forage" path
   goes through it or `startChat`.
@@ -189,12 +218,36 @@ Other rules:
 
 ## Imagery
 
-- Photos are warm, natural light, real clothes. Frames are `rounded-[24px]` with `object-cover` and a set
+- Photos are warm, natural light, real clothes. Frames are square-cornered with `object-cover` and a set
   `aspect-*` so nothing jumps while loading.
 - Any large photo shown on phones gets a smaller copy and `srcSetFor()` with `sizes` (see `AGENTS.md`).
 - Every image has alt text that says what's in it; decorative images use `alt=""`.
 - The share image is `public/images/share-home.jpg` (1200×630); update its alt text and `?v=` in `index.html` when
   it changes.
+
+## The phone menu
+
+`MenuOverlay` (`components/variants/MenuOverlay.tsx`), opened by the menu button in `TopBar`, on every main-site page
+below 1280px (phones, tablets, small laptops). **This is a settled design: keep it.** It has been lost twice, when the home
+page was rewritten and when the branch that restored it was never merged, and put back each time. Don't replace it with a dropdown, a side drawer or a dark panel, and
+after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px and check it against this list.
+
+| Part | Pattern |
+| --- | --- |
+| Panel | Covers the whole screen, plain `white`; no leather, texture or navy (the old look) |
+| Top row | The black wordmark and a close button, where the bar has its wordmark and menu button |
+| 1. Women / Men switch | First, above the links, with no label over it (it has a name for screen readers). 44px tall |
+| 2. Links | One per row, at least 72px tall, with `stone-200` lines between: number (`brand-600`, 01, 02…), serif label (`stone-900`, 28–38px), a small line under it (`stone-600`, 14px), arrow (`brand-600`) |
+| Current page or section, and hover | The label turns `brand-600`; on hover the arrow also moves 4px |
+| 3. Text Style Forage | At the foot of the screen: the solid brand pill, 56px, the only filled button |
+
+- Motion: the panel fades in over 300ms while the switch, each link and the button rise 32px into place one after
+  another, 60ms apart, 500ms each on the house easing. This rise is what makes the menu; a plain fade is not enough. Closing
+  fades everything together. Reduced motion shows it in place at once.
+- Behaviour: the page behind stays still (`overflow` on `<html>`, never the body, which would break sticky parts); focus
+  moves to Close, stays inside, and goes back to the menu button; Escape closes it; so does widening past 1280px.
+- Content: the links are the page's own nav list (`HOME_NAV`, `SERVICE_NAV`). A new link needs a `note`, its small line:
+  under about 30 characters, so it stays on one line.
 
 ## Voice and copy
 

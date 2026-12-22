@@ -7,8 +7,8 @@ import { RETAINER } from '../components/variants/shared';
 
 /** Where someone on a dead link most likely meant to go */
 const WAYS_ON = [
-  { href: '/wardrobe-retainer', title: 'The Wardrobe Retainer', note: `Your wardrobe, looked after every season. $${RETAINER.quarter.toLocaleString()} a quarter.` },
-  { href: '/event-styling', title: 'Event Styling', note: `One to three outfits for a date that matters. $${RETAINER.event}.` },
+  { href: '/evergreen', title: 'Evergreen', note: `Your whole calendar, quarter by quarter. $${RETAINER.quarter.toLocaleString()} a quarter.` },
+  { href: '/one-event', title: 'One event', note: `One to three outfits for a date that matters. $${RETAINER.event}.` },
   { href: '/contact', title: 'Contact', note: 'Send Roz a note.' },
 ];
 
@@ -45,7 +45,7 @@ export const NotFound: React.FC = () => (
       @media (prefers-reduced-motion: reduce) { .nf-tongue { animation: none; transform: none; opacity: 1; } }
     `}</style>
     {/* The marketing pages' top bar and footer (components/variants/SiteChrome.tsx). There's no text box here, so the
-        bar's Text Style Forage goes to the one at the top of the home page */}
+        menu's Text Style Forage goes to the one at the top of the home page */}
     <TopBar nav={SERVICE_NAV} textHref="/#start" />
     <section className="bg-sand-50 pt-28 pb-20 md:pt-36 md:pb-28">
       <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16`}>

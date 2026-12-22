@@ -661,3 +661,108 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
   .status-chip-title {font-size: 12px}
   .status-chip-meta {font-size: 11px}
 }
+
+/* The programme under the house name on the clean card (EVERGREEN), tracked out to the name's width */
+.wardrobe-card .program {
+  display:block;
+  margin:.7cqw -.65em 0 0;
+  font:600 3cqw/1.2 var(--card-font);
+  letter-spacing:.65em;
+}
+
+/* Black finish (the Evergreen card on the home page): platinum's thin build in matte graphite with an even, fine grain
+   and a thin bright rim. The lettering is pressed in gloss black, tone on tone, each letter with a lit lower edge; the hand,
+   the client's number and the code on the back are stamped in gold foil. Black on black needs the light behind the words, so the metal is charcoal
+   where the lettering sits and falls to black in the one empty corner: top right on the front, bottom left on the back. */
+.wardrobe-card.platinum.black .face:is(:not(.back), .back) {
+  --dark-corner:to top right;
+  color:#000;
+  background:linear-gradient(var(--dark-corner),
+    #48484b calc(var(--card-reflection) - 44%),
+    #505053 calc(var(--card-reflection) - 14%),
+    #454548 calc(var(--card-reflection) + 10%),
+    #1d1d1f calc(var(--card-reflection) + 34%),
+    #080809 calc(var(--card-reflection) + 56%));
+  box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 1px 1px #ffffff4d,inset -1px -1px 1px #ffffff8c,0 20px 30px -16px #0008;
+}
+.wardrobe-card.platinum.black .face.back {--dark-corner:to bottom left}
+.wardrobe-card.platinum.black .face::before {
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 200px 200px;
+  mix-blend-mode:overlay;
+  opacity:.4;
+}
+/* Gloss black, pressed in: every letter has a lit lower edge, which is what makes it out on the dark metal. The large
+   marks (the name, "It's handled") also carry a soft shine that follows the light. */
+.wardrobe-card.platinum.black {
+  --gold-foil-text:var(--gold-foil-bright);
+  --gloss:linear-gradient(112deg,#000 calc(var(--card-reflection) - 10%),#1c1c1e var(--card-reflection),#000 calc(var(--card-reflection) + 10%));
+}
+.wardrobe-card.platinum.black :is(.program, .label, .value),
+.wardrobe-card.platinum.black .back :is(.label, .value, .terms) {
+  color:#000;
+  background:none;
+  -webkit-text-fill-color:currentColor;
+  filter:none;
+  text-shadow:.5px 1px 0 rgb(255 255 255 / .34);
+}
+.wardrobe-card.platinum.black .logo,
+.wardrobe-card.platinum.black .back .message {
+  background:var(--gloss);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+/* The hand and the code keep platinum's stamped gold foil (their ::before, above), pressed in with a dark upper edge */
+.wardrobe-card.platinum.black :is(.medallion, .qr-foil) {filter:drop-shadow(0 -.6px 0 rgb(0 0 0 / .85)) drop-shadow(.4px .8px 0 rgb(255 255 255 / .22))}
+.wardrobe-card.platinum.black .logo,
+.wardrobe-card.platinum.black .back .message {
+  filter:drop-shadow(.5px 1px 0 rgb(255 255 255 / .38));
+}
+.wardrobe-card.platinum.black .field .value.number.gold-text {
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  background:var(--foil-grain) 0 0 / 70px 70px, var(--gold-foil-bright);
+  background-blend-mode:overlay, normal;
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 -.5px 0 rgb(0 0 0 / .8));
+}
+/* Edge-on, the bright rim */
+.wardrobe-card.platinum.black .slice {background:#8b8b90}
+.wardrobe-card.platinum.black .slice:is(:nth-child(4), :nth-child(5)) {background:#b9b9bd}
+
+/* The clean card's back: the line top left, and bottom right a larger code with how to reach us under it */
+.wardrobe-card.clean .back-head {height:100%}
+.wardrobe-card.clean .lookbook {align-self:flex-end;gap:1.8cqw}
+.wardrobe-card.clean .lookbook .label {font-size:2.3cqw;letter-spacing:.1em}
+.wardrobe-card.clean .qr {width:26cqw;height:26cqw}
+/* On black the code is a gold foil plate with the squares cut through to the metal (QR_PLATE): dark on light, as phones
+   expect. */
+.wardrobe-card.platinum.black .qr-foil::before {-webkit-mask-image:var(--qr-plate);mask-image:var(--qr-plate)}
+
+/* The link over the code (and its caption) on the turned card. The card is centred in the panel and starts its own
+   overhang above it, so the link is placed from the card's width. It waits for the turn, so a quick second click on the
+   card doesn't open it by accident. */
+.membership-feature article {--card-w: min(100cqw - 3rem - 2px, 25rem)}
+@media (min-width: 768px) {.membership-feature article {--card-w: min(100cqw - 5rem - 2px, 25rem)}}
+.card-code {
+  position:absolute;
+  z-index:1;
+  left:calc(50% + var(--card-w) * .165);
+  top:calc(-1 * var(--overhang) + var(--card-w) * .225);
+  width:calc(var(--card-w) * .295);
+  height:calc(var(--card-w) * .345);
+  border-radius:6px;
+  cursor:pointer;
+  animation:card-code-ready 0s .7s both;
+}
+@keyframes card-code-ready {from {visibility:hidden} to {visibility:visible}}
+.card-code:focus-visible {outline:2px solid #fff;outline-offset:0}
+.wardrobe-card .qr-foil {transition:scale .2s ease}
+.wardrobe-card:has(+ .card-code:hover) .qr-foil {scale:1.04}
+.wardrobe-card:has(+ .card-code:active) .qr-foil {scale:1}
+@media (prefers-reduced-motion: reduce) {
+  .card-code {animation:none}
+  .wardrobe-card .qr-foil {transition:none}
+}

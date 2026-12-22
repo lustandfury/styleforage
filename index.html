@@ -149,7 +149,7 @@
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/(c|ongoing|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
+        var sfVariant = /^\/(c|eden|evergreen|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
         var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) {
           document.documentElement.classList.add('sf-welcoming');
@@ -171,15 +171,6 @@
           });
         }
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
-      } catch (e) {}
-      // Photo edges (utils/edges.ts): a saved Sharp choice, or ?edges=sharp / ?edges=soft, marked before first paint
-      try {
-        if (!/^\/(admin|lookbook|p|book)(\/|$)/.test(location.pathname)) {
-          var sfEdges = (location.search.match(/[?&]edges=(sharp|soft)\b/) || [])[1];
-          if (sfEdges === 'sharp') localStorage.setItem('sf-edges', 'sharp');
-          else if (sfEdges === 'soft') localStorage.removeItem('sf-edges');
-          if (sfEdges === 'sharp' || (!sfEdges && localStorage.getItem('sf-edges') === 'sharp')) document.documentElement.dataset.edges = 'sharp';
-        }
       } catch (e) {}
     </script>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->
@@ -223,10 +214,10 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://styleforage.com/ongoing#service",
-              "name": "Ongoing personal styling and wardrobe management",
-              "url": "https://styleforage.com/ongoing",
-              "description": "How you come across, worked out with Roz, then everything on your calendar planned for, in person in Toronto and remotely elsewhere: your wardrobe edited to match, what to wear planned ahead, tailoring, shopping, orders and returns handled. One quarter to start, then cancel any time before renewal."
+              "@id": "https://styleforage.com/evergreen#service",
+              "name": "Style Forage Evergreen: personal styling and wardrobe management",
+              "url": "https://styleforage.com/evergreen",
+              "description": "How you come across, worked out with Roz, then everything on your calendar planned for, in person in Toronto and remotely elsewhere: your wardrobe edited to match, what to wear planned ahead, tailoring, shopping, orders and returns handled, with preferred pricing at partner brands. One quarter to start, then cancel any time before renewal."
             },
             "priceSpecification": {
               "@type": "UnitPriceSpecification",

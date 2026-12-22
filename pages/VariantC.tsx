@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
+import { FOUNDING_MEMBERS, FOUNDING_OPEN } from '../components/sections/memberCard';
 import { CHAT_RETAINER as CHAT_C, RETAINER, VariantHead, startChat, useStickyCta } from '../components/variants/shared';
 import { WardrobeCard } from '../components/sections/WardrobeCard';
 import { Foot, TopBar, type NavItem } from '../components/variants/SiteChrome';
@@ -287,7 +288,9 @@ const Retainer: React.FC = () => (
           </ul>
           <p className="mt-8 rounded-xl border border-white/20 bg-white/10 p-4 text-[14px] leading-[1.55] text-white/90">
             <span className="block font-semibold text-white">Founding clients</span>
-            Style Forage is Roz’s own business. Founding clients help shape how it works, and keep their first rate for as long as they stay.
+            {FOUNDING_OPEN
+              ? `Style Forage is Roz’s own business. The first ${FOUNDING_MEMBERS} clients help shape how it works, and keep their first rate for as long as they stay.`
+              : `Founding membership is closed: all ${FOUNDING_MEMBERS} places are taken.`}
           </p>
           <div className="flex-1" />
           <button

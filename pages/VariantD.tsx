@@ -9,10 +9,13 @@ import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { cn } from '../utils/cn';
 import { HeroHeadline } from '../components/variants/HeroHeadline';
+import { LeavesHeadline } from '../components/variants/HeadlineSprig';
+import { FoundingRate } from '../components/variants/FoundingRate';
+import { useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../components/ui/Button';
-import { srcSetFor } from '../utils/srcSet';
+import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
@@ -80,7 +83,7 @@ const FAQS = [
     a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
   },
   {
-    q: 'How does ongoing help work?',
+    q: 'How does Evergreen work?',
     a: 'You pay one fee each quarter and Style Forage looks after everything on your calendar for that stretch. It starts with one quarter; after that, you can cancel any time before it renews. The longer we work together, the better we know what works for you.',
   },
   {
@@ -93,10 +96,16 @@ const FAQS = [
   },
   {
     q: 'Can I start with just one event?',
-    a: `Yes. One event is $${RETAINER.event}. If you continue with ongoing help within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
+    a: `Yes. One event is $${RETAINER.event}. If you continue with Evergreen within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
   },
 ];
 
+
+/** Which headline the hero uses: 'water' (letters rise and fill with blue, HeroHeadline) or 'leaves' (the backup: leaves
+ *  sprout from "full", LeavesHeadline). The label above is blue with the leaves, grey with the blue headline. */
+const HEADLINE: 'water' | 'leaves' = 'water';
+const HEADLINES = { water: HeroHeadline, leaves: LeavesHeadline };
+const Headline = HEADLINES[HEADLINE];
 
 const Hero: React.FC = () => {
   return (
@@ -106,9 +115,9 @@ const Hero: React.FC = () => {
         (index.css: hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div className="min-w-0">
-        <p className={cn(eyebrow, 'hero-after text-stone-600')}>Personal image and wardrobe · Toronto</p>
+        <p className={cn(eyebrow, 'hero-after', Headline === HeroHeadline && 'text-stone-600')}>Personal image and wardrobe · Toronto</p>
         {/* From lg the size eases down just enough on the narrowest screens that the first line always fits its column */}
-        <HeroHeadline className="mt-4 text-[clamp(3rem,13vw,5.75rem)] lg:text-[min(5.75rem,8.4vw)]" />
+        <Headline className="mt-4 text-[clamp(3rem,13vw,5.75rem)] lg:text-[min(5.75rem,8.4vw)]" />
         <p className="hero-after mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
           Style Forage works out how you want to come across, then plans what you wear around your calendar. You just say yes.
         </p>
@@ -140,37 +149,6 @@ const scrollProgress = (el: HTMLElement, from = 0.88): number => {
   const start = vh * from; // `from`: where the top edge must reach (fraction of the viewport) before it begins
   const end = Math.max(vh * 0.95 - height, vh * 0.12);
   return Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
-};
-
-/**
- * Runs `update` on mount and then at most once a frame while the page scrolls or resizes. With reduced motion it
- * runs `still` once instead (show the finished state).
- */
-const useScrollDriven = (reduced: boolean, update: () => void, still: () => void) => {
-  const fns = useRef({ update, still });
-  fns.current = { update, still };
-  useEffect(() => {
-    if (reduced) {
-      fns.current.still();
-      return;
-    }
-    let frame = 0;
-    const run = () => {
-      frame = 0;
-      fns.current.update();
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(run);
-    };
-    run();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [reduced]);
 };
 
 /** Fade-and-rise classes for a scroll-played step: shown once `step` reaches `from`. */
@@ -339,17 +317,17 @@ const How: React.FC = () => {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
-          <figure ref={figRef} className="relative">
-            <div className="photo-frame overflow-hidden rounded-[24px] bg-stone-100">
+          <figure ref={figRef} className="relative mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl lg:ml-0">
+            <div className="h-full overflow-hidden bg-stone-100">
               <img
                 src={morning.src}
                 srcSet={srcSetFor(morning.src)}
-                sizes="(min-width: 1024px) 55vw, 100vw"
+                sizes={WIDE_IN_TALL_SIZES}
                 alt="A Style Forage client at home on a relaxed morning, checking their phone."
                 style={{ objectPosition: morning.position }}
-                className="aspect-[4/5] w-full object-cover sm:aspect-[5/4]"
+                className="h-full w-full object-cover"
                 loading="lazy"
               />
             </div>
@@ -374,7 +352,7 @@ const How: React.FC = () => {
           </figure>
 
           <div>
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What ongoing help takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What Evergreen takes care of</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
@@ -413,11 +391,11 @@ const Pricing: React.FC = () => {
       </p>
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
-        {/* The white retainer panel with a platinum card: the all-light look for this audience */}
+        {/* The white Evergreen panel with the black Evergreen card */}
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
-          {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="platinum" /></Suspense>}
-          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Ongoing</h3>
+          {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
+          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your whole calendar, quarter by quarter.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="text-[15px] text-stone-500">from</span>
@@ -425,13 +403,15 @@ const Pricing: React.FC = () => {
             <span className="text-[15px] text-stone-500">a quarter</span>
           </p>
           <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
-          <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
+          <FoundingRate className="mt-8" />
+          <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'How you want to come across, worked out together',
               'What to wear planned ahead for what’s on your calendar',
               'A wardrobe edited to match: what stays, what goes, what’s missing',
               'Tailoring and alterations taken care of',
               'Shopping, orders and returns handled, with every cost approved by you',
+              'Preferred pricing at partner brands, passed on to you in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
@@ -439,15 +419,11 @@ const Pricing: React.FC = () => {
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-xl border border-stone-200 bg-white p-4 text-[14px] leading-[1.55] text-stone-600">
-            <span className="block font-semibold text-stone-900">Founding clients</span>
-            The first clients help shape how Style Forage grows, and keep their starting rate for as long as they stay.
-          </p>
           <div className="flex-1" />
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
-            <MessageCircle size={17} aria-hidden /> Ask about ongoing help
+            <MessageCircle size={17} aria-hidden /> Ask about Evergreen
           </Button>
-          <a href="/ongoing" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+          <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
             <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </article>
@@ -461,7 +437,7 @@ const Pricing: React.FC = () => {
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-600">Continue with ongoing help within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
+          <p className="mt-2 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {['How to come across in that room, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready in 24 to 48 hours'].map((item) => (
               <li key={item} className="flex gap-3">
@@ -514,7 +490,7 @@ const ANCHOR_ALIASES: Record<string, string> = {
 };
 
 // The search title leads with what people search for; the tagline stays the social share title
-// /ongoing owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
+// /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
 const SHARE_TITLE = 'Style Forage | Your life is full by design';
 // Search results: keeps "personal stylist" and Toronto for local search

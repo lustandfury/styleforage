@@ -8,6 +8,7 @@ html, body {
   overflow-x: clip;
 }
 
+
 @theme {
   /* Brand action colour: Roz's cobalt, used for primary buttons only */
   --color-brand: #1F5FD6;
@@ -53,15 +54,6 @@ html, body {
 }
 
 /* Dark brand-blue texture — used on ThoughtfulApproach section, footer, mobile menu */
-.mobile-menu-leather {
-  background-color: var(--color-brand-900);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='11' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='white' diffuseConstant='0.4' surfaceScale='1.5' result='diffuse'%3E%3CfeDistantLight azimuth='35' elevation='65'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.2 0 0 0 0.08 0.2 0 0 0 0.08 0.2 0 0 0 0.08 0 0 0 0.32 0' in='diffuse'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.038' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='0.05'/%3E%3C/svg%3E");
-  background-size: 400px 400px, 800px 800px;
-  background-repeat: repeat, repeat;
-}
-
 /* Leather texture overlay only — apply over a custom background-color */
 .leather-texture {
   background-image:
@@ -592,18 +584,23 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @keyframes hero-headline-in { from { color: var(--color-sand-50); transform: translateY(14px); } to { transform: none; } }
 @keyframes hero-after-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .hero-headline { animation: hero-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+/* The backup headline's leaves on "full" (components/variants/HeadlineSprig.tsx): as the headline settles, each grows out from behind the
+   l, from the root they share (in the logo's coordinates; each leaf sets its own delay, length and
+   --swing), a touch past its place and back */
+@keyframes hero-leaf-in { from { transform: rotate(var(--swing)) scale(0); } to { transform: none; } }
+.hero-leaf { transform-box: view-box; transform-origin: 93px 146px; animation: hero-leaf-in 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
 .hero-after { animation: hero-after-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
 /* The slideshow keeps the headline's timing and rise, fading in from transparent (a photo can't start in a colour) */
 @keyframes hero-with-headline-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .hero-with-headline { animation: hero-with-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
-html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
+html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcoming .hero-after, html.sf-welcoming .hero-with-headline { animation-play-state: paused; }
 /* Phones and tablets (stacked): the slideshow is below the copy, so it fades up with it, in its place */
 @media (max-width: 1023.98px) {
   .hero-with-headline { animation: hero-after-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-rise, .hero-headline, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-rise, .hero-headline, .hero-leaf, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
@@ -782,16 +779,43 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-after, html.sf-welcomi
   to { opacity: 1; transform: translateY(0); }
 }
 .occasion-exchange-in { animation: occasion-exchange-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
-@media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in { animation: none; } }
-
-/* Photo edges (utils/edges.ts, the Soft / Sharp switch in the header): Sharp squares off every photo frame, for a
-   sharper fashion look. Mark a photo, or the box that clips it, with .photo-frame; cards, buttons and the phone
-   mock-ups keep their rounding. Outside any layer, so it beats Tailwind's rounded-* utilities. */
-.photo-frame { transition: border-radius 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-html[data-edges='sharp'] .photo-frame { border-radius: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-frame { transition: none; }
+/* Leaving, before the next one: 0.3s, matched by FADE_OUT_MS in HeroBubble.tsx */
+@keyframes occasion-exchange-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
 }
+.occasion-exchange-out { animation: occasion-exchange-out 0.3s ease both; }
+.occasion-typing-in { animation: occasion-photo-in 0.2s ease both; }
+@media (prefers-reduced-motion: reduce) { .occasion-photo-in, .occasion-exchange-in, .occasion-exchange-out, .occasion-typing-in { animation: none; } }
+
+/* The home slideshow rests flat, then turns to the left and pulls apart as the page scrolls past it, at every width.
+   HeroOccasions sets three numbers. --part (0 flat, 1 as the fading starts, about 1.55 once
+   all has gone: it never stops before then) turns the piece while the photo and its pale stone edge
+   sink back and Roz's text comes forward and lifts away; the tabs hold the middle. From 1 on, --gone (0 to 1) fades
+   Roz's text and the tabs, which come back if they take keyboard focus, and --photo-gone the photo, a little later.
+   --spread is how far the layers part: less on phones, so nothing runs off the screen. Nothing between .hero-stage and
+   these parts may clip or fade (that flattens the 3D), so the photos are clipped by a box of their own. */
+.hero-stage {
+  --part: 0;
+  --gone: 0;
+  --photo-gone: 0;
+  --spread: 0.4;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateY(calc(-26deg * var(--part)));
+}
+@media (min-width: 1024px) { .hero-stage { --spread: 1; } }
+.hero-stage-photo { transform-style: preserve-3d; }
+.hero-stage-image, .hero-stage-back { opacity: calc(1 - var(--photo-gone)); }
+.hero-stage-image { transform: translate3d(calc(-24px * var(--spread) * var(--part)), 0, calc(-160px * var(--spread) * var(--part))); }
+.hero-stage-back { position: absolute; inset: 0; pointer-events: none; background: var(--color-stone-300); transform: translate3d(calc(-24px * var(--spread) * var(--part)), 0, calc((-160px * var(--spread) - 24px) * var(--part))); }
+.hero-stage-note { opacity: calc(1 - var(--gone)); transform: translate3d(0, calc(-32px * var(--spread) * var(--part)), calc((20px + 130px * var(--spread)) * var(--part))); }
+.hero-stage-tabs { opacity: calc(1 - var(--gone)); }
+.hero-stage-tabs:has(:focus-visible) { opacity: 1; }
+.hero-stage[data-gone] .hero-stage-tabs { pointer-events: none; }
+
+/* The width of a tall 2:3 photo: its column, or less so the whole photo fits on the screen
+   (13rem leaves room for the top bar and the tabs under the home slideshow) */
+:root { --tall-photo: min(100%, max(22rem, (100svh - 13rem) * 2 / 3)); }
 
 /* Text links: a thread is drawn under the words. On hover or keyboard focus a brand-blue line runs in from the left, and
    leaving pulls it out to the right. `link-thread` goes on the words themselves;

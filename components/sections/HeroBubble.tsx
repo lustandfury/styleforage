@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { ArrowUpRight, CalendarPlus, Package } from 'lucide-react';
 import { useReducedMotion } from './year/yearData';
@@ -9,7 +9,7 @@ type Piece = { name: string; image: string };
 /**
  * The minimalist hero overlay: one text from Roz over the photo, carrying the thing she'd actually send
  * at that point (an invite, a lookbook, an approval, a delivery), not just advice about an outfit.
- * Each change of occasion shows her typing first, then the message.
+ * On each change of occasion the message on screen fades out, then she types for a moment, then the next one arrives.
  */
 export type BubbleKind = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
 
@@ -95,35 +95,54 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
   }
 }
 
+/** Matches `occasion-exchange-out` in the CSS */
+const FADE_OUT_MS = 300;
+const TYPING_MS = 900;
+
 export const HeroBubble: React.FC<{ kind: BubbleKind; men: boolean; pieces: Piece[]; occasion: string; className?: string; style?: React.CSSProperties }> = ({
   kind, men, pieces, occasion, className = '', style,
 }) => {
   const reduced = useReducedMotion();
-  const [typing, setTyping] = useState(!reduced);
+  // The occasion whose message is on screen (null while she types). It trails `kind` for the length of the fade out.
+  const [showing, setShowing] = useState<BubbleKind | null>(null);
+  const shown = reduced ? kind : showing;
+  const leaving = shown !== null && shown !== kind;
 
-  // Roz "types" for a moment each time the occasion changes
   useEffect(() => {
     if (reduced) {
-      setTyping(false);
+      setShowing(kind);
       return;
     }
-    setTyping(true);
-    const t = setTimeout(() => setTyping(false), 900);
-    return () => clearTimeout(t);
+    if (showing === kind) return; // back to the message that was leaving: it fades back in
+    const fade = showing ? FADE_OUT_MS : 0;
+    const clear = setTimeout(() => setShowing(null), fade);
+    const send = setTimeout(() => setShowing(kind), fade + TYPING_MS);
+    return () => {
+      clearTimeout(clear);
+      clearTimeout(send);
+    };
+    // Only a new occasion starts the sequence; `showing` changes as part of it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind, reduced]);
 
-  const { text, attachment } = content(kind, men, pieces);
+  // A leaving message keeps what it said: the props already belong to the next occasion
+  const latest = useRef({ men, pieces, occasion });
+  useEffect(() => {
+    if (!leaving) latest.current = { men, pieces, occasion };
+  });
+  const message = leaving ? latest.current : { men, pieces, occasion };
+  const { text, attachment } = content(shown ?? kind, message.men, message.pieces);
 
   return (
     <div className={`pointer-events-none absolute z-[1] ${className}`} style={style}>
-      {typing ? (
-        <div className="inline-flex items-center gap-2 rounded-2xl rounded-bl-sm bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur" aria-hidden>
+      {shown === null ? (
+        <div className="occasion-typing-in inline-flex items-center gap-2 rounded-2xl rounded-bl-sm bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur" aria-hidden>
           <RozAvatar className="h-6 w-6" />
           <span className="year-dots text-stone-500"><i /><i /><i /></span>
         </div>
       ) : (
-        <figure key={kind} className="occasion-exchange-in w-full rounded-2xl rounded-bl-sm bg-white/95 p-3 shadow-lg backdrop-blur">
-          <figcaption className="sr-only">Sample text from Roz · {occasion}</figcaption>
+        <figure key={shown} aria-hidden={leaving || undefined} className={`${leaving ? 'occasion-exchange-out' : 'occasion-exchange-in'} w-full rounded-2xl rounded-bl-sm bg-white/95 p-3 shadow-lg backdrop-blur`}>
+          <figcaption className="sr-only">Sample text from Roz · {message.occasion}</figcaption>
           <div className="flex items-start gap-2.5">
             <RozAvatar className="h-7 w-7" />
             <div className="min-w-0 flex-1">

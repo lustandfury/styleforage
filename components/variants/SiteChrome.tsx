@@ -1,15 +1,16 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Instagram, Linkedin, MessageCircle, Menu, Plus, X } from 'lucide-react';
+import { Instagram, Linkedin, Menu, Plus } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
-import { EdgesToggle, ImagePreferenceToggle } from '../look/LookMenu';
+import { ImagePreferenceToggle } from '../look/LookMenu';
 import { Wordmark } from './FoilMark';
 import { ReachMark } from './ReachMark';
+import { MenuOverlay } from './MenuOverlay';
 import { CHAT_RETAINER, startChat, useStickyCta } from './shared';
 import './SiteFoot.css';
 
 /**
- * The marketing pages' shared frame and type (the home page, /ongoing, /one-event): the floating top
+ * The marketing pages' shared frame and type (the home page, /evergreen, /one-event): the floating top
  * bar, the footer, the floating "Text Style Forage" button, the questions list and the section styles. Moved out of
  * pages/VariantD.tsx so the service pages look and behave exactly like the home page.
  *
@@ -32,24 +33,25 @@ export const CHECKIN_PLAN = [
   { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
 ];
 
-export interface NavItem { id?: string; href?: string; label: string }
+/** `note`: the line under the label in the full-screen menu */
+export interface NavItem { id?: string; href?: string; label: string; note?: string }
 
 /** The home page's bar: its own sections, then other pages */
 export const HOME_NAV: NavItem[] = [
-  { id: 'how', label: 'How it works' },
-  { id: 'behind', label: 'About' },
-  { id: 'services', label: 'Price' },
-  { id: 'questions', label: 'Questions' },
+  { id: 'how', label: 'How it works', note: 'From first text to the day itself' },
+  { id: 'behind', label: 'About', note: 'Meet Roz' },
+  { id: 'services', label: 'Price', note: 'Evergreen, or one event' },
+  { id: 'questions', label: 'Questions', note: 'Good to know before you text' },
   // Another page: never marked as the section you're in
-  { href: '/contact', label: 'Contact' },
+  { href: '/contact', label: 'Contact', note: 'Send a note' },
 ];
 
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
-  { href: '/ongoing', label: 'Ongoing' },
-  { href: '/one-event', label: 'One event' },
-  { href: '/#behind', label: 'About Roz' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/evergreen', label: 'Evergreen', note: 'Every occasion, planned ahead' },
+  { href: '/one-event', label: 'One event', note: 'Ready in 24 to 48 hours' },
+  { href: '/#behind', label: 'About Roz', note: 'The stylist behind Style Forage' },
+  { href: '/contact', label: 'Contact', note: 'Send a note' },
 ];
 
 /** Scroll distance (px) before the bar lifts off the page and becomes the floating pill */
@@ -91,23 +93,24 @@ function useTopBarScroll(nav: NavItem[]) {
 /** Top bar, fixed to the screen. At the top of the page it sits flat on the hero, on the page's own margins; once you
  *  scroll it tightens into a floating pill (the old site's header) with a thin line showing how far down the page you
  *  are, and the link for the section you're reading is marked. Below 1280px the links and the Women / Men switch fold
- *  into a menu (from tablet width, Text Style Forage stays in the bar at the top of the page). */
-/** `textHref`: for a page with no text box of its own (the 404), "Text Style Forage" goes to the home page's instead */
+ *  into a full-screen menu, MenuOverlay. The bar has no text button: the hero has its own way to text and the floating
+ *  button (StickyCta) follows once the hero has scrolled away; the menu keeps its own. */
+/** `textHref`: for a page with no text box of its own (the 404), the menu's "Text Style Forage" goes to the home page's instead */
 export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav = HOME_NAV, textHref }) => {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { floating, active, progress } = useTopBarScroll(nav);
   // The page you're on, without a trailing slash (/contact/ and /contact are the same page)
   const currentPath = useLocation().pathname.replace(/(.)\/$/, '$1');
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [open]);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  // Focus goes back to the menu button, unless a link or the text button then takes it somewhere else
+  const closeMenu = useCallback(() => {
+    setOpen(false);
+    menuButton.current?.focus({ preventScroll: true });
+  }, []);
   const ease = 'duration-300 ease-out motion-reduce:transition-none';
   return (
-    <header className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-[padding] ${ease} ${floating ? 'px-3 pt-3 sm:px-5' : ''}`}>
+    <header className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[padding] ${ease} ${floating ? 'px-3 pt-3 sm:px-5' : ''}`}>
       <div
         className={`pointer-events-auto relative mx-auto flex items-center justify-between transition-[max-width,height,padding,background-color,box-shadow] ${ease} ${
           floating
@@ -138,58 +141,32 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string }> = ({ nav =
           </ul>
           {/* Women / Men imagery: the site's own switch, shared with the home page */}
           <ImagePreferenceToggle className="hidden xl:grid" small />
-          {/* Photo edges, Soft or Sharp (utils/edges.ts) */}
-          <EdgesToggle className="hidden xl:grid" small />
-          {/* At the top of the page only, from tablet width up: once you scroll, the floating button (StickyCta) takes over */}
-          {textHref ? (
-            <a href={textHref} className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}>
-              <MessageCircle size={15} aria-hidden />
-              Text Style Forage
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => startChat(CHAT_RETAINER.general)}
-              className={`hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-stone-300 px-4 text-stone-900 transition-colors hover:border-stone-900 md:ml-1 ${floating ? '' : 'md:inline-flex'}`}
-            >
-              <MessageCircle size={15} aria-hidden />
-              Text Style Forage
-            </button>
-          )}
           <button
             type="button"
             aria-expanded={open}
             aria-controls={menuId}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-            className={`grid h-11 w-11 place-items-center rounded-full text-stone-900 xl:hidden ${floating ? '-mr-1' : '-mr-2'}`}
+            aria-haspopup="dialog"
+            aria-label="Open menu"
+            ref={menuButton}
+            onClick={() => setOpen(true)}
+            className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full text-stone-900 transition-colors hover:bg-stone-900/[0.05] xl:hidden ${floating ? '-mr-1' : '-mr-2'}`}
           >
-            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            <Menu size={22} aria-hidden />
           </button>
         </nav>
       </div>
-      <div
+      <MenuOverlay
         id={menuId}
-        hidden={!open}
-        className={`pointer-events-auto mt-2 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl md:ml-auto md:max-w-sm xl:hidden ${floating ? 'md:mr-0' : 'mx-4 md:mr-8'}`}
-      >
-        <ul>
-          {nav.map((n) => (
-            <li key={n.label}>
-              <a href={n.href ?? `#${n.id}`} onClick={() => setOpen(false)} aria-current={n.id && active === n.id ? 'location' : n.href === currentPath ? 'page' : undefined}
-                className={`flex min-h-[48px] items-center rounded-xl px-4 text-[16px] font-medium text-stone-900 hover:bg-stone-50 ${(n.id && active === n.id) || n.href === currentPath ? 'bg-stone-50' : ''}`}>
-                {n.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-1 border-t border-stone-100 px-4 pt-4 pb-2">
-          <p className="mb-2 text-[13px] text-stone-500">Show photos of</p>
-          <ImagePreferenceToggle className="" />
-          <p className="mt-4 mb-2 text-[13px] text-stone-500">Photo edges</p>
-          <EdgesToggle />
-        </div>
-      </div>
+        open={open}
+        onClose={closeMenu}
+        textHref={textHref}
+        items={nav.map((n) => ({
+          href: n.href ?? `#${n.id}`,
+          label: n.label,
+          note: n.note,
+          current: n.id && active === n.id ? 'location' : n.href === currentPath ? 'page' : undefined,
+        }))}
+      />
     </header>
   );
 };
@@ -240,7 +217,7 @@ const FOOT_GROUPS = [
   {
     title: 'Get it handled',
     links: [
-      { href: '/ongoing', label: 'Ongoing' },
+      { href: '/evergreen', label: 'Evergreen' },
       { href: '/one-event', label: 'One event' },
       // The two offers side by side, with their prices, on the home page
       { href: '/#services', label: 'Compare the two' },

@@ -32,6 +32,8 @@ const ToHome: React.FC = () => {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: '/', search, hash }} replace />;
 };
+// The Easter egg behind the QR code on the back of the Evergreen card: unlisted, reached only by scanning or clicking it
+const Eden = lazy(() => import('./pages/Eden').then(module => ({ default: module.Eden })));
 const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
 const AiStylist = lazy(() => import('./components/AiStylist').then(module => ({ default: module.AiStylist })));
 
@@ -72,7 +74,7 @@ const AppLayout = () => {
   // Header and Footer are gone
   // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
   // arriving from search or an AI answer land on the content, not a full-screen choice
-  const skipWelcome = /^\/(c|ongoing|one-event)\/?$/.test(location.pathname);
+  const skipWelcome = /^\/(c|eden|evergreen|one-event)\/?$/.test(location.pathname);
   // The main site is light only; admin, lookbooks and checkout keep the house style
   // index.html's pre-paint script marks a first visit (sf-welcoming): start on the welcome rather than finding out in
   // an effect, which drew the whole page once before the welcome
@@ -123,9 +125,11 @@ const AppLayout = () => {
               <Route path="/c" element={<VariantC />} />
               <Route path="/d" element={<ToHome />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/ongoing" element={<WardrobeRetainer />} />
+              <Route path="/evergreen" element={<WardrobeRetainer />} />
+              <Route path="/eden" element={<Eden />} />
+              <Route path="/ongoing" element={<MovedTo to="/evergreen" />} />
               <Route path="/one-event" element={<EventStyling />} />
-              <Route path="/wardrobe-retainer" element={<MovedTo to="/ongoing" />} />
+              <Route path="/wardrobe-retainer" element={<MovedTo to="/evergreen" />} />
               <Route path="/event-styling" element={<MovedTo to="/one-event" />} />
               <Route path="/book/*" element={<ToHome />} />
               <Route path="/admin" element={<Admin />} />

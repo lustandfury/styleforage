@@ -1,0 +1,112 @@
+/* The salon around the painting on /eden (pages/Eden.tsx), on computers only (1024px and up): silk damask in deep brand
+   blue inside a gilt panel moulding, the painting in its carved frame on two cords, lit from above. The frame and the
+   damask are made by scripts/eden-frame.py. On phones and tablets none of this applies or downloads. */
+.eden-wall, .eden-cords, .eden-frame {display: none}
+
+@media (min-width: 1024px) {
+  .eden {
+    /* The opening is 720 by 1280 inside a 1128 by 1688 picture of the frame; everything is a share of its height */
+    --hang: min(86svh, 62vw);
+    --opening-w: calc(var(--hang) * 720 / 1688);
+    --opening-h: calc(var(--hang) * 1280 / 1688);
+    /* How far the painting moves aside, and the message sits from the middle, when she looks up */
+    --aside: min(17vw, 17rem);
+  }
+  .eden-wall {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 85% 95% at 50% 42%, transparent 35%, rgb(3 7 18 / .78) 100%),
+      url('/images/eden/damask.svg') 50% 0 / 180px 300px,
+      #14284f;
+  }
+  /* The panel moulding: a gilt rib between two dark grooves, painted wood beyond it */
+  .eden-wall::before {
+    content: '';
+    position: absolute;
+    inset: 1.6rem;
+    border: 5px solid;
+    border-image: linear-gradient(170deg, #e9c879, #8f6727 22%, #5a3d14 60%, #a37a35) 1;
+    box-shadow: 0 0 0 1px #050b1a, 0 0 0 9px rgb(8 16 36 / .75), 0 0 0 10px rgb(196 150 70 / .45), inset 0 0 0 1px #050b1a, inset 0 6px 18px rgb(0 0 0 / .5), 0 0 0 5rem #0e1d3b;
+  }
+  .eden-hang {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: var(--opening-w);
+    height: var(--opening-h);
+    translate: -50% -50%;
+    transition: translate 1.1s cubic-bezier(.2, .8, .2, 1);
+  }
+  .eden[data-told] .eden-hang {translate: calc(-50% - var(--aside)) -50%}
+  /* The picture light's pool on the wall: it belongs to the painting, so it moves with it */
+  .eden-hang::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: calc(var(--hang) * 1.25);
+    height: calc(var(--hang) * 1.15);
+    translate: -50% -50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(255 218 150 / .34), rgb(255 218 150 / .12) 60%, transparent);
+  }
+  .eden-painting {
+    overflow: hidden;
+    background: #000;
+  }
+  /* The shadow the frame's lip throws on the canvas, and a breath of varnish */
+  .eden-painting::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(168deg, rgb(255 236 190 / .1), transparent 26%);
+    box-shadow: inset 0 10px 16px -4px rgb(0 0 0 / .75), inset 5px 0 10px -3px rgb(0 0 0 / .55), inset -5px 0 10px -3px rgb(0 0 0 / .45);
+  }
+  .eden-frame {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--hang) * 1128 / 1688);
+    height: var(--hang);
+    translate: -50% -50%;
+    pointer-events: none;
+    background: url('/images/eden/frame.webp') center / 100% 100% no-repeat;
+    filter: drop-shadow(0 3px 3px rgb(0 0 0 / .55)) drop-shadow(0 26px 26px rgb(0 0 0 / .6));
+  }
+  /* Two silk cords from the picture rail, out of sight above */
+  .eden-cords {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: calc(50% + var(--hang) * .47);
+    width: calc(var(--opening-w) * .8);
+    height: 60svh;
+    translate: -50% 0;
+    --cord: repeating-linear-gradient(28deg, #6b4a1b 0 2px, #d9b264 2px 4px, #a47a36 4px 6px);
+    background: var(--cord) left / 5px 100% no-repeat, var(--cord) right / 5px 100% no-repeat;
+    filter: drop-shadow(4px 6px 4px rgb(0 0 0 / .55));
+  }
+  .eden-message {
+    position: absolute;
+    left: calc(50% + var(--aside) * .55);
+    top: 52%;
+    width: min(26rem, 36vw);
+    translate: 0 -50%;
+  }
+  .eden-label {color: color-mix(in srgb, var(--color-gold-400), white 38%)}
+}
+/* Dark until everything has loaded, then the whole salon comes up together, as if someone lit it */
+@media (min-width: 1024px) {
+  .eden > * {animation: eden-lit .9s cubic-bezier(.2, .8, .2, 1) backwards}
+  .eden[data-loading] > * {animation: none; visibility: hidden}
+  @keyframes eden-lit {from {opacity: 0}}
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .eden-hang {transition: none}
+  .eden > * {animation: none}
+}
