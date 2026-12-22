@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { srcSetFor } from '../../utils/srcSet';
+import { useImagePref } from '../../utils/imagePref';
 import {
   tripPieces, workPieces, giftPieces,
   mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
@@ -103,15 +104,7 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
   );
   // The welcome (/?welcome) covers the page: hold the slideshow on its first photo until the welcome has gone
   const [welcoming, setWelcoming] = useState(() => typeof document !== 'undefined' && isWelcoming());
-  const [imagePreference, setImagePreference] = useState<'women' | 'men'>(() => {
-    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
-  });
-
-  useEffect(() => {
-    const update = (event: Event) => setImagePreference((event as CustomEvent<'women' | 'men'>).detail);
-    window.addEventListener('sf-image-preference-change', update);
-    return () => window.removeEventListener('sf-image-preference-change', update);
-  }, []);
+  const imagePreference = useImagePref();
   /** The photo frame's width: the full column on phones, 36rem on tablets, about 40% of the screen beside the copy */
   const PHOTO_SIZES = '(min-width: 1024px) 40vw, (min-width: 768px) 576px, 100vw';
   const photoFor = (itemIndex: number, preference: 'women' | 'men') => {

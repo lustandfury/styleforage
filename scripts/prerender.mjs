@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, extname } from 'node:path';
 import { createServer } from 'node:http';
 import puppeteer from 'puppeteer';
-import { getPublicRoutes } from './routes.mjs';
+import { getPrerenderRoutes } from './routes.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
@@ -152,14 +152,16 @@ async function main() {
   const server = await startStaticServer();
   const browser = await puppeteer.launch({ headless: true });
 
-  const routes = getPublicRoutes();
+  const routes = getPrerenderRoutes();
   const results = [];
 
   try {
     const welcome = await captureWelcome(browser);
 
     for (const { path } of routes) {
-      const page = await browser.newPage();
+      // Its own context: /men saves the choice, which must not leak into the pages rendered after it
+      const context = await browser.createBrowserContext();
+      const page = await context.newPage();
       const consoleErrors = [];
       page.on('console', (msg) => {
         if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -251,7 +253,7 @@ async function main() {
       writeFileSync(join(outDir, 'index.html'), HAS_WELCOME.test(path) ? withWelcome(html, welcome) : html);
 
       results.push({ path, ok: rootHasContent && helmetCommitted, rootHasContent, helmetCommitted, consoleErrors });
-      await page.close();
+      await context.close();
     }
   } finally {
     await browser.close();

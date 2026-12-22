@@ -14,11 +14,13 @@ import { FoundingRate } from '../components/variants/FoundingRate';
 import { useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { prefFromPath, useImagePref } from '../utils/imagePref';
 import { Button } from '../components/ui/Button';
 import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, useImagePref, wrap,
+  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -506,8 +508,10 @@ const FAQ_SCHEMA = JSON.stringify({
   mainEntity: FAQS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 });
 
-/** The home page (/; /d redirects here). */
+/** The home page (/, and /women and /men with that side already chosen; /d redirects here). */
 export const VariantD: React.FC = () => {
+  // Search engines treat every version as / (canonical), but a shared link keeps its side: Facebook opens og:url
+  const shareUrl = `https://styleforage.com/${prefFromPath(useLocation().pathname) ?? ''}`;
   useEffect(() => {
     const target = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
@@ -527,10 +531,10 @@ export const VariantD: React.FC = () => {
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://styleforage.com/" />
-        <meta property="og:url" content="https://styleforage.com/" />
+        <meta property="og:url" content={shareUrl} />
         <meta property="og:title" content={SHARE_TITLE} />
         <meta property="og:description" content={SHARE_DESCRIPTION} />
-        <meta name="twitter:url" content="https://styleforage.com/" />
+        <meta name="twitter:url" content={shareUrl} />
         <meta name="twitter:title" content={SHARE_TITLE} />
         <meta name="twitter:description" content={SHARE_DESCRIPTION} />
         <script type="application/ld+json">{FAQ_SCHEMA}</script>

@@ -208,7 +208,8 @@ Other rules:
   Never set "Style Forage" in type as a logo.
 - `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
-- Top bar (`TopBar`): links and the Women / Men switch only. No text button: the floating one covers it. `onDark` turns it
+- Top bar (`TopBar`): links and the Women / Men switch only. On the home page the switch puts the choice in the address
+  (`/women`, `/men`), so the link can be shared; read the choice with `useImagePref()` (`utils/imagePref.ts`). No text button: the floating one covers it. `onDark` turns it
   white over a dark picture (the 404) until it floats.
 - `MenuOverlay` (`components/variants/MenuOverlay.tsx`): the menu below 1280px. See [The phone menu](#the-phone-menu).
 - `Foot` (`components/variants/SiteChrome.tsx`): the footer on every main-site page. It ends on `ReachMark`, the

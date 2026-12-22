@@ -1,11 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Wordmark } from '../variants/FoilMark';
+import { chooseImagePref } from '../../utils/imagePref';
 import { srcSetFor } from '../../utils/srcSet';
 // The photos (and their srcsets, which index.html preloads for the starting pair) live in welcomeSlides.ts
 import { WELCOME_SLIDES, WELCOME_SIZES } from './welcomeSlides';
 
-const IMAGE_PREF_KEY = 'sf-image-preference';
 const SLIDE_MS = 4200;
 const FADE_MS = 1400;
 const ZOOM_MS = 5000;
@@ -15,14 +15,6 @@ const ZOOM_MS = 5000;
 export function shouldWelcome(): boolean {
   if (typeof window === 'undefined') return false;
   return new URLSearchParams(window.location.search).has('welcome');
-}
-
-/** Once a side is picked, take ?welcome out of the address (keeping any campaign tags), so a reload, the back button or
- *  a shared link opens the page itself */
-function clearWelcomeParam(): void {
-  const url = new URL(window.location.href);
-  url.searchParams.delete('welcome');
-  window.history.replaceState(window.history.state, '', url);
 }
 
 const WELCOME_SLOGAN = 'Personal wardrobe care';
@@ -123,9 +115,8 @@ export const LookWelcome: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const choosePreference = (choice: 'women' | 'men') => {
     if (picked) return;
     setPicked(choice);
-    try { localStorage.setItem(IMAGE_PREF_KEY, choice); } catch { /* keep the choice for this visit */ }
-    window.dispatchEvent(new CustomEvent('sf-image-preference-change', { detail: choice }));
-    clearWelcomeParam();
+    // Also takes ?welcome out of the address, so a reload or a shared link opens the page itself
+    chooseImagePref(choice);
     const html = document.documentElement;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) window.setTimeout(() => setHandUp(true), 1500);

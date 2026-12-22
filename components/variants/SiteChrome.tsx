@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Instagram, Linkedin, Menu, Plus } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { ImagePreferenceToggle } from '../look/LookMenu';
+import { isHomePath } from '../../utils/imagePref';
 import { Wordmark } from './FoilMark';
 import { ReachMark } from './ReachMark';
 import { MenuOverlay } from './MenuOverlay';
@@ -173,18 +174,6 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boo
   );
 };
 
-export const useImagePref = (): 'women' | 'men' => {
-  const [pref, setPref] = useState<'women' | 'men'>(() => {
-    try { return localStorage.getItem('sf-image-preference') === 'men' ? 'men' : 'women'; } catch { return 'women'; }
-  });
-  useEffect(() => {
-    const update = (e: Event) => setPref((e as CustomEvent).detail === 'men' ? 'men' : 'women');
-    window.addEventListener('sf-image-preference-change', update);
-    return () => window.removeEventListener('sf-image-preference-change', update);
-  }, []);
-  return pref;
-};
-
 export interface Faq { q: string; a: string }
 
 /** Questions as an open-and-close list, with the heading beside it. Visible text, so FAQPage data may repeat it. */
@@ -241,7 +230,10 @@ const FOOT_SOCIAL = [
 
 /** The footer: the links, then the wordmark across the page as the last thing on it, its hand rising from the page's
  *  bottom edge to take the fruit (ReachMark), with the small print either side of the wrist. */
-export const Foot: React.FC = () => (
+export const Foot: React.FC = () => {
+  // On the home page (also at /women and /men) its own sections are plain anchors: they scroll, not reload
+  const onHome = isHomePath(useLocation().pathname);
+  return (
   <footer data-variant-footer className="overflow-hidden border-t border-stone-200 bg-sand-50 pt-14 md:pt-20">
     <div className={wrap}>
       <div className="[container-type:inline-size]">
@@ -254,7 +246,7 @@ export const Foot: React.FC = () => (
                   {g.links.map((l) => (
                     <li key={l.href}>
                       <a
-                        href={l.href}
+                        href={onHome ? l.href.replace(/^\/#/, '#') : l.href}
                         className="inline-flex min-h-[44px] items-center text-[16px] text-stone-700 transition-colors duration-200 hover:text-brand-600 active:text-brand-700 lg:pointer-fine:min-h-[34px]"
                       >
                         <span className="link-thread">{l.label}</span>
@@ -294,7 +286,8 @@ export const Foot: React.FC = () => (
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 /** The floating "Text Style Forage" button, with Roz's photo, like the home page's: just the pill, no bar behind it. Shows once the hero has
  *  scrolled away, and steps aside while another way to text (pricing, the closing box, the footer) is on screen. */

@@ -11,3 +11,11 @@ export function getPublicRoutes() {
     // The booking pages (/book/:id) are retired for now; enquiries start as a text to Roz from the home page.
   ];
 }
+
+/**
+ * Prerendered but kept out of the sitemap: the home page with Women or Men already chosen (utils/imagePref.ts). They
+ * carry the home page's canonical, so search engines count them as `/` rather than as copies of it.
+ */
+export function getPrerenderRoutes() {
+  return [...getPublicRoutes(), { path: '/women' }, { path: '/men' }];
+}
