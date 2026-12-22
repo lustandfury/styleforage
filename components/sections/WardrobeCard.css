@@ -248,7 +248,7 @@ html[data-theme='light'] .wardrobe-card .back {
   text-shadow:none;
 }
 .wardrobe-card .value.name {font-size:3.4cqw;letter-spacing:.09em}
-/* The clean card: status and number above the holder's name, bottom left */
+/* The clean card: status and number below the holder's name, bottom left */
 .wardrobe-card .holder {display:grid;justify-items:start;gap:1.1cqw}
 .wardrobe-card .savings {position:absolute;left:5.5cqw;top:50%;transform:translateY(-50%);gap:.9em}
 .wardrobe-card .value.amount {
