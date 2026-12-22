@@ -72,9 +72,11 @@ const AppLayout = () => {
   const isStandalonePage = isBookingFlow || isAdminPage || isLookbookPage;
   // Every main-site page brings its own top bar and footer (components/variants/SiteChrome.tsx); the old site-wide
   // Header and Footer are gone
-  // The /c test page and the service pages skip the first-visit welcome (as index.html's pre-paint script does): people
-  // arriving from search or an AI answer land on the content, not a full-screen choice
-  const skipWelcome = /^\/(c|eden|evergreen|one-event)\/?$/.test(location.pathname);
+  // Only the home page and /contact open with the first-visit welcome (index.html's pre-paint script and
+  // scripts/prerender.mjs have the same rule). People arriving on a service page from search or an AI answer land on the
+  // content, not a full-screen choice, and so does anyone on a dead link: the 404 can be any address, so the rule
+  // names the pages that have the welcome, not the ones that skip it
+  const skipWelcome = !/^\/(contact\/?)?$/.test(location.pathname);
   // The main site is light only; admin, lookbooks and checkout keep the house style
   // index.html's pre-paint script marks a first visit (sf-welcoming): start on the welcome rather than finding out in
   // an effect, which drew the whole page once before the welcome
@@ -95,7 +97,7 @@ const AppLayout = () => {
     }
     applyLightTheme();
     // The welcome stays visually independent of the site theme.
-    // First visit: the women / men welcome, on every main-site page including the home page (not the /c test page)
+    // First visit: the women / men welcome, on the home page and /contact
     if (!skipWelcome && (document.documentElement.classList.contains('sf-welcoming') || shouldWelcome())) {
       setWelcoming(true);
     } else {

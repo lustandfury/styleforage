@@ -149,8 +149,8 @@
       try {
         var sfPath = location.pathname;
         var sfMainSite = !/^\/(admin|lookbook|p|book)(\/|$)/.test(sfPath);
-        var sfVariant = /^\/(c|eden|evergreen|one-event)\/?$/.test(sfPath); // these skip the welcome (App.tsx)
-        var sfWelcoming = sfMainSite && !sfVariant && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
+        var sfWelcomes = /^\/(contact\/?)?$/.test(sfPath); // the only pages with the welcome (App.tsx)
+        var sfWelcoming = sfWelcomes && (/[?&]welcome\b/.test(location.search) || (!localStorage.getItem('sf-image-preference') && !navigator.webdriver));
         if (sfWelcoming) {
           document.documentElement.classList.add('sf-welcoming');
           // The welcome's photos are its largest paint, but the app draws it only once its code has run: pick the
