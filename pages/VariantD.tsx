@@ -398,7 +398,7 @@ const Pricing: React.FC = () => {
         <article className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 text-stone-900 shadow-xl md:p-10">
           {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Your whole calendar, quarter by quarter.</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Ongoing wardrobe care for the year.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="text-[15px] text-stone-500">from</span>
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
@@ -432,8 +432,7 @@ const Pricing: React.FC = () => {
         </div>
 
         <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Start here</p>
-          <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
+          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, an interview, a first week, a camera.</p>
           <p className="mt-8 flex items-baseline gap-2 text-stone-900">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
