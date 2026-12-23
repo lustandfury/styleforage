@@ -105,7 +105,9 @@ const FAQS = [
 ];
 
 
-/** The headline's changing words, by the slide showing beside it (HeroOccasions). Gifts are chosen, not worn */
+/** The headline opens on the tagline, then its words follow the slides beside it (HeroOccasions). Gifts are chosen, not
+ *  worn */
+const OPENING: [verb: string, what: string] = ['dressed', 'for what’s next.'];
 const HEADLINES: Record<ExampleName, [verb: string, what: string]> = {
   'New role': ['dressed', 'for the new role.'],
   Keynote: ['dressed', 'for the keynote.'],
@@ -122,8 +124,8 @@ const Swap: React.FC<{ children: string }> = ({ children }) => {
 };
 
 const Hero: React.FC = () => {
-  const [showing, setShowing] = useState<ExampleName>('New role');
-  const [verb, what] = HEADLINES[showing];
+  const [showing, setShowing] = useState<ExampleName | null>(null);
+  const [verb, what] = showing ? HEADLINES[showing] : OPENING;
   return (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
@@ -156,7 +158,7 @@ const Hero: React.FC = () => {
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="hero-with-headline min-w-0">
-        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} onShow={setShowing} />
+        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} onSelect={setShowing} />
       </div>
     </div>
   </section>
@@ -549,7 +551,7 @@ const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
 // Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
   'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
-// Link previews: matches the share image (public/images/share-home.jpg), its headline and its line
+// Link previews: the title matches the words on the share image (public/images/share-home.jpg)
 const SHARE_DESCRIPTION = 'Your chief of style, a text away. The right outfit for everything on your calendar.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */

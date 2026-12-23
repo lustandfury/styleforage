@@ -140,12 +140,13 @@ Other rules:
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
-- The hero's headline is two lines, the second in brand blue: "Impeccably dressed", then what for, which changes with
-  the slideshow beside it ("for the new role.", "for the keynote.", "for the work trip."). On the gifts slide it reads
+- The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next.",
+  and from the first slide change what for follows the slideshow beside it ("for the keynote.", "for the work trip.",
+  and "for the new role." once the slides come round, or if that tab is tapped). On the gifts slide it reads
   "Impeccably chosen" / "client gifts.", since gifts aren't worn. Each set must fit its line at every width. The words
   that change fade in over 0.65s, as the photo does (`hero-swap`), and the slideshow runs while any of the hero is on
   screen, because stacked the photo starts below the headline. Reduced motion stops the slides, so the headline stays on
-  its first words. The lines fade up one after the other, the second 0.45s behind (`hero-line` in `index.css`), painted
+  the opening words. The lines fade up one after the other, the second 0.45s behind (`hero-line` in `index.css`), painted
   from the first frame, in the background colour, because the headline is one of the page's largest paints. The line
   under it is two sentences, one per line, the second with balanced wrapping on small phones.
 - "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of How it works (the hero's until
