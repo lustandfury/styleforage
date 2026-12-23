@@ -80,7 +80,7 @@ export const HeadlineSprig: React.FC = () => (
   </span>
 );
 
-/** The whole headline with the leaves: the backup to HeroHeadline, switched in pages/VariantD.tsx (HEADLINE). The 12ch
+/** The whole headline with the leaves: an earlier hero headline, not used at present. The 12ch
  *  keeps "full" at the end of its line, where the leaves have clear space after it. */
 export const LeavesHeadline = React.forwardRef<HTMLHeadingElement, { className?: string }>(({ className }, ref) => (
   <h1 ref={ref} className={cn('hero-headline max-w-[12ch] font-serif font-semibold tracking-[-0.02em] text-stone-900', className, 'leading-[0.98]')}>

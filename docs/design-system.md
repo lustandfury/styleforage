@@ -126,7 +126,7 @@ Other rules:
 - Durations: 200ms for hover, 300ms for small layout changes, 500–700ms for elements arriving, 1s for the hero.
 - Distance: things rise 8–24px as they arrive; nothing slides in from off screen except sheets.
   The questions before a text move 24px sideways instead, because they go on and back (see [The questions](#the-questions)).
-- Page load (home): the headline plays its entrance while the hero slideshow fades up, then the rest of the hero follows
+- Page load (home): the headline fades up while the hero slideshow fades up, then the rest of the hero follows
   (`hero-with-headline`, `hero-after` in `index.css`). They pause while the welcome screen is up. Stacked (below
   `lg`), the slideshow fades up in its place together with the copy above it.
 - The hero slideshow's tabs sit on the photo, with the same gap below as at the sides, in line with Roz's text above them.
@@ -139,16 +139,19 @@ Other rules:
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
-- The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
+- The hero's headline is two short sentences, one per line, the second in brand blue. It fades up as one (`hero-headline` in
+  `index.css`), painted from the first frame because it is the page's largest paint. The line under it is also two
+  sentences, one per line, the second with balanced wrapping on small phones.
+- "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of How it works (the hero's until
+  Dec 23), plays once when it scrolls into view. It rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
   move up and down, never tilt or stretch. The moving letters are a decoration over the real text, which takes
   over at the end. Clicking "design." replays the period: it rolls away to the right, fades, and comes out of the n again.
-  The entrance plays once per page load; coming back from another page just fades the headline up, and reduced
-  motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
+  Reduced motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
-- Kept as a backup to the blue headline (the chosen one): the version whose "full" sprouts three leaves (`LeavesHeadline`
-  in `HeadlineSprig.tsx`, `hero-leaf`). Set `HEADLINE` to `'leaves'` in `pages/VariantD.tsx` to use it; never show both.
+- Kept in the code but not used: the version whose "full" sprouts three leaves (`LeavesHeadline`
+  in `HeadlineSprig.tsx`, `hero-leaf`). Never show both.
   The leaves are the logo's own, lines in the text colour and filled white. Don't redraw them. They are cut along the
   l's right edge with an even gap, so they pass behind it; that cut fits this font, weight and tracking only. The tall
   and the wide one grow first, then the little one comes up last, behind them both, swinging in from the other side.
