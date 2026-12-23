@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Lock, Image as ImageIcon, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, ShoppingBag, ExternalLink, Check, Square, CheckSquare, SlidersHorizontal, Lightbulb, Share, Plus, MoreVertical, Smartphone, Download } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { Wordmark } from '../components/variants/FoilMark';
 import { normalizePastedText } from '../utils/normalizeText';
 import { getStoredCredential, saveSessionCredential, clearStoredCredentials } from '../utils/lookbookAccess';
 
@@ -1550,7 +1551,7 @@ const StorySlide: React.FC<StorySlideProps> = ({ entry, slug, passcode, isActive
               <p className="text-stone-400">Curated with care</p>
             )}
             <div className="mt-6 pt-4 border-t border-stone-200 flex-shrink-0">
-              <p className="text-xs text-stone-400 uppercase tracking-widest">Style Forage</p>
+              <p className="font-serif text-sm font-semibold uppercase tracking-[0.14em] text-stone-500"><Wordmark hand={false} /></p>
             </div>
           </div>
         </div>

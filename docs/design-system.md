@@ -215,18 +215,33 @@ Other rules:
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
 
+## The lockup
+
+The name and the mark appear together in one arrangement only, the one in the site's top bar: "STYLE", the two apples,
+"FORAGE", on one line. The full lockup is the same with the hand holding the apples, as in the footer.
+
+- Never stack the apples above or below the words, set them beside the name, or set "Style Forage" in type as a logo.
+- The one exception is a place where the wordmark stands on its own with no mark joined to it, like the 3D member card
+  (`WardrobeCard`, and the logo on its Wallet pass).
+- The apples alone are a mark, not a lockup (favicon, app icons, the card's medallion). The name in running text (a
+  sentence, an email sign-off, a notification's app name) is just text.
+- On the site use `Wordmark`, or `ReachMark` in the footer. In generated images use `lockup()` from
+  `scripts/lockup.mjs`. Don't redraw it.
+- The full lockup's hand either runs off an edge or shows whole. Running off: cut the arm where the footer does
+  (`hand: 'cut'`) and put the cut on the bottom edge, a rule or a frame. Standing free, as on the share image's framed
+  card: the whole hand, to its closed end, as the top bar's hover shows it (`hand: 'whole'`).
+
 ## Components to reuse
 
 - `Button` (`components/ui/Button.tsx`): every button. Marketing calls to action use `variant="primary"` or
   `"brand-outline"` with `size="xl"`.
 - `RozAvatar` (`components/ui/RozAvatar.tsx`): Roz's photo wherever a message is from Style Forage.
-- `Wordmark` (`components/variants/FoilMark.tsx`): the logo lockup, "STYLE", the two-apple sprig, "FORAGE"; the hand
-  appears on hover. The sprig and hand take the letters' colour: black (`stone-900`) everywhere, white only where the
+- `Wordmark` (`components/variants/FoilMark.tsx`): the lockup (see "The lockup" above), "STYLE", the two-apple sprig,
+  "FORAGE"; the hand appears on hover. The sprig and hand take the letters' colour: black (`stone-900`) everywhere, white only where the
   wordmark is white over the welcome's photos. The footer's mark is black too. The logo is not gold
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
-  Never set "Style Forage" in type as a logo.
 - `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
