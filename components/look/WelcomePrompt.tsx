@@ -39,7 +39,7 @@ export const WelcomePrompt: React.FC = () => {
         setReady(loaded);
         return;
       }
-      loading ??= import('./WelcomeNote').then(({ WelcomeNote }) => ({ Note: WelcomeNote }));
+      loading ??= import('./WelcomeNote').then(async ({ WelcomeNote, loadNotePhotos }) => { await loadNotePhotos(); return { Note: WelcomeNote }; });
       // Could not be fetched: leave the page alone. Otherwise wait for a pause again, in case they have moved on
       loading.then((result) => { loaded = result; wait(); }, stop);
     };

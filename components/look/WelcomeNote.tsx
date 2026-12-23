@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, X } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { chooseImagePref, dismissPrefPrompt, onImagePrefChange, type ImagePref } from '../../utils/imagePref';
 import { cn } from '../../utils/cn';
-import { Button } from '../ui/Button';
+import { srcSetFor } from '../../utils/srcSet';
 import { RozAvatar } from '../ui/RozAvatar';
 import './WelcomeNote.css';
 
@@ -10,10 +10,22 @@ import './WelcomeNote.css';
 const PICKED_MS = 500;
 const LEAVE_MS = 300;
 
-const SIDES: { id: ImagePref; label: string }[] = [
-  { id: 'women', label: 'Women' },
-  { id: 'men', label: 'Men' },
+/** The welcome's first pair of photos (welcomeSlides.ts), cropped closer: at this size the face has to carry it */
+const SIDES: { id: ImagePref; label: string; src: string; crop: string }[] = [
+  { id: 'women', label: 'Women', src: '/images/keynote/outfit.webp', crop: 'object-[67%_0%] origin-[67%_38%] scale-[2.2]' },
+  { id: 'men', label: 'Men', src: '/images/keynote/outfit-mens.webp', crop: 'object-[41%_12%] origin-[32%_56%] scale-[2]' },
 ];
+/** Wider than the button, because the crops zoom in: 3x phones take the 800px copies */
+const SIZES = '260px';
+
+/** Downloads both photos, so the note arrives complete */
+export const loadNotePhotos = () => Promise.all(SIDES.map(({ src }) => {
+  const img = new Image();
+  img.sizes = SIZES;
+  img.srcset = srcSetFor(src) ?? '';
+  img.src = src;
+  return img.decode();
+}));
 
 /**
  * "Who are we dressing?" as a small note from Roz at the foot of the home page, for a first visit. The page stays
@@ -93,13 +105,28 @@ export const WelcomeNote: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         </button>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-2.5">
-        {SIDES.map(({ id, label }) => (
-          <Button key={id} variant={picked === id ? 'primary' : 'brand-outline'} size="xl" aria-pressed={picked === id}
-            className={cn('px-3', picked && picked !== id && 'opacity-50')} onClick={() => { if (!picked) chooseImagePref(id); }}>
-            {picked === id && <Check size={18} aria-hidden />}
-            {label}
-          </Button>
-        ))}
+        {SIDES.map(({ id, label, src, crop }) => {
+          const on = picked === id;
+          return (
+            <button key={id} type="button" aria-pressed={on} onClick={() => { if (!picked) chooseImagePref(id); }}
+              className={cn(
+                'group relative h-30 cursor-pointer overflow-hidden rounded-xl bg-stone-200 text-left text-white transition-opacity duration-200',
+                on && 'ring-2 ring-brand-600 ring-offset-2',
+                picked && !on && 'opacity-50',
+              )}>
+              <span aria-hidden className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt="" className={cn('h-full w-full object-cover', crop)} />
+              </span>
+              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 via-45% to-transparent" />
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-3.5 pb-3 font-serif text-[1.5rem] font-medium leading-none">
+                {label}
+                {on
+                  ? <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-brand-600"><Check size={15} strokeWidth={2.5} /></span>
+                  : <ArrowRight aria-hidden size={18} strokeWidth={1.75} className="transition-[translate] duration-200 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </aside>
   );
