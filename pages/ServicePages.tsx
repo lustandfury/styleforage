@@ -63,7 +63,7 @@ const Hero: React.FC<{
           <h1 className="mt-4 font-serif text-[clamp(3rem,12vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
             {title}
           </h1>
-          <p className="mt-6 max-w-[46ch] text-[19px] leading-[1.55] text-stone-700 md:text-[20px]">{summary}</p>
+          <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">{summary}</p>
           <div className="mt-7">{price}</div>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <Button size="xl" onClick={() => startChat(cta.chat)}>
