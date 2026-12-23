@@ -193,6 +193,9 @@ Other rules:
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
   orbit and fades, so all are gone before the card docks (`components/sections/StatusOrbit.tsx`, styles in
   `WardrobeCard.css`). Decorative and off with reduced motion, like the fly-in itself.
+- On the home page's price cards, Evergreen comes in first: its panel fades in (0.35s) as the flying card nears its
+  place and the panel is on screen, and the One event card follows 0.3s later (`.land-settle` in
+  `WardrobeCard.css`). Both just show when the page opens on the prices, and with reduced motion.
 - The crew cards (`components/variants/RozCrew.tsx`) step through three states in a footer: working (the job's icon in
   a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The row the footer names lights
   up at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each

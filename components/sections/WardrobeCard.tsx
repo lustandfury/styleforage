@@ -50,6 +50,13 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
     }
     // The Executive Membership panel waits dimmed, without its border, until the card plugs into it.
     const feature = element.closest<HTMLElement>('.membership-feature');
+    // Except /d's, when the reader is already on the price cards as the card loads (a /#services link, a restored
+    // scroll position): they're showing, so blanking them to fade them back in would only flash.
+    const pricing = element.closest('#services');
+    if (feature?.classList.contains('land-settle') && pricing && pricing.getBoundingClientRect().top <= PAST_FLIGHT) {
+      feature.dataset.card = 'plugged';
+      return () => { delete feature.dataset.card; };
+    }
     if (feature) feature.dataset.card = 'waiting';
     let started = false;
     let timer = 0;
@@ -119,6 +126,11 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       const pricing = element.closest('#services')!;
       const runway = pricing.previousElementSibling!;
       const subtle = motion === 'subtle';
+      // /d's panel and the card beside it start to fade in as the flying card nears its place, not once it has stopped,
+      // but only with enough of the panel on screen for the order (Evergreen, then One event) to be seen
+      const early = element.closest('.membership-feature.land-settle') !== null;
+      const panel = element.closest('article');
+      const arrive = () => { if (panel && panel.getBoundingClientRect().top < window.innerHeight * 0.85) land.current(); };
       const pose = subtle
         ? { lift: 0.5, pitch: 332, roll: -10, light: 14, dock: 0 }
         : { lift: 1, pitch: 90, roll: -90, light: 12, dock: 0 };
@@ -150,16 +162,18 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
         const height = window.innerHeight;
         const top = runway.getBoundingClientRect().top;
         const end = pricing.getBoundingClientRect().top;
-        if (top >= height || end <= 80) {
+        if (top >= height || end <= PAST_FLIGHT) {
           hide();
+          if (early && end <= PAST_FLIGHT) arrive();
           return;
         }
         // Give the preceding section time to leave before the card begins to rise.
         const entryDelay = height * 0.45;
-        const progress = gsap.utils.clamp(0, 1, (height - top - entryDelay) / (height + end - top - 80 - entryDelay));
+        const progress = gsap.utils.clamp(0, 1, (height - top - entryDelay) / (height + end - top - PAST_FLIGHT - entryDelay));
         entrance.progress(progress);
         // The flying copy has docked over the card in view: the update can land.
-        if (pose.dock > 0.97 && landingInView(element)) land.current();
+        if (early && pose.dock > 0.85) arrive();
+        else if (!early && pose.dock > 0.97 && landingInView(element)) land.current();
         const target = element.getBoundingClientRect();
         const centerX = window.innerWidth / 2;
         const centerY = height / 2;
@@ -265,6 +279,9 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
     </>
   );
 }
+
+/** The fly-in is over once the price section's top is this close to the top of the screen, in px. */
+const PAST_FLIGHT = 80;
 
 function landingInView(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
