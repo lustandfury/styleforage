@@ -17,7 +17,7 @@ export const CarvedWord: React.FC<{ onReady: () => void }> = ({ onReady }) => {
         <svg viewBox={viewBox} focusable="false">
           {CARVED_LETTERS.map((d, i) => <path key={i} className="hh-ink" style={letter(i)} d={d} />)}
         </svg>
-        <img className="hh-cut" src="/images/carved-design.webp" alt="" onLoad={onReady} />
+        <img className="hh-cut" src="/images/carved-design.webp?v=3" alt="" onLoad={onReady} />
         {/* The marking out: only the half of each line outside its letter shows, which hides the font's overlaps */}
         <svg viewBox={viewBox} focusable="false">
           <mask id={mask} maskUnits="userSpaceOnUse" x={x} y={y} width={width} height={height}>

@@ -158,7 +158,8 @@ Other rules:
   Reduced motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
 - Hovering "design." (`CarvedWord.tsx`), once the entrance is over and only with a real pointer, carves it into the stone:
-  each letter's outline is marked out, then a V-cut inscription lit from the upper left is revealed from left to right
+  each letter's outline is marked out, then a V-cut inscription in white marble (neutral, matte greys, never cream), lit from the
+  upper left, is revealed from left to right
   (about 1s), and the period becomes a shaded white orb on the line, which it stays while it rolls on a click. Leaving
   fades the black letters back in. The inscription is a picture (`public/images/carved-design.webp`, drawn by
   `scripts/carve-headline.mjs` from the outlines in `carvedDesign.ts`), loaded only after the entrance; phones and reduced
