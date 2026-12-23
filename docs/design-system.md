@@ -136,6 +136,8 @@ Other rules:
   the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
   fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
+- Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
+  in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of

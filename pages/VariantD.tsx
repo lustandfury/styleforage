@@ -19,7 +19,8 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { prefFromPath, useImagePref } from '../utils/imagePref';
 import { Button } from '../components/ui/Button';
-import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
+import { SwapPhoto } from '../components/ui/SwapPhoto';
+import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
@@ -329,14 +330,12 @@ const How: React.FC = () => {
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           {/* A client's morning, with today's note from Style Forage landing on their phone */}
           <figure ref={figRef} className="relative mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl lg:ml-0">
-            <div className="h-full overflow-hidden bg-stone-100">
-              <img
+            <div className="relative h-full overflow-hidden bg-stone-100">
+              <SwapPhoto
                 src={morning.src}
-                srcSet={srcSetFor(morning.src)}
                 sizes={WIDE_IN_TALL_SIZES}
                 alt="A Style Forage client at home on a relaxed morning, checking their phone."
                 style={{ objectPosition: morning.position }}
-                className="h-full w-full object-cover"
                 loading="lazy"
               />
             </div>

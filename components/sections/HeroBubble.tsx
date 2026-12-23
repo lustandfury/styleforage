@@ -141,7 +141,7 @@ export const HeroBubble: React.FC<{ kind: BubbleKind; men: boolean; pieces: Piec
           <span className="year-dots text-stone-500"><i /><i /><i /></span>
         </div>
       ) : (
-        <figure key={shown} aria-hidden={leaving || undefined} className={`${leaving ? 'occasion-exchange-out' : 'occasion-exchange-in'} w-full rounded-2xl rounded-bl-sm bg-white/95 p-3 shadow-lg backdrop-blur`}>
+        <figure key={`${shown}-${message.men}`} aria-hidden={leaving || undefined} className={`${leaving ? 'occasion-exchange-out' : 'occasion-exchange-in'} w-full rounded-2xl rounded-bl-sm bg-white/95 p-3 shadow-lg backdrop-blur`}>
           <figcaption className="sr-only">Sample text from Roz · {message.occasion}</figcaption>
           <div className="flex items-start gap-2.5">
             <RozAvatar className="h-7 w-7" />
