@@ -272,7 +272,7 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 | --- | --- |
 | Card | White, a `stone-200` border and the panel shadow, as wide as the message box. Stacked on phones; from 640px Roz's photo and the question sit left of the buttons |
 | Words | Roz's photo and the question in the serif, 26px |
-| Answers | Two photo buttons, the welcome's New role pair cropped to the face: 120px tall, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
+| Answers | Two photo buttons, "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face: 120px tall, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
 - When: until they choose, here or with the switch in the top bar. No Close: the floating "Text Style Forage" pill and the
   menu still work without an answer. The browser remembers the choice (`utils/imagePref.ts`).

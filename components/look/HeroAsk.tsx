@@ -11,8 +11,8 @@ const PICKED_MS = 400;
 
 /** The welcome's New role pair (welcomeSlides.ts), cropped closer: at this size the face has to carry it */
 const SIDES: { id: ImagePref; label: string; src: string; crop: string }[] = [
-  { id: 'women', label: 'Women', src: '/images/new-role-laptop.webp', crop: 'object-[50%_0%] origin-[22%_4%] scale-[1.5]' },
-  { id: 'men', label: 'Men', src: '/images/hero-mens/new-role.webp', crop: 'object-[50%_50%] origin-[12%_0%] scale-[1.5]' },
+  { id: 'women', label: 'Woman', src: '/images/new-role-laptop.webp', crop: 'object-[50%_0%] origin-[22%_4%] scale-[1.5]' },
+  { id: 'men', label: 'Man', src: '/images/hero-mens/new-role.webp', crop: 'object-[50%_50%] origin-[12%_0%] scale-[1.5]' },
 ];
 /** Wider than the button, because the crops zoom in */
 const SIZES = '240px';
