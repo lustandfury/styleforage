@@ -67,62 +67,96 @@
 /* Its path: out of the shoulder, then along the n's own outline under gravity, past its place and back. It rests at 0, 0. */
 .hh-period { transform-origin: 0.103em 0.766em; animation: hh-ride 2.30s linear 2.055s both; }
 @keyframes hh-ride {
-  0% { transform: translate(-.2378em, -.2876em) rotate(0rad); }
-  2.03% { transform: translate(-.2352em, -.2909em) rotate(0rad); }
-  4.06% { transform: translate(-.2282em, -.2997em) rotate(0rad); }
-  6.38% { transform: translate(-.2165em, -.3143em) rotate(0rad); }
-  11.88% { transform: translate(-.1845em, -.3544em) rotate(0rad); }
-  13.62% { transform: translate(-.1763em, -.3646em) rotate(0rad); }
-  15.07% { transform: translate(-.1713em, -.3709em) rotate(0rad); }
-  16.81% { transform: translate(-.1681em, -.3748em) rotate(0rad); }
-  19.13% { transform: translate(-.1679em, -.3751em) rotate(0rad); }
-  20.58% { transform: translate(-.1635em, -.3715em) rotate(.08rad); }
-  22.03% { transform: translate(-.156em, -.3646em) rotate(.21rad); }
-  23.77% { transform: translate(-.1442em, -.3516em) rotate(.45rad); }
-  25.22% { transform: translate(-.1331em, -.3359em) rotate(.71rad); }
-  26.96% { transform: translate(-.1201em, -.3107em) rotate(1.08rad); }
-  28.7% { transform: translate(-.1104em, -.2785em) rotate(1.54rad); }
-  30.43% { transform: translate(-.1059em, -.2401em) rotate(2.05rad); }
-  32.46% { transform: translate(-.1057em, -.1893em) rotate(2.73rad); }
-  34.49% { transform: translate(-.1057em, -.1339em) rotate(3.47rad); }
-  37.1% { transform: translate(-.105em, -.0574em) rotate(4.5rad); }
-  37.39% { transform: translate(-.1031em, -.0488em) rotate(4.61rad); }
-  37.97% { transform: translate(-.0952em, -.0332em) rotate(4.85rad); }
-  38.55% { transform: translate(-.0828em, -.0208em) rotate(5.09rad); }
-  39.42% { transform: translate(-.0611em, -.0072em) rotate(5.43rad); }
-  39.71% { transform: translate(-.0535em, -.0038em) rotate(5.54rad); }
-  40.29% { transform: translate(-.0379em, -.0004em) rotate(5.76rad); }
-  41.16% { transform: translate(-.0136em, 0em) rotate(6.08rad); }
-  41.74% { transform: translate(.0007em, 0em) rotate(6.27rad); }
-  42.61% { transform: translate(.0187em, 0em) rotate(6.51rad); }
-  43.48% { transform: translate(.0332em, 0em) rotate(6.71rad); }
-  44.64% { transform: translate(.048em, 0em) rotate(6.9rad); }
-  45.8% { transform: translate(.0585em, 0em) rotate(7.04rad); }
-  46.96% { transform: translate(.0655em, 0em) rotate(7.14rad); }
-  48.41% { transform: translate(.0705em, 0em) rotate(7.2rad); }
-  50.43% { transform: translate(.0724em, 0em) rotate(7.23rad); }
-  53.04% { transform: translate(.0693em, 0em) rotate(7.19rad); }
-  66.09% { transform: translate(.0322em, 0em) rotate(6.69rad); }
-  70.43% { transform: translate(.0228em, 0em) rotate(6.57rad); }
-  74.78% { transform: translate(.0158em, 0em) rotate(6.47rad); }
-  84.35% { transform: translate(.0066em, 0em) rotate(6.35rad); }
-  99.71% { transform: translate(.0015em, 0em) rotate(6.28rad); }
-  100% { transform: translate(0em, 0em) rotate(6.28rad); }
+  0% { translate: -.2378em -.2876em; rotate: 0rad; }
+  2.03% { translate: -.2352em -.2909em; rotate: 0rad; }
+  4.06% { translate: -.2282em -.2997em; rotate: 0rad; }
+  6.38% { translate: -.2165em -.3143em; rotate: 0rad; }
+  11.88% { translate: -.1845em -.3544em; rotate: 0rad; }
+  13.62% { translate: -.1763em -.3646em; rotate: 0rad; }
+  15.07% { translate: -.1713em -.3709em; rotate: 0rad; }
+  16.81% { translate: -.1681em -.3748em; rotate: 0rad; }
+  19.13% { translate: -.1679em -.3751em; rotate: 0rad; }
+  20.58% { translate: -.1635em -.3715em; rotate: .08rad; }
+  22.03% { translate: -.156em -.3646em; rotate: .21rad; }
+  23.77% { translate: -.1442em -.3516em; rotate: .45rad; }
+  25.22% { translate: -.1331em -.3359em; rotate: .71rad; }
+  26.96% { translate: -.1201em -.3107em; rotate: 1.08rad; }
+  28.7% { translate: -.1104em -.2785em; rotate: 1.54rad; }
+  30.43% { translate: -.1059em -.2401em; rotate: 2.05rad; }
+  32.46% { translate: -.1057em -.1893em; rotate: 2.73rad; }
+  34.49% { translate: -.1057em -.1339em; rotate: 3.47rad; }
+  37.1% { translate: -.105em -.0574em; rotate: 4.5rad; }
+  37.39% { translate: -.1031em -.0488em; rotate: 4.61rad; }
+  37.97% { translate: -.0952em -.0332em; rotate: 4.85rad; }
+  38.55% { translate: -.0828em -.0208em; rotate: 5.09rad; }
+  39.42% { translate: -.0611em -.0072em; rotate: 5.43rad; }
+  39.71% { translate: -.0535em -.0038em; rotate: 5.54rad; }
+  40.29% { translate: -.0379em -.0004em; rotate: 5.76rad; }
+  41.16% { translate: -.0136em 0em; rotate: 6.08rad; }
+  41.74% { translate: .0007em 0em; rotate: 6.27rad; }
+  42.61% { translate: .0187em 0em; rotate: 6.51rad; }
+  43.48% { translate: .0332em 0em; rotate: 6.71rad; }
+  44.64% { translate: .048em 0em; rotate: 6.9rad; }
+  45.8% { translate: .0585em 0em; rotate: 7.04rad; }
+  46.96% { translate: .0655em 0em; rotate: 7.14rad; }
+  48.41% { translate: .0705em 0em; rotate: 7.2rad; }
+  50.43% { translate: .0724em 0em; rotate: 7.23rad; }
+  53.04% { translate: .0693em 0em; rotate: 7.19rad; }
+  66.09% { translate: .0322em 0em; rotate: 6.69rad; }
+  70.43% { translate: .0228em 0em; rotate: 6.57rad; }
+  74.78% { translate: .0158em 0em; rotate: 6.47rad; }
+  84.35% { translate: .0066em 0em; rotate: 6.35rad; }
+  99.71% { translate: .0015em 0em; rotate: 6.28rad; }
+  100% { translate: 0em 0em; rotate: 6.28rad; }
+}
+
+/* Hovering "design." (CarvedWord.tsx), with a real pointer and once the entrance is over: identical outlines stand in
+   for the letters, are marked out, then cut into the stone from left to right, and the period turns into a white orb,
+   which it stays while it rolls. Leaving fades the black letters back. */
+.hh-dot { position: relative; display: inline-block; }
+.hh-at { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+/* The box the outlines and the picture are drawn in (CARVE_BOX), from the start of the word on its baseline */
+.hh-carve { position: absolute; left: -0.4em; top: -1em; width: 3.4em; height: 1.4em; pointer-events: none; visibility: hidden; transition: visibility 0s 0.3s; }
+.hh-carve > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.hh-ink { fill: var(--color-stone-900); transition: opacity 0.25s; }
+.hh-cut { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.25s, clip-path 0s 0.3s; }
+.hh-mark {
+  fill: none; stroke: var(--color-stone-500); stroke-width: 22; stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  opacity: 0; transition: opacity 0.2s, stroke-dashoffset 0s 0.2s;
+}
+.hh-carvable { transition: color 0s 0.3s, -webkit-text-fill-color 0s 0.3s; }
+.hh-carvable .hh-dot, .hh-carvable .hh-period { color: var(--color-stone-900); }
+.hh-carvable .hh-dot::after, .hh-carvable .hh-period::after {
+  content: ''; position: absolute; left: 0.013em; top: 0.648em; width: 0.18em; height: 0.18em; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0 22%, #f5f3ef 44%, #d3ccc3 74%, #9f958a 100%);
+  box-shadow: 0.024em 0.03em 0.042em rgb(28 25 23 / 0.48), inset -0.008em -0.012em 0.022em rgb(110 101 92 / 0.3);
+  opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.25s;
+}
+@media screen and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hh-carvable:hover { color: transparent; -webkit-text-fill-color: transparent; transition-delay: 0s; }
+  .hh-carvable:hover .hh-carve { visibility: visible; transition-delay: 0s; }
+  .hh-carvable:hover .hh-ink { opacity: 0; transition: opacity 0.35s ease calc(0.3s + var(--i) * 75ms); }
+  .hh-carvable:hover .hh-mark { opacity: 0.65; stroke-dashoffset: 0; transition: opacity 0s, stroke-dashoffset 0.45s ease calc(var(--i) * 55ms); }
+  .hh-carvable:hover .hh-cut { opacity: 1; clip-path: inset(0 0 0 0); transition: opacity 0s, clip-path 0.8s cubic-bezier(0.4, 0, 0.5, 1) 0.25s; }
+  .hh-carvable:hover .hh-dot { color: transparent; -webkit-text-fill-color: transparent; transition: color 0s 0.75s, -webkit-text-fill-color 0s 0.75s; }
+  .hh-carvable:hover .hh-dot::after { opacity: 1; transform: none; transition: opacity 0.3s 0.75s, transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s; }
+  .hh-carvable:hover .hh-period { color: transparent; -webkit-text-fill-color: transparent; rotate: none !important; }
+  .hh-carvable:hover .hh-period::after { opacity: 1; transform: none; }
 }
 
 /* Clicking "design." (FullLifeHeadline.tsx): a second period stands in for the real one, rolls away along the line, fades,
    and then takes the same path out of the n. The n is a box of its own, as in the moving letters, to place it by. */
 .hh-design { cursor: pointer; }
 .hh-n { position: relative; display: inline-block; }
-.hh-replay .hh-dot { color: transparent; -webkit-text-fill-color: transparent; }
+.hh-design.hh-replay .hh-dot { visibility: hidden; }
 /* No fill on the first, and only forwards on the second, so the ride takes over the moment the roll ends */
 .hh-replay .hh-period { animation: hh-away 0.95s linear, hh-ride 2.30s linear 0.95s forwards; }
 /* It turns as far as it travels (its radius is about 0.077em), gathering speed; the last part is a pause, out of sight */
 @keyframes hh-away {
-  0% { transform: translate(0em, 0em) rotate(0rad); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
-  55% { transform: translate(1.05em, 0em) rotate(13.6rad); opacity: 1; }
-  82% { transform: translate(1.9em, 0em) rotate(24.7rad); opacity: 0; }
-  100% { transform: translate(1.9em, 0em) rotate(24.7rad); opacity: 0; }
+  0% { translate: 0em 0em; rotate: 0rad; opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
+  55% { translate: 1.05em 0em; rotate: 13.6rad; opacity: 1; }
+  82% { translate: 1.9em 0em; rotate: 24.7rad; opacity: 0; }
+  100% { translate: 1.9em 0em; rotate: 24.7rad; opacity: 0; }
 }
 
 /* Nothing animates until it is in view, and it holds while the welcome is up. These selectors must be at least as strong
