@@ -228,8 +228,8 @@ The name and the mark appear together in one arrangement only, the one in the si
 - On the site use `Wordmark`, or `ReachMark` in the footer. In generated images use `lockup()` from
   `scripts/lockup.mjs`. Don't redraw it.
 - The full lockup's hand either runs off an edge or shows whole. Running off: cut the arm where the footer does
-  (`hand: 'cut'`) and put the cut on the bottom edge, a rule or a frame. Standing free, as on the share image's framed
-  card: the whole hand, to its closed end, as the top bar's hover shows it (`hand: 'whole'`).
+  (`hand: 'cut'`) and put the cut on the bottom edge, a rule or a frame. Standing free: the whole hand, to its closed
+  end, as the top bar's hover shows it (`hand: 'whole'`).
 
 ## Components to reuse
 
