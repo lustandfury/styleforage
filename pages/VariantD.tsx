@@ -121,7 +121,7 @@ const Hero: React.FC = () => {
         <p className={cn(eyebrow, 'hero-after', Headline === HeroHeadline && 'text-stone-600')}>Personal image and wardrobe · Toronto</p>
         {/* From lg the size eases down just enough on the narrowest screens that the first line always fits its column */}
         <Headline className="mt-4 text-[clamp(3rem,13vw,5.75rem)] lg:text-[min(5.75rem,8.4vw)]" />
-        <p className="hero-after mt-6 max-w-[36ch] text-[19px] leading-[1.5] text-stone-700 md:text-[21px]">
+        <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage works out how you want to come across, then plans what you wear around your calendar. You just say yes.
         </p>
         <div className="hero-after mt-8 max-w-xl">
