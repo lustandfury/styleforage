@@ -123,7 +123,8 @@ const Hero: React.FC = () => {
           <span className="block text-brand">No second guess.</span>
         </h1>
         <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          Roz plans what you wear around your calendar, from the keynote to the ordinary Tuesday. You say yes, and it’s ready before the day.
+          <span className="block">Your chief of style, a text away.</span>{' '}
+          <span className="block text-balance">The right outfit for everything on your calendar.</span>
         </p>
         <div className="hero-after mt-8 max-w-xl">
           <HeroAsk>
