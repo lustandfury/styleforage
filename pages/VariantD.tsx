@@ -499,12 +499,12 @@ const ANCHOR_ALIASES: Record<string, string> = {
 // The search title leads with what people search for; the tagline stays the social share title
 // /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
-const SHARE_TITLE = 'Style Forage | Your life is full by design';
+const SHARE_TITLE = 'Style Forage | Impeccably dressed. No second guess.';
 // Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
   'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
 // Link previews: matches the share image (public/images/share-home.jpg), its headline and its line
-const SHARE_DESCRIPTION = "How you come across, worked out with Roz, then planned around your calendar: the board meeting, the podcast, the new role.";
+const SHARE_DESCRIPTION = 'Your chief of style, a text away. The right outfit for everything on your calendar.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
