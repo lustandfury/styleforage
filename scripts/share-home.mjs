@@ -1,6 +1,7 @@
 /**
- * Draws the home page's share image (public/images/share-home.jpg, 1200×630): a framed card with the full lockup, the
- * whole hand, over the tagline.
+ * Draws the home page's share image (public/images/share-home.jpg, 1200×630): a white framed card with the tagline in
+ * the middle and the full lockup, the whole hand, under it. The words all sit inside the middle 630px, so a square crop
+ * still holds them.
  * Run by hand after `npx vite build` (it borrows the built fonts): `npx tsx scripts/share-home.mjs`. Only when the
  * picture or the words change; then raise ?v= and check the alt text in index.html. The words match SHARE_TITLE in
  * pages/VariantD.tsx.
@@ -17,20 +18,18 @@ const font = (name) => data(`dist/assets/fonts/${fonts.find((f) => f.startsWith(
 const html = `<style>
   @font-face { font-family: Cormorant; src: url(${font('cormorant-garamond')}); font-weight: 300 700; }
   * { margin: 0; box-sizing: border-box; }
-  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #f4f1ea; color: #1c1917; font-family: Cormorant; }
-  .card, .inner { position: absolute; border: 1.5px solid #1c1917; }
-  .card { inset: 28px; background: #fff; }
-  .inner { inset: 40px; display: flex; flex-direction: column; justify-content: center; }
-  h1 { margin-top: 30px; font: 600 62px/1.02 Cormorant; letter-spacing: -.02em; text-align: center; }
-  h1 span { display: block; white-space: nowrap; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #1c1917; font-family: Cormorant; }
+  .frame { position: absolute; border: 1.5px solid #1c1917; }
+  h1 { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; font: 600 84px/1 Cormorant;
+    letter-spacing: -.02em; text-align: center; white-space: nowrap; }
   h1 span + span { color: #1f5fd6; }
+  .mark { position: absolute; inset: auto 0 52px; }
   ${lockupCss}
 </style>
-<div class="card"></div>
-<div class="inner">
-  ${lockup({ size: 84, hand: 'whole' })}
-  <h1><span>Impeccably dressed</span><span>for what’s next.</span></h1>
-</div>`;
+<h1><span>Impeccably dressed</span><span>for what’s next.</span></h1>
+<div class="frame" style="inset:28px"></div>
+<div class="frame" style="inset:40px"></div>
+<div class="mark">${lockup({ size: 50, hand: 'whole' })}</div>`;
 
 const browser = await puppeteer.launch({ headless: true, args: process.env.CHROME ? ['--no-sandbox'] : [], executablePath: process.env.CHROME });
 const page = await browser.newPage();
