@@ -10,10 +10,10 @@ import './WelcomeNote.css';
 const PICKED_MS = 500;
 const LEAVE_MS = 300;
 
-/** The welcome's first pair of photos (welcomeSlides.ts), cropped closer: at this size the face has to carry it */
+/** The welcome's New role pair (welcomeSlides.ts), cropped closer: at this size the face has to carry it */
 const SIDES: { id: ImagePref; label: string; src: string; crop: string }[] = [
-  { id: 'women', label: 'Women', src: '/images/keynote/outfit.webp', crop: 'object-[67%_0%] origin-[67%_38%] scale-[2.2]' },
-  { id: 'men', label: 'Men', src: '/images/keynote/outfit-mens.webp', crop: 'object-[41%_12%] origin-[32%_56%] scale-[2]' },
+  { id: 'women', label: 'Women', src: '/images/new-role-laptop.webp', crop: 'object-[50%_0%] origin-[22%_4%] scale-[1.5]' },
+  { id: 'men', label: 'Men', src: '/images/hero-mens/new-role.webp', crop: 'object-[50%_50%] origin-[12%_0%] scale-[1.5]' },
 ];
 /** Wider than the button, because the crops zoom in: 3x phones take the 800px copies */
 const SIZES = '260px';
@@ -117,7 +117,7 @@ export const WelcomeNote: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               <span aria-hidden className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                 <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt="" className={cn('h-full w-full object-cover', crop)} />
               </span>
-              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 via-45% to-transparent" />
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.8),rgb(0_0_0/0.58)_28%,rgb(0_0_0/0.2)_45%,rgb(0_0_0/0.05)_58%,transparent_68%)]" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-3.5 pb-3 font-serif text-[1.5rem] font-medium leading-none">
                 {label}
                 {on

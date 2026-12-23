@@ -273,7 +273,7 @@ focus. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
 | --- | --- |
 | Note | White, `rounded-[20px]`, a `stone-200` border and a warm shadow, 384px wide at most. At the foot of the screen on phones, in the bottom right corner from 768px |
 | Words | Roz's photo, "Roz" and "Style Forage" (not "now": it is part of the page, not a live message), the question at 16px, Close |
-| Answers | Two photo buttons, the welcome's first pair cropped to the face: 120px tall, `rounded-xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 500ms while the other fades |
+| Answers | Two photo buttons, the welcome's New role pair cropped to the face: 120px tall, `rounded-xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 500ms while the other fades |
 
 - When: after the page has loaded and the visitor has scrolled, tapped or pressed a key, at the first pause (0.9s). Never
   over the menu or the questions before a text, and not at all once they use the switch or start writing to Roz.
