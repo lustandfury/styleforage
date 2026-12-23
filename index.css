@@ -599,8 +599,15 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
   .hero-with-headline { animation: hero-after-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
 }
 
+/* The hero's "Who are we dressing?" stands in for the message box until they choose (components/look/HeroAsk.tsx) */
+.hero-ask { display: none; }
+html.sf-asking .hero-ask { display: block; }
+html.sf-asking .hero-box { display: none; }
+@media (min-width: 640px) { html.sf-asking .hero-ask { display: flex; } }
+.hero-box-in { animation: hero-after-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .sf-rise, .hero-headline, .hero-leaf, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-rise, .hero-box-in, .hero-headline, .hero-leaf, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 

@@ -231,6 +231,8 @@ async function main() {
         // The marble behind How it works is fetched only when the section nears the screen (MarbleBackdrop). Captured
         // with .is-ready, the HTML would fetch it with the first paint
         document.querySelectorAll('.marble.is-ready').forEach((el) => el.classList.remove('is-ready'));
+        // Whether the hero asks "women or men?" depends on the visitor: index.html's pre-paint script decides on each load
+        document.documentElement.classList.remove('sf-asking');
       });
 
       // Vite adds a stylesheet and modulepreload links to <head> for each lazy chunk the page loaded (the member

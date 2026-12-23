@@ -265,22 +265,20 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
 
 ## The women / men question
 
-`WelcomeNote` (`components/look/WelcomeNote.tsx`, `WelcomeNote.css`), opened by `WelcomePrompt`: "Who are we dressing?" as a
-note from Roz, once, on a first visit to `/`. It is not a pop-up: the page behind stays usable, scrolls and keeps the
-focus. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
+`HeroAsk` (`components/look/HeroAsk.tsx`): on a first visit to `/`, "Who are we dressing?" stands in the home hero where the
+message box goes. Choosing brings the message box. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
 
 | Part | Pattern |
 | --- | --- |
-| Note | White, `rounded-[20px]`, a `stone-200` border and a warm shadow, 384px wide at most. At the foot of the screen on phones, in the bottom right corner from 768px |
-| Words | Roz's photo, "Roz" and "Style Forage" (not "now": it is part of the page, not a live message), the question at 16px, Close |
-| Answers | Two photo buttons, the welcome's New role pair cropped to the face: 120px tall, `rounded-xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 500ms while the other fades |
+| Card | White, a `stone-200` border and the panel shadow, as wide as the message box. Stacked on phones; from 640px Roz's photo and the question sit left of the buttons |
+| Words | Roz's photo and the question in the serif, 26px |
+| Answers | Two photo buttons, "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face: 120px tall, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
-- When: after the page has loaded and the visitor has scrolled, tapped or pressed a key, at the first pause (0.9s). Never
-  over the menu or the questions before a text, and not at all once they use the switch or start writing to Roz.
-- Leaves: on an answer (here or with the switch), Close, Escape, writing to Roz, or reading on for another full screen.
-  Without an answer the site stays on Women. Either way the browser remembers it (`utils/imagePref.ts`) and doesn't ask again.
-- Below 1280px it lies where the floating "Text Style Forage" pill does, so the pill waits until it has gone.
-- Motion: rises 24px in over 600ms, fades away in 300ms. Reduced motion does both at once.
+- When: until they choose, here or with the switch in the top bar. No Close: the floating "Text Style Forage" pill and the
+  menu still work without an answer. The browser remembers the choice (`utils/imagePref.ts`).
+- Both the question and the message box are in the page; `html.sf-asking`, set before the first paint in `index.html`, picks
+  which one shows, so nothing flashes or jumps on load.
+- Motion: it arrives with the rest of the hero; the message box rises 8px in over 500ms. Reduced motion swaps them.
 
 ## The questions
 
