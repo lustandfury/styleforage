@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, Check, MessageCircle, X } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { getChosenPref } from '../../utils/imagePref';
 import { Button } from '../ui/Button';
 import { RozAvatar } from '../ui/RozAvatar';
 import { Wordmark } from '../variants/FoilMark';
@@ -56,7 +57,7 @@ export const QUESTIONS: Question[] = [
   },
 ];
 
-export type Answers = Partial<Record<Question['id'] | 'priority' | 'piece', string>>;
+export type Answers = Partial<Record<Question['id'] | 'date' | 'priority' | 'piece' | 'clothes', string>>;
 
 /**
  * The one follow-up, by what's coming up. It asks how they want to come across (the site's positioning), not for a
@@ -68,7 +69,18 @@ interface Topic {
   choices: [label: string, sentence: string][];
   /** Leads their own words in the note, so any phrasing reads right after it */
   own: string;
+  /** How the date is asked, and how its sentence in the note begins. `null`: not asked (several dates, not one) */
+  when?: { question: string; lead: string } | null;
 }
+
+const WHEN = { question: 'When is it?', lead: 'It’s' };
+/** What each choice adds to the date's sentence: "It’s this week." */
+const DATES: [label: string, phrase: string | null][] = [
+  ['This week', 'this week'],
+  ['Within a month', 'within a month'],
+  ['Later than that', 'in more than a month'],
+  ['No date yet', null],
+];
 
 const COME_ACROSS = 'How do you want to come across?';
 const OWN_COME_ACROSS = 'How I want to come across:';
@@ -82,6 +94,7 @@ const topics = {
       ['Congratulations', 'It should say congratulations.'],
     ],
     own: 'What it should say:',
+    when: { question: 'When do you need it?', lead: 'I need it' },
   },
   ongoing: {
     question: 'What would help most?',
@@ -91,6 +104,7 @@ const topics = {
       ['Being ready before each date arrives', 'What would help most is being ready before each date arrives.'],
     ],
     own: 'What would help most:',
+    when: null,
   },
   stage: {
     question: COME_ACROSS,
@@ -127,6 +141,7 @@ const topics = {
       ['Like myself, a step up', 'I want to come across like myself, a step up.'],
     ],
     own: OWN_COME_ACROSS,
+    when: { question: 'When does it start?', lead: 'It starts' },
   },
   travel: {
     question: 'What would help most?',
@@ -136,6 +151,7 @@ const topics = {
       ['Not having to plan any of it', 'What would help most is not having to plan any of it.'],
     ],
     own: 'What would help most:',
+    when: { question: 'When do you leave?', lead: 'I leave' },
   },
   other: {
     question: COME_ACROSS,
@@ -161,6 +177,13 @@ const topicPatterns: [RegExp, Topic][] = [
 
 const topicFor = (occasion: string): Topic => topicPatterns.find(([pattern]) => pattern.test(occasion))?.[1] ?? topics.other;
 
+/** Their own words already say when, so it isn't asked again ("a panel on March 3", "dinner next Friday") */
+const SAYS_WHEN = /\b(today|tonight|tomorrow|(this|next) (week|weekend|month|year|spring|summer|fall|autumn|winter)|(mon|tues|wednes|thurs|fri|satur|sun)day|(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*\.? \d|\d(st|nd|rd|th)?( of)? (jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)|in (an?|two|three|four|five|six|\d+) (days?|weeks?|months?))/i;
+const whenFor = (occasion: string) => {
+  const { when = WHEN } = topicFor(occasion) as Topic;
+  return SAYS_WHEN.test(occasion) ? null : when;
+};
+
 const OCCASIONS = ['A talk, a panel or a podcast', 'An interview', 'A new role', 'A board or client meeting', 'A few things in the months ahead', 'A gift for someone'];
 
 interface Props {
@@ -173,7 +196,7 @@ interface Props {
   preset?: Answers;
 }
 
-const STEPS = 3;
+type Step = 'occasion' | 'date' | 'priority' | 'note';
 /** How long a chosen answer shows its tick before the screen moves on */
 const PICK_MS = 220;
 /** How long a screen takes to leave (.is-leaving in GetReadySheet.css) */
@@ -272,10 +295,12 @@ const Choices: React.FC<{
 export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone, preset }) => {
   const [occasion, setOccasion] = useState('');
   const [ownOccasion, setOwnOccasion] = useState('');
+  const [date, setDate] = useState('');
+  const [ownDate, setOwnDate] = useState('');
   const [priority, setPriority] = useState('');
   const [ownPriority, setOwnPriority] = useState('');
   const [messageDraft, setMessageDraft] = useState('');
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState<Step>('occasion');
   const [dir, setDir] = useState<1 | -1>(1);
   const [leaving, setLeaving] = useState(false);
   // Stays on the page while it fades out
@@ -307,10 +332,12 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     const about = request.trim();
     setOccasion(about);
     setOwnOccasion(OCCASIONS.includes(about) ? '' : about);
+    setDate('');
+    setOwnDate('');
     setPriority('');
     setOwnPriority('');
     setMessageDraft('');
-    setStep(about ? 1 : 0);
+    setStep(!about ? 'occasion' : whenFor(about) ? 'date' : 'priority');
     setDir(1);
     setLeaving(false);
     setMounted(true);
@@ -406,14 +433,20 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
 
   if (!mounted) return null;
 
+  const topic: Topic = topicFor(occasion);
+  const when = whenFor(occasion);
+  /** The screens for what's coming up. Until that's known, count the date in, as most have one */
+  const steps: Step[] = when ? ['occasion', 'date', 'priority', 'note'] : ['occasion', 'priority', 'note'];
+  const at = steps.indexOf(step);
+
   /** Let this screen leave, then bring the next one in. Taps during the change are ignored. */
-  const go = (next: number, wait = 0) => {
+  const go = (next: Step, wait = 0, back = false) => {
     if (moving.current) return;
     moving.current = true;
     const still = stillMotion();
     const later = (run: () => void, ms: number) => timers.current.push(window.setTimeout(run, ms));
     later(() => {
-      setDir(next > step ? 1 : -1);
+      setDir(back ? -1 : 1);
       setLeaving(true);
       later(() => {
         setStep(next);
@@ -423,30 +456,44 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     }, wait);
   };
 
-  const topic = topicFor(occasion);
-  /** The drafted note: what's coming up, then the choice's sentence */
+  /** The date's sentence in the note */
+  const dateSentence = () => {
+    if (!when || !date) return '';
+    const known = DATES.find(([label]) => label === date);
+    if (!known) return `When: ${endSentence(date)} `;
+    return known[1] ? `${when.lead} ${known[1]}. ` : 'There’s no date yet. ';
+  };
+  // Woman or man, if they told the site: the clothes, which is all Roz needs from it. Not for a gift, which is for someone else
+  const pref = topic === topics.gift ? null : getChosenPref();
+  const clothes = pref && (pref === 'men' ? 'menswear' : 'womenswear');
+  /** The drafted note: what's coming up, when, then the choice's sentence and whose clothes */
   const composeMessage = (detail: string) => {
     const about = occasion.trim();
     // "A new role" reads as something to help with; a full sentence stands as they wrote it
     const opening = /^(an?|my|our|the)\b/i.test(about) && !/[.!?]/.test(about)
       ? `I’d like help with ${about[0].toLowerCase()}${about.slice(1)}.`
       : endSentence(about);
-    return `Hi Roz! ${opening} ${detail}`;
+    return `Hi Roz! ${opening} ${dateSentence()}${detail}${clothes ? ` I’m looking for ${clothes}.` : ''}`;
   };
   const pickOccasion = (value: string, wait = 0) => {
     if (moving.current) return;
-    if (value !== occasion) { setPriority(''); setOwnPriority(''); }
+    if (value !== occasion) { setDate(''); setOwnDate(''); setPriority(''); setOwnPriority(''); }
     setOccasion(value);
-    go(1, wait);
+    go(whenFor(value) ? 'date' : 'priority', wait);
+  };
+  const pickDate = (value: string, wait = 0) => {
+    if (moving.current) return;
+    setDate(value);
+    go('priority', wait);
   };
   const pickPriority = (label: string, sentence: string, wait = 0) => {
     if (moving.current) return;
     setPriority(label);
     setMessageDraft(composeMessage(sentence));
-    go(2, wait);
+    go('note', wait);
   };
 
-  const title = ['What’s coming up?', topic.question, 'Your note to Roz'][step];
+  const title = { occasion: 'What’s coming up?', date: when?.question, priority: topic.question, note: 'Your note to Roz' }[step];
   const iconButton = 'grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-[background-color,opacity] duration-200 hover:bg-stone-900/[0.05]';
 
   return createPortal(
@@ -467,10 +514,10 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
           <button
             type="button"
             aria-label="Back"
-            aria-hidden={step === 0}
-            tabIndex={step === 0 ? -1 : undefined}
-            onClick={() => go(step - 1)}
-            className={cn(iconButton, step === 0 && 'pointer-events-none opacity-0')}
+            aria-hidden={at === 0}
+            tabIndex={at === 0 ? -1 : undefined}
+            onClick={() => go(steps[at - 1], 0, true)}
+            className={cn(iconButton, at === 0 && 'pointer-events-none opacity-0')}
           >
             <ArrowLeft size={22} aria-hidden />
           </button>
@@ -483,14 +530,14 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
           role="progressbar"
           aria-label="Progress"
           aria-valuemin={1}
-          aria-valuemax={STEPS}
-          aria-valuenow={step + 1}
-          aria-valuetext={`Step ${step + 1} of ${STEPS}`}
+          aria-valuemax={steps.length}
+          aria-valuenow={at + 1}
+          aria-valuetext={`Step ${at + 1} of ${steps.length}`}
           className="h-[3px] overflow-hidden bg-brand-100"
         >
           <div
             className="h-full origin-left bg-brand transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"
-            style={{ transform: `scaleX(${(step + 1) / STEPS})` }}
+            style={{ transform: `scaleX(${(at + 1) / steps.length})` }}
           />
         </div>
       </div>
@@ -500,10 +547,10 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
         <div key={step} className={cn('quiz-step mx-auto w-full max-w-[560px]', leaving && 'is-leaving')} style={{ '--dir': dir } as React.CSSProperties}>
           <div className="quiz-in" style={line(0)}>
             <h2 ref={heading} id="get-ready-title" tabIndex={-1} className="text-balance font-serif text-[clamp(2.1rem,8vw,3rem)] font-semibold leading-[1.05] outline-none">{title}</h2>
-            {step === 1 && <p className="mt-3 break-words text-[15px] leading-snug text-stone-600">{occasion}</p>}
+            {(step === 'date' || step === 'priority') && <p className="mt-3 break-words text-[15px] leading-snug text-stone-600">{occasion}</p>}
           </div>
 
-          {step === 0 && (
+          {step === 'occasion' && (
             <Choices
               options={OCCASIONS}
               chosen={occasion}
@@ -516,7 +563,20 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             />
           )}
 
-          {step === 1 && (
+          {step === 'date' && (
+            <Choices
+              options={DATES.map(([label]) => label)}
+              chosen={date}
+              onPick={(label) => { setOwnDate(''); pickDate(label, PICK_MS); }}
+              own={ownDate}
+              onOwn={setOwnDate}
+              onOwnSubmit={() => pickDate(ownDate.trim())}
+              maxLength={60}
+              placeholder="March 14, or early spring"
+            />
+          )}
+
+          {step === 'priority' && (
             <Choices
               options={topic.choices.map(([label]) => label)}
               chosen={priority}
@@ -528,7 +588,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             />
           )}
 
-          {step === 2 && (
+          {step === 'note' && (
             <>
               <div className="quiz-in mt-5 flex items-center gap-3" style={line(1)}>
                 <RozAvatar className="h-10 w-10" />
@@ -545,7 +605,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
                 />
               </label>
               <div className="quiz-in mt-4" style={line(3)}>
-                <Button size="xl" fullWidth disabled={!messageDraft.trim()} onClick={() => onDone(messageDraft.trim(), { ...preset, priority }, occasion.trim())}>
+                <Button size="xl" fullWidth disabled={!messageDraft.trim()} onClick={() => onDone(messageDraft.trim(), { ...preset, date: when ? date : '', priority, clothes: clothes ?? '' }, occasion.trim())}>
                   <MessageCircle size={18} aria-hidden />
                   Text Style Forage
                 </Button>

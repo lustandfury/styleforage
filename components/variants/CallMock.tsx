@@ -3,6 +3,7 @@ import { Mic, Pause, Play, PhoneOff, RotateCcw, Video } from 'lucide-react';
 import { keynotePieces } from '../sections/KeynotePieces';
 import { mensKeynotePieces } from '../../data/occasionPieces';
 import { useImagePref } from '../../utils/imagePref';
+import { SwapPhoto } from '../ui/SwapPhoto';
 import { useReducedMotion } from '../sections/year/yearData';
 
 /**
@@ -125,7 +126,7 @@ export const CallMock: React.FC = () => {
 
           {/* The client's own camera, small in the bottom corner, above the controls */}
           <span className="absolute bottom-[88px] right-3 w-[31%] overflow-hidden rounded-2xl shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6)] ring-1 ring-white/25">
-            <img src={CLIENT[pref]} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover object-[50%_30%]" />
+            <span className="relative block aspect-[3/4]"><SwapPhoto src={CLIENT[pref]} alt="" loading="lazy" decoding="async" className="object-[50%_30%]" /></span>
           </span>
 
           {/* The look as it comes together, shared on screen */}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { srcSetFor } from '../../utils/srcSet';
 import { useImagePref } from '../../utils/imagePref';
+import { SwapPhoto } from '../ui/SwapPhoto';
 import {
   tripPieces, workPieces, giftPieces,
   mensKeynotePieces, mensTripPieces, mensWorkPieces, mensGiftPieces,
@@ -191,9 +192,9 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
         <div className="hero-stage-image absolute inset-0 overflow-hidden">
         {previousIndex !== null && motion && <img key={examples[previousIndex].name} src={photoFor(previousIndex, imagePreference)} srcSet={srcSetFor(photoFor(previousIndex, imagePreference))} sizes={PHOTO_SIZES} alt="" aria-hidden="true" style={photoStyle(previousIndex)} className="occasion-photo absolute inset-0 w-full h-full object-cover" />}
         {/* The first photo is the page's largest paint: fetch it ahead of everything else */}
-        <img key={`${example.name}-${imagePreference}`} src={activePhoto} srcSet={srcSetFor(activePhoto)} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
+        <SwapPhoto key={example.name} src={activePhoto} sizes={PHOTO_SIZES} alt={altFor} style={photoStyle(index)} width={480} height={560}
           {...(previousIndex === null ? { fetchpriority: 'high' } : {})}
-          className={`absolute inset-0 w-full h-full object-cover ${previousIndex !== null && motion ? 'occasion-photo-in' : ''}`} />
+          className={previousIndex !== null && motion ? 'occasion-photo-in' : undefined} />
         </div>
         {/* Remounted when the welcome leaves, so Roz's first text types in where the visitor can see it */}
         <HeroBubble

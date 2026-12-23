@@ -25,6 +25,16 @@ export function getImagePref(): ImagePref {
   try { return localStorage.getItem(KEY) === 'men' ? 'men' : 'women'; } catch { return 'women'; }
 }
 
+/** The side they chose, or came to by its own address; null when Women is only the default */
+export function getChosenPref(): ImagePref | null {
+  const fromPath = prefFromPath(window.location.pathname);
+  if (fromPath) return fromPath;
+  try {
+    const saved = localStorage.getItem(KEY);
+    return saved === 'men' || saved === 'women' ? saved : null;
+  } catch { return null; }
+}
+
 export function saveImagePref(pref: ImagePref): void {
   try { localStorage.setItem(KEY, pref); } catch { /* storage blocked: the choice lasts for this page */ }
 }

@@ -19,7 +19,7 @@ export interface Visit {
   at: string;
   /** What they asked for in the request box */
   request?: string;
-  /** The three quick answers, by question id (who, when, need) */
+  /** Their quick answers, by question: date, priority, clothes (earlier versions: who, when, need, piece) */
   answers?: Record<string, string>;
   /** The theme they picked (light or dark), or none if they follow the device */
   look?: string;
@@ -70,7 +70,7 @@ export function cleanVisit(body: Record<string, unknown>): Visit | null {
     ref: (body.ref as string).toUpperCase(),
     at: new Date().toISOString(),
     request: clip(body.request, 500),
-    answers: pick(body.answers, ['who', 'when', 'need', 'priority', 'piece'], 60),
+    answers: pick(body.answers, ['who', 'when', 'need', 'date', 'priority', 'piece', 'clothes'], 60),
     look: word(body.look),
     accent: word(body.accent),
     landing: clip(body.landing, 200),

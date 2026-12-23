@@ -5,13 +5,14 @@ import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
 import { ClosingComposer, type StartChat } from '../components/sections/TextRoz';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
+import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
-import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
+import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { cn } from '../utils/cn';
 
 /**
@@ -77,18 +78,18 @@ const Hero: React.FC<{
           </ul>
         </div>
         <div className="mt-12 min-w-0 lg:mt-0">
-          <img
+          <div className="relative mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl overflow-hidden lg:mr-0 shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]">
+          <SwapPhoto
             src={src}
-            srcSet={srcSetFor(src)}
             sizes={photo.landscape ? WIDE_IN_TALL_SIZES : '(min-width: 1024px) 40vw, 100vw'}
             alt={photo.alt[pref]}
             width={1200}
             height={1500}
             {...{ fetchpriority: 'high' }}
             decoding="async"
-            className="mx-auto aspect-[2/3] w-(--tall-photo) max-w-xl object-cover lg:mr-0 shadow-[0_24px_48px_-28px_rgba(28,25,23,0.35)]"
             style={{ objectPosition: photo.position?.[pref] ?? 'center' }}
           />
+          </div>
         </div>
       </div>
     </section>

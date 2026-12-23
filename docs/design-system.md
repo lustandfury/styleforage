@@ -136,6 +136,8 @@ Other rules:
   the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
   fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
+- Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
+  in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline (`HeroHeadline.tsx`, `HeroHeadline.css`) rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
@@ -293,9 +295,10 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 | --- | --- |
 | Screen | Plain white over the whole page, one question at a time in a 560px column. The question always starts at the same height, so it doesn't jump between screens |
 | Top row | Back (hidden on the first question), the wordmark, Close; under it a 3px brand-blue progress line on `brand-100`. Stays at the top when a short screen scrolls |
+| Order | What’s coming up, when it is, how they want to come across, the note. The date is skipped for a few things in the months ahead, and when their own words already give one; the progress line then counts one fewer. The question fits the occasion ("When does it start?" for a new role) |
 | Answers | One per row, at least 60px tall, `rounded-2xl` with a `stone-300` border, `stone-700` on hover (blue is only for the chosen one). A tap shows a tick on `brand-50` for 220ms, then moves on: no Continue button. Going back shows the answer they gave |
 | Their own words | The last row, always labelled "Something else", opens a text box and Continue under it |
-| Last screen | The drafted note, editable, and the solid Text Style Forage button |
+| Last screen | The drafted note, editable, with womenswear or menswear added if they chose Woman or Man (not for gifts), and the solid Text Style Forage button |
 
 - Motion: the answered screen leaves 24px to the left (200ms), then the next arrives from the right, line by line, 40ms
   apart, 500ms each; Back runs the other way. The whole thing fades in and out over 300ms, sending included. Reduced
