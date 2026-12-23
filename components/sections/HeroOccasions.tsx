@@ -54,7 +54,7 @@ const ALL_EXAMPLES = [
   },
 ];
 
-type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
+export type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
 
 /**
  * Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble).
@@ -66,8 +66,8 @@ const isWelcoming = () => {
   return list.contains('sf-welcoming') || list.contains('sf-reveal');
 };
 
-/** `slideSeconds`: how long each situation shows before the next (6.5s on the home page). */
-export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleName[]; slideSeconds?: number } = {}) {
+/** `slideSeconds`: how long each situation shows before the next. `onShow`: told which one is showing. */
+export function HeroOccasions({ order, slideSeconds = 6.5, onShow }: { order?: ExampleName[]; slideSeconds?: number; onShow?: (name: ExampleName) => void } = {}) {
   const examples = order ? order.map((name) => ALL_EXAMPLES.find((e) => e.name === name)!) : ALL_EXAMPLES;
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
@@ -135,6 +135,10 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     return () => window.clearTimeout(timeout);
   }, [index, previousIndex]);
 
+  useEffect(() => {
+    onShow?.(example.name as ExampleName);
+  }, [example.name, onShow]);
+
   const select = (next: number) => {
     if (next === index) return;
     setPreviousIndex(index);
@@ -154,7 +158,9 @@ export function HeroOccasions({ order, slideSeconds = 6.5 }: { order?: ExampleNa
     const element = container.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    observer.observe(element);
+    // The page's headline follows the slides (onShow), so they run while any of the hero is on screen, not only the
+    // photo: stacked, the photo starts below the headline
+    observer.observe(element.closest('section') ?? element);
     return () => observer.disconnect();
   }, []);
 

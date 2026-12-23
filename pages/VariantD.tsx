@@ -6,7 +6,7 @@ import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroAsk } from '../components/look/HeroAsk';
 import { StickyAsk } from '../components/look/StickyAsk';
-import { HeroOccasions } from '../components/sections/HeroOccasions';
+import { HeroOccasions, type ExampleName } from '../components/sections/HeroOccasions';
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { cn } from '../utils/cn';
@@ -105,7 +105,25 @@ const FAQS = [
 ];
 
 
+/** The headline's changing words, by the slide showing beside it (HeroOccasions). Gifts are chosen, not worn */
+const HEADLINES: Record<ExampleName, [verb: string, what: string]> = {
+  'New role': ['dressed', 'for the new role.'],
+  Keynote: ['dressed', 'for the keynote.'],
+  Trip: ['dressed', 'for the work trip.'],
+  Gifts: ['chosen', 'client gifts.'],
+};
+
+/** Words that fade in when they change; the first ones are left alone, as they arrive with the headline */
+const Swap: React.FC<{ children: string }> = ({ children }) => {
+  const first = useRef(children);
+  const changed = useRef(false);
+  if (children !== first.current) changed.current = true;
+  return <span key={children} className={changed.current ? 'hero-swap' : undefined}>{children}</span>;
+};
+
 const Hero: React.FC = () => {
+  const [showing, setShowing] = useState<ExampleName>('New role');
+  const [verb, what] = HEADLINES[showing];
   return (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
@@ -117,10 +135,10 @@ const Hero: React.FC = () => {
           {/* Phones: the places on their own line, without the dot */}
           Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
-        {/* Sized so that each sentence always fits on one line */}
+        {/* Sized so that each line always fits, whichever words it holds */}
         <h1 className="mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(11.5vw,5.5rem)] lg:text-[min(5.5rem,6.2vw)] leading-[0.98]">
-          <span className="hero-line block">Impeccably dressed.</span>{' '}
-          <span className="hero-line block text-brand">No second guess.</span>
+          <span className="hero-line block">Impeccably <Swap>{verb}</Swap></span>{' '}
+          <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
         <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           <span className="block">Your chief of style, a text away.</span>{' '}
@@ -138,7 +156,7 @@ const Hero: React.FC = () => {
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="hero-with-headline min-w-0">
-        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} />
+        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} onShow={setShowing} />
       </div>
     </div>
   </section>

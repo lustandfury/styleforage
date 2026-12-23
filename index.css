@@ -585,6 +585,10 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 @keyframes hero-after-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .hero-headline, .hero-line { animation: hero-headline-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
 .hero-line + .hero-line { animation-delay: 0.55s; }
+/* The headline's words that change with the slides fade in as the photo does. Opacity only, on an inline span: the line
+   stays the same block, so a change never counts as a new largest paint */
+@keyframes hero-swap-in { from { opacity: 0; } }
+.hero-swap { animation: hero-swap-in 0.65s ease both; }
 /* The backup headline's leaves on "full" (components/variants/HeadlineSprig.tsx): as the headline settles, each grows out from behind the
    l, from the root they share (in the logo's coordinates; each leaf sets its own delay, length and
    --swing), a touch past its place and back */
@@ -618,7 +622,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
 .hero-box-in { animation: hero-after-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-rise, .hero-box-in, .hero-headline, .hero-line, .hero-leaf, .hero-after, .hero-with-headline, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
+  .sf-rise, .hero-box-in, .hero-headline, .hero-line, .hero-leaf, .hero-after, .hero-with-headline, .hero-swap, .sf-line, .sf-bubble, .sf-wipe-up, .sf-toast-in, .sf-toast-down, html.sf-reveal [data-site] { animation: none; }
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
