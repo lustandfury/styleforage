@@ -164,10 +164,10 @@ Other rules:
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - The How it works marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
-  over its last 120px into the section below. From when its top is near the top of the screen (22% down),
-  the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain flies
-  outward and up and fades, while the clouding fades out behind them; gone once the page has scrolled on by three
-  quarters of the section (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
+  over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into
+  3px grains, starting with what is on screen, a drifting patch at a time and roughly top to bottom; each grain flies
+  outward and up and fades, while the clouding fades out behind them; gone as the section's foot nears the top of the
+  screen (`components/sections/MarbleBackdrop.tsx`, a canvas built ahead of the crumble). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
 - The Evergreen card (`WardrobeCard`, `finish="black"`): brushed near-black metal (fine horizontal strokes) with a thin bright rim, EVERGREEN

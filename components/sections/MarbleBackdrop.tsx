@@ -4,21 +4,19 @@ import { useReducedMotion } from './year/yearData';
 /**
  * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
  * page's How it works and, as `still`, by the footer and the Evergreen price panel: the same texture that never crumbles
- * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. As the
- * section's top nears the top of the screen it is swapped for its two layers, which together look the same: the
- * clouding, and the veins on a canvas. From there, as the page scrolls on, the veins break up into grains,
- * a drifting patch at a time and roughly top to bottom, and each grain flies outward and up and fades; the clouding
- * fades out behind them. It follows the scroll, not a clock, so scrolling back up puts the veins together again. Gone
- * once the page has scrolled on by three quarters of the section.
+ * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS
+ * background. As the section comes up the screen it is swapped for its two layers, which together look the same: the
+ * clouding, and the veins on a canvas. From where the page says (`past`: on the home page, once How it works' list has
+ * filled in), as it scrolls on, the veins break up into grains, a drifting patch at a time and roughly top to bottom,
+ * and each grain flies outward and up and fades; the clouding fades out behind them. It follows the scroll, not a
+ * clock, so scrolling back up puts the veins together again. Gone as the section's foot nears the top of the screen.
  *
  * Nothing loads with the page: the texture is fetched when the section comes within a screen of view, and the layers
  * and canvas only when it starts to crumble. With reduced motion it stays the still CSS background.
  */
 
-/** The crumble starts once the section's top is this far down the screen (a share of its height), so it is seen */
-const START = 0.22;
-/** How far the page then scrolls, as a share of the section's height, before the marble is gone */
-const END = 0.75;
+/** The marble is gone once the section's foot has risen to this far down the screen (a share of its height) */
+const END = 0.2;
 /** The veins have all broken up by this point of the crumble (0–1); the clouding fades from CLOUD_FROM to 1 */
 const VEINS_BY = 0.8;
 const CLOUD_FROM = 0.3;
@@ -70,6 +68,8 @@ type Field = {
   dpr: number;
   /** The vein layer drawn as the CSS draws a background (cover, centred), at device pixels */
   base: HTMLCanvasElement;
+  /** How many cells are already above the screen when the crumble starts: first in the order, gone at once, no grains */
+  unseen: number;
   /** Vein cells in break-up order: when each breaks off (0–VEINS_BY, ascending), where it is, where it flies, its tone */
   at: Float32Array;
   x: Float32Array;
@@ -91,7 +91,8 @@ const TONES = Array.from({ length: 32 }, (_, i) => {
   return `rgb(${t(120)},${t(116)},${t(112)})`;
 });
 
-const buildField = (veins: HTMLImageElement, width: number, height: number): Field => {
+/** `fold`: how much of the section's top is off the screen when the crumble starts, px */
+const buildField = (veins: HTMLImageElement, width: number, height: number, fold: number): Field => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4_200_000 / (width * height)));
   const W = Math.round(width * dpr);
   const H = Math.round(height * dpr);
@@ -122,17 +123,21 @@ const buildField = (veins: HTMLImageElement, width: number, height: number): Fie
   const rand = rng(1337);
   const patches = valueNoise(cols, rows, 40, rand);
   const grain = valueNoise(cols, rows, 6, rand);
-  // Drifting patches, roughly top to bottom, with ragged edges; bucketed (a counting sort), so no comparison sort
+  // Drifting patches, roughly top to bottom of what the reader can still see, with ragged edges; bucketed (a counting
+  // sort), so no comparison sort. Bucket 0 is what is already off the top of the screen
   const BUCKETS = 2048;
   const cells: number[] = [];
   const bucketOf: number[] = [];
   const counts = new Int32Array(BUCKETS + 1);
+  let unseen = 0;
+  const foldRow = Math.min(fold, height * 0.75) / CELL;
   for (let i = 0; i < cols * rows; i++) {
     if (1 - px[i * 4 + 1] / 255 < VEIN_MIN) continue;
     const cx = i % cols;
     const cy = (i / cols) | 0;
-    const score = 0.5 * patches(cx, cy) + 0.3 * (cy / rows) + 0.12 * grain(cx, cy) + 0.08 * rand();
-    const bucket = Math.min(BUCKETS - 1, Math.max(0, Math.floor(score * BUCKETS)));
+    const score = 0.5 * patches(cx, cy) + 0.3 * ((cy - foldRow) / (rows - foldRow)) + 0.12 * grain(cx, cy) + 0.08 * rand();
+    const bucket = cy < foldRow ? 0 : Math.min(BUCKETS - 1, Math.max(1, Math.floor(score * BUCKETS)));
+    if (!bucket) unseen++;
     cells.push(i);
     bucketOf.push(bucket);
     counts[bucket + 1]++;
@@ -152,7 +157,8 @@ const buildField = (veins: HTMLImageElement, width: number, height: number): Fie
   const oy = height * 0.45;
   for (let k = 0; k < n; k++) {
     const i = cells[idx[k]];
-    at[k] = (k / n) * VEINS_BY;
+    // Never 0, so the marble is whole until the crumble has begun
+    at[k] = 1e-5 + (k < unseen ? 0 : ((k - unseen) / (n - unseen)) * VEINS_BY);
     x[k] = (i % cols) * CELL;
     y[k] = ((i / cols) | 0) * CELL;
     // Outward from the middle, turned a little at random, and lifting
@@ -164,7 +170,7 @@ const buildField = (veins: HTMLImageElement, width: number, height: number): Fie
     // A grain is the cell's vein, a little stronger so it still reads once it is small (a multiply tone)
     tone[k] = Math.round(Math.min(1, (1 - px[i * 4 + 1] / 255) * 2.8) * 31);
   }
-  return { width, height, dpr, base, at, x, y, dx, dy, wob, tone };
+  return { width, height, dpr, base, unseen, at, x, y, dx, dy, wob, tone };
 };
 
 /** First position in the ascending `at` whose value is at least v */
@@ -185,8 +191,15 @@ const loadImage = (src: string) => {
   return img.decode().then(() => img);
 };
 
-export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement | null>; still?: boolean }> = ({ sectionRef, still = false }) => {
+export const MarbleBackdrop: React.FC<{
+  sectionRef: React.RefObject<HTMLElement | null>;
+  still?: boolean;
+  /** How far the page has scrolled past where the crumble starts, px; without it, past the section's top */
+  past?: () => number;
+}> = ({ sectionRef, still = false, past }) => {
   const reduced = useReducedMotion();
+  const pastRef = useRef(past);
+  pastRef.current = past;
   const [ready, setReady] = useState(false);
   const slabRef = useRef<HTMLDivElement>(null);
   const cloudRef = useRef<HTMLDivElement>(null);
@@ -239,8 +252,11 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
     if (!section) return;
     /** How far through the crumble the scroll is, 0–1 */
     const progress = () => {
-      const scrolled = window.innerHeight * START - section.getBoundingClientRect().top;
-      return Math.min(1, Math.max(0, scrolled / (section.offsetHeight * END)));
+      const { top, bottom } = section.getBoundingClientRect();
+      const scrolled = pastRef.current?.() ?? -top;
+      // What there is left to scroll, from the start, before the section's foot is near the top of the screen
+      const span = bottom + scrolled - window.innerHeight * END;
+      return Math.min(1, Math.max(0, scrolled / Math.max(1, span)));
     };
 
     const paint = () => {
@@ -276,7 +292,7 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
       // The grains: each cell that broke off within the last LIFE flies out, shrinks and fades
       if (dustShown) dctx.clearRect(0, 0, dust.width, dust.height);
       dustShown = false;
-      const from = lowerBound(f.at, p - LIFE);
+      const from = Math.max(f.unseen, lowerBound(f.at, p - LIFE));
       for (let k = from; k < target; k++) {
         const age = (p - f.at[k]) / LIFE;
         if (age <= 0 || age >= 1) continue;
@@ -302,8 +318,11 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
       const height = slab.clientHeight;
       if (!width || !height) return;
       if (field && field.width === width && field.height === height) return;
+      // Where the section's top will be as the crumble starts: where it is now, less however far there is still to go
+      const top = section.getBoundingClientRect().top;
+      const startTop = top + (pastRef.current?.() ?? -top);
       // In three short tasks rather than one long one, so a frame can be drawn in between
-      const next = buildField(veinsImg, width, height);
+      const next = buildField(veinsImg, width, height, Math.max(0, -startTop));
       window.setTimeout(() => {
         if (cancelled) return;
         for (const el of [veinsEl, dust]) {

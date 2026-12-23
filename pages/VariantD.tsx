@@ -152,10 +152,15 @@ const Hero: React.FC = () => {
  */
 const scrollProgress = (el: HTMLElement, from = 0.88): number => {
   const { top, height } = el.getBoundingClientRect();
+  const { start, end } = scrollSpan(height, from);
+  return Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
+};
+
+/** Where `scrollProgress` begins and finishes: the positions of the element's top edge, px. */
+const scrollSpan = (height: number, from: number) => {
   const vh = window.innerHeight;
   const start = vh * from; // `from`: where the top edge must reach (fraction of the viewport) before it begins
-  const end = Math.max(vh * 0.95 - height, vh * 0.12);
-  return Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
+  return { start, end: Math.max(vh * 0.95 - height, vh * 0.12) };
 };
 
 /** Fade-and-rise classes for a scroll-played step: shown once `step` reaches `from`. */
@@ -264,6 +269,14 @@ const MORNING = {
   men: { src: '/images/morning-men.webp', position: '68% 40%' },
 };
 
+// How it works' list fills in by scrolling. Where the photo and list sit side by side, it follows the photo's foot
+// between these two heights (shares of the screen); stacked, the list's own position from LIST_FROM
+const NOTE_LANDS = 1.08;
+const LIST_DONE = 0.92;
+const LIST_FROM = 0.9;
+/** How far through that the last item appears (the count is rounded) */
+const LIST_FULL = (RITUALS.length - 0.5) / RITUALS.length;
+
 /**
  * Played by scrolling, like the check-in: first today's note lands on the client's phone, then the retainer's list
  * fills in item by item; scrolling up rewinds it. The note lands as the photo's foot reaches the bottom of the screen. Side by side
@@ -286,20 +299,20 @@ const How: React.FC = () => {
       const foot = figRef.current.getBoundingClientRect().bottom;
       // The note lands as the photo's foot (where it sits) reaches the bottom of the screen, while the note itself
       // is coming into view, so it is already playing when the reader gets there
-      const land = vh * 1.08;
+      const land = vh * NOTE_LANDS;
       const note = foot <= land;
       setNoteIn(note);
       if (!note) return setShown(0);
       if (window.matchMedia('(min-width: 1024px)').matches) {
         // Side by side, the list is already in view: it fills in as the photo finishes rising, and is complete by the
         // time the whole photo (and the list beside it) is on screen
-        const done = vh * 0.92;
+        const done = vh * LIST_DONE;
         const p = Math.min(1, Math.max(0, (land - foot) / (land - done)));
         setShown(Math.round(p * RITUALS.length));
       } else {
         // Stacked, the list follows its own position, starting as it comes up the screen and complete once all of
         // it is in view
-        setShown(Math.round(scrollProgress(listRef.current, 0.9) * RITUALS.length));
+        setShown(Math.round(scrollProgress(listRef.current, LIST_FROM) * RITUALS.length));
       }
     },
     () => {
@@ -307,11 +320,25 @@ const How: React.FC = () => {
       setShown(RITUALS.length);
     },
   );
+  // The marble behind the section starts to break up as soon as the list's last item is up: how far the page has
+  // scrolled past that point, px (negative before it)
+  const pastList = () => {
+    const figure = figRef.current;
+    const list = listRef.current;
+    if (!figure || !list) return 0;
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      const vh = window.innerHeight;
+      return vh * (NOTE_LANDS - LIST_FULL * (NOTE_LANDS - LIST_DONE)) - figure.getBoundingClientRect().bottom;
+    }
+    const { top, height } = list.getBoundingClientRect();
+    const { start, end } = scrollSpan(height, LIST_FROM);
+    return start - LIST_FULL * (start - end) - top;
+  };
   return (
     <section ref={sectionRef} id="how" className={`${section} relative scroll-mt-4 border-t border-stone-200`}>
       {/* White marble behind the section, crumbling into grains as it scrolls away (MarbleBackdrop); the content after
           it is positioned, so it stays on top without a stacking context that would trap the fixed top bar */}
-      <MarbleBackdrop sectionRef={sectionRef} />
+      <MarbleBackdrop sectionRef={sectionRef} past={pastList} />
       <div className={`${wrap} relative`}>
         <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           {/* As wide as its longest line, so the wash behind it (.marble-hush) leaves the rest of the stone alone */}
