@@ -2,7 +2,7 @@ import React, { useId } from 'react';
 import { CARVE_BOX, CARVED_LETTERS } from './carvedDesign';
 
 /**
- * What hovering "design." lays over the word in the How it works headline (FullLifeHeadline.tsx): the same letters as
+ * What hovering "design." lays over the word in the What's handled headline (FullLifeHeadline.tsx): the same letters as
  * outlines, standing in for the real ones, which are marked out and then cut into the stone from left to right, as
  * architectural lettering is. A decoration only; the movement and the period's white orb are in FullLifeHeadline.css.
  */

@@ -2,7 +2,7 @@
 
 /* Prevent horizontal scroll on mobile; date picker scrolls inside its container. clip, not hidden: hidden makes body
    a scroll box of its own, and then nothing on the page can stick to the screen (position: sticky, e.g. the
-   How it works marble). hidden stays as the fallback for browsers without clip. */
+   What's handled marble). hidden stays as the fallback for browsers without clip. */
 html, body {
   overflow-x: hidden;
   overflow-x: clip;
@@ -626,7 +626,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The white marble behind the home page's How it works, its Evergreen price panel and the footer (scripts/marble-texture.mjs; components/sections/
+/* The white marble behind the home page's What's handled, its Evergreen price panel and the footer (scripts/marble-texture.mjs; components/sections/
    MarbleBackdrop.tsx). .marble covers the section and clips; the slab inside it fills the whole section and scrolls
    with it, like a printed background. At rest the slab shows the texture as a
    CSS background. As the section scrolls away MarbleBackdrop swaps in its two layers (.is-live hides the CSS copy):
@@ -650,7 +650,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
      text would fall to 4.19:1, so the label is brand-700 here. */
   --marble-strength: 0.25;
 }
-/* How it works' own marble (not the still ones) is stronger, so its veins and flying grains show in the open space.
+/* The marble behind What's handled (not the still ones) is stronger, so its veins and flying grains show in the open space.
    Behind each block of text there (.marble-hush) a soft wash of the page's white brings it back to about 25%
    (0.4 × (1 − 0.38)), which is what keeps the contrast above */
 .marble:not(.marble-still) { --marble-strength: 0.4; }
