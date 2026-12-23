@@ -38,13 +38,13 @@ const html = `<style>
 <div class="copy">
   <div class="mark">Style<span class="sprig"></span>Forage</div>
   <p class="eyebrow">Personal image and wardrobe</p>
-  <h1><span>Impeccably dressed.</span><span>No second guess.</span></h1>
+  <h1><span>Impeccably dressed</span><span>for what’s next.</span></h1>
   <p class="line">Your chief of style, a text away.</p>
 </div>
 <img class="photo" src="${data('public/images/morning-women.webp', 'image/webp')}">
 <div class="note">
   <img src="${data('public/images/roz-avatar-112.webp', 'image/webp')}">
-  <div><div class="from">Style Forage<time>7:12 AM</time></div>Brunch at 11: the cream knit and your white trainers. Rain later, so bring the new trench we picked last week.</div>
+  <div><div class="from">Style Forage<time>7:12 AM</time></div>Investor call on camera at 10: the navy knit, not the striped shirt. Rain later, so take the trench.</div>
 </div>`;
 
 const browser = await puppeteer.launch({ headless: true, args: process.env.CHROME ? ['--no-sandbox'] : [], executablePath: process.env.CHROME });

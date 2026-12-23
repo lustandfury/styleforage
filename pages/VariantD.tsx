@@ -545,7 +545,7 @@ const ANCHOR_ALIASES: Record<string, string> = {
 // The search title leads with what people search for; the tagline stays the social share title
 // /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
-const SHARE_TITLE = 'Style Forage | Impeccably dressed. No second guess.';
+const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
 // Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
   'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
