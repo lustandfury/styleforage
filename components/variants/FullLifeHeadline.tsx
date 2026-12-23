@@ -43,7 +43,8 @@ export const FullLifeHeadline: React.FC<{ className?: string }> = ({ className }
       if (!entry.isIntersecting) return;
       setPlaying(true);
       io.disconnect();
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
+      // Not quite 1: at some zoom levels a fully visible element reports a shade under, and the line would never show
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.95 });
     io.observe(heading.current);
     return () => io.disconnect();
   }, []);

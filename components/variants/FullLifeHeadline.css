@@ -121,8 +121,10 @@
   100% { transform: translate(1.9em, 0em) rotate(24.7rad); opacity: 0; }
 }
 
-/* Held at the start until it is in view, and while the welcome is up */
-.hh-wait *, html.sf-welcoming .hh-play * { animation-play-state: paused; }
+/* Held at the start until it is in view, and while the welcome is up. These selectors must be at least as strong as every
+   one that starts an animation above, or that animation runs from page load: the real text's did, so it showed under the
+   moving letters and the headline read twice. */
+.hh-play.hh-wait *, html.sf-welcoming .hh-play * { animation-play-state: paused; }
 
 /* Still versions: just the finished headline */
 @media (prefers-reduced-motion: reduce) {
