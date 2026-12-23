@@ -294,7 +294,6 @@ export const StickyCta: React.FC<{ heroId?: string }> = ({ heroId = 'd-hero' }) 
   const show = useStickyCta(heroId);
   return (
     <div
-      data-sticky-cta
       className={`pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[24rem] transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
         show ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
       }`}

@@ -171,6 +171,9 @@
           });
         }
         else if (sfMainSite) document.documentElement.dataset.theme = 'light';
+        // A first visit to the home page: "Who are we dressing?" stands in for the hero's message box
+        // (components/look/HeroAsk.tsx; the same rule as needsPrefPrompt in utils/imagePref.ts)
+        if (sfPath === '/' && localStorage.getItem('sf-image-preference') === null) document.documentElement.classList.add('sf-asking');
       } catch (e) {}
     </script>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->

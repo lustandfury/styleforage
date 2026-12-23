@@ -4,7 +4,7 @@ import { useReducedMotion } from '../components/sections/year/yearData';
 import '../components/sections/year/year.css';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
-import { WelcomePrompt } from '../components/look/WelcomePrompt';
+import { HeroAsk } from '../components/look/HeroAsk';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
@@ -125,7 +125,9 @@ const Hero: React.FC = () => {
           Style Forage works out how you want to come across, then plans what you wear around your calendar. You just say yes.
         </p>
         <div className="hero-after mt-8 max-w-xl">
-          <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
+          <HeroAsk>
+            <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
+          </HeroAsk>
         </div>
         <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
           <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
@@ -552,7 +554,6 @@ export const VariantD: React.FC = () => {
       <Closing />
       <Foot />
       <StickyCta />
-      <WelcomePrompt />
     </div>
   );
 };
