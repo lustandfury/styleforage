@@ -646,6 +646,21 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
      text would fall to 4.19:1, so the label is brand-700 here. */
   --marble-strength: 0.25;
 }
+/* How it works' own marble (not the still ones) is stronger, so its veins and flying grains show in the open space.
+   Behind each block of text there (.marble-hush) a soft wash of the page's white brings it back to about 25%
+   (0.4 × (1 − 0.38)), which is what keeps the contrast above */
+.marble:not(.marble-still) { --marble-strength: 0.4; }
+.marble-hush { position: relative; isolation: isolate; }
+.marble-hush::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.38);
+  box-shadow: 0 0 32px 20px rgb(255 255 255 / 0.38);
+}
 .marble-slab {
   position: relative;
   height: 100%;

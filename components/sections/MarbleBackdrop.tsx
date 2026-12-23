@@ -4,18 +4,20 @@ import { useReducedMotion } from './year/yearData';
 /**
  * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
  * page's How it works and, as `still`, by the footer and the Evergreen price panel: the same texture that never crumbles
- * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. Once the
- * section's top reaches the top of the screen and the page scrolls on, it is swapped for its two layers, which together
- * look the same: the clouding, and the veins on a canvas. As the section scrolls away the veins break up into grains,
+ * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. As the
+ * section's top nears the middle of the screen it is swapped for its two layers, which together look the same: the
+ * clouding, and the veins on a canvas. From there, as the page scrolls on, the veins break up into grains,
  * a drifting patch at a time and roughly top to bottom, and each grain flies outward and up and fades; the clouding
  * fades out behind them. It follows the scroll, not a clock, so scrolling back up puts the veins together again. Gone
- * once three quarters of the section has passed.
+ * once the page has scrolled on by three quarters of the section.
  *
  * Nothing loads with the page: the texture is fetched when the section comes within a screen of view, and the layers
  * and canvas only when it starts to crumble. With reduced motion it stays the still CSS background.
  */
 
-/** Share of the section's height, scrolled past its top, by which the marble is gone */
+/** The crumble starts once the section's top is this far down the screen (a share of its height), so it is seen */
+const START = 0.45;
+/** How far the page then scrolls, as a share of the section's height, before the marble is gone */
 const END = 0.75;
 /** The veins have all broken up by this point of the crumble (0–1); the clouding fades from CLOUD_FROM to 1 */
 const VEINS_BY = 0.8;
@@ -235,10 +237,10 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
 
     const section = sectionRef.current;
     if (!section) return;
-    /** How far the section's top has scrolled past the top of the screen, as a share of END of its height */
+    /** How far through the crumble the scroll is, 0–1 */
     const progress = () => {
-      const top = section.getBoundingClientRect().top;
-      return Math.min(1, Math.max(0, -top / (section.offsetHeight * END)));
+      const scrolled = window.innerHeight * START - section.getBoundingClientRect().top;
+      return Math.min(1, Math.max(0, scrolled / (section.offsetHeight * END)));
     };
 
     const paint = () => {
@@ -279,9 +281,10 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
         const age = (p - f.at[k]) / LIFE;
         if (age <= 0 || age >= 1) continue;
         const ease = 1 - (1 - age) * (1 - age);
-        const size = CELL * f.dpr * (1.25 - 0.75 * age);
+        // Born about twice the cell it came from, so the break-up reads at a glance; it shrinks as it goes
+        const size = CELL * f.dpr * (2 - 1.2 * age);
         const wobble = Math.sin(f.wob[k] + age * 7) * 8 * age;
-        dctx.globalAlpha = (1 - age) * (1 - age * 0.5);
+        dctx.globalAlpha = 1 - age * age;
         dctx.fillStyle = TONES[f.tone[k]];
         dctx.fillRect((f.x[k] + f.dx[k] * ease + wobble) * f.dpr, (f.y[k] + f.dy[k] * ease) * f.dpr, size, size);
         dustShown = true;
@@ -332,8 +335,8 @@ export const MarbleBackdrop: React.FC<{ sectionRef: React.RefObject<HTMLElement 
       }, () => { /* stays the CSS background */ });
     };
 
-    // Built once the section's top is near the top of the screen, just before the crumble starts
-    const near = () => section.getBoundingClientRect().top < window.innerHeight * 0.5;
+    // Built as the section comes up the screen, ahead of the crumble
+    const near = () => section.getBoundingClientRect().top < window.innerHeight * 0.9;
     const onScroll = () => {
       if (field) schedule();
       else if (near()) start();
