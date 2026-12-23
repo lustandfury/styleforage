@@ -603,7 +603,17 @@ html.sf-welcoming .hero-headline, html.sf-welcoming .hero-leaf, html.sf-welcomin
 .hero-ask { display: none; }
 html.sf-asking .hero-ask { display: block; }
 html.sf-asking .hero-box { display: none; }
-@media (min-width: 640px) { html.sf-asking .hero-ask { display: flex; } }
+/* Roz types as the hero arrives, her question pops in, then the two answers rise */
+@keyframes hero-ask-typing { 0% { opacity: 0; } 18%, 86% { opacity: 1; } 100% { opacity: 0; } }
+.hero-ask-typing { animation: hero-ask-typing 1.1s ease 0.75s both; }
+.hero-ask-text { animation: sf-bubble 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) 1.8s both; transform-origin: 0 100%; }
+.hero-ask-answer { animation: hero-after-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 2.05s backwards; }
+.hero-ask-answer + .hero-ask-answer { animation-delay: 2.17s; }
+html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-ask-typing { display: none; }
+  .hero-ask-text, .hero-ask-answer { animation: none; }
+}
 .hero-box-in { animation: hero-after-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {

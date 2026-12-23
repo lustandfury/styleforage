@@ -4,18 +4,47 @@ import { ASKING_CLASS, chooseImagePref, needsPrefPrompt, onImagePrefChange, type
 import { cn } from '../../utils/cn';
 import { srcSetFor } from '../../utils/srcSet';
 import { RozAvatar } from '../ui/RozAvatar';
+import '../sections/year/year.css'; // the typing dots
 
 /** How long the chosen button shows its tick before the message box takes the question's place. Under 500ms, or the
  *  page moving to fit counts as a layout shift rather than an answer to the tap */
-const PICKED_MS = 400;
+export const PICKED_MS = 400;
 
-/** The welcome's New role pair (welcomeSlides.ts), cropped closer: at this size the face has to carry it */
-const SIDES: { id: ImagePref; label: string; src: string; crop: string }[] = [
-  { id: 'women', label: 'Woman', src: '/images/new-role-laptop.webp', crop: 'object-[50%_0%] origin-[22%_4%] scale-[1.5]' },
-  { id: 'men', label: 'Man', src: '/images/hero-mens/new-role.webp', crop: 'object-[50%_50%] origin-[12%_0%] scale-[1.5]' },
+/** The welcome's New role pair (welcomeSlides.ts), cropped a little closer, on the face and the jacket.
+ *  `face` is the tight crop for the small round photo (StickyAsk.tsx) */
+export const SIDES: { id: ImagePref; label: string; src: string; crop: string; face: string }[] = [
+  { id: 'women', label: 'Woman', src: '/images/new-role-laptop.webp', crop: 'object-[46%_0%] origin-[45%_4%] scale-[1.2]', face: 'object-top origin-[42%_0%] scale-[2.4]' },
+  { id: 'men', label: 'Man', src: '/images/hero-mens/new-role.webp', crop: 'object-[36%_42%] origin-[38%_34%] scale-[1.2]', face: 'object-top origin-[38%_31%] scale-[2.6]' },
 ];
 /** Wider than the button, because the crops zoom in */
-const SIZES = '240px';
+const SIZES = '(min-width: 640px) 340px, 215px';
+
+/** The message box is shorter than the question, so what's around it moves: this makes the change, then glides each part of
+ *  the hero from where it was to its new place instead of jumping (by transform, so it isn't a layout shift) */
+function settle(inside: HTMLElement | null, change: () => void) {
+  // Answered from further down (StickyAsk.tsx): the hero is out of sight, so hold the page still under the visitor instead.
+  // Done by hand because not every browser does it, and switched off meanwhile in those that do
+  const next = inside?.closest('section')?.nextElementSibling;
+  if (inside && next && inside.getBoundingClientRect().bottom < 0) {
+    const { style } = document.documentElement;
+    style.overflowAnchor = 'none';
+    const top = next.getBoundingClientRect().top;
+    change();
+    window.scrollBy({ top: next.getBoundingClientRect().top - top, behavior: 'instant' });
+    window.setTimeout(() => { style.overflowAnchor = ''; }, 100);
+    return;
+  }
+  const copy = inside?.closest('[data-hero-copy]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const parts = copy && !still ? [...copy.children, copy.nextElementSibling].filter((el) => el !== null) : [];
+  const before = parts.map((el) => el.getBoundingClientRect().top);
+  change();
+  const moved = parts.map((el, i) => before[i] - el.getBoundingClientRect().top);
+  parts.forEach((el, i) => {
+    if (Math.abs(moved[i]) < 1) return;
+    el.animate([{ transform: `translateY(${moved[i]}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+  });
+}
 
 /**
  * The hero's message box (`children`), with Roz's "Who are we dressing?" in its place until a first-time visitor to `/`
@@ -43,7 +72,7 @@ export const HeroAsk: React.FC<{ children: React.ReactNode }> = ({ children }) =
     const id = window.setTimeout(() => {
       const hadFocus = ask.current?.contains(document.activeElement);
       box.current?.classList.add('hero-box-in');
-      classList.remove(ASKING_CLASS);
+      settle(ask.current, () => classList.remove(ASKING_CLASS));
       // The box, not its text field: on a phone the keyboard would jump up
       if (hadFocus) box.current?.focus({ preventScroll: true });
     }, PICKED_MS);
@@ -52,19 +81,32 @@ export const HeroAsk: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
   return (
     <>
-      <div ref={ask} role="group" aria-labelledby="hero-ask-question"
-        className="hero-ask rounded-[28px] border border-stone-200 bg-white p-4 text-stone-900 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)] sm:items-center sm:gap-5 sm:p-3 sm:pl-5 lg:min-h-[152px]">
-        <div className="flex items-center gap-3 sm:w-[10.5rem] sm:shrink-0 sm:flex-col sm:items-start sm:gap-2.5">
-          <RozAvatar className="h-10 w-10" />
-          <p id="hero-ask-question" className="font-serif text-[1.625rem] font-semibold leading-[1.05]">Who are we dressing?</p>
+      <div ref={ask} role="group" aria-labelledby="hero-ask-question" className="hero-ask text-stone-900">
+        {/* Roz types, then her text pops in (the same bubble as over the hero photo, HeroBubble.tsx), then the answers
+            follow. Timed in CSS (index.css), so it runs from the prerendered page without waiting for the script */}
+        <div className="grid justify-items-start">
+          <div aria-hidden className="hero-ask-typing col-start-1 row-start-1 inline-flex items-center gap-2 self-end rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3 py-2.5 shadow-lg">
+            <RozAvatar className="h-6 w-6" />
+            <span className="year-dots text-stone-500"><i /><i /><i /></span>
+          </div>
+          <div className="hero-ask-text col-start-1 row-start-1 flex items-start gap-2.5 rounded-2xl rounded-bl-sm border border-stone-200 bg-white py-3 pl-3 pr-5 shadow-lg">
+            <RozAvatar className="h-9 w-9" />
+            <div>
+              <p className="flex items-baseline gap-1.5 text-[12px]">
+                <span className="font-semibold">Roz</span>
+                <span className="text-stone-500">now</span>
+              </p>
+              <p id="hero-ask-question" className="mt-0.5 text-[17px] leading-snug">Who are we dressing?</p>
+            </div>
+          </div>
         </div>
-        <div className="mt-4 grid min-w-0 flex-1 grid-cols-2 gap-2.5 sm:mt-0">
+        <div className="mt-3 grid grid-cols-2 gap-3">
           {SIDES.map(({ id, label, src, crop }) => {
             const on = picked === id;
             return (
               <button key={id} type="button" aria-pressed={on} onClick={() => { if (!picked) chooseImagePref(id); }}
                 className={cn(
-                  'group relative h-30 cursor-pointer overflow-hidden rounded-2xl bg-stone-200 text-left text-white transition-opacity duration-200',
+                  'hero-ask-answer group relative h-50 cursor-pointer overflow-hidden rounded-2xl bg-stone-200 text-left text-white transition-opacity duration-200 sm:h-56',
                   on && 'ring-2 ring-brand-600 ring-offset-2',
                   picked && !on && 'opacity-50',
                 )}>
@@ -72,8 +114,8 @@ export const HeroAsk: React.FC<{ children: React.ReactNode }> = ({ children }) =
                   {/* Lazy: not downloaded where the question is hidden. `loading` comes first: React sets attributes in this order, and `src` starts the download */}
                   <img loading="lazy" decoding="async" sizes={SIZES} srcSet={srcSetFor(src)} src={src} alt="" className={cn('h-full w-full object-cover', crop)} />
                 </span>
-                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.8),rgb(0_0_0/0.58)_28%,rgb(0_0_0/0.2)_45%,rgb(0_0_0/0.05)_58%,transparent_68%)]" />
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-3.5 pb-3 font-serif text-[1.5rem] font-medium leading-none max-[359px]:px-3 max-[359px]:text-[1.25rem]">
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.52)_20%,rgb(0_0_0/0.18)_36%,rgb(0_0_0/0.05)_46%,transparent_56%)]" />
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-4 pb-4 font-serif text-[1.75rem] font-medium leading-none max-[359px]:px-3 max-[359px]:text-[1.5rem]">
                   {label}
                   {on
                     ? <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-brand-600"><Check size={15} strokeWidth={2.5} /></span>

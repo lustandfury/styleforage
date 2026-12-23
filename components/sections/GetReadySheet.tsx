@@ -190,18 +190,20 @@ const row = 'group flex min-h-[60px] w-full cursor-pointer items-center justify-
 const rowRest = 'border-stone-300 bg-white hover:border-stone-700';
 const rowChosen = 'border-brand-600 bg-brand-50';
 
+/** The row that opens a text box reads the same on every question */
+const OWN_LABEL = 'Something else';
+
 /** One screen of answers: a tap picks one and moves on; the last row opens a box for their own words */
 const Choices: React.FC<{
   options: string[];
   chosen: string;
   onPick: (label: string) => void;
-  ownLabel: string;
   own: string;
   onOwn: (value: string) => void;
   onOwnSubmit: () => void;
   maxLength: number;
   placeholder?: string;
-}> = ({ options, chosen, onPick, ownLabel, own, onOwn, onOwnSubmit, maxLength, placeholder }) => {
+}> = ({ options, chosen, onPick, own, onOwn, onOwnSubmit, maxLength, placeholder }) => {
   const [ownOpen, setOwnOpen] = useState(own.trim() !== '');
   const input = useRef<HTMLInputElement>(null);
   return (
@@ -232,7 +234,7 @@ const Choices: React.FC<{
             if (next) input.current?.focus({ preventScroll: true });
           }}
         >
-          {ownLabel}
+          {OWN_LABEL}
           <ArrowRight size={20} aria-hidden className={cn('shrink-0 transition-[rotate,color] duration-300 motion-reduce:transition-none', ownOpen ? 'rotate-90 text-brand-600' : 'text-stone-500 group-hover:text-brand-600')} />
         </button>
         <div
@@ -247,7 +249,7 @@ const Choices: React.FC<{
           <form className="-mx-1 min-h-0 overflow-hidden px-1" onSubmit={(e) => { e.preventDefault(); if (own.trim()) onOwnSubmit(); }}>
             <input
               ref={input}
-              aria-label={ownLabel}
+              aria-label={OWN_LABEL}
               value={own}
               maxLength={maxLength}
               tabIndex={ownOpen ? undefined : -1}
@@ -506,7 +508,6 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
               options={OCCASIONS}
               chosen={occasion}
               onPick={(label) => { setOwnOccasion(''); pickOccasion(label, PICK_MS); }}
-              ownLabel="Something else"
               own={ownOccasion}
               onOwn={setOwnOccasion}
               onOwnSubmit={() => pickOccasion(ownOccasion.trim())}
@@ -520,7 +521,6 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
               options={topic.choices.map(([label]) => label)}
               chosen={priority}
               onPick={(label) => { setOwnPriority(''); pickPriority(label, topic.choices.find(([l]) => l === label)![1], PICK_MS); }}
-              ownLabel="In your own words"
               own={ownPriority}
               onOwn={setOwnPriority}
               onOwnSubmit={() => pickPriority(ownPriority.trim(), `${topic.own} ${endSentence(ownPriority.trim())}`)}
