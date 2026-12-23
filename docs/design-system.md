@@ -140,12 +140,13 @@ Other rules:
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
-- The hero's headline is two lines, the second in brand blue: "Impeccably dressed", then what for, which changes with
-  the slideshow beside it ("for the new role.", "for the keynote.", "for the work trip."). On the gifts slide it reads
+- The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next.",
+  and from the first slide change what for follows the slideshow beside it ("for the keynote.", "for the work trip.",
+  and "for the new role." once the slides come round, or if that tab is tapped). On the gifts slide it reads
   "Impeccably chosen" / "client gifts.", since gifts aren't worn. Each set must fit its line at every width. The words
   that change fade in over 0.65s, as the photo does (`hero-swap`), and the slideshow runs while any of the hero is on
   screen, because stacked the photo starts below the headline. Reduced motion stops the slides, so the headline stays on
-  its first words. The lines fade up one after the other, the second 0.45s behind (`hero-line` in `index.css`), painted
+  the opening words. The lines fade up one after the other, the second 0.45s behind (`hero-line` in `index.css`), painted
   from the first frame, in the background colour, because the headline is one of the page's largest paints. The line
   under it is two sentences, one per line, the second with balanced wrapping on small phones.
 - "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of How it works (the hero's until
@@ -214,18 +215,33 @@ Other rules:
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
 
+## The lockup
+
+The name and the mark appear together in one arrangement only, the one in the site's top bar: "STYLE", the two apples,
+"FORAGE", on one line. The full lockup is the same with the hand holding the apples, as in the footer.
+
+- Never stack the apples above or below the words, set them beside the name, or set "Style Forage" in type as a logo.
+- The one exception is a place where the wordmark stands on its own with no mark joined to it, like the 3D member card
+  (`WardrobeCard`, and the logo on its Wallet pass).
+- The apples alone are a mark, not a lockup (favicon, app icons, the card's medallion). The name in running text (a
+  sentence, an email sign-off, a notification's app name) is just text.
+- On the site use `Wordmark`, or `ReachMark` in the footer. In generated images use `lockup()` from
+  `scripts/lockup.mjs`. Don't redraw it.
+- The full lockup's hand either runs off an edge or shows whole. Running off: cut the arm where the footer does
+  (`hand: 'cut'`) and put the cut on the bottom edge, a rule or a frame. Standing free: the whole hand, to its closed
+  end, as the top bar's hover shows it (`hand: 'whole'`).
+
 ## Components to reuse
 
 - `Button` (`components/ui/Button.tsx`): every button. Marketing calls to action use `variant="primary"` or
   `"brand-outline"` with `size="xl"`.
 - `RozAvatar` (`components/ui/RozAvatar.tsx`): Roz's photo wherever a message is from Style Forage.
-- `Wordmark` (`components/variants/FoilMark.tsx`): the logo lockup, "STYLE", the two-apple sprig, "FORAGE"; the hand
-  appears on hover. The sprig and hand take the letters' colour: black (`stone-900`) everywhere, white only where the
+- `Wordmark` (`components/variants/FoilMark.tsx`): the lockup (see "The lockup" above), "STYLE", the two-apple sprig,
+  "FORAGE"; the hand appears on hover. The sprig and hand take the letters' colour: black (`stone-900`) everywhere, white only where the
   wordmark is white over the welcome's photos. The footer's mark is black too. The logo is not gold
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
-  Never set "Style Forage" in type as a logo.
 - `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup

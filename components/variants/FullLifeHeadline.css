@@ -3,16 +3,20 @@
 
 .hh-play { position: relative; isolation: isolate; }
 
-/* The real text waits unseen and takes its own colour the moment the moving letters go */
-@keyframes hh-text-in { from, to { color: transparent; } }
-.hh-play .hh-text { animation: hh-text-in 4.4s; }
+/* The real text is see-through by a plain style, and takes its own colour the moment the moving letters go. Only that
+   reveal is an animation: hidden by one instead, the title could flash up on a quick scroll, drawn before the animation
+   had taken hold. The letters start unseen the same way. */
+@keyframes hh-text-in { to { -webkit-text-fill-color: currentColor; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hh-play .hh-text { -webkit-text-fill-color: transparent; animation: hh-text-in 0s 4.4s forwards; }
+}
 @keyframes hh-show-out { to { visibility: hidden; } }
 .hh-show { position: absolute; inset: 0; white-space: pre; pointer-events: none; animation: hh-show-out 0s 4.4s forwards; }
 
 /* Letters: 45ms apart, straight up and down only, each settling in 0.4s */
 .hh-letter, .hh-period { position: relative; display: inline-block; }
 .hh-letter::before, .hh-period::before { content: attr(data-c); }
-.hh-letter { --hh-in: calc(0.1s + var(--i) * 45ms); animation: hh-rise 0.4s linear var(--hh-in) both; }
+.hh-letter { opacity: 0; --hh-in: calc(0.1s + var(--i) * 45ms); animation: hh-rise 0.4s linear var(--hh-in) both; }
 .hh-second .hh-letter { --hh-in: calc(1.5s + var(--i) * 45ms); }
 @keyframes hh-rise {
   0% { opacity: 0; transform: translateY(.1em); }
@@ -33,7 +37,7 @@
   70% { transform: translateY(.0061em); }
   76.67% { transform: translateY(.0075em); }
   91.67% { transform: translateY(.0015em); }
-  100% { transform: translateY(0em); }
+  100% { opacity: 1; transform: translateY(0em); }
 }
 
 /* Water: one wave drawn behind the letters of the first line, showing through their shapes. Each letter shifts it by its
@@ -110,7 +114,7 @@
    and then takes the same path out of the n. The n is a box of its own, as in the moving letters, to place it by. */
 .hh-design { cursor: pointer; }
 .hh-n { position: relative; display: inline-block; }
-.hh-replay .hh-dot { color: transparent; }
+.hh-replay .hh-dot { color: transparent; -webkit-text-fill-color: transparent; }
 /* No fill on the first, and only forwards on the second, so the ride takes over the moment the roll ends */
 .hh-replay .hh-period { animation: hh-away 0.95s linear, hh-ride 2.30s linear 0.95s forwards; }
 /* It turns as far as it travels (its radius is about 0.077em), gathering speed; the last part is a pause, out of sight */
@@ -121,10 +125,10 @@
   100% { transform: translate(1.9em, 0em) rotate(24.7rad); opacity: 0; }
 }
 
-/* Held at the start until it is in view, and while the welcome is up. These selectors must be at least as strong as every
-   one that starts an animation above, or that animation runs from page load: the real text's did, so it showed under the
-   moving letters and the headline read twice. */
-.hh-play.hh-wait *, html.sf-welcoming .hh-play * { animation-play-state: paused; }
+/* Nothing animates until it is in view, and it holds while the welcome is up. These selectors must be at least as strong
+   as every one that starts an animation above, or that animation runs from page load. */
+.hh-play.hh-wait * { animation: none; }
+html.sf-welcoming .hh-play * { animation-play-state: paused; }
 
 /* Still versions: just the finished headline */
 @media (prefers-reduced-motion: reduce) {
@@ -133,6 +137,6 @@
   .hh-design { cursor: inherit; }
 }
 @media (forced-colors: active), print {
-  .hh-play .hh-text { animation: none; }
+  .hh-play .hh-text { -webkit-text-fill-color: currentColor; animation: none; }
   .hh-show { display: none; }
 }

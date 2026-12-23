@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Loader2 } from 'lucide-react';
+import { Wordmark } from '../components/variants/FoilMark';
 import { saveSessionCredential, savePersistedLinkToken } from '../utils/lookbookAccess';
 
 /**
@@ -58,7 +59,7 @@ export const LookbookLink: React.FC = () => {
         <meta name="referrer" content="no-referrer" />
       </Helmet>
       <div className="w-full max-w-md text-center">
-        <h1 className="font-serif text-3xl text-stone-800 mb-2">Style Forage</h1>
+        <h1 className="mb-2 font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-stone-900"><Wordmark hand={false} /></h1>
         <p className="text-stone-500 text-sm tracking-wide uppercase mb-10">Personal Lookbook</p>
 
         {error ? (

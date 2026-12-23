@@ -62,7 +62,7 @@ const notFoundPage = (): Plugin => ({
     const dir = options.dir ?? 'dist';
     const title = 'Page not found | Style Forage';
     const description = 'It may have moved, or the link may be old.';
-    const image = 'https://styleforage.com/images/share-404.jpg?v=1';
+    const image = 'https://styleforage.com/images/share-404.jpg?v=2';
     const alt = 'An old master painting of a snake coiled around a bitten red apple between two gilded 4s, reading 404: Someone took a bite out of this page.';
     let html = readFileSync(path.join(dir, 'index.html'), 'utf8');
     const swap = (find: RegExp, to: string) => {
