@@ -22,7 +22,7 @@
 
 2. **Where the service happens.** Is Event Styling online only (the old service data says "online")? Is the retainer in person in Toronto and remote elsewhere? Where in Toronto? **[CONFIRM]** This decides `areaServed`, the copy and whether Google treats Style Forage as a local business.
 
-3. **Skip the first-visit welcome on these pages.** The women / men welcome covers the page on a first visit. Someone arriving from search or an AI answer should land straight on the content, as on `/c`. A full-screen layer on arrival is also the kind of interstitial Google demotes on mobile. **Done Dec 22 for the whole site:** the welcome now opens only on links that ask for it (`/?welcome`). Since Dec 23 a first visit to the home page (only) gets the choice in a smaller box, after the visitor's first scroll, tap or key press; crawlers don't interact, so they never get it.
+3. **Skip the first-visit welcome on these pages.** The women / men welcome covers the page on a first visit. Someone arriving from search or an AI answer should land straight on the content, as on `/c`. A full-screen layer on arrival is also the kind of interstitial Google demotes on mobile. **Done Dec 22 for the whole site:** the welcome now opens only on links that ask for it (`/?welcome`). Since Dec 23 a first visit to the home page (only) gets the choice in a small note at the foot of the page, after the visitor's first scroll, tap or key press; crawlers don't interact, so they never get it.
 
 ---
 

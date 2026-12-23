@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { needsPrefPrompt } from '../../utils/imagePref';
 
-type Modal = typeof import('./WelcomeModal');
+type Note = typeof import('./WelcomeNote').WelcomeNote;
 
 /** How long the page must be left alone (no scroll, tap or key) before the question opens */
 const PAUSE_MS = 900;
@@ -9,24 +9,25 @@ const PAUSE_MS = 900;
 /**
  * Asks a first-time visitor to the home page "women or men?" once, without costing the page anything: nothing is
  * downloaded or drawn until the page has loaded AND the visitor has scrolled, tapped or pressed a key; then it waits for
- * a pause. Browsers stop measuring the largest paint at that first input, so the question's photos can never become it,
+ * a pause. Browsers stop measuring the largest paint at that first input, so the question can never become it,
  * and speed tests and search engines, which do neither, get the page alone. Don't swap this for a plain timer.
  */
 export const WelcomePrompt: React.FC = () => {
-  const [ready, setReady] = useState<{ modal: Modal; pair: number } | null>(null);
+  // In an object: a component handed to setState on its own would be called as an updater
+  const [ready, setReady] = useState<{ Note: Note } | null>(null);
 
   useEffect(() => {
     if (!needsPrefPrompt()) return;
     let timer: number | undefined;
     let touched = false;
     let stopped = false;
-    let loading: Promise<{ modal: Modal; pair: number }> | undefined;
-    let loaded: { modal: Modal; pair: number } | undefined;
+    let loading: Promise<{ Note: Note }> | undefined;
+    let loaded: { Note: Note } | undefined;
 
     // Over the page only: not over the full-screen welcome (/?welcome), the menu (always in the page, hidden when closed)
     // or the questions before a text
     const busy = () => document.hidden || document.documentElement.classList.contains('sf-welcoming')
-      || document.querySelector('[aria-modal="true"]:not([aria-hidden="true"]), dialog[open]') !== null;
+      || document.querySelector('[aria-modal="true"]:not([aria-hidden="true"])') !== null;
 
     const attempt = () => {
       if (stopped || document.readyState !== 'complete') return;
@@ -38,7 +39,7 @@ export const WelcomePrompt: React.FC = () => {
         setReady(loaded);
         return;
       }
-      loading ??= import('./WelcomeModal').then(async (modal) => ({ modal, pair: await modal.loadWelcomePair() }));
+      loading ??= import('./WelcomeNote').then(({ WelcomeNote }) => ({ Note: WelcomeNote }));
       // Could not be fetched: leave the page alone. Otherwise wait for a pause again, in case they have moved on
       loading.then((result) => { loaded = result; wait(); }, stop);
     };
@@ -68,5 +69,6 @@ export const WelcomePrompt: React.FC = () => {
     return stop;
   }, []);
 
-  return ready && <ready.modal.WelcomeModal pair={ready.pair} onDone={() => setReady(null)} />;
+  // Always there, so screen readers announce the note when it arrives: it doesn't take focus
+  return <div aria-live="polite">{ready && <ready.Note onDone={() => setReady(null)} />}</div>;
 };

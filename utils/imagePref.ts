@@ -54,13 +54,16 @@ export function chooseImagePref(pref: ImagePref): void {
   window.dispatchEvent(new CustomEvent<ImagePref>(EVENT, { detail: pref }));
 }
 
+/** Calls back on every choice, wherever it is made; returns the function that stops it */
+export function onImagePrefChange(callback: (pref: ImagePref) => void): () => void {
+  const listener = (e: Event) => callback((e as CustomEvent<ImagePref>).detail);
+  window.addEventListener(EVENT, listener);
+  return () => window.removeEventListener(EVENT, listener);
+}
+
 /** The current choice, kept in step with the switch */
 export function useImagePref(): ImagePref {
   const [pref, setPref] = useState<ImagePref>(getImagePref);
-  useEffect(() => {
-    const update = (e: Event) => setPref((e as CustomEvent<ImagePref>).detail);
-    window.addEventListener(EVENT, update);
-    return () => window.removeEventListener(EVENT, update);
-  }, []);
+  useEffect(() => onImagePrefChange(setPref), []);
   return pref;
 }

@@ -265,21 +265,22 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
 
 ## The women / men question
 
-`WelcomeModal` (`components/look/WelcomeModal.tsx`, `WelcomeModal.css`), opened by `WelcomePrompt`: the welcome's choice in
-a box over the home page, once, on a first visit to `/`. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
+`WelcomeNote` (`components/look/WelcomeNote.tsx`, `WelcomeNote.css`), opened by `WelcomePrompt`: "Who are we dressing?" as a
+note from Roz, once, on a first visit to `/`. It is not a pop-up: the page behind stays usable, scrolls and keeps the
+focus. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
 
 | Part | Pattern |
 | --- | --- |
-| Box | The welcome's two photos side by side, square corners like every large photo, up to 896px wide; on phones 16px from the sides and at most 72% of the screen's height, so the page still shows around it |
-| Over the photos | The question top left, Close top right, "For Woman" and "For Man" at the foot, all white on a darkened top and bottom edge. One random pair of the welcome's photos; it does not change while open |
-| Shade | `stone-900` at 55% |
+| Note | White, `rounded-[20px]`, a `stone-200` border and a warm shadow, 384px wide at most. At the foot of the screen on phones, in the bottom right corner from 768px |
+| Words | Roz's photo, "Roz" and "Style Forage" (not "now": it is part of the page, not a live message), the question at 16px, Close |
+| Answers | Two `brand-outline` buttons, Women and Men, 48px. The chosen one turns solid with a tick for 500ms |
 
 - When: after the page has loaded and the visitor has scrolled, tapped or pressed a key, at the first pause (0.9s). Never
   over the menu or the questions before a text, and not at all once they use the switch or start writing to Roz.
-- Motion: rises 24px in over 600ms. A choice parts the photos like curtains (700ms) on the page already changed to that
-  side; closing fades (300ms). Reduced motion does both at once.
-- Behaviour: Close, Escape or a click on the shade closes it and the site stays on Women. Either way it is remembered in the
-  browser (`utils/imagePref.ts`) and not asked again.
+- Leaves: on an answer (here or with the switch), Close, Escape, writing to Roz, or reading on for another full screen.
+  Without an answer the site stays on Women. Either way the browser remembers it (`utils/imagePref.ts`) and doesn't ask again.
+- Below 1280px it lies where the floating "Text Style Forage" pill does, so the pill waits until it has gone.
+- Motion: rises 24px in over 600ms, fades away in 300ms. Reduced motion does both at once.
 
 ## The questions
 

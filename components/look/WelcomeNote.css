@@ -1,0 +1,14 @@
+/* The women / men question as a note from Roz (WelcomeNote.tsx). The leaving time is LEAVE_MS there: change both together. */
+@keyframes welcome-note-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.welcome-note { animation: welcome-note-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.welcome-note[data-leaving] { animation: none; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
+
+/* Below 1280px the note lies where the floating "Text Style Forage" pill does (StickyCta): the pill waits until it has gone */
+@media (max-width: 1279px) {
+  html[data-asking-pref] [data-sticky-cta] { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-note { animation: none; }
+  .welcome-note[data-leaving] { transform: none; transition: none; }
+}
