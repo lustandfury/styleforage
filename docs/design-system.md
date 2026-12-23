@@ -164,7 +164,7 @@ Other rules:
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - The How it works marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
-  over its last 120px into the section below. From when its top is just above the middle of the screen (45% down),
+  over its last 120px into the section below. From when its top is near the top of the screen (22% down),
   the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain flies
   outward and up and fades, while the clouding fades out behind them; gone once the page has scrolled on by three
   quarters of the section (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both

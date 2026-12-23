@@ -5,7 +5,7 @@ import { useReducedMotion } from './year/yearData';
  * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
  * page's How it works and, as `still`, by the footer and the Evergreen price panel: the same texture that never crumbles
  * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS background. As the
- * section's top nears the middle of the screen it is swapped for its two layers, which together look the same: the
+ * section's top nears the top of the screen it is swapped for its two layers, which together look the same: the
  * clouding, and the veins on a canvas. From there, as the page scrolls on, the veins break up into grains,
  * a drifting patch at a time and roughly top to bottom, and each grain flies outward and up and fades; the clouding
  * fades out behind them. It follows the scroll, not a clock, so scrolling back up puts the veins together again. Gone
@@ -16,7 +16,7 @@ import { useReducedMotion } from './year/yearData';
  */
 
 /** The crumble starts once the section's top is this far down the screen (a share of its height), so it is seen */
-const START = 0.45;
+const START = 0.22;
 /** How far the page then scrolls, as a share of the section's height, before the marble is gone */
 const END = 0.75;
 /** The veins have all broken up by this point of the crumble (0–1); the clouding fades from CLOUD_FROM to 1 */
