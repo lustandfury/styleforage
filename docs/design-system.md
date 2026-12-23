@@ -192,7 +192,8 @@ Other rules:
   (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
   times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
   orbit and fades, so all are gone before the card docks (`components/sections/StatusOrbit.tsx`, styles in
-  `WardrobeCard.css`). Decorative and off with reduced motion, like the fly-in itself.
+  `WardrobeCard.css`). Decorative and off with reduced motion, like the fly-in itself. The runway's height is set in
+  `index.css`, so it is there before the card's code loads and `/#services` lands on the prices.
 - On the home page's price cards, Evergreen comes in first: its panel fades in (0.35s) as the flying card nears its
   place and the panel is on screen, and the One event card follows 0.3s later (`.land-settle` in
   `WardrobeCard.css`). Both just show when the page opens on the prices, and with reduced motion.

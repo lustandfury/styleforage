@@ -176,6 +176,8 @@
         if (sfPath === '/' && localStorage.getItem('sf-image-preference') === null) document.documentElement.classList.add('sf-asking');
       } catch (e) {}
     </script>
+    <!-- Without script no card flies through the stretch above the prices (index.css), so leave it out -->
+    <noscript><style>.membership-runway { display: none }</style></noscript>
     <!-- Fonts are self-hosted from the bundle (index.css): no font CDN to connect to -->
 
 

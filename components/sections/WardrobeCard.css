@@ -193,10 +193,7 @@
   .wardrobe-card .face {--card-reflection:44%}
 }
 
-.membership-stage,
-.membership-runway {
-  --membership-ground: 255 255 255;
-}
+/* .membership-runway, the stretch the card flies through, and the ground they share are in index.css */
 .membership-stage {
   display: none;
   position: fixed;
@@ -226,9 +223,6 @@ html[data-theme='light'] .wardrobe-card .back {
   background: linear-gradient(119deg,
     #b7c2cc, #f9fbfc var(--sweep, var(--card-reflection)), #c1cbd3, #edf1f4);
   color: #28333c;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .membership-runway {height: 125svh; background: rgb(var(--membership-ground))}
 }
 
 /* Fields keep the original card's engraving: dark letters pressed into the metal, label and value on one
