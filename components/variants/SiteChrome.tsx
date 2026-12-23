@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Instagram, Linkedin, Menu, Plus } from 'lucide-react';
+import { CalendarCheck, Instagram, Linkedin, Menu, Plus } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { BrandSwitch } from './BrandSwitch';
 import { MarbleBackdrop } from '../sections/MarbleBackdrop';
@@ -25,14 +25,21 @@ export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] te
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
-/** The monthly check-in, as an exchange: what the client sends, then the plan Roz texts back. */
-export const CHECKIN_ASK = 'Busy stretch coming: board meeting mid-January, the team offsite, a podcast taping and a client dinner.';
+/** The monthly plan: Style Forage reads the client's calendar and Roz texts the plan, without being asked. */
 export const CHECKIN_PLAN = [
   { when: 'Jan 14', what: 'Board meeting', note: 'Your navy suit, with a new knit underneath.' },
   { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag for three days, packed in layers.' },
   { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: a solid knit, no fine stripes.' },
   { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
 ];
+
+/** Where the monthly plan starts: the client's connected calendar, not a message from them */
+export const CalendarSynced: React.FC = () => (
+  <p className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-[14px] leading-snug text-stone-600">
+    <CalendarCheck size={18} className="shrink-0 text-brand-700" aria-hidden />
+    <span><span className="font-semibold text-stone-900">Your calendar</span> · 4 dates coming up</span>
+  </p>
+);
 
 /** `note`: the line under the label in the full-screen menu */
 export interface NavItem { id?: string; href?: string; label: string; note?: string }

@@ -22,7 +22,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, CHECKIN_PLAN, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -71,7 +71,7 @@ function useAfterLoad(): boolean {
 
 const RITUALS = [
   { title: 'A clear sense of how you come across', body: 'It starts with where your work is going and the rooms you’ll be in. What still fits that stays; what doesn’t is replaced as the calendar calls for it.' },
-  { title: 'A short check-in each month', body: 'Send a note about what’s ahead. Every decision is made and waiting before the week begins.' },
+  { title: 'Planned ahead, every month', body: 'Connect your calendar once. We look ahead, and every decision is made and waiting before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
   { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Each is adapted from the same picture of you, so you’re recognisably yourself in all of them.' },
@@ -80,7 +80,7 @@ const RITUALS = [
 const FAQS = [
   {
     q: 'How much of my time does this take?',
-    a: 'Very little. A short check-in each month and a quick yes or no on anything we suggest. The first few weeks take a bit more while we get to know your wardrobe.',
+    a: 'Very little. Connect your calendar once, then it’s a quick yes or no on anything we suggest. The first few weeks take a bit more while we get to know your wardrobe.',
   },
   {
     q: 'Who will I be talking to?',
@@ -110,7 +110,7 @@ const Hero: React.FC = () => {
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
     {/* The headline fades up with the slideshow, then everything else follows
-        (index.css: hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
+        (index.css: hero-line, hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div data-hero-copy className="min-w-0">
         <p className={cn(eyebrow, 'hero-after text-stone-600')}>
@@ -118,9 +118,9 @@ const Hero: React.FC = () => {
           Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
         {/* Sized so that each sentence always fits on one line */}
-        <h1 className="hero-headline mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(11.5vw,5.5rem)] lg:text-[min(5.5rem,6.2vw)] leading-[0.98]">
-          <span className="block">Impeccably dressed.</span>{' '}
-          <span className="block text-brand">No second guess.</span>
+        <h1 className="mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(11.5vw,5.5rem)] lg:text-[min(5.5rem,6.2vw)] leading-[0.98]">
+          <span className="hero-line block">Impeccably dressed.</span>{' '}
+          <span className="hero-line block text-brand">No second guess.</span>
         </h1>
         <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           <span className="block">Your chief of style, a text away.</span>{' '}
@@ -163,8 +163,8 @@ const stepIn = (step: number, from: number) =>
   `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
 
 /**
- * The monthly check-in (from /c), played by scrolling: as the card rises through the viewport the client's message
- * lands, Roz types, her plan fills in line by line, and the client says yes. Scrolling back up rewinds it. It
+ * The monthly plan (from /c's check-in), played by scrolling: as the card rises through the viewport the client's
+ * calendar shows what's coming, Roz types, her plan fills in line by line, and the client says yes. Scrolling back up rewinds it. It
  * finishes once the whole card is on screen (or, on phones where the card is taller, once its top nears the top),
  * so nobody has to scroll far to see the end. Everything keeps its place from the start, so nothing jumps; reduced
  * motion shows the finished exchange.
@@ -173,7 +173,7 @@ const CHECKIN_STEPS = 8;
 const CheckIn: React.FC = () => {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  // 0 nothing yet · 1 their message · 2 Roz typing · 3 Roz's note · 4–7 each plan line · 8 their reply
+  // 0 nothing yet · 1 their calendar · 2 Roz typing · 3 Roz's note · 4–7 each plan line · 8 their reply
   const [step, setStep] = useState(0);
   useScrollDriven(
     reduced,
@@ -186,15 +186,15 @@ const CheckIn: React.FC = () => {
     <section id="checkin" className={`${section} scroll-mt-4 bg-sand-200`}>
       <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
         <div>
-          <p className={eyebrow}>The monthly check-in</p>
-          <h2 className={`${h2} mt-4 max-w-[14ch]`}>Tell Style Forage what’s coming. We handle the rest.</h2>
+          <p className={eyebrow}>Your monthly plan</p>
+          <h2 className={`${h2} mt-4 max-w-[14ch]`}>Planned before you have to ask.</h2>
           <p className={`${lede} mt-5 max-w-[44ch]`}>
-            A quick note about the weeks ahead becomes a plan: what each one calls for, what to wear, what needs a tailor.
+            Connect your calendar once. Each month we look ahead and send you the plan: what to wear to each date, and what needs a tailor.
           </p>
         </div>
-        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" aria-label="A sample check-in with Style Forage">
-          <div className={`flex justify-end ${show(1)}`}>
-            <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] leading-snug text-white">{CHECKIN_ASK}</p>
+        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" aria-label="A sample monthly plan from Style Forage">
+          <div className={show(1)}>
+            <CalendarSynced />
           </div>
           <div className="mt-4 flex items-center gap-3 border-b border-stone-100 pb-4">
             <RozAvatar className={show(2)} />
@@ -203,7 +203,7 @@ const CheckIn: React.FC = () => {
                 <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
               )}
               <p className={`text-[15px] leading-snug text-stone-800 ${show(3)}`}>
-                <span className="font-semibold text-stone-900">Roz:</span> Here’s your winter. All from your wardrobe except one new knit.
+                <span className="font-semibold text-stone-900">Roz:</span> Busy winter ahead. It’s all from your wardrobe, except one new knit.
               </p>
             </div>
           </div>
@@ -499,12 +499,12 @@ const ANCHOR_ALIASES: Record<string, string> = {
 // The search title leads with what people search for; the tagline stays the social share title
 // /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
 const TITLE = 'Style Forage | Personal Stylist in Toronto';
-const SHARE_TITLE = 'Style Forage | Your life is full by design';
+const SHARE_TITLE = 'Style Forage | Impeccably dressed. No second guess.';
 // Search results: keeps "personal stylist" and Toronto for local search
 const DESCRIPTION =
   'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
 // Link previews: matches the share image (public/images/share-home.jpg), its headline and its line
-const SHARE_DESCRIPTION = "How you come across, worked out with Roz, then planned around your calendar: the board meeting, the podcast, the new role.";
+const SHARE_DESCRIPTION = 'Your chief of style, a text away. The right outfit for everything on your calendar.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
