@@ -9,7 +9,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -240,7 +240,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'How much of my time does it take?',
-    a: 'Very little. A short check-in each month and a quick yes or no on anything suggested. The first few weeks take a bit more while we get to know your wardrobe.',
+    a: 'Very little. Connect your calendar once, then it’s a quick yes or no on anything suggested. The first few weeks take a bit more while we get to know your wardrobe.',
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
@@ -248,7 +248,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do you work with clients outside Toronto?',
-    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, it runs remotely: a call, photos of your wardrobe, and the same monthly check-ins by text.',
+    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, it runs remotely: a call, photos of your wardrobe, and the same monthly plan by text.',
   },
   {
     q: 'Who will I be talking to?',
@@ -272,7 +272,7 @@ const RETAINER_SUMMARY =
 const RETAINER_INCLUDED = [
   { title: 'How you want to come across', body: 'First, the thinking: where your work is going, the rooms you’ll be in and what you want people to take away. Everything else follows from it.' },
   { title: 'A wardrobe for where you’re headed', body: 'What still fits that picture stays; what doesn’t is replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
-  { title: 'Planned for your calendar', body: 'A short check-in each month. Tell us what’s ahead and every decision is made before the week begins.' },
+  { title: 'Planned from your calendar', body: 'Connect it once. We look ahead each month, and every decision is made before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations are arranged for you. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
@@ -281,17 +281,15 @@ const RETAINER_INCLUDED = [
 const RETAINER_STEPS = [
   { title: 'Your first text', body: 'Tell Roz what’s coming up. You’ll hear how she’d approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, you share photos of your wardrobe.' },
-  { title: 'A check-in each month', body: 'Send a note about the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
+  { title: 'We look ahead each month', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
   { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background, with every cost approved by you.' },
 ];
 
-/** The home page's check-in exchange, still: a client's note and the plan Roz sends back */
+/** The home page's monthly plan, still: the client's calendar and the plan Roz sends */
 const SampleCheckIn: React.FC = () => (
   <figure className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7">
-    <div className="flex justify-end">
-      <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] leading-snug text-white">{CHECKIN_ASK}</p>
-    </div>
+    <CalendarSynced />
     <div className="mt-4 flex items-center gap-3 border-b border-stone-100 pb-4">
       <RozAvatar />
       <p className="text-[14px] text-stone-700">Here’s the plan. Everything’s ready before each date.</p>
@@ -304,7 +302,7 @@ const SampleCheckIn: React.FC = () => (
         </li>
       ))}
     </ul>
-    <figcaption className="mt-3 text-center text-[12px] text-stone-500">A sample check-in, for illustration.</figcaption>
+    <figcaption className="mt-3 text-center text-[12px] text-stone-500">A sample monthly plan, for illustration.</figcaption>
   </figure>
 );
 
@@ -414,7 +412,7 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How a quarter works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>A note each month. The rest is handled.</h2>
+            <h2 className={`${h2} mt-4 max-w-[14ch]`}>A plan each month, before you ask.</h2>
             <div className="mt-12"><Steps steps={RETAINER_STEPS} /></div>
           </div>
           <div className="mt-14 lg:sticky lg:top-28 lg:mt-24"><SampleCheckIn /></div>

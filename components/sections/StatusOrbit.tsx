@@ -15,7 +15,7 @@ const UPDATES: { icon: typeof Package; title: string; meta: string; gold?: boole
   { icon: RotateCcw, title: 'Return done', meta: '$129 back on your card' },
   { icon: Search, title: 'Found them', meta: 'The loafers, back in your size' },
   { icon: Ruler, title: 'Fitting booked', meta: 'Tuesday, 6 pm' },
-  { icon: MessageCircle, title: 'Check-in sent', meta: 'Your week, sorted', gold: true },
+  { icon: MessageCircle, title: 'Calendar synced', meta: 'Your week is planned', gold: true },
 ];
 
 /** The chips, drawn into the membership stage beside the flying card; `paintOrbit` places them each frame. */
