@@ -298,7 +298,8 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
   apart, 500ms each; Back runs the other way. The whole thing fades in and out over 300ms, sending included. Reduced
   motion swaps screens in place.
 - Behaviour: as the phone menu (the page behind stays still, focus stays inside and goes back after, Escape closes). Focus moves to
-  each question, never to a text box, so a phone's keyboard doesn't jump up; it comes only when they tap to write.
+  each question, never to a text box, so a phone's keyboard doesn't jump up; it comes only when they tap to write. While
+  it is open the panel takes only the space left above it, and the box with its Continue button is scrolled into view.
 
 ## Voice and copy
 

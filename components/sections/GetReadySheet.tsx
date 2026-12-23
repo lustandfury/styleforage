@@ -280,6 +280,8 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+  const topBar = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const timers = useRef<number[]>([]);
   const moving = useRef(false);
@@ -329,6 +331,43 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
     if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
     return () => { Object.assign(root.style, before); };
   }, [open]);
+
+  // A phone's keyboard covers the page without resizing it, and iPhones also slide the page up behind it. So while it is
+  // open the panel takes just the part of the screen left above it, and the box being written in, with its button, is
+  // scrolled into that part: when the keyboard arrives, and as the box unfolds
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!open || !mounted || !el || !content.current) return;
+    const view = window.visualViewport;
+    const reveal = () => {
+      const field = document.activeElement;
+      if (!field?.matches('input, textarea') || !el.contains(field)) return;
+      const bottom = el.getBoundingClientRect().bottom;
+      const hidden = (field.closest('form') ?? field).getBoundingClientRect().bottom + 16 - bottom;
+      // Never so far that the box itself goes under the top bar (a phone on its side has little room left)
+      const room = field.getBoundingClientRect().top - (topBar.current?.getBoundingClientRect().bottom ?? 0) - 12;
+      const by = Math.min(hidden, room);
+      if (by > 0) el.scrollBy({ top: by, behavior: 'instant' });
+    };
+    const fit = () => {
+      // Not when pinch-zoomed: the visible part is then a magnified piece of the page, not what the keyboard left
+      const keyboard = !!view && Math.abs(view.scale - 1) < 0.01 && document.documentElement.clientHeight - view.height > 100;
+      el.style.top = keyboard ? `${view.offsetTop}px` : '';
+      el.style.bottom = keyboard ? 'auto' : '';
+      el.style.height = keyboard ? `${view.height}px` : '';
+    };
+    const onResize = () => { fit(); reveal(); };
+    onResize();
+    view?.addEventListener('resize', onResize);
+    view?.addEventListener('scroll', fit);
+    const unfolding = new ResizeObserver(reveal);
+    unfolding.observe(content.current);
+    return () => {
+      view?.removeEventListener('resize', onResize);
+      view?.removeEventListener('scroll', fit);
+      unfolding.disconnect();
+    };
+  }, [open, mounted]);
 
   // Escape closes, Tab stays inside, and focus goes back to where it was
   useEffect(() => {
@@ -415,12 +454,13 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
       aria-modal="true"
       aria-labelledby="get-ready-title"
       className={cn(
-        'fixed inset-0 z-[100] flex flex-col overflow-y-auto overscroll-contain bg-white text-stone-900 transition-opacity duration-300 ease-out motion-reduce:transition-none',
+        // The white shadow covers the page around the panel while a keyboard makes it shorter
+        'fixed inset-0 z-[100] flex flex-col overflow-y-auto overscroll-contain bg-white text-stone-900 shadow-[0_0_0_100vmax_white] transition-opacity duration-300 ease-out motion-reduce:transition-none',
         shown ? 'opacity-100' : 'opacity-0',
         !open && 'pointer-events-none',
       )}
     >
-      <div className="sticky top-0 z-10 shrink-0 bg-white">
+      <div ref={topBar} className="sticky top-0 z-10 shrink-0 bg-white">
         <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6 md:h-20">
           <button
             type="button"
@@ -454,7 +494,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
       </div>
 
       {/* overflow-x-clip: the lines come in from the side */}
-      <div className="flex-1 overflow-x-clip px-5 pt-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pt-[clamp(2.5rem,9vh,6rem)]">
+      <div ref={content} className="flex-[1_0_auto] overflow-x-clip px-5 pt-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pt-[clamp(2.5rem,9vh,6rem)]">
         <div key={step} className={cn('quiz-step mx-auto w-full max-w-[560px]', leaving && 'is-leaving')} style={{ '--dir': dir } as React.CSSProperties}>
           <div className="quiz-in" style={line(0)}>
             <h2 ref={heading} id="get-ready-title" tabIndex={-1} className="text-balance font-serif text-[clamp(2.1rem,8vw,3rem)] font-semibold leading-[1.05] outline-none">{title}</h2>
