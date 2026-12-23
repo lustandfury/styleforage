@@ -5,6 +5,7 @@ import '../components/sections/year/year.css';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
 import { HeroAsk } from '../components/look/HeroAsk';
+import { StickyAsk } from '../components/look/StickyAsk';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
@@ -21,7 +22,7 @@ import { Button } from '../components/ui/Button';
 import { srcSetFor, WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
+  CHECKIN_ASK, CHECKIN_PLAN, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -117,8 +118,11 @@ const Hero: React.FC = () => {
     {/* The headline rises letter by letter (HeroHeadline) as the slideshow fades up, then everything else follows
         (index.css: hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
-      <div className="min-w-0">
-        <p className={cn(eyebrow, 'hero-after', Headline === HeroHeadline && 'text-stone-600')}>Personal image and wardrobe · Toronto</p>
+      <div data-hero-copy className="min-w-0">
+        <p className={cn(eyebrow, 'hero-after', Headline === HeroHeadline && 'text-stone-600')}>
+          {/* Phones: the places on their own line, without the dot */}
+          Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
+        </p>
         {/* From lg the size eases down just enough on the narrowest screens that the first line always fits its column */}
         <Headline className="mt-4 text-[clamp(3rem,13vw,5.75rem)] lg:text-[min(5.75rem,8.4vw)]" />
         <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
@@ -553,7 +557,7 @@ export const VariantD: React.FC = () => {
       <Questions faqs={FAQS} />
       <Closing />
       <Foot />
-      <StickyCta />
+      <StickyAsk />
     </div>
   );
 };

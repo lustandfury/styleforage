@@ -270,15 +270,19 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 
 | Part | Pattern |
 | --- | --- |
-| Card | White, a `stone-200` border and the panel shadow, as wide as the message box. Stacked on phones; from 640px Roz's photo and the question sit left of the buttons |
-| Words | Roz's photo and the question in the serif, 26px |
-| Answers | Two photo buttons, "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face: 120px tall, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
+| Question | A text from Roz: the same white bubble as over the hero photo (`rounded-2xl rounded-bl-sm`, her photo, "Roz now"), with a `stone-200` border and 17px words, because it sits on the page and not on a photo |
+| Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 200px tall, 224px from 640px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
-- When: until they choose, here or with the switch in the top bar. No Close: the floating "Text Style Forage" pill and the
-  menu still work without an answer. The browser remembers the choice (`utils/imagePref.ts`).
+- When: until they choose, here or with the switch in the top bar. No Close: they can scroll on.
+- Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at
+  15px over two white 56px pills, each with a round photo of the face. The chosen one turns brand blue with a tick, then
+  the usual pill takes their place. The page holds still under them while the hero changes out of sight.
+- The browser remembers the choice (`utils/imagePref.ts`).
 - Both the question and the message box are in the page; `html.sf-asking`, set before the first paint in `index.html`, picks
   which one shows, so nothing flashes or jumps on load.
-- Motion: it arrives with the rest of the hero; the message box rises 8px in over 500ms. Reduced motion swaps them.
+- Motion: Roz's typing dots show as the hero arrives, her question pops in at 1.8s and the answers rise just after. On choosing,
+  the message box rises 8px in over 500ms and the rest of the hero glides to its new place over 600ms. Reduced motion shows
+  the question and answers at once and swaps them for the box.
 
 ## The questions
 
@@ -290,7 +294,7 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 | Screen | Plain white over the whole page, one question at a time in a 560px column. The question always starts at the same height, so it doesn't jump between screens |
 | Top row | Back (hidden on the first question), the wordmark, Close; under it a 3px brand-blue progress line on `brand-100`. Stays at the top when a short screen scrolls |
 | Answers | One per row, at least 60px tall, `rounded-2xl` with a `stone-300` border, `stone-700` on hover (blue is only for the chosen one). A tap shows a tick on `brand-50` for 220ms, then moves on: no Continue button. Going back shows the answer they gave |
-| Their own words | The last row opens a text box and Continue under it |
+| Their own words | The last row, always labelled "Something else", opens a text box and Continue under it |
 | Last screen | The drafted note, editable, and the solid Text Style Forage button |
 
 - Motion: the answered screen leaves 24px to the left (200ms), then the next arrives from the right, line by line, 40ms
