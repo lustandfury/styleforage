@@ -314,12 +314,13 @@ const How: React.FC = () => {
       <MarbleBackdrop sectionRef={sectionRef} />
       <div className={`${wrap} relative`}>
         <div className="md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
-          <div>
+          {/* As wide as its longest line, so the wash behind it (.marble-hush) leaves the rest of the stone alone */}
+          <div className="marble-hush w-fit">
             {/* The deeper brand blue here: the label sits over the marble's veins (see --marble-strength) */}
             <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>How it works</p>
             <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           </div>
-          <p className={`${lede} mt-6 md:mt-0`}>
+          <p className={`${lede} marble-hush mt-6 md:mt-0`}>
             Getting dressed shouldn&rsquo;t take any of it. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, today is already sorted.
           </p>
         </div>
@@ -356,7 +357,7 @@ const How: React.FC = () => {
             </figcaption>
           </figure>
 
-          <div>
+          <div className="marble-hush">
           <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What Evergreen takes care of</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (

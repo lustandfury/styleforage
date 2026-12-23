@@ -62,8 +62,9 @@ Rules:
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
 - Texture: How it works and the Evergreen price panel on the home page, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site besides the hidden `/eden` page; keep it to those three. The footer's and the panel's stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text: it is held at 25%
-  (`--marble-strength`). Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
+  site besides the hidden `/eden` page; keep it to those three. The footer's and the panel's stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
+  (`--marble-strength`). How it works' marble is 40% in its open space, with a soft white wash behind each block of
+  text (`.marble-hush`) that brings it back to 25% there; give any new text in that section the class. Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
   the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
   vein). The gold numerals reach 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
@@ -163,10 +164,10 @@ Other rules:
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - The How it works marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
-  over its last 120px into the section below. As the section scrolls away
+  over its last 120px into the section below. From when its top is just above the middle of the screen (45% down),
   the veins break up into 3px grains, a drifting patch at a time and roughly top to bottom, and each grain flies
-  outward and up and fades, while the clouding fades out behind them; gone once three quarters of the section has
-  passed (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
+  outward and up and fades, while the clouding fades out behind them; gone once the page has scrolled on by three
+  quarters of the section (`components/sections/MarbleBackdrop.tsx`, a canvas built as the crumble starts). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
 - The Evergreen card (`WardrobeCard`, `finish="black"`): brushed near-black metal (fine horizontal strokes) with a thin bright rim, EVERGREEN
