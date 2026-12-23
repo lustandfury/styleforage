@@ -62,7 +62,7 @@ Bert: "I'm starting to grow concerned the price is too low," and "I don't think 
 
 ## Messaging
 
-- **Anchor line:** *Your life is full by design.* Promote it from a section heading to the hero.
+- **Anchor line:** *Your life is full by design.* Promote it from a section heading to the hero. *(Dec 23: it moved to How it works on the home page, and the hero now says what Style Forage does. It still leads `/c`.)*
 - **Frame:** personal help you retain, like the other people who keep your life running. Not a membership, subscription, tool or platform.
 - **Voice:** warm, calm and specific. Talk about days, seasons and the 90 days ahead, not features.
 - **Proof:** Roz herself (her face, her taste, her number), the brands they already wear, and the 30-second morning.

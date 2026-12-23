@@ -10,8 +10,7 @@ import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { cn } from '../utils/cn';
-import { HeroHeadline } from '../components/variants/HeroHeadline';
-import { LeavesHeadline } from '../components/variants/HeadlineSprig';
+import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
@@ -106,28 +105,25 @@ const FAQS = [
 ];
 
 
-/** Which headline the hero uses: 'water' (letters rise and fill with blue, HeroHeadline) or 'leaves' (the backup: leaves
- *  sprout from "full", LeavesHeadline). The label above is blue with the leaves, grey with the blue headline. */
-const HEADLINE: 'water' | 'leaves' = 'water';
-const HEADLINES = { water: HeroHeadline, leaves: LeavesHeadline };
-const Headline = HEADLINES[HEADLINE];
-
 const Hero: React.FC = () => {
   return (
   <section id="d-hero" className="relative bg-sand-50 pt-24 pb-16 md:pt-32 md:pb-24" aria-label="Introduction">
     <TopBar />
-    {/* The headline rises letter by letter (HeroHeadline) as the slideshow fades up, then everything else follows
+    {/* The headline fades up with the slideshow, then everything else follows
         (index.css: hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
       <div data-hero-copy className="min-w-0">
-        <p className={cn(eyebrow, 'hero-after', Headline === HeroHeadline && 'text-stone-600')}>
+        <p className={cn(eyebrow, 'hero-after text-stone-600')}>
           {/* Phones: the places on their own line, without the dot */}
           Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
-        {/* From lg the size eases down just enough on the narrowest screens that the first line always fits its column */}
-        <Headline className="mt-4 text-[clamp(3rem,13vw,5.75rem)] lg:text-[min(5.75rem,8.4vw)]" />
+        {/* Sized so that each sentence always fits on one line */}
+        <h1 className="hero-headline mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(10.5vw,5rem)] lg:text-[min(5rem,5.7vw)] leading-[0.98]">
+          <span className="block">You run the room.</span>{' '}
+          <span className="block text-brand">We run the wardrobe.</span>
+        </h1>
         <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          Style Forage works out how you want to come across, then plans what you wear around your calendar. You just say yes.
+          Tell us what’s coming up: a keynote, a new role, a board meeting. We plan how you come across and what you wear. You just say yes.
         </p>
         <div className="hero-after mt-8 max-w-xl">
           <HeroAsk>
@@ -320,10 +316,10 @@ const How: React.FC = () => {
           <div>
             {/* The deeper brand blue here: the label sits over the marble's veins (see --marble-strength) */}
             <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>How it works</p>
-            <h2 className="mt-4 max-w-[14ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">Fewer decisions, better mornings.</h2>
+            <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           </div>
           <p className={`${lede} mt-6 md:mt-0`}>
-            The decisions are made before you wake up. By the time you&rsquo;ve poured the coffee, today is already sorted.
+            Getting dressed shouldn&rsquo;t take any of it. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, today is already sorted.
           </p>
         </div>
 

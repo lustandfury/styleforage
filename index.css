@@ -576,7 +576,7 @@ html.sf-reveal [data-site] { animation: sf-site-in 1s cubic-bezier(0.2, 0.8, 0.2
 .sf-toast-down { animation: sf-toast-down 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
 
 /* Home hero: the headline and the photo slideshow beside it come in first, together, then the rest of the hero follows.
-   On the first showing the headline plays its own entrance (components/variants/HeroHeadline.css); hero-headline, a plain
+   On the first showing the headline plays its own entrance (components/variants/FullLifeHeadline.css); hero-headline, a plain
    fade up, is for coming back to the page.
    Held at the start while the welcome is up, so it plays when the page is actually seen.
    The headline starts in the hero's background colour rather than at zero opacity: it is painted (and counts as the
