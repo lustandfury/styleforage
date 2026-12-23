@@ -293,9 +293,10 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 | --- | --- |
 | Screen | Plain white over the whole page, one question at a time in a 560px column. The question always starts at the same height, so it doesn't jump between screens |
 | Top row | Back (hidden on the first question), the wordmark, Close; under it a 3px brand-blue progress line on `brand-100`. Stays at the top when a short screen scrolls |
+| Order | What’s coming up, when it is, how they want to come across, the note. The date is skipped for a few things in the months ahead, and when their own words already give one; the progress line then counts one fewer. The question fits the occasion ("When does it start?" for a new role) |
 | Answers | One per row, at least 60px tall, `rounded-2xl` with a `stone-300` border, `stone-700` on hover (blue is only for the chosen one). A tap shows a tick on `brand-50` for 220ms, then moves on: no Continue button. Going back shows the answer they gave |
 | Their own words | The last row, always labelled "Something else", opens a text box and Continue under it |
-| Last screen | The drafted note, editable, and the solid Text Style Forage button |
+| Last screen | The drafted note, editable, with womenswear or menswear added if they chose Woman or Man (not for gifts), and the solid Text Style Forage button |
 
 - Motion: the answered screen leaves 24px to the left (200ms), then the next arrives from the right, line by line, 40ms
   apart, 500ms each; Back runs the other way. The whole thing fades in and out over 300ms, sending included. Reduced

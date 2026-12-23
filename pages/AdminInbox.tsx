@@ -74,6 +74,8 @@ const VisitDetails: React.FC<{ visit: Visit }> = ({ visit }) => {
     const label = q.options.find((o) => o.id === id)?.label;
     if (label) rows.push([q.title, label]);
   }
+  if (visit.answers?.date) rows.push(['When', visit.answers.date]);
+  if (visit.answers?.clothes) rows.push(['Clothes', visit.answers.clothes]);
   if (visit.answers?.priority) rows.push(['What matters most', visit.answers.priority]);
   if (visit.answers?.piece) rows.push(['Wants to wear again', visit.answers.piece]);
   // Visits from before the two-theme site recorded 'classic' (light) and 'editorial' (dark)
