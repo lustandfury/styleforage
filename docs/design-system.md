@@ -263,6 +263,25 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
 - Content: the links are the page's own nav list (`HOME_NAV`, `SERVICE_NAV`). A new link needs a `note`, its small line:
   under about 30 characters, so it stays on one line.
 
+## The women / men question
+
+`WelcomeNote` (`components/look/WelcomeNote.tsx`, `WelcomeNote.css`), opened by `WelcomePrompt`: "Who are we dressing?" as a
+note from Roz, once, on a first visit to `/`. It is not a pop-up: the page behind stays usable, scrolls and keeps the
+focus. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
+
+| Part | Pattern |
+| --- | --- |
+| Note | White, `rounded-[20px]`, a `stone-200` border and a warm shadow, 384px wide at most. At the foot of the screen on phones, in the bottom right corner from 768px |
+| Words | Roz's photo, "Roz" and "Style Forage" (not "now": it is part of the page, not a live message), the question at 16px, Close |
+| Answers | Two `brand-outline` buttons, Women and Men, 48px. The chosen one turns solid with a tick for 500ms |
+
+- When: after the page has loaded and the visitor has scrolled, tapped or pressed a key, at the first pause (0.9s). Never
+  over the menu or the questions before a text, and not at all once they use the switch or start writing to Roz.
+- Leaves: on an answer (here or with the switch), Close, Escape, writing to Roz, or reading on for another full screen.
+  Without an answer the site stays on Women. Either way the browser remembers it (`utils/imagePref.ts`) and doesn't ask again.
+- Below 1280px it lies where the floating "Text Style Forage" pill does, so the pill waits until it has gone.
+- Motion: rises 24px in over 600ms, fades away in 300ms. Reduced motion does both at once.
+
 ## The questions
 
 `GetReadySheet` (`components/sections/GetReadySheet.tsx`, `GetReadySheet.css`): what every "Text Style Forage" path opens
@@ -280,7 +299,8 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
   apart, 500ms each; Back runs the other way. The whole thing fades in and out over 300ms, sending included. Reduced
   motion swaps screens in place.
 - Behaviour: as the phone menu (the page behind stays still, focus stays inside and goes back after, Escape closes). Focus moves to
-  each question, never to a text box, so a phone's keyboard doesn't jump up; it comes only when they tap to write.
+  each question, never to a text box, so a phone's keyboard doesn't jump up; it comes only when they tap to write. While
+  it is open the panel takes only the space left above it, and the box with its Continue button is scrolled into view.
 
 ## Voice and copy
 

@@ -4,6 +4,7 @@ import { useReducedMotion } from '../components/sections/year/yearData';
 import '../components/sections/year/year.css';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { HeroComposer, ClosingComposer } from '../components/sections/TextRoz';
+import { WelcomePrompt } from '../components/look/WelcomePrompt';
 import { HeroOccasions } from '../components/sections/HeroOccasions';
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
@@ -551,6 +552,7 @@ export const VariantD: React.FC = () => {
       <Closing />
       <Foot />
       <StickyCta />
+      <WelcomePrompt />
     </div>
   );
 };
