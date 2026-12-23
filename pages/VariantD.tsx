@@ -118,12 +118,12 @@ const Hero: React.FC = () => {
           Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
         {/* Sized so that each sentence always fits on one line */}
-        <h1 className="hero-headline mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(10.5vw,5rem)] lg:text-[min(5rem,5.7vw)] leading-[0.98]">
-          <span className="block">You run the room.</span>{' '}
-          <span className="block text-brand">We run the wardrobe.</span>
+        <h1 className="hero-headline mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(11.5vw,5.5rem)] lg:text-[min(5.5rem,6.2vw)] leading-[0.98]">
+          <span className="block">Impeccably dressed.</span>{' '}
+          <span className="block text-brand">No second guess.</span>
         </h1>
         <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          Tell us what’s coming up: a keynote, a new role, a board meeting. We plan how you come across and what you wear. You just say yes.
+          Roz plans what you wear around your calendar, from the keynote to the ordinary Tuesday. You say yes, and it’s ready before the day.
         </p>
         <div className="hero-after mt-8 max-w-xl">
           <HeroAsk>
