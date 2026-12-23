@@ -380,8 +380,8 @@ const How: React.FC = () => {
 
 // The card flies in through the runway and plugs into the retainer panel (WardrobeCard needs #services,
 // the runway just before it, and the panel wrapped in .membership-feature).
-// When the card plugs in, the card itself does nothing more: the panel's hairline edge fades in and its contents
-// come up in order (.land-settle in WardrobeCard.css).
+// As the card comes in to land, the panel's hairline edge and contents fade in, then the One event card beside it
+// (.land-settle in WardrobeCard.css).
 const Pricing: React.FC = () => {
   const showCard = useAfterLoad();
   const panelRef = useRef<HTMLElement>(null);
@@ -432,7 +432,7 @@ const Pricing: React.FC = () => {
           <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
             <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
-          {/* Last, so the order the details come up in (.land-settle, nth-child) stays as it is */}
+          {/* Last, under everything else */}
           <MarbleBackdrop sectionRef={panelRef} still />
         </article>
         </div>
