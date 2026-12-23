@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 export type ImagePref = 'women' | 'men';
 
 const KEY = 'sf-image-preference';
+/** Set when the first-visit question (components/look/WelcomePrompt.tsx) was closed without a choice */
+const ASKED_KEY = 'sf-image-preference-asked';
 const EVENT = 'sf-image-preference-change';
 
 /** The side an address asks for: `/men` → 'men'; null for every other address */
@@ -25,6 +27,18 @@ export function getImagePref(): ImagePref {
 
 export function saveImagePref(pref: ImagePref): void {
   try { localStorage.setItem(KEY, pref); } catch { /* storage blocked: the choice lasts for this page */ }
+}
+
+/** Whether to ask "women or men?": on `/` only, until they have chosen or closed the question. Never when storage is
+ *  blocked, since the answer would be forgotten and asked for on every visit. */
+export function needsPrefPrompt(): boolean {
+  if (window.location.pathname !== '/') return false;
+  try { return localStorage.getItem(KEY) === null && localStorage.getItem(ASKED_KEY) === null; } catch { return false; }
+}
+
+/** Closed without choosing: the site stays on Women, and they are not asked again */
+export function dismissPrefPrompt(): void {
+  try { localStorage.setItem(ASKED_KEY, '1'); } catch { /* storage blocked */ }
 }
 
 /** A choice made by the visitor: saved, shown everywhere at once and, on the home page, put in the address, so the link

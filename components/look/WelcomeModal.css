@@ -1,0 +1,25 @@
+/* The women / men question over the home page (WelcomeModal.tsx). It rises in; a choice draws the two photos apart like
+   curtains, showing the page already changed to that side; closing it just fades. The leaving times are PART_MS and
+   FADE_MS in WelcomeModal.tsx: change both together. */
+@keyframes welcome-modal-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes welcome-modal-shade { from { opacity: 0; } to { opacity: 1; } }
+
+.welcome-modal { animation: welcome-modal-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.welcome-modal::backdrop {
+  background: rgb(28 25 23 / 0.55);
+  animation: welcome-modal-shade 0.4s ease-out both;
+  transition: opacity 0.3s ease-out;
+}
+.welcome-modal[data-leaving]::backdrop { animation: none; opacity: 0; }
+.welcome-modal[data-leaving='closed'] { animation: none; opacity: 0; transition: opacity 0.3s ease-out; }
+
+.welcome-modal-side { transition: translate 0.7s cubic-bezier(0.76, 0, 0.24, 1); }
+.welcome-modal[data-leaving='picked'] { box-shadow: none; }
+.welcome-modal[data-leaving='picked'] .welcome-modal-side[data-side='women'] { translate: -100% 0; }
+.welcome-modal[data-leaving='picked'] .welcome-modal-side[data-side='men'] { translate: 100% 0; }
+.welcome-modal-top { transition: opacity 0.2s ease-out; }
+.welcome-modal[data-leaving='picked'] .welcome-modal-top { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-modal, .welcome-modal::backdrop { animation: none; transition: none; }
+}

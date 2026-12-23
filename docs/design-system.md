@@ -263,6 +263,24 @@ after any merge or change that touches `SiteChrome.tsx`, open the menu at 390px 
 - Content: the links are the page's own nav list (`HOME_NAV`, `SERVICE_NAV`). A new link needs a `note`, its small line:
   under about 30 characters, so it stays on one line.
 
+## The women / men question
+
+`WelcomeModal` (`components/look/WelcomeModal.tsx`, `WelcomeModal.css`), opened by `WelcomePrompt`: the welcome's choice in
+a box over the home page, once, on a first visit to `/`. The full-screen welcome (`LookWelcome`) is only for `/?welcome`.
+
+| Part | Pattern |
+| --- | --- |
+| Box | The welcome's two photos side by side, square corners like every large photo, up to 896px wide; on phones 16px from the sides and at most 72% of the screen's height, so the page still shows around it |
+| Over the photos | The question top left, Close top right, "For Woman" and "For Man" at the foot, all white on a darkened top and bottom edge. One random pair of the welcome's photos; it does not change while open |
+| Shade | `stone-900` at 55% |
+
+- When: after the page has loaded and the visitor has scrolled, tapped or pressed a key, at the first pause (0.9s). Never
+  over the menu or the questions before a text, and not at all once they use the switch or start writing to Roz.
+- Motion: rises 24px in over 600ms. A choice parts the photos like curtains (700ms) on the page already changed to that
+  side; closing fades (300ms). Reduced motion does both at once.
+- Behaviour: Close, Escape or a click on the shade closes it and the site stays on Women. Either way it is remembered in the
+  browser (`utils/imagePref.ts`) and not asked again.
+
 ## The questions
 
 `GetReadySheet` (`components/sections/GetReadySheet.tsx`, `GetReadySheet.css`): what every "Text Style Forage" path opens
