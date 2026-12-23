@@ -391,7 +391,7 @@ const Pricing: React.FC = () => {
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
-      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Everything on your calendar, or one event.</h2>
+      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Everything on your calendar&nbsp;&mdash; handled.</h2>
       <p className={`${lede} mt-5 max-w-[48ch]`}>
         One fee each quarter covers it all. Or start with a single event.
       </p>
