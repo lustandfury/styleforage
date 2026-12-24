@@ -186,6 +186,76 @@ const scrollSpan = (height: number, from: number) => {
 const stepIn = (step: number, from: number) =>
   `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
 
+/** What Roz knows by the end of step 1. It sets up step 2's plan: the same dates, the suit that stays, the one new knit */
+const FIRST_NOTES = [
+  { label: 'Coming up', note: 'A board meeting, an offsite, a podcast and a client dinner' },
+  { label: 'Staying', note: 'The navy suit, both blazers, the good shoes' },
+  { label: 'Not you', note: 'Stiff collars, and anything that needs ironing' },
+  { label: 'Missing', note: 'One knit that works under the suit' },
+];
+
+/**
+ * Step 1, from the first text to what Roz knows about you, played by scrolling like the monthly plan after it.
+ * Without it the page went from the three steps straight to "Step 2" (Dec 24 feedback).
+ */
+const FIRST_STEPS = 8;
+const FirstCall: React.FC = () => {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  // 0 nothing yet · 1 their text · 2 Roz typing · 3 Roz's reply · 4 the notes' heading · 5–8 each note
+  const [step, setStep] = useState(0);
+  useScrollDriven(
+    reduced,
+    () => ref.current && setStep(Math.round(scrollProgress(ref.current) * FIRST_STEPS)),
+    () => setStep(FIRST_STEPS),
+  );
+  const show = (from: number) => stepIn(step, from);
+
+  return (
+    <section id="first-call" className={`${section} scroll-mt-4 border-t border-stone-200`}>
+      <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
+        <div>
+          <p className={eyebrow}>Step 1 · Getting to know you</p>
+          <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>A call, then a look through your closet.</h2>
+          <p className={`${lede} mt-5 max-w-[44ch] text-pretty`}>
+            Send a text and you’ll set up a call with Roz about your work, what’s coming up, and what you do and don’t like to wear. Then she goes through your closet, in person in Toronto when she can and by photo anywhere else.
+          </p>
+          <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
+            This is the part that takes the most of your time. After it, you mostly say yes or no.
+          </p>
+        </div>
+        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" role="group" aria-label="A sample first conversation with Roz, and what she knows afterwards">
+          <div className={`flex justify-end ${show(1)}`}>
+            <p className="max-w-[20rem] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] leading-snug text-white">I start a new role in January and I’m not sure what to wear.</p>
+          </div>
+          <div className="mt-4 flex items-end gap-3">
+            <RozAvatar className={show(2)} />
+            <div className="relative min-h-[2.75rem] flex-1">
+              {step === 2 && (
+                <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
+              )}
+              <p className={`w-fit max-w-[20rem] rounded-2xl rounded-bl-md bg-stone-100 px-4 py-2.5 text-[15px] leading-snug text-stone-800 ${show(3)}`}>
+                Congratulations. Let’s talk it through. Are you free tomorrow at 8:30?
+              </p>
+            </div>
+          </div>
+          <div className={`mt-6 border-t border-stone-200 pt-5 ${show(4)}`}>
+            <h3 className="font-serif text-[1.5rem] font-semibold leading-tight text-stone-900">After the call and your closet, Roz knows</h3>
+          </div>
+          <dl className="mt-2 divide-y divide-stone-100">
+            {FIRST_NOTES.map((n, i) => (
+              <div key={n.label} className={`grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-3 ${show(5 + i)}`}>
+                <dt className="text-[13px] font-semibold text-brand-700">{n.label}</dt>
+                <dd className="text-[15px] leading-snug text-stone-800">{n.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 /**
  * The monthly plan (from /c's check-in), played by scrolling: as the card rises through the viewport the client's
  * calendar shows what's coming, Roz types, her plan fills in line by line, and the client says yes. Scrolling back up rewinds it. It
@@ -208,8 +278,8 @@ const CheckIn: React.FC = () => {
 
   return (
     <section id="checkin" className={`${section} scroll-mt-4 bg-sand-200`}>
-      <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
-        <div>
+      <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-20`}>
+        <div className="lg:order-2">
           <p className={eyebrow}>Step 2 · Your monthly plan</p>
           <h2 className={`${h2} mt-4 max-w-[14ch]`}>Your month’s outfits, decided in advance.</h2>
           <p className={`${lede} mt-5 max-w-[44ch]`}>
@@ -591,6 +661,7 @@ export const VariantD: React.FC = () => {
       </Helmet>
       <Hero />
       <Why />
+      <FirstCall />
       <CheckIn />
       <OnACall />
       <Handled />
