@@ -18,6 +18,19 @@ Beads uses a local Dolt database. A normal Git push does not itself publish its 
 - No lint or test script is currently configured. Choose checks appropriate to the change and report what was and was not verified.
 - For visual changes, inspect relevant desktop and mobile widths, light and dark looks, and interactive, keyboard, and reduced-motion behavior where applicable. Avoid claiming visual verification without actually checking it.
 
+## Releases: batch them
+
+Every successful production deploy uses 15 Netlify credits, and any push or merge to `main` triggers one (Dec 24). Branch
+deploys and pull request previews use none.
+
+- Collect changes on a branch. Commit and push there as often as you like.
+- Don't merge or push to `main` until the user asks for it in this conversation, and don't offer to after each small change. When a
+  batch is ready, list what's waiting and ask once.
+- To show work before it's live, use screenshots, or open one pull request for the batch and share its Netlify preview.
+- Release a batch as one merge, not one merge per change. Check it on the preview first, so a fix doesn't need a second deploy.
+- A change that doesn't affect the site (docs, `AGENTS.md`, strategy notes) can wait for the next batch. If it has to reach `main`
+  sooner, put `[skip netlify]` in the merge commit's message; the next deploy picks it up.
+
 ## Design system
 
 Before any UI change, read [docs/design-system.md](docs/design-system.md) and run its checklist: pointer cursor, hover, focus, pressed and disabled states on everything clickable; brand-blue, gold and neutral colours only, at 4.5:1 contrast; house type, spacing, radii and motion with a reduced-motion version; the shared components. These are expected without being asked. Keep that page in step with the code in the same commit.
@@ -26,7 +39,7 @@ Before any UI change, read [docs/design-system.md](docs/design-system.md) and ru
 
 - The home page is `pages/VariantD.tsx`. Its parts live in `components/variants/` and `components/sections/` (`HeroOccasions.tsx`, `HeroBubble.tsx`, `TextRoz.tsx`, `WardrobeCard.*`). Each offer has its own page in `pages/ServicePages.tsx` (`/evergreen`, `/one-event`; the earlier `/ongoing`, `/wardrobe-retainer` and `/event-styling` 301 to them). They share the home page's top bar, footer, floating text button, questions list and section styles through `components/variants/SiteChrome.tsx`; every main-site page (including `/contact`, the 404 and the `/c` test) brings that top bar and footer itself; the old site-wide `components/layout/Header.tsx` and `Footer.tsx` were deleted on Dec 20. A page with no text box of its own passes `textHref` to `TopBar`. The copy plan and the SEO/AEO/GEO roadmap are in `strategy/landing-pages-and-search.md`. The old home page, the /a and /b tests and their unused sections were deleted on Dec 19 and remain in git history.
 - The phone menu (`components/variants/MenuOverlay.tsx`, below 1280px) is a settled design that rewrites and unmerged branches have dropped twice: a full-screen white panel, the bar's own top row (the wordmark with the Women / Men switch beside it, `BrandSwitch.tsx`; the switch had its own row until Dec 22), numbered serif links that rise in one by one, the text button at the foot. Don't replace or restyle it unless asked; when resolving conflicts in `SiteChrome.tsx`, keep it. Its pattern is in `docs/design-system.md`, "The phone menu".
-- Home page order (Dec 23 copy feedback): the hero, then the problem and the three-step model (`Why` in `pages/VariantD.tsx`, `#how` on the model), then steps 2 and 3 shown (`CheckIn`, `OnACall`), then what Evergreen takes care of (`Handled`, `#handled`). Don't put a demo ahead of the model. Voice rules: "Voice and copy" in `docs/design-system.md`.
+- Home page order (Dec 23 copy feedback): the hero, then the problem and the three-step model (`components/variants/Why.tsx`, `#how` on the model), then each step shown in order (`FirstCall`, `CheckIn`, `OnACall` in `pages/VariantD.tsx`), then what Evergreen takes care of (`Handled`, `#handled`). Don't put a demo ahead of the model. Voice rules: "Voice and copy" in `docs/design-system.md`.
 - The site is light only: dark mode and the theme menu were removed on Dec 19 (`utils/look.ts` marks the main site `data-theme='light'`; admin, lookbooks and checkout keep the house style). Global tokens live in `index.css`, and brand blue (`--color-brand`, with its `brand-50…900` scale; 600 is the brand blue) is the only colour beside black, white and gold: the sage green was removed on Dec 19, so do not bring back green; inspect these when changing component colors. `App.tsx` defines routes; Netlify Functions live in `netlify/functions/`.
 - The lockup is "STYLE", the two apples, "FORAGE" on one line, as in the top bar; the footer's full lockup adds the hand. Use it wherever the name and mark appear, including share images and new collateral, and never rearrange it (no apples above the words). The only exception is a wordmark standing on its own, like the 3D member card. Details: "The lockup" in `docs/design-system.md`.
 - Style Forage is the brand; Roz is the stylist behind it. The old testimonials (`components/sections/Testimonials.tsx`, deleted Dec 19 with the unused sections; in git history) were fictional placeholders, not client reviews: never present them as real if they come back.
