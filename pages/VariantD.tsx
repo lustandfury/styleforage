@@ -17,6 +17,7 @@ import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { prefFromPath, useImagePref } from '../utils/imagePref';
+import { upcomingDay } from '../utils/upcomingDay';
 import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -142,9 +143,8 @@ const Hero: React.FC = () => {
           <span className="hero-line block">Impeccably <Swap>{verb}</Swap></span>{' '}
           <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
-        <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          <span className="block">Your chief of style, a text away.</span>{' '}
-          <span className="block text-balance">It’s the night before, nothing feels right, and people will size you up before you say a word.</span>
+        <p className="hero-after mt-6 max-w-[36ch] text-balance text-[17px] leading-[1.6] text-stone-700 md:text-lg">
+          Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
         </p>
         <div className="hero-after mt-8 max-w-xl">
           <HeroAsk>
@@ -165,64 +165,76 @@ const Hero: React.FC = () => {
   );
 };
 
-/** What goes wrong before a day that matters, in the reader's own terms */
+/** Days when what to wear carries more weight, in the reader's own terms */
 const MOMENTS = [
-  { when: 'A new role', what: 'Your first week, and you can’t tell whether your old work clothes still say your old job.' },
-  { when: 'On camera', what: 'Fine stripes can flicker on video. Most people find out when they watch it back.' },
-  { when: 'A senior room', what: 'You wear the safe thing again, then spend the meeting wondering if it reads junior.' },
+  { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
+  { when: 'On camera', what: 'The photos will be online for years, and you picked the outfit that morning.' },
+  { when: 'On the road', what: 'Three cities, two client dinners, one carry-on.' },
 ];
 
-/** The mental model: steps 2 and 3 are shown in full by the two sections that follow (CheckIn, OnACall) */
+/** How it works: steps 2 and 3 are shown in full by the two sections that follow (CheckIn, OnACall) */
 const STEPS = [
-  { title: 'Connect your calendar once', body: 'Style Forage sees the board meeting, the taping and the trip while there’s still time to prepare.' },
-  { title: 'Get your month planned', body: 'What to wear to each date, and what needs a tailor. You answer yes or no.' },
-  { title: 'Talk through the big days', body: 'A video call with Roz for the ones that carry weight, with anything missing ordered in time.' },
+  { title: 'Roz gets to know you', body: 'A call about your work and what’s coming up, then a look through your closet, in person if she can and by photo if not.' },
+  { title: 'Your month gets planned', body: 'Connect your calendar once. Each month you hear what to wear to each date, and you say yes or no.' },
+  { title: 'The big days get a call', body: 'For a pitch or a panel, you go through your options with Roz on video.' },
 ];
 
-/** The problem first, then what Style Forage is: the reader needs both before the demos make sense (Dec 23 feedback) */
-const Why: React.FC = () => (
-  <section className={`${section} border-t border-stone-200`}>
-    <div className={wrap}>
-      <p className={eyebrow}>Before a big day</p>
-      <h2 className={`${h2} mt-4 max-w-[22ch]`}>You prepare for everything but what to wear.</h2>
-      <dl className="mt-12 grid divide-y divide-stone-200 border-y border-stone-200 md:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {MOMENTS.map((m) => (
-          <div key={m.when} className="py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
-            <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{m.when}</dt>
-            <dd className="mt-3 font-serif text-[1.4rem] font-medium leading-snug text-stone-900">{m.what}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className={`${lede} mt-8 max-w-[52ch]`}>
-        A shopping trip gets you more clothes, not a decision. And the morning of is too late to make a good one.
-      </p>
-
-      <div id="how" className="mt-20 scroll-mt-28 md:mt-28">
-        <p className={eyebrow}>How it works</p>
-        <h2 className={`${h2} mt-4 max-w-[20ch]`}>A chief of staff, for how you come across.</h2>
+/**
+ * The problem first, then what Style Forage is: the reader needs both before the demos make sense (Dec 23 feedback).
+ * Both headings name the same day (utils/upcomingDay.ts): it "still isn't sorted", then with Style Forage it is.
+ */
+const Why: React.FC = () => {
+  const [day] = useState(() => upcomingDay());
+  return (
+    <section className={`${section} border-t border-stone-200`}>
+      <div className={wrap}>
+        <p className={eyebrow}>Before a big day</p>
+        <h2 className={`${h2} mt-4 max-w-[20ch] text-balance`}>A full closet, and nothing to wear on {day}.</h2>
         <p className={`${lede} mt-5 max-w-[52ch]`}>
-          That’s what a chief of style is. Style Forage watches what’s coming and has each outfit decided before the day arrives.
+          {day} has been on your calendar for months. The deck is done, the flights are booked, and what to wear still isn’t sorted.
         </p>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-stone-900 pt-5">
-              <span className="font-serif text-[1.75rem] font-semibold leading-none text-gold-600" aria-hidden>{i + 1}</span>
-              <h3 className="mt-3 font-serif text-[1.5rem] font-semibold leading-tight text-stone-900">{s.title}</h3>
-              <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.6] text-stone-600">{s.body}</p>
-            </li>
+        <dl className="mt-12 grid divide-y divide-stone-200 border-y border-stone-200 md:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {MOMENTS.map((m) => (
+            <div key={m.when} className="py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
+              <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{m.when}</dt>
+              <dd className="mt-3 text-balance font-serif text-[1.4rem] font-medium leading-snug text-stone-900">{m.what}</dd>
+            </div>
           ))}
-        </ol>
-        <p className="mt-10 text-[15px] text-stone-600">
-          Only one date on your mind?{' '}
-          <a href="/one-event" className="inline-flex items-center gap-1.5 py-2 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
-            <span className="link-thread link-thread-rest">Start with one event</span>
-            <ArrowRight size={14} aria-hidden className="link-arrow" />
-          </a>
+        </dl>
+        <p className={`${lede} mt-8 max-w-[56ch]`}>
+          Shopping on its own won’t fix it. You get more clothes, and the same question next week. What fixes it is someone who knows your closet and your calendar, deciding ahead of time.
         </p>
+
+        <div id="how" className="mt-20 scroll-mt-28 md:mt-28">
+          <p className={eyebrow}>How it works</p>
+          <h2 className={`${h2} mt-4 max-w-[20ch] text-balance`}>With <span className="whitespace-nowrap">Style Forage,</span> {day} is already sorted.</h2>
+          <p className={`${lede} mt-5 max-w-[52ch]`}>
+            Roz, the stylist behind Style Forage, knows you, your closet and your calendar, and has your outfits decided before the day arrives. No makeover, and no new hobby.
+          </p>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-stone-900 pt-5">
+                <span className="font-serif text-[1.75rem] font-semibold leading-none text-gold-600" aria-hidden>{i + 1}</span>
+                <h3 className="mt-3 font-serif text-[1.5rem] font-semibold leading-tight text-stone-900">{s.title}</h3>
+                <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.6] text-stone-600">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className={`${lede} mt-10 max-w-[56ch]`}>
+            New pieces, tailoring and returns are taken care of, and you approve each cost first. On the day, you get dressed and go.
+          </p>
+          <p className="mt-6 text-[15px] text-stone-600">
+            Only one date on your mind?{' '}
+            <a href="/one-event" className="inline-flex items-center gap-1.5 py-2 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+              <span className="link-thread link-thread-rest">Start with one event</span>
+              <ArrowRight size={14} aria-hidden className="link-arrow" />
+            </a>
+          </p>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /**
  * How far an element has risen through the viewport, 0–1: 0 as its top edge comes into view, 1 once all of it is on
@@ -611,7 +623,7 @@ const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
 const DESCRIPTION =
   'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
 // Link previews: the title matches the words on the share image (public/images/share-home.jpg)
-const SHARE_DESCRIPTION = 'Your chief of style, a text away. The right outfit for everything on your calendar.';
+const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
