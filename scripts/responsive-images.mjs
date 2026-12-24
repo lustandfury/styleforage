@@ -22,6 +22,9 @@ const PHOTOS = [
   '/images/hero-mens/gift.webp',
   '/images/morning-women.webp',
   '/images/morning-men.webp',
+  // Before a big day and How it works (home). The rail is the black and white, grained crop of 'closet overhaul.avif'
+  '/images/closet/packed-rail.webp',
+  '/images/closet/roz-closet.webp',
   // The 404's painting, made by scripts/not-found-art.py. It fills the width of the page, so it keeps its 1672px
   '/images/not-found/serpent.webp',
 ];

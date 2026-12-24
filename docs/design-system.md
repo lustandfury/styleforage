@@ -93,6 +93,12 @@ Give a new large photo, or the box that clips it, `aspect-[2/3] w-(--tall-photo)
 the photo so all of it fits on the screen. Keep the face and the outfit in the tall crop, and give a landscape source
 `WIDE_IN_TALL_SIZES` (`utils/srcSet.ts`) so it stays crisp.
 
+The one exception is the home page's problem and How it works spread (`components/variants/Why.tsx`, Dec 24): from `lg`
+each photo fills 45% of the page, runs to the edge of the screen and is as tall as the words beside it, first right, then
+left; below `lg` it sits above the words, edge to edge. The words stay on `wrap`'s edges, and both headings go up to 72px
+from `xl`. The packed rail is black and white, warmed to the ink and `sand-50`, with a light grain that hides its small
+original; Roz's photo is in colour. Keep that turn if either photo is replaced: grey while it's a problem, colour once Roz is in it.
+
 ## Interaction states
 
 Every clickable element needs all five states. The `Button` component (`components/ui/Button.tsx`) has them built
@@ -137,6 +143,8 @@ Other rules:
   the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
   fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
+- Roz's photo in How it works arrives in black and white and turns to colour once (1.4s) when its top is 40% up the screen
+  (`useColourOnArrival` in `Why.tsx`). With reduced motion, or if it is already on screen or above it at load, it is in colour from the start.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
