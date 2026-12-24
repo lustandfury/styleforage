@@ -84,7 +84,7 @@ than a new size: a size or weight that isn't here makes a section look like it c
 |---|---|---|---|
 | Hero headline | up to 88px | 600, 0.98, -0.02em | Once per page |
 | Statement | 44 → 80px (`clamp`) | 600, 0.98, -0.02em | "Your life is full by design." (76px at most) and the close. Nothing else comes near it |
-| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included. The one exception is About's, 38 → 52px |
+| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included |
 | Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
 | Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps |
 | Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
