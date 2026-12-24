@@ -13,12 +13,8 @@ const MOMENTS = [
   { when: 'On the road', what: 'Three cities, two client dinners, one carry-on.' },
 ];
 
-/** How it works: each step is then shown in full by its own section (FirstCall, CheckIn, OnACall in VariantD) */
-const STEPS = [
-  { title: 'Roz gets to know you', body: 'A call about your work and what’s coming up, then a look through your closet, in person if she can and by photo if not.' },
-  { title: 'Your month gets planned', body: 'Connect your calendar once. Each month you hear what to wear to each date, and you say yes or no.' },
-  { title: 'The big days get a call', body: 'For a pitch or a panel, you go through your options with Roz on video.' },
-];
+/** How it works, at a glance: titles only, as each step has its own section straight after (FirstCall, CheckIn, OnACall in VariantD) */
+const STEPS = ['Roz gets to know you', 'Your month gets planned', 'The big days get a call'];
 
 const RAIL = '/images/closet/packed-rail.webp';
 const ROZ = '/images/closet/roz-closet.webp';
@@ -122,13 +118,10 @@ export const Why: React.FC = () => {
             Roz, the stylist behind Style Forage, knows you, your closet and your calendar, and has your outfits decided before the day arrives. No makeover, and no new hobby.
           </p>
           <ol className="mt-9 divide-y divide-stone-300 border-y border-stone-300 lg:mt-12">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[3.25rem_minmax(0,1fr)] py-6 md:grid-cols-[6rem_minmax(0,1fr)]">
+            {STEPS.map((title, i) => (
+              <li key={title} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline pb-6 pt-2.5 md:grid-cols-[6rem_minmax(0,1fr)] md:pb-9 md:pt-2.5">
                 <span className="font-serif text-[3.25rem] font-semibold leading-[0.8] text-gold-600 md:text-[5.25rem]" aria-hidden>{i + 1}</span>
-                <div>
-                  <h3 className="font-serif text-[1.625rem] font-semibold leading-[1.1] text-stone-900 md:text-[1.875rem]">{s.title}</h3>
-                  <p className="mt-2 max-w-[46ch] text-pretty text-[16px] leading-[1.6] text-stone-600">{s.body}</p>
-                </div>
+                <h3 className="font-serif text-[1.625rem] font-semibold leading-[1.1] text-stone-900 md:text-[2.125rem]">{title}</h3>
               </li>
             ))}
           </ol>
