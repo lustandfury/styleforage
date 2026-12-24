@@ -145,7 +145,7 @@ const Hero: React.FC = () => {
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
         </p>
-        <div className="hero-after mt-8 max-w-xl">
+        <div className="hero-after mt-8">
           <HeroAsk>
             <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
           </HeroAsk>
