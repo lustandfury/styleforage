@@ -1,9 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { srcSetFor } from '../../utils/srcSet';
 import { upcomingDay } from '../../utils/upcomingDay';
 import { useReducedMotion } from '../sections/year/yearData';
+import '../sections/year/year.css';
+import { RozAvatar } from '../ui/RozAvatar';
+import { scrollProgress, useScrollDriven } from '../useScrollDriven';
 import { eyebrow, h2, lede } from './SiteChrome';
 
 /** The problem's stakes, as moments the reader will recognise: state the pain, never a judgment of them */
@@ -26,41 +29,52 @@ const TEXT_LEFT = `${TEXT} lg:pr-14 xl:pr-[4.5rem] lg:pl-[calc(2.5rem+max(0px,(1
 const TEXT_RIGHT = `${TEXT} lg:pl-14 xl:pl-[4.5rem] lg:pr-[calc(2.5rem+max(0px,(100%/0.55-1200px)/2))] xl:pr-[calc(2.5rem+max(0px,(100%/0.55-1360px)/2))] 2xl:pr-[calc(3rem+max(0px,(100%/0.55-1440px)/2))]`;
 const heading = `${h2} mt-4 text-balance`;
 
-/** Black and white until it is well on the screen, then colour, once. Already on screen, or reduced motion: just colour. */
-function useColourOnArrival(ref: React.RefObject<HTMLElement | null>): boolean {
+/** The texts over a photo, played by scrolling (both ways): how many of `steps` have landed. Reduced motion shows them all. */
+function useTexts(steps: number) {
   const reduced = useReducedMotion();
-  const [waiting, setWaiting] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (reduced || !el || el.getBoundingClientRect().top < window.innerHeight) return;
-    setWaiting(true);
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setWaiting(false);
-      io.disconnect();
-    }, { rootMargin: '0px 0px -40% 0px' });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      setWaiting(false);
-    };
-  }, [reduced, ref]);
-  return !waiting;
+  const ref = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(0);
+  useScrollDriven(reduced, () => ref.current && setStep(Math.round(scrollProgress(ref.current) * steps)), () => setStep(steps));
+  return { ref, step };
 }
+
+/** A text popping in from its own corner: the client's from the right, Roz's from the left */
+const pop = (shown: boolean, side: 'left' | 'right') =>
+  cn(
+    'transition-[opacity,transform] duration-[450ms] ease-[cubic-bezier(0.2,0.9,0.25,1.15)] motion-reduce:transition-none',
+    side === 'right' ? 'origin-bottom-right' : 'origin-bottom-left',
+    shown ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2.5 scale-[0.92] opacity-0',
+  );
+const SENT = 'ml-auto w-fit max-w-[17rem] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] leading-snug text-white shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]';
+const NOTE = 'rounded-2xl border border-white/60 bg-white/85 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)] backdrop-blur-md';
+
+/** Late at night, and no one to ask: three texts that go unanswered until the next photo */
+const LateTexts: React.FC<{ day: string }> = ({ day }) => {
+  const { ref, step } = useTexts(3);
+  return (
+    <div ref={ref} role="group" aria-label="Sample texts from a client" className="absolute inset-x-4 bottom-5 space-y-2 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[20rem] lg:bottom-[14%] lg:right-10">
+      <p className={cn('ml-auto w-fit rounded-full bg-white/85 px-2.5 py-1 text-[12px] font-medium text-stone-700 backdrop-blur-md', pop(step >= 1, 'right'))}>11:40 PM</p>
+      <p className={cn(SENT, pop(step >= 1, 'right'))}>I’ve tried on everything I own.</p>
+      <p className={cn(SENT, pop(step >= 2, 'right'))}>In the black blazer I look like I’m going to a funeral.</p>
+      <p className={cn(SENT, pop(step >= 3, 'right'))}>What do I wear on {day}?</p>
+    </div>
+  );
+};
 
 /**
  * The problem first, then what Style Forage is: the reader needs both before the demos make sense (Dec 23 feedback).
  * Both headings name the same day (utils/upcomingDay.ts): it "still isn't sorted", then with Style Forage it is.
- * Two facing photos carry the turn: a packed rail in black and white, then Roz in a full closet, in colour.
+ * Two facing photos carry the turn: a client's late texts over a packed rail in black and white, then Roz's answer over
+ * her own photo, which turns to colour as the answer lands.
  */
 export const Why: React.FC = () => {
   const [day] = useState(() => upcomingDay());
-  const rozRef = useRef<HTMLImageElement>(null);
-  const inColour = useColourOnArrival(rozRef);
+  // 0 nothing yet · 1 their last text again · 2 Roz typing · 3 her answer, and the colour · 4 "sorted"
+  const { ref: answerRef, step: answer } = useTexts(4);
   return (
     <>
       <section className="border-t border-stone-200 bg-sand-50 lg:grid lg:grid-cols-[55%_45%]">
-        <div className="relative aspect-[8/9] sm:aspect-[3/2] lg:order-2 lg:aspect-auto">
+        <div className="relative aspect-[4/5] sm:aspect-[3/2] lg:order-2 lg:aspect-auto">
           <img
             src={RAIL}
             srcSet={srcSetFor(RAIL)}
@@ -72,6 +86,7 @@ export const Why: React.FC = () => {
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-[40%_40%]"
           />
+          <LateTexts day={day} />
         </div>
         <div className={TEXT_LEFT}>
           <p className={eyebrow}>Before a big day</p>
@@ -94,9 +109,8 @@ export const Why: React.FC = () => {
       </section>
 
       <section className="bg-white lg:grid lg:grid-cols-[45%_55%]">
-        <div className="relative aspect-[3/4] sm:aspect-[5/4] lg:aspect-auto">
+        <div className="relative aspect-[2/3] sm:aspect-[5/4] lg:aspect-auto">
           <img
-            ref={rozRef}
             src={ROZ}
             srcSet={srcSetFor(ROZ)}
             sizes="(min-width: 1024px) 58rem, 100vw"
@@ -107,9 +121,32 @@ export const Why: React.FC = () => {
             decoding="async"
             className={cn(
               'absolute inset-0 h-full w-full object-cover object-[60%_40%] sm:object-[50%_34%] lg:object-[100%_50%]',
-              inColour ? 'transition-[filter] duration-[1400ms] ease-out' : 'grayscale',
+              'transition-[filter] duration-[1400ms] ease-out motion-reduce:transition-none',
+              answer < 3 && 'grayscale',
             )}
           />
+          <div ref={answerRef} role="group" aria-label="Sample answer from Roz" className="absolute inset-x-4 bottom-5 space-y-2 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[21rem] lg:bottom-[12%] lg:left-10">
+            <p className={cn(SENT, pop(answer >= 1, 'right'))}>What do I wear on {day}?</p>
+            <div className="relative">
+              {answer === 2 && (
+                <span className={cn(NOTE, 'absolute left-0 top-0 flex items-center gap-3 p-3 pr-4 text-stone-600')} aria-hidden>
+                  <RozAvatar />
+                  <span className="year-dots"><i /><i /><i /></span>
+                </span>
+              )}
+              <div className={cn(NOTE, 'flex gap-3 p-3.5', pop(answer >= 3, 'left'))}>
+                <RozAvatar />
+                <div className="min-w-0 flex-1 text-[15px] leading-snug text-stone-800">
+                  <p className="flex items-baseline justify-between gap-2">
+                    <span className="text-[13px] font-semibold text-stone-900">Roz</span>
+                    <span className="text-[12px] text-stone-600">7:05 AM</span>
+                  </p>
+                  <p className="mt-0.5 text-pretty">Keep the trousers. Swap the black blazer for the grey one at the back, with a white shirt and your brown shoes.</p>
+                </div>
+              </div>
+            </div>
+            <p className={cn(NOTE, 'w-fit px-4 py-2.5 text-[15px] leading-snug text-stone-800', pop(answer >= 4, 'left'))}>That’s {day} sorted.</p>
+          </div>
         </div>
         <div id="how" className={cn(TEXT_RIGHT, 'scroll-mt-10 md:scroll-mt-6 lg:scroll-mt-0')}>
           <p className={eyebrow}>How it works</p>

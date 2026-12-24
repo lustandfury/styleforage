@@ -101,7 +101,7 @@ than a new size: a size or weight that isn't here makes a section look like it c
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
 | Photos and their frames | Square, never rounded | None |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
-| Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
+| Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md`. A client's text is solid `brand` with white text, right-aligned |
 
 Shadows are warm (stone-900 at low alpha) or brand blue under a blue pill; never grey-black.
 
@@ -162,8 +162,11 @@ Other rules:
   the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
   fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
-- Roz's photo in How it works arrives in black and white and turns to colour once (1.4s) when its top is 40% up the screen
-  (`useColourOnArrival` in `Why.tsx`). With reduced motion, or if it is already on screen or above it at load, it is in colour from the start.
+- The problem and How it works photos carry one conversation, played by scrolling (`Why.tsx`): a client's three late texts
+  over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and "That's
+  {day} sorted." Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
+  is black and white until her answer lands, then turns to colour in 1.4s; scrolling back rewinds both. Reduced motion shows
+  every text, in colour. Keep the texts in the lower half, clear of Roz's face, and her answer true to what the photo shows.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
@@ -200,7 +203,7 @@ Other rules:
   They take no width, so "full" must end its line.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking.
-- Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
+- Scroll-played sequences (`components/useScrollDriven.ts`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - The What's handled marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
   over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into

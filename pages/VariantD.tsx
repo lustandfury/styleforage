@@ -13,7 +13,7 @@ import { Why } from '../components/variants/Why';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { FoundingRate } from '../components/variants/FoundingRate';
-import { useScrollDriven } from '../components/useScrollDriven';
+import { scrollProgress, scrollSpan, stepIn, useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
@@ -163,28 +163,6 @@ const Hero: React.FC = () => {
   </section>
   );
 };
-
-/**
- * How far an element has risen through the viewport, 0–1: 0 as its top edge comes into view, 1 once all of it is on
- * screen (or, when it's taller than the screen, once its top nears the top), so a scroll-played sequence always
- * finishes while it's still easy to read.
- */
-const scrollProgress = (el: HTMLElement, from = 0.88): number => {
-  const { top, height } = el.getBoundingClientRect();
-  const { start, end } = scrollSpan(height, from);
-  return Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
-};
-
-/** Where `scrollProgress` begins and finishes: the positions of the element's top edge, px. */
-const scrollSpan = (height: number, from: number) => {
-  const vh = window.innerHeight;
-  const start = vh * from; // `from`: where the top edge must reach (fraction of the viewport) before it begins
-  return { start, end: Math.max(vh * 0.95 - height, vh * 0.12) };
-};
-
-/** Fade-and-rise classes for a scroll-played step: shown once `step` reaches `from`. */
-const stepIn = (step: number, from: number) =>
-  `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
 
 /** What Roz knows by the end of step 1. It sets up step 2's plan: the same dates, the suit that stays, the one new knit */
 const FIRST_NOTES = [
