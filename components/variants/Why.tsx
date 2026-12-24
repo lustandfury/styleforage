@@ -13,7 +13,7 @@ const MOMENTS = [
   { when: 'On the road', what: 'Three cities, two client dinners, one carry-on.' },
 ];
 
-/** How it works: steps 2 and 3 are shown in full by the two sections that follow (CheckIn, OnACall) */
+/** How it works: each step is then shown in full by its own section (FirstCall, CheckIn, OnACall in VariantD) */
 const STEPS = [
   { title: 'Roz gets to know you', body: 'A call about your work and what’s coming up, then a look through your closet, in person if she can and by photo if not.' },
   { title: 'Your month gets planned', body: 'Connect your calendar once. Each month you hear what to wear to each date, and you say yes or no.' },
