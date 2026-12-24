@@ -130,6 +130,32 @@ export const RESPONSIVE_IMAGES: Record<string, { width: number; sizes: { src: st
       }
     ]
   },
+  "/images/closet/packed-rail.webp": {
+    "width": 1200,
+    "sizes": [
+      {
+        "src": "/images/closet/packed-rail-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/closet/packed-rail-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/closet/roz-closet.webp": {
+    "width": 1400,
+    "sizes": [
+      {
+        "src": "/images/closet/roz-closet-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/closet/roz-closet-800w.webp",
+        "width": 800
+      }
+    ]
+  },
   "/images/not-found/serpent.webp": {
     "width": 1672,
     "sizes": [
