@@ -283,7 +283,7 @@ const CheckIn: React.FC = () => {
           <p className={eyebrow}>Step 2 · Your monthly plan</p>
           <h2 className={`${h2} mt-4 max-w-[14ch]`}>Your month’s outfits, decided in advance.</h2>
           <p className={`${lede} mt-5 max-w-[44ch]`}>
-            No more staring into the closet the night before. Roz texts you the month ahead: what to wear to each date, and what needs a tailor while there’s still time to book one.
+            No more staring into the closet the night before. Connect your calendar once, and Roz texts you the month ahead: what to wear to each date, and what needs a tailor while there’s still time to book one.
           </p>
         </div>
         <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" aria-label="A sample monthly plan from Style Forage">

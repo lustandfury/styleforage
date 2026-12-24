@@ -359,7 +359,7 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 - The home page takes a reader from the problem to the offer (Dec 23): the hero's second line says what
   Style Forage does; then the problem and its stakes in moments they recognise, then how it works (three steps), before
   any demo. A new product like this can't open the way a familiar one would.
-- Every step in the How it works list gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
+- The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
   number one and skip another. From `lg` they alternate sides. The samples tell one client's story: what Roz learns in
   step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
 - The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
