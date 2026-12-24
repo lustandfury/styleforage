@@ -143,7 +143,7 @@ const Hero: React.FC = () => {
           <span className="hero-line block">Impeccably <Swap>{verb}</Swap></span>{' '}
           <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
-        <p className="hero-after mt-6 max-w-[36ch] text-balance text-[17px] leading-[1.6] text-stone-700 md:text-lg">
+        <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
         </p>
         <div className="hero-after mt-8 max-w-xl">
