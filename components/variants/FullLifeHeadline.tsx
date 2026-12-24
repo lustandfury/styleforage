@@ -4,7 +4,7 @@ import { CarvedWord } from './CarvedWord';
 import './FullLifeHeadline.css';
 
 /**
- * "Your life is full by design.", the headline of the home page's How it works (the hero's until Dec 23), and its entrance,
+ * "Your life is full by design.", the headline of the home page's What's handled (the hero's until Dec 23), and its entrance,
  * played once when it scrolls into view: each letter bobs up a little after the one before it, "Your life is full"
  * fills with blue from the bottom like water, "by design." follows the same way, and its period pushes out of the n's
  * shoulder, rolls down the letter's edge and past its place, then back to it.

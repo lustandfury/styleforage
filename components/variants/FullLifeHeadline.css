@@ -121,15 +121,15 @@
 .hh-ink { fill: var(--color-stone-900); transition: opacity 0.25s; }
 .hh-cut { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.25s, clip-path 0s 0.3s; }
 .hh-mark {
-  fill: none; stroke: var(--color-stone-500); stroke-width: 22; stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  fill: none; stroke: #8c8c8d; stroke-width: 22; stroke-dasharray: 1 1; stroke-dashoffset: 1;
   opacity: 0; transition: opacity 0.2s, stroke-dashoffset 0s 0.2s;
 }
 .hh-carvable { transition: color 0s 0.3s, -webkit-text-fill-color 0s 0.3s; }
 .hh-carvable .hh-dot, .hh-carvable .hh-period { color: var(--color-stone-900); }
 .hh-carvable .hh-dot::after, .hh-carvable .hh-period::after {
   content: ''; position: absolute; left: 0.013em; top: 0.648em; width: 0.18em; height: 0.18em; border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #fff 0 22%, #f5f3ef 44%, #d3ccc3 74%, #9f958a 100%);
-  box-shadow: 0.024em 0.03em 0.042em rgb(28 25 23 / 0.48), inset -0.008em -0.012em 0.022em rgb(110 101 92 / 0.3);
+  background: radial-gradient(circle at 36% 30%, #fff 0 30%, #fcfcfd 52%, #e2e3e6 78%, #a8a8a9 100%);
+  box-shadow: 0.024em 0.03em 0.042em rgb(28 25 23 / 0.48), inset -0.008em -0.012em 0.022em rgb(100 100 102 / 0.25);
   opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.25s;
 }
 @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {

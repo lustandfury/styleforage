@@ -60,15 +60,15 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: How it works and the Evergreen price panel on the home page, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
+- Texture: What's handled and the Evergreen price panel on the home page, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
   site besides the hidden `/eden` page; keep it to those three. The footer's and the panel's stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
-  (`--marble-strength`). How it works' marble is 40% in its open space, with a soft white wash behind each block of
+  (`--marble-strength`). That section's marble is 40% in its open space, with a soft white wash behind each block of
   text (`.marble-hush`) that brings it back to 25% there; give any new text in that section the class. Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
   the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
   vein). The gold numerals reach 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
-  The hero and the check-in section below it have no line between them.
+  A `border-t` line separates the hero from the problem section below it.
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-20 md:py-28`), separated by `border-t border-stone-200` or a change of surface.
 - Section heads: eyebrow, then title (`mt-4`), then lede (`mt-5`/`mt-6`); content starts `mt-12 md:mt-16` below.
@@ -149,7 +149,7 @@ Other rules:
   the opening words. The lines fade up one after the other, the second 0.45s behind (`hero-line` in `index.css`), painted
   from the first frame, in the background colour, because the headline is one of the page's largest paints. The line
   under it is two sentences, one per line, the second with balanced wrapping on small phones.
-- "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of How it works (the hero's until
+- "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of What's handled (the hero's until
   Dec 23), plays once when it scrolls into view. It rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
@@ -158,7 +158,8 @@ Other rules:
   Reduced motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
 - Hovering "design." (`CarvedWord.tsx`), once the entrance is over and only with a real pointer, carves it into the stone:
-  each letter's outline is marked out, then a V-cut inscription lit from the upper left is revealed from left to right
+  each letter's outline is marked out, then a V-cut inscription in white marble (neutral, matte greys, never cream), lit from the
+  upper left, is revealed from left to right
   (about 1s), and the period becomes a shaded white orb on the line, which it stays while it rolls on a click. Leaving
   fades the black letters back in. The inscription is a picture (`public/images/carved-design.webp`, drawn by
   `scripts/carve-headline.mjs` from the outlines in `carvedDesign.ts`), loaded only after the entrance; phones and reduced
@@ -174,7 +175,7 @@ Other rules:
   counts as a layout shift (CLS) and hurts search ranking.
 - Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
-- The How it works marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
+- The What's handled marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
   over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into
   3px grains, starting with what is on screen, a drifting patch at a time and roughly top to bottom; each grain flies
   outward and up and fades, while the clouding fades out behind them; gone as the section's foot nears the top of the
@@ -347,6 +348,15 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 - Style Forage is the brand and the subject ("Style Forage plans it"); Roz is the stylist behind it.
 - Short, calm, specific. Sentence case. No exclamation marks.
 - Curly apostrophes and quotes (’ “ ”) in page copy.
+- The home page takes a reader from the problem to the offer (Dec 23): the hero's second line says what
+  Style Forage does; then the problem and its stakes in moments they recognise, then how it works (three steps), before
+  any demo. A new product like this can't open the way a familiar one would.
+- The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
+  same one in both: One event needs that much notice, so never name tomorrow.
+- State the stakes, never a judgment of the reader (no "people will size you up"). "Chief of style" is retired.
+- One slogan at a time. The hero headline and "Your life is full by design." are the taglines; other headings say
+  plainly what the section is, and body copy is what a person would say about their own week.
+- Name the thing before calling it "it".
 - Calls to action say what happens: "Text Style Forage", "Ask about a retainer".
 - Prices and offers must match `AGENTS.md` and the structured data in `index.html`.
 - Never present the old placeholder testimonials, or any made-up client, as real.

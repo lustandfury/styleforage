@@ -17,6 +17,7 @@ import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { prefFromPath, useImagePref } from '../utils/imagePref';
+import { upcomingDay } from '../utils/upcomingDay';
 import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -70,8 +71,8 @@ function useAfterLoad(): boolean {
 }
 
 const RITUALS = [
-  { title: 'A clear sense of how you come across', body: 'It starts with where your work is going and the rooms you’ll be in. What still fits that stays; what doesn’t is replaced as the calendar calls for it.' },
-  { title: 'Planned ahead, every month', body: 'Connect your calendar once. We look ahead, and every decision is made and waiting before the week begins.' },
+  { title: 'A clear sense of how you come across', body: 'We start with where your work is going and the rooms you’ll be in. What still fits that picture stays; what doesn’t is replaced as the calendar calls for it.' },
+  { title: 'Planned ahead, every month', body: 'Style Forage looks ahead, so each week’s decisions are made and waiting before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
   { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Each is adapted from the same picture of you, so you’re recognisably yourself in all of them.' },
@@ -142,9 +143,8 @@ const Hero: React.FC = () => {
           <span className="hero-line block">Impeccably <Swap>{verb}</Swap></span>{' '}
           <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
-        <p className="hero-after mt-6 max-w-[36ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          <span className="block">Your chief of style, a text away.</span>{' '}
-          <span className="block text-balance">The right outfit for everything on your calendar.</span>
+        <p className="hero-after mt-6 max-w-[36ch] text-balance text-[17px] leading-[1.6] text-stone-700 md:text-lg">
+          Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
         </p>
         <div className="hero-after mt-8 max-w-xl">
           <HeroAsk>
@@ -162,6 +162,77 @@ const Hero: React.FC = () => {
       </div>
     </div>
   </section>
+  );
+};
+
+/** Days when what to wear carries more weight, in the reader's own terms */
+const MOMENTS = [
+  { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
+  { when: 'On camera', what: 'The photos will be online for years, and you picked the outfit that morning.' },
+  { when: 'On the road', what: 'Three cities, two client dinners, one carry-on.' },
+];
+
+/** How it works: steps 2 and 3 are shown in full by the two sections that follow (CheckIn, OnACall) */
+const STEPS = [
+  { title: 'Roz gets to know you', body: 'A call about your work and what’s coming up, then a look through your closet, in person if she can and by photo if not.' },
+  { title: 'Your month gets planned', body: 'Connect your calendar once. Each month you hear what to wear to each date, and you say yes or no.' },
+  { title: 'The big days get a call', body: 'For a pitch or a panel, you go through your options with Roz on video.' },
+];
+
+/**
+ * The problem first, then what Style Forage is: the reader needs both before the demos make sense (Dec 23 feedback).
+ * Both headings name the same day (utils/upcomingDay.ts): it "still isn't sorted", then with Style Forage it is.
+ */
+const Why: React.FC = () => {
+  const [day] = useState(() => upcomingDay());
+  return (
+    <section className={`${section} border-t border-stone-200`}>
+      <div className={wrap}>
+        <p className={eyebrow}>Before a big day</p>
+        <h2 className={`${h2} mt-4 max-w-[20ch] text-balance`}>A full closet, and nothing to wear on {day}.</h2>
+        <p className={`${lede} mt-5 max-w-[52ch]`}>
+          {day} has been on your calendar for months. The deck is done, the flights are booked, and what to wear still isn’t sorted.
+        </p>
+        <dl className="mt-12 grid divide-y divide-stone-200 border-y border-stone-200 md:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {MOMENTS.map((m) => (
+            <div key={m.when} className="py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
+              <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{m.when}</dt>
+              <dd className="mt-3 text-balance font-serif text-[1.4rem] font-medium leading-snug text-stone-900">{m.what}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={`${lede} mt-8 max-w-[56ch]`}>
+          Shopping on its own won’t fix it. You get more clothes, and the same question next week. What fixes it is someone who knows your closet and your calendar, deciding ahead of time.
+        </p>
+
+        <div id="how" className="mt-20 scroll-mt-28 md:mt-28">
+          <p className={eyebrow}>How it works</p>
+          <h2 className={`${h2} mt-4 max-w-[20ch] text-balance`}>With <span className="whitespace-nowrap">Style Forage,</span> {day} is already sorted.</h2>
+          <p className={`${lede} mt-5 max-w-[52ch]`}>
+            Roz, the stylist behind Style Forage, knows you, your closet and your calendar, and has your outfits decided before the day arrives. No makeover, and no new hobby.
+          </p>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-stone-900 pt-5">
+                <span className="font-serif text-[1.75rem] font-semibold leading-none text-gold-600" aria-hidden>{i + 1}</span>
+                <h3 className="mt-3 font-serif text-[1.5rem] font-semibold leading-tight text-stone-900">{s.title}</h3>
+                <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.6] text-stone-600">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className={`${lede} mt-10 max-w-[56ch]`}>
+            New pieces, tailoring and returns are taken care of, and you approve each cost first. On the day, you get dressed and go.
+          </p>
+          <p className="mt-6 text-[15px] text-stone-600">
+            Only one date on your mind?{' '}
+            <a href="/one-event" className="inline-flex items-center gap-1.5 py-2 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+              <span className="link-thread link-thread-rest">Start with one event</span>
+              <ArrowRight size={14} aria-hidden className="link-arrow" />
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -211,10 +282,10 @@ const CheckIn: React.FC = () => {
     <section id="checkin" className={`${section} scroll-mt-4 bg-sand-200`}>
       <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-20`}>
         <div>
-          <p className={eyebrow}>Your monthly plan</p>
-          <h2 className={`${h2} mt-4 max-w-[14ch]`}>Planned before you have to ask.</h2>
+          <p className={eyebrow}>Step 2 · Your monthly plan</p>
+          <h2 className={`${h2} mt-4 max-w-[14ch]`}>Your month’s outfits, decided in advance.</h2>
           <p className={`${lede} mt-5 max-w-[44ch]`}>
-            Connect your calendar once. Each month we look ahead and send you the plan: what to wear to each date, and what needs a tailor.
+            No more staring into the closet the night before. Roz texts you the month ahead: what to wear to each date, and what needs a tailor while there’s still time to book one.
           </p>
         </div>
         <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" aria-label="A sample monthly plan from Style Forage">
@@ -256,11 +327,11 @@ const OnACall: React.FC = () => (
   <section id="call" className={`${section} border-t border-stone-200`}>
     <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}>
       <div>
-        <p className={eyebrow}>Plan it together</p>
-        <h2 className={`${h2} mt-4`}>Hop on a call. Leave with it decided.</h2>
+        <p className={eyebrow}>Step 3 · The big days</p>
+        <h2 className={`${h2} mt-4 text-balance`}>Choose your outfit with Roz on a video call.</h2>
         <p className={`${lede} mt-6 max-w-[30rem]`}>
-          For a pitch, a panel or a first week, talk it through face to face. Say who&rsquo;ll be in the room and hold
-          things up to the camera. We decide what works, and anything missing is ordered to arrive before the day.
+          Some days need more than a text: a pitch, a panel, a first week. Tell Roz who&rsquo;ll be in the room and hold
+          your options up to the camera. You settle on the outfit together.
         </p>
         <ul className="mt-8 space-y-3 text-[15px] text-stone-700">
           {['Start from what you already own', 'See the whole outfit before you commit', 'Missing pieces ordered ahead, delivered before the date'].map((t) => (
@@ -289,7 +360,7 @@ const MORNING = {
   men: { src: '/images/morning-men.webp', position: '68% 40%' },
 };
 
-// How it works' list fills in by scrolling. Where the photo and list sit side by side, it follows the photo's foot
+// What's handled: its list fills in by scrolling. Where the photo and list sit side by side, it follows the photo's foot
 // between these two heights (shares of the screen); stacked, the list's own position from LIST_FROM
 const NOTE_LANDS = 1.08;
 const LIST_DONE = 0.92;
@@ -303,7 +374,7 @@ const LIST_FULL = (RITUALS.length - 0.5) / RITUALS.length;
  * (lg), the list then fills as the photo keeps rising; stacked, it follows its own position, so nothing plays off
  * screen. Reduced motion shows it all.
  */
-const How: React.FC = () => {
+const Handled: React.FC = () => {
   const morning = MORNING[useImagePref()];
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -355,7 +426,7 @@ const How: React.FC = () => {
     return start - LIST_FULL * (start - end) - top;
   };
   return (
-    <section ref={sectionRef} id="how" className={`${section} relative scroll-mt-4 border-t border-stone-200`}>
+    <section ref={sectionRef} id="handled" className={`${section} relative scroll-mt-4 border-t border-stone-200`}>
       {/* White marble behind the section, crumbling into grains as it scrolls away (MarbleBackdrop); the content after
           it is positioned, so it stays on top without a stacking context that would trap the fixed top bar */}
       <MarbleBackdrop sectionRef={sectionRef} past={pastList} />
@@ -364,11 +435,11 @@ const How: React.FC = () => {
           {/* As wide as its longest line, so the wash behind it (.marble-hush) leaves the rest of the stone alone */}
           <div className="marble-hush w-fit">
             {/* The deeper brand blue here: the label sits over the marble's veins (see --marble-strength) */}
-            <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>How it works</p>
+            <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>What’s handled</p>
             <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           </div>
           <p className={`${lede} marble-hush mt-6 md:mt-0`}>
-            Getting dressed shouldn&rsquo;t take any of it. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, today is already sorted.
+            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, today is already sorted.
           </p>
         </div>
 
@@ -439,9 +510,9 @@ const Pricing: React.FC = () => {
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
-      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Everything on your calendar&nbsp;&mdash; handled.</h2>
+      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Two ways to work with Style Forage.</h2>
       <p className={`${lede} mt-5 max-w-[48ch]`}>
-        One fee each quarter covers it all. Or start with a single event.
+        Evergreen is one fee each quarter for everything on your calendar. Or start with a single event.
       </p>
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
@@ -526,7 +597,7 @@ const Closing: React.FC = () => (
       <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
         What’s coming up for you?
       </h2>
-      <p className={`${lede} mt-5 max-w-[42ch]`}>Tell Style Forage. You’ll hear how we’d approach it before you pay anything.</p>
+      <p className={`${lede} mt-5 max-w-[42ch]`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach the day before you pay anything.</p>
       <div className="mt-8">
         <ClosingComposer buttonLabel="Text Style Forage" />
       </div>
@@ -552,7 +623,7 @@ const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
 const DESCRIPTION =
   'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
 // Link previews: the title matches the words on the share image (public/images/share-home.jpg)
-const SHARE_DESCRIPTION = 'Your chief of style, a text away. The right outfit for everything on your calendar.';
+const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
@@ -593,9 +664,10 @@ export const VariantD: React.FC = () => {
         <script type="application/ld+json">{FAQ_SCHEMA}</script>
       </Helmet>
       <Hero />
+      <Why />
       <CheckIn />
       <OnACall />
-      <How />
+      <Handled />
       <BehindStory />
       <Pricing />
       <Questions faqs={FAQS} />

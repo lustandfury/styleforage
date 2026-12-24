@@ -3,10 +3,10 @@ import { useReducedMotion } from './year/yearData';
 
 /**
  * A white marble behind a section (index.css: marble; textures from scripts/marble-texture.mjs), used by the home
- * page's How it works and, as `still`, by the footer and the Evergreen price panel: the same texture that never crumbles
+ * page's What's handled and, as `still`, by the footer and the Evergreen price panel: the same texture that never crumbles
  * and runs right to the bottom edge. A slab that fills the section and scrolls with it. At rest it is one plain CSS
  * background. As the section comes up the screen it is swapped for its two layers, which together look the same: the
- * clouding, and the veins on a canvas. From where the page says (`past`: on the home page, once How it works' list has
+ * clouding, and the veins on a canvas. From where the page says (`past`: on the home page, once What's handled list has
  * filled in), as it scrolls on, the veins break up into grains, a drifting patch at a time and roughly top to bottom,
  * and each grain flies outward and up and fades; the clouding fades out behind them. It follows the scroll, not a
  * clock, so scrolling back up puts the veins together again. Gone as the section's foot nears the top of the screen.

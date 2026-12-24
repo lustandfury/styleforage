@@ -228,7 +228,7 @@ async function main() {
         // replaces them when it starts: captured, they'd stay as a second, unstyled copy (card text and QR code in the
         // HTML crawlers read). The app draws its own when it runs.
         document.querySelectorAll('body > .membership-stage').forEach((el) => el.remove());
-        // The marble behind How it works is fetched only when the section nears the screen (MarbleBackdrop). Captured
+        // The marble behind What's handled is fetched only when the section nears the screen (MarbleBackdrop). Captured
         // with .is-ready, the HTML would fetch it with the first paint
         document.querySelectorAll('.marble.is-ready').forEach((el) => el.classList.remove('is-ready'));
         // Whether the hero asks "women or men?" depends on the visitor: index.html's pre-paint script decides on each load

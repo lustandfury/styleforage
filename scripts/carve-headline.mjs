@@ -65,7 +65,8 @@ const carve = `async ({ letters, box, marble, width }) => {
   const big = canvas(W, H), bx = big.getContext('2d');
   const img = bx.createImageData(W, H), px = img.data;
   const L = [-0.6, -0.72, 0.5], len = Math.hypot(...L);
-  const ramp = [[0, [82, 75, 68]], [0.3, [112, 105, 97]], [0.55, [160, 153, 145]], [1, [222, 217, 209]]];
+  // White marble, matte: neutral greys, never cream, and close enough together not to shine like metal
+  const ramp = [[0, [122, 122, 123]], [0.3, [160, 160, 161]], [0.55, [214, 214, 214]], [1, [253, 253, 253]]];
   const tone = (v) => {
     let i = 1; while (i < ramp.length - 1 && v > ramp[i][0]) i++;
     const [a0, c0] = ramp[i - 1], [a1, c1] = ramp[i], t = Math.min(1, Math.max(0, (v - a0) / (a1 - a0)));
@@ -83,7 +84,7 @@ const carve = `async ({ letters, box, marble, width }) => {
     }
     // the sharp edge of the cut: it catches light below and to the right, and darkens above and to the left
     const lip = Math.max(0, alpha(x - 3, y - 3) - cover), arris = Math.max(0, alpha(x + 2, y + 2) - cover);
-    const under = lip > arris ? [255, 255, 255] : [120, 112, 104];
+    const under = lip > arris ? [255, 255, 255] : [134, 134, 135];
     const edge = Math.max(lip, arris * 0.45) * (1 - cover);
     const total = cover + edge;
     if (total <= 0) continue;
