@@ -75,6 +75,25 @@ Rules:
 - Two-column sections use a 7/5 split (`grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`) with `gap-16` on desktop, stacked
   on phones.
 
+## Type
+
+Headings and short statements are Cormorant Garamond (`font-serif`); everything else is Inter. Pick a role below rather
+than a new size: a size or weight that isn't here makes a section look like it came from another site.
+
+| Role | Size, phone → `md` | Weight, line, tracking | Where |
+|---|---|---|---|
+| Hero headline | up to 88px | 600, 0.98, -0.02em | Once per page |
+| Statement | 44 → 80px (`clamp`) | 600, 0.98, -0.02em | "Your life is full by design." (76px at most) and the close. Nothing else comes near it |
+| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included. The one exception is About's, 38 → 52px |
+| Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
+| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps |
+| Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
+| List number | 24px, `text-[1.5rem]` | 600, 1 | 01, 02… beside row titles, in `gold-600` |
+| Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on. Regular weight, so it never reads as a heading |
+| Lede | 17 → 18px, the `lede` constant | 400, 1.6, `stone-600` | Under a section heading, and the section's closing line |
+| Body | 15–16px | 400, 1.6, `stone-600` | Lists, answers, cards. Text messages are 15px, `leading-snug`. A link in a sentence keeps its size, at 500 |
+| Label | 12px, uppercase; the `eyebrow` constant in blue | 600, 0.16em | Above headings; `stone-600` for labels inside a section |
+
 ## Shape and depth
 
 | Element | Radius | Shadow |
@@ -95,8 +114,8 @@ the photo so all of it fits on the screen. Keep the face and the outfit in the t
 
 The one exception is the home page's problem and How it works spread (`components/variants/Why.tsx`, Dec 24): from `lg`
 each photo fills 45% of the page, runs to the edge of the screen and is as tall as the words beside it, first right, then
-left; below `lg` it sits above the words, edge to edge. The words stay on `wrap`'s edges, and both headings go up to 72px
-from `xl`. The packed rail is black and white, warmed to the ink and `sand-50`, with a light grain that hides its small
+left; below `lg` it sits above the words, edge to edge. The words stay on `wrap`'s edges, in the usual sizes
+(see Type). The packed rail is black and white, warmed to the ink and `sand-50`, with a light grain that hides its small
 original; Roz's photo is in colour. Keep that turn if either photo is replaced: grey while it's a problem, colour once Roz is in it.
 
 ## Interaction states

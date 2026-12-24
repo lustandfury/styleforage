@@ -240,7 +240,7 @@ const FirstCall: React.FC = () => {
             </div>
           </div>
           <div className={`mt-6 border-t border-stone-200 pt-5 ${show(4)}`}>
-            <h3 className="font-serif text-[1.5rem] font-semibold leading-tight text-stone-900">After the call and your closet, Roz knows</h3>
+            <h3 className="text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">After the call and your closet, Roz knows</h3>
           </div>
           <dl className="mt-2 divide-y divide-stone-100">
             {FIRST_NOTES.map((n, i) => (
@@ -313,7 +313,7 @@ const CheckIn: React.FC = () => {
             ))}
           </ul>
           <div className={`mt-3 flex justify-end ${show(8)}`}>
-            <span className="rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[14px] text-white">Perfect. Yes to the knit.</span>
+            <span className="rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] leading-snug text-white">Perfect. Yes to the knit.</span>
           </div>
         </div>
       </div>

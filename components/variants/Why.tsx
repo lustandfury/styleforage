@@ -24,7 +24,7 @@ const ROZ = '/images/closet/roz-closet.webp';
 const TEXT = 'px-5 pb-20 pt-12 sm:px-8 md:pb-28 md:pt-16 lg:pt-28';
 const TEXT_LEFT = `${TEXT} lg:pr-14 xl:pr-[4.5rem] lg:pl-[calc(2.5rem+max(0px,(100%/0.55-1200px)/2))] xl:pl-[calc(2.5rem+max(0px,(100%/0.55-1360px)/2))] 2xl:pl-[calc(3rem+max(0px,(100%/0.55-1440px)/2))]`;
 const TEXT_RIGHT = `${TEXT} lg:pl-14 xl:pl-[4.5rem] lg:pr-[calc(2.5rem+max(0px,(100%/0.55-1200px)/2))] xl:pr-[calc(2.5rem+max(0px,(100%/0.55-1360px)/2))] 2xl:pr-[calc(3rem+max(0px,(100%/0.55-1440px)/2))]`;
-const heading = `${h2} mt-4 text-balance xl:text-[4.5rem] xl:leading-[1.02]`;
+const heading = `${h2} mt-4 text-balance`;
 
 /** Black and white until it is well on the screen, then colour, once. Already on screen, or reduced motion: just colour. */
 function useColourOnArrival(ref: React.RefObject<HTMLElement | null>): boolean {
@@ -79,15 +79,15 @@ export const Why: React.FC = () => {
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
             {day} has been on your calendar for months. The deck is done, the flights are booked, and what to wear still isn’t sorted.
           </p>
-          <dl className="mt-9 divide-y divide-stone-300 border-y border-stone-300 lg:mt-12">
+          <dl className="mt-12 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
             {MOMENTS.map((m) => (
               <div key={m.when} className="grid gap-2 py-[1.375rem] sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
                 <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{m.when}</dt>
-                <dd className="text-balance font-serif text-[1.5rem] font-semibold leading-[1.22] text-stone-900 xl:text-[1.6875rem]">{m.what}</dd>
+                <dd className="text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{m.what}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-8 max-w-[44ch] text-pretty font-serif text-[1.5625rem] font-medium leading-[1.3] text-stone-900 lg:mt-11 xl:text-[1.875rem]">
+          <p className="mt-8 max-w-[44ch] text-pretty font-serif text-[1.35rem] leading-snug text-stone-700 md:mt-10 md:text-[1.6rem]">
             Shopping on its own won’t fix it. You get more clothes, and the same question next week. What fixes it is someone who knows your closet and your calendar, deciding ahead of time.
           </p>
         </div>
@@ -117,11 +117,11 @@ export const Why: React.FC = () => {
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
             Roz, the stylist behind Style Forage, knows you, your closet and your calendar, and has your outfits decided before the day arrives. No makeover, and no new hobby.
           </p>
-          <ol className="mt-9 divide-y divide-stone-300 border-y border-stone-300 lg:mt-12">
+          <ol className="mt-12 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
             {STEPS.map((title, i) => (
-              <li key={title} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline pb-6 pt-2.5 md:grid-cols-[6rem_minmax(0,1fr)] md:pb-9 md:pt-2.5">
-                <span className="font-serif text-[3.25rem] font-semibold leading-[0.8] text-gold-600 md:text-[5.25rem]" aria-hidden>{i + 1}</span>
-                <h3 className="font-serif text-[1.625rem] font-semibold leading-[1.1] text-stone-900 md:text-[2.125rem]">{title}</h3>
+              <li key={title} className="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline pb-5 pt-3 md:grid-cols-[4.5rem_minmax(0,1fr)] md:pb-6 md:pt-3">
+                <span className="font-serif text-[2.5rem] font-semibold leading-none text-gold-600 md:text-[3.25rem]" aria-hidden>{i + 1}</span>
+                <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900 md:text-[1.9rem]">{title}</h3>
               </li>
             ))}
           </ol>
