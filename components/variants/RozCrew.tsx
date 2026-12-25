@@ -13,6 +13,7 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
  * the footer is talking about lights up in the mock: blue while the crew has it, gold once it is with Roz. The cards
  * take turns, one changing at a time, only while the row is on screen; reduced motion rests every card on Roz.
  * A line from Roz's video splits to the cards and carries the same status (CrewLine).
+ * On phones each card is one compact row (icon, name, job, status) without its mock, so the price below comes sooner.
  * On wider screens (768px+) the cards start as a layered stack, squared up with each card's top edge showing above the
  * one in front, and deal out into place front card first as the row scrolls into view (useCollectAndSpread's
  * 'layered' stack); scrolling back up gathers them again.
@@ -139,7 +140,7 @@ const CREW = [
   },
   {
     role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, Icon: Shirt,
-    status: [['Checking the dress code for the awards', [1]], ['Lisbon added to March', [2]], ['Roz is choosing your awards outfit', [1]]],
+    status: [['Checking the awards dress code', [1]], ['Lisbon added to March', [2]], ['Roz is choosing your awards outfit', [1]]],
   },
   {
     role: 'Concierge', job: 'Orders and tailoring', Mock: ConciergeMock, Icon: Package,
@@ -150,11 +151,13 @@ const CREW = [
 /** One card changes every TURN ms, so with three cards each line holds for about five seconds */
 const TURN = 1700;
 
+/** On phones the icon stands to the left of the card's two lines */
+const ICON_PLACE = 'max-md:col-start-1 max-md:row-span-2 max-md:row-start-1';
 const StatusIcon: React.FC<{ state: number; Icon: typeof Search }> = ({ state, Icon }) => {
-  if (state === WITH_ROZ) return <RozAvatar className="crew-in h-8 w-8 ring-[1.5px] ring-gold-400 ring-offset-[1.5px]" />;
+  if (state === WITH_ROZ) return <RozAvatar className={cn('crew-in h-8 w-8 ring-[1.5px] ring-gold-400 ring-offset-[1.5px]', ICON_PLACE)} />;
   const done = state === 1;
   return (
-    <span className={cn('crew-in relative grid h-8 w-8 shrink-0 place-items-center rounded-full', done ? 'bg-brand-600 text-white' : 'bg-brand-100 text-brand-600')}>
+    <span className={cn('crew-in relative grid h-8 w-8 shrink-0 place-items-center rounded-full', ICON_PLACE, done ? 'bg-brand-600 text-white' : 'bg-brand-100 text-brand-600')}>
       {done ? <Check className="h-4 w-4" strokeWidth={2.4} /> : <Icon className="h-4 w-4" />}
       {!done && <span className="crew-ring absolute -inset-[3px] rounded-full border-[1.5px] border-brand-100 border-t-brand-600" />}
     </span>
@@ -197,7 +200,7 @@ export const RozCrew: React.FC = () => {
           A small AI crew takes care of the legwork. The decisions stay with Roz.
         </p>
       </div>
-      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] grid-cols-1 gap-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-5rem))] xl:w-[min(1240px,calc(100vw-5rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:mt-14 lg:max-w-none lg:grid-cols-3 lg:gap-5">
+      <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] grid-cols-1 gap-4 max-md:mt-6 max-md:gap-2.5 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-5rem))] xl:w-[min(1240px,calc(100vw-5rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:mt-14 lg:max-w-none lg:grid-cols-3 lg:gap-5">
         {CREW.map(({ role, job, Mock, Icon, status }, i) => {
           const state = states[i];
           const [line, rows] = status[state];
@@ -205,7 +208,7 @@ export const RozCrew: React.FC = () => {
             <li
               key={role}
               data-spread-card
-              className="group/card relative flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform"
+              className="group/card relative flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform max-md:grid max-md:grid-cols-[2rem_minmax(0,1fr)] max-md:items-center max-md:gap-x-3.5 max-md:gap-y-1 max-md:px-4 max-md:py-3"
               style={{ transformOrigin: '50% 0%' }}
             >
               {/* Where the line joins the card; shows once the line and the card are both in place */}
@@ -216,16 +219,16 @@ export const RozCrew: React.FC = () => {
                   state === WITH_ROZ ? 'bg-gold-400' : 'bg-stone-300',
                 )}
               />
-              <div className="mb-3 px-1">
-                <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900">{role}</h3>
-                <p className="mt-1 text-[12.5px] text-stone-500">{job}</p>
+              <div className="mb-3 px-1 max-md:col-start-2 max-md:mb-0 max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-3 max-md:px-0 max-[359px]:gap-2">
+                <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900 max-md:text-[1.25rem]">{role}</h3>
+                <p className="mt-1 text-[12.5px] text-stone-500 max-md:mt-0 max-md:whitespace-nowrap max-md:text-[12px] max-[359px]:text-[11px]">{job}</p>
               </div>
-              <div className="flex flex-1 flex-col [&>div]:flex-1" aria-hidden>
+              <div className="flex flex-1 flex-col max-md:hidden [&>div]:flex-1" aria-hidden>
                 <Mock lit={{ rows, roz: state === WITH_ROZ }} />
               </div>
-              <div key={state} className="flex min-h-[50px] items-center gap-2.5 px-1.5 pt-3.5" aria-hidden>
+              <div key={state} className="flex min-h-[50px] items-center gap-2.5 px-1.5 pt-3.5 max-md:contents" aria-hidden>
                 <StatusIcon state={state} Icon={Icon} />
-                <p className="crew-in text-[13px] font-medium leading-snug text-stone-900">{line}</p>
+                <p className="crew-in text-[13px] font-medium leading-snug text-stone-900 max-md:col-start-2 max-[359px]:text-[12px]">{line}</p>
               </div>
             </li>
           );

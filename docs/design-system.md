@@ -244,6 +244,8 @@ Other rules:
   a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The row the footer names lights
   up at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
   line holds for about five; it runs only while the section is on screen, and reduced motion rests every card on Roz.
+  Below 768px each card is one compact row, icon, name, job and status, with no mock (Dec 25): the full cards put the price a
+  screen further down. Keep every status short enough for one line at 320px, or the card changes height as it steps.
 - One hairline joins Roz to the crew cards (`components/variants/CrewLine.tsx`): from the foot of her video on
   desktop, from its left side and down the margin past her story when stacked. It draws down with the scroll and stays attached while the cards
   deal out. A blue glint runs down when a card starts a job and a gold one runs up when it reaches Roz; that card's
