@@ -30,7 +30,7 @@ Run through this for every new or changed element. None of it should need to be 
 - [ ] **Motion.** Uses the house easing and durations, and has a reduced-motion version that shows the finished
       state.
 - [ ] **Widths.** Checked at 390px (phone), 768px and 1280px or wider.
-- [ ] **Copy.** Follows [Voice and copy](#voice-and-copy); prices match the current offers in `AGENTS.md`.
+- [ ] **Copy.** Follows the [writing style](writing-style.md); prices match the current offers in `AGENTS.md`.
 - [ ] **Build.** `npx vite build` passes.
 
 ## Colour
@@ -380,35 +380,23 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 
 ## Voice and copy
 
-- Style Forage is the brand and the subject ("Style Forage plans it"); Roz is the stylist behind it.
-- Short, calm, specific. Sentence case. No exclamation marks.
-- Curly apostrophes and quotes (’ “ ”) in page copy.
+How Style Forage sounds, the words to use and avoid, and the checks for a line are in
+[writing-style.md](writing-style.md). Read it before changing any words. What's left here is how the copy is built:
+
 - The home page takes a reader from the problem to the offer (Dec 23): the hero's second line says what
   Style Forage does; then the problem and its stakes in moments they recognise, then how it works (three steps), before
-  any demo. A new product like this can't open the way a familiar one would.
+  any demo.
 - The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
   number one and skip another. From `lg` they alternate sides. Every sample (texts, notes, plan, call, morning note) comes in
   two, for the Women / Men switch: `data/sampleClients.ts`, one client a side. Each side is one story: what Roz learns in
   step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
 - Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
   two in a row weaken both.
-- Roz writes as if she knows the client's wardrobe by heart: which piece, whose it is, what was done to it ("just hemmed").
-  She works from what she recorded in step 1, so never as if she can see into the closet (no "at the back, behind the
-  shirts"). When she answers what to wear, she sends an outfit card with every piece on it, shoes included.
-  Brands come from the client profile (Theory, Suitsupply, Vince, Frame;
-  `strategy/icp-long-hours-professionals.md`), two at most in one text, or it reads as an ad. Never put a brand on a piece
-  the photo or thumbnails beside it show, as those are other makers'.
-- In any list of occasions a new role goes last: the hero's tabs, the message box's examples and questions, the moments,
+- A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
   the welcome's photos, the One event page.
 - The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
   same one in both: One event needs that much notice, so never name tomorrow.
-- State the stakes, never a judgment of the reader (no "people will size you up"). "Chief of style" is retired.
-- One slogan at a time. The hero headline and "Your life is full by design." are the taglines; other headings say
-  plainly what the section is, and body copy is what a person would say about their own week.
-- Name the thing before calling it "it".
-- Calls to action say what happens: "Text Style Forage", "Ask about a retainer".
 - Prices and offers must match `AGENTS.md` and the structured data in `index.html`.
-- Never present the old placeholder testimonials, or any made-up client, as real.
 
 ## Accessibility basics
 

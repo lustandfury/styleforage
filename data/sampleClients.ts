@@ -4,7 +4,7 @@ import type { ImagePref } from '../utils/imagePref';
 /**
  * The two sample clients behind the page's texts, notes and plans, one for each side of the Women / Men switch. Each is
  * one person's story from top to bottom (what they own in step 1 is what Roz uses in step 2), so change a side as a whole.
- * Voice and brand rules: docs/design-system.md, "Voice and copy". The hero's own texts are in HeroBubble.tsx.
+ * Voice and brand rules: docs/writing-style.md. The hero's own texts are in HeroBubble.tsx.
  */
 interface SampleClient {
   /** Late-night texts over the packed closet; "What do I wear on {day}?" follows them (Why.tsx) */
