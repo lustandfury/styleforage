@@ -68,7 +68,7 @@ you up" is a threat.
   the previous section doesn't count. If you can't put your finger on the word, name the thing instead.
 - The same goes for any phrase that leans on something the page hasn't said, such as "the same question" or "in that room".
   Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
-  next week", but "Another shopping trip gives you more clothes. You still have to work out what to wear."
+  next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Overviews are titles only. Details go in the section that shows them.
@@ -102,6 +102,7 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 | Say | Not | Why |
 | --- | --- | --- |
 | what to wear, outfits | looks, styling | Stylist jargon. "Stylist" is fine as Roz's job. |
+| clothes for what you buy, an outfit for what you wear to something | the two as if they were the same | The difference is what Roz is for. |
 | how you come across | how you look | The client is thinking about the room, not the clothes. |
 | Evergreen, one event | the retainer, the membership, a subscription, a tier | They describe the billing, or sound like software. |
 | preferred pricing | discount | Cheapens it. |
