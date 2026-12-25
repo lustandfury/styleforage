@@ -339,9 +339,12 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 | Part | Pattern |
 | --- | --- |
 | Question | A text from Roz: the same white bubble as over the hero photo (`rounded-2xl rounded-bl-sm`, her photo, "Roz now"), with a `stone-200` border and 17px words, because it sits on the page and not on a photo |
-| Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 200px tall, 224px from 640px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
+| Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 176 to 320px tall on phones, taking the spare height of the screen, 224px from 768px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
 - When: until they choose, here or with the switch in the top bar. No Close: they can scroll on.
+- On phones (below 768px) the hero's words and the question or message box fill the first screen (`100svh`, the height with the
+  browser's bars showing), and the photo starts below it. Spare height goes to the two photo buttons first, then evenly above
+  and below the words, so the question or the box always sits at the foot. On the smallest phones it grows past the screen.
 - The two ticks ("Every message read by a real stylist", "Nothing to pay until your plan is confirmed") belong to the message
   box and show only with it, so nothing competes with the two answers.
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at

@@ -106,7 +106,7 @@ export const HeroAsk: React.FC<{ children: React.ReactNode }> = ({ children }) =
             return (
               <button key={id} type="button" aria-pressed={on} onClick={() => { if (!picked) chooseImagePref(id); }}
                 className={cn(
-                  'hero-ask-answer group relative h-50 cursor-pointer overflow-hidden rounded-2xl bg-stone-200 text-left text-white transition-opacity duration-200 sm:h-56',
+                  'hero-ask-answer group relative h-[clamp(11rem,calc(100svh-30rem),20rem)] cursor-pointer overflow-hidden rounded-2xl bg-stone-200 text-left text-white transition-opacity duration-200 md:h-56',
                   on && 'ring-2 ring-brand-600 ring-offset-2',
                   picked && !on && 'opacity-50',
                 )}>

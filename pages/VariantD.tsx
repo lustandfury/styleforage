@@ -133,8 +133,11 @@ const Hero: React.FC = () => {
     {/* The headline fades up with the slideshow, then everything else follows
         (index.css: hero-line, hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
-      <div data-hero-copy className="min-w-0">
-        <p className={cn(eyebrow, 'hero-after text-stone-600')}>
+      {/* Phones: this fills the first screen (6rem is the section's top padding), so the photo starts below it. svh: the
+          height with the browser's bars showing. Spare height goes to the two photo buttons first (HeroAsk), then evenly
+          above and below the words, so the question or the message box always sits at the foot of the screen */}
+      <div data-hero-copy className="min-w-0 max-md:flex max-md:min-h-[calc(100svh-6rem)] max-md:flex-col max-md:pb-6">
+        <p className={cn(eyebrow, 'hero-after text-stone-600 max-md:mt-auto')}>
           {/* Phones: the places on their own line, without the dot */}
           Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
@@ -143,7 +146,7 @@ const Hero: React.FC = () => {
           <span className="hero-line block">Impeccably <Swap>{verb}</Swap></span>{' '}
           <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
-        <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
+        <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 max-md:mb-auto md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
         </p>
         <div className="hero-after mt-8">
