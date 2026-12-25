@@ -176,7 +176,7 @@ export const Contact: React.FC = () => {
           <h2 className="mt-4 max-w-[18ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">
             Tell Roz what’s coming up.
           </h2>
-          <p className={`${lede} mt-4 max-w-[44ch]`}>You’ll hear how she’d approach it before you pay anything.</p>
+          <p className={`${lede} mt-4 max-w-[44ch]`}>Send the date and the occasion. You’ll hear how Roz would approach it before you pay anything.</p>
           <div className="mt-8">
             <ClosingComposer buttonLabel="Text Style Forage" />
           </div>

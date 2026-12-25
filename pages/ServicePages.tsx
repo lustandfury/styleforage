@@ -272,17 +272,17 @@ const RETAINER_SUMMARY =
 
 const RETAINER_INCLUDED = [
   { title: 'How you want to come across', body: 'First, the thinking: where your work is going, the rooms you’ll be in and what you want people to take away. Everything else follows from it.' },
-  { title: 'A wardrobe for where you’re headed', body: 'What still fits that picture stays; what doesn’t is replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
-  { title: 'Planned from your calendar', body: 'Connect it once. We look ahead each month, and every decision is made before the week begins.' },
+  { title: 'A wardrobe for where you’re headed', body: 'Clothes that still suit your work stay, and the rest are replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
+  { title: 'Planned from your calendar', body: 'Connect your calendar once. We look ahead each month, and every decision is made before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations are arranged for you. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
 const RETAINER_STEPS = [
-  { title: 'Your first text', body: 'Tell Roz what’s coming up. You’ll hear how she’d approach it before you pay anything.' },
+  { title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, you share photos of your wardrobe.' },
-  { title: 'We look ahead each month', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
+  { title: 'Your month gets planned', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
   { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background, with every cost approved by you.' },
 ];
@@ -375,11 +375,11 @@ export const WardrobeRetainer: React.FC = () => {
           <div className="mt-8 space-y-4 md:mt-2">
             <p className={`${lede} max-w-[52ch]`}>
               A new title, a first podcast, a board seat, a round to raise. How you come across matters more than it used
-              to, and your days are already spoken for. You’d rather decide it once, with someone who knows, than work it
-              out again in front of the closet every morning.
+              to, and your days are already spoken for. You’d rather settle what to wear ahead of time, with
+              someone who knows, than work it out in front of the closet every morning.
             </p>
             <p className={`${lede} max-w-[52ch]`}>
-              You already pay people to look after parts of your life; this is the most visible one. It’s built for people
+              You already pay people to look after parts of your life; this is the most visible one. Evergreen is built for people
               in tech, finance, law, consulting and medicine, and works the same way for men and women.
             </p>
           </div>
@@ -462,7 +462,7 @@ export const WardrobeRetainer: React.FC = () => {
 
       <AboutRoz />
       <Questions faqs={RETAINER_FAQS} className="border-t border-stone-200 bg-white" />
-      <Closing title="What’s coming up for you?" body="Tell Style Forage. You’ll hear how we’d approach it before you pay anything." />
+      <Closing title="What’s coming up for you?" body="Send the next date on your calendar. You’ll hear how Roz would approach it before you pay anything." />
       <Foot />
       <StickyCta heroId="retainer-hero" />
     </div>
@@ -508,7 +508,7 @@ const EVENT_FAQS: Faq[] = [
 
 const EVENT_SUMMARY =
   `Help from Roz, a personal stylist, for one high-visibility moment: a talk, a podcast or video appearance, an ` +
-  `interview, a first week in a new role. She works out how you should come across in that room, puts together one to ` +
+  `interview, a first week in a new role. She works out how you want to come across, puts together one to ` +
   `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
   `online, ready in 24 to 48 hours.`;
 
@@ -524,7 +524,7 @@ const OCCASIONS = [
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Share a few photos of what you own, or talk it through on a quick call, so she builds from your wardrobe.' },
-  { title: 'Get the plan', body: 'How to come across, and one to three outfits to do it, within 24 to 48 hours. Anything missing is priced for your approval.' },
+  { title: 'Get the plan', body: 'How to come across, and one to three outfits to match, within 24 to 48 hours. Anything missing is priced for your approval.' },
   { title: 'Wear it', body: 'Anything ordered, returned or altered is handled for you.' },
 ];
 
@@ -611,7 +611,7 @@ export const EventStyling: React.FC = () => {
             <Ticks
               className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
               items={[
-                'How to come across in that room, decided with you',
+                'How you want to come across, decided with you',
                 'One to three outfits, from your closet first',
                 'Anything missing priced for your approval, then ordered',
                 'Returns and alterations handled',
@@ -632,7 +632,7 @@ export const EventStyling: React.FC = () => {
 
       <AboutRoz />
       <Questions faqs={EVENT_FAQS} className="border-t border-stone-200 bg-white" />
-      <Closing title="What’s coming up?" body="Tell Roz about it. You’ll hear how she’d approach it before you pay anything." />
+      <Closing title="What’s coming up?" body="Send the date and the occasion. You’ll hear how Roz would approach it before you pay anything." />
       <Foot />
       <StickyCta heroId="event-hero" />
     </div>

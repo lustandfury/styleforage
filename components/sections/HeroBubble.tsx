@@ -36,7 +36,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold text-stone-900">Fitting with Roz</span>
-              <span className="block text-[12px] text-stone-500">4:30 pm<span className="max-[359px]:hidden"> · 45 min</span><span className="max-sm:hidden"> · Queen St W</span></span>
+              <span className="block text-[12px] text-stone-500">4:30 PM<span className="max-[359px]:hidden"> · 45 min</span><span className="max-sm:hidden"> · Queen St W</span></span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-brand">
               <CalendarPlus className="h-3.5 w-3.5" aria-hidden /> Add

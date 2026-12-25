@@ -73,8 +73,8 @@ you up" is a threat.
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Overviews are titles only. Details go in the section that shows them.
 - Buttons say what happens next: "Text Style Forage", "Ask about Evergreen", "Start with one event".
-- Near a button, reassure in the same words every time: "You'll hear how Roz would approach it before you pay anything."
-  (**Proposed**: the site has several versions of this line.)
+- Near a button, reassure in the same words every time: "You’ll hear how Roz would approach it before you pay anything."
+  The sentence before must say what "it" is: "Send the date and the occasion."
 - In a list of occasions, a new role goes last. Lead with work moments; trips and gifts belong too. Weddings and personal
   events can appear lower down.
 
@@ -133,9 +133,9 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - No em dashes. Use a full stop, a comma or a colon. (**Proposed**)
 - Curly quotes and apostrophes (’ “ ”) in page copy.
 - A heading that's a full thought ends with a full stop. Labels and list titles don't. (**Proposed**)
-- Canadian spelling: grey, colour, favourite, jewellery, and "recognize" with a z. (**Proposed**)
+- Canadian spelling: grey, colour, favourite, jewellery, and "recognize" with a z.
 - Spell out one to nine; use numerals from 10, and always for prices, sizes, dates and times. (**Proposed**)
-- Money: "$1,500 a quarter", not "$1,500/qtr". Times: "4:30 PM", as a phone shows them. (**Proposed**)
+- Money: "$1,500 a quarter", not "$1,500/qtr". Times: "4:30 PM", as a phone shows them.
 - "Style Forage" is two words. "Evergreen" always has a capital. "One event" has one only as a label or at the start of a
   sentence: "Start with one event".
 

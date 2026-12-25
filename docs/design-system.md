@@ -279,7 +279,7 @@ The name and the mark appear together in one arrangement only, the one in the si
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
   (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address

@@ -72,11 +72,11 @@ function useAfterLoad(): boolean {
 }
 
 const RITUALS = [
-  { title: 'A clear sense of how you come across', body: 'We start with where your work is going and the rooms you’ll be in. What still fits that picture stays; what doesn’t is replaced as the calendar calls for it.' },
+  { title: 'A clear sense of how you come across', body: 'We start with where your work is going and the rooms you’ll be in. Clothes that suit where you’re headed stay, and the rest are replaced as your calendar needs.' },
   { title: 'Planned ahead, every month', body: 'Style Forage looks ahead, so each week’s decisions are made and waiting before the week begins.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
   { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
-  { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Each is adapted from the same picture of you, so you’re recognisably yourself in all of them.' },
+  { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Every outfit starts from how you want to come across, so you’re recognizably yourself in all of them.' },
 ];
 
 const FAQS = [
@@ -403,7 +403,7 @@ const Handled: React.FC = () => {
             <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           </div>
           <p className={`${lede} marble-hush mt-6 md:mt-0`}>
-            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, today is already sorted.
+            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, you know what you&rsquo;re wearing.
           </p>
         </div>
 
@@ -486,7 +486,7 @@ const Pricing: React.FC = () => {
         <article ref={panelRef} className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-white p-6 text-stone-900 shadow-xl md:p-10">
           {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Ongoing wardrobe care for the year.</p>
+          <p className="mt-2 text-balance text-[16px] leading-[1.55] text-stone-600">Everything on your calendar, planned ahead.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-stone-600">a quarter</span>
@@ -529,7 +529,7 @@ const Pricing: React.FC = () => {
           </p>
           <p className="mt-2 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
-            {['How to come across in that room, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready in 24 to 48 hours'].map((item) => (
+            {['How you want to come across, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready in 24 to 48 hours'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
@@ -560,7 +560,7 @@ const Closing: React.FC = () => (
       <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
         What’s coming up for you?
       </h2>
-      <p className={`${lede} mt-5 max-w-[42ch]`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach the day before you pay anything.</p>
+      <p className={`${lede} mt-5 max-w-[42ch]`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach it before you pay anything.</p>
       <div className="mt-8">
         <ClosingComposer buttonLabel="Text Style Forage" />
       </div>
