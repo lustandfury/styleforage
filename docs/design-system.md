@@ -86,7 +86,7 @@ than a new size: a size or weight that isn't here makes a section look like it c
 | Statement | 44 → 80px (`clamp`) | 600, 0.98, -0.02em | "Your life is full by design." (76px at most) and the close. Nothing else comes near it |
 | Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included |
 | Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
-| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip) |
+| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip). Evergreen's name on its price panels is larger, 36 → 40px, so its leaves read (`EvergreenName`) |
 | Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
 | List number | 24px, `text-[1.5rem]` | 600, 1 | 01, 02… beside row titles, in `gold-600` |
 | Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on. Regular weight, so it never reads as a heading |
@@ -286,6 +286,11 @@ The name and the mark appear together in one arrangement only, the one in the si
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
+- `EvergreenName` (`components/variants/EvergreenName.tsx`): "Evergreen" with a small branch and two leaves growing out of its last n,
+  for the name on the price panels (home page and `/evergreen`). The leaves are the logo's, solid because its fine lines
+  vanish at this size, and in the text's own colour, so they read as part of the word: never green, blue or gold. It fits
+  Cormorant Garamond 600 with no letter-spacing, at 36px or larger; smaller, the leaves look like an apostrophe. In a
+  sentence, a menu or a label, Evergreen is just text.
 - `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup

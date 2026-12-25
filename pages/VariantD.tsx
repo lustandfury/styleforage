@@ -14,6 +14,7 @@ import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { ClientQuote } from '../components/variants/ClientQuote';
+import { EvergreenName } from '../components/variants/EvergreenName';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { scrollProgress, scrollSpan, stepIn, useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
@@ -492,7 +493,7 @@ const Pricing: React.FC = () => {
         <div className={`membership-feature platinum quiet land-settle flex`}>
         <article ref={panelRef} className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-white p-6 text-stone-900 shadow-xl md:p-10">
           {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
-          <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
+          <h3 className="font-serif text-[2.25rem] font-semibold leading-tight md:text-[2.5rem]"><EvergreenName /></h3>
           <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-stone-600">Everything on your calendar planned ahead, and a closet that works on the days in between.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>

@@ -8,6 +8,7 @@ import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { FoundingRate } from '../components/variants/FoundingRate';
+import { EvergreenName } from '../components/variants/EvergreenName';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CalendarSynced, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
@@ -437,7 +438,7 @@ export const WardrobeRetainer: React.FC = () => {
             </p>
           </div>
           <article className="mt-10 rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 shadow-xl md:mt-0 md:p-10">
-            <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
+            <h3 className="font-serif text-[2.25rem] font-semibold leading-tight md:text-[2.5rem]"><EvergreenName /></h3>
             <p className="mt-6 flex items-baseline gap-2">
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
               <span className="text-[15px] text-stone-500">a quarter</span>
