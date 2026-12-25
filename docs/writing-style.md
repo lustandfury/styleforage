@@ -28,6 +28,9 @@ makeover. They want the thinking done and the decision made.
 - Most have never hired a stylist, so don't assume they know what this is. A page takes them through five steps: they notice
   the problem, see why shopping won't fix it, understand what this is, trust Roz, and know what to do next. Every section
   should move them one step.
+- What they're hiring is an expert, not a reminder service (Dec 25). Getting an outfit right means knowing what suits them,
+  what's in style, what the occasion calls for and where to find it. Knowing their closet and calendar is only part of that,
+  so never let it stand for the whole job.
 
 ## The voice
 
@@ -100,7 +103,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 | preferred pricing | discount | Cheapens it. |
 | You'll hear how Roz would approach it | free, free trial, free consultation | Sounds like a trial, not a person. |
 | plans ahead, connect your calendar once | check-in, send us your dates | Style Forage does the asking. |
-| a plain fact | on trend, must-have, curated, elevate, effortless, seamless | Could be about anyone. (All but "on trend" are **Proposed**.) |
+| in style | on trend, fashionista | Roz knows fashion, but the client is hiring her judgment. |
+| a plain fact | must-have, curated, elevate, effortless, seamless | Could be about anyone. (**Proposed**) |
 
 "Chief of style" is retired.
 

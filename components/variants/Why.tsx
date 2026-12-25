@@ -107,9 +107,10 @@ export const Why: React.FC = () => {
               </div>
             ))}
           </dl>
-          <p className="mt-8 max-w-[44ch] text-pretty font-serif text-[1.35rem] leading-snug text-stone-700 md:mt-10 md:text-[1.6rem]">
-            Shopping on its own won’t fix it. You get more clothes, and the same question next week. What fixes it is someone who knows your closet and your calendar, deciding ahead of time.
-          </p>
+          <div className="mt-8 max-w-[44ch] space-y-4 text-pretty font-serif text-[1.35rem] leading-snug text-stone-700 md:mt-10 md:text-[1.6rem]">
+            <p>Shopping on its own won’t fix it. You get more clothes, and the same question next week.</p>
+            <p>Getting the outfit right means knowing what suits you, what’s in style, what each date on your calendar calls for, and where to find it all. That’s a job in itself, and it takes an expert who knows you.</p>
+          </div>
         </div>
       </section>
 
