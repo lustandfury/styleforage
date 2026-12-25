@@ -184,7 +184,7 @@ const whenFor = (occasion: string) => {
   return SAYS_WHEN.test(occasion) ? null : when;
 };
 
-const OCCASIONS = ['A talk, a panel or a podcast', 'An interview', 'A new role', 'A board or client meeting', 'A few things in the months ahead', 'A gift for someone'];
+const OCCASIONS = ['A talk, a panel or a podcast', 'An interview', 'A board or client meeting', 'A few things in the months ahead', 'A gift for someone', 'A new role'];
 
 interface Props {
   open: boolean;

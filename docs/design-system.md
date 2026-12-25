@@ -172,7 +172,7 @@ Other rules:
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next.",
   and from the first slide change what for follows the slideshow beside it ("for the keynote.", "for the work trip.",
-  and "for the new role." once the slides come round, or if that tab is tapped). On the gifts slide it reads
+  and "for the new role." last, or as soon as that tab is tapped). On the gifts slide it reads
   "Impeccably chosen" / "client gifts.", since gifts aren't worn. Each set must fit its line at every width. The words
   that change fade in over 0.65s, as the photo does (`hero-swap`), and the slideshow runs while any of the hero is on
   screen, because stacked the photo starts below the headline. Reduced motion stops the slides, so the headline stays on
@@ -342,6 +342,8 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 | Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 200px tall, 224px from 640px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
 - When: until they choose, here or with the switch in the top bar. No Close: they can scroll on.
+- The two ticks ("Every message read by a real stylist", "Nothing to pay until your plan is confirmed") belong to the message
+  box and show only with it, so nothing competes with the two answers.
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at
   15px over two white 56px pills, each with a round photo of the face. The chosen one turns brand blue with a tick, then
   the usual pill takes their place. The page holds still under them while the hero changes out of sight.
@@ -383,7 +385,13 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
   any demo. A new product like this can't open the way a familiar one would.
 - The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
   number one and skip another. From `lg` they alternate sides. The samples tell one client's story: what Roz learns in
-  step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
+  step 1 (the dates, the navy Theory suit, the missing knit) is what step 2's plan uses, so change them together.
+- Roz writes as if she knows the client's closet by heart: which piece, whose it is, where it hangs, what was done to it
+  ("the navy trousers we had hemmed"). Brands come from the client profile (Theory, Suitsupply, Vince, Frame;
+  `strategy/icp-long-hours-professionals.md`), two at most in one text, or it reads as an ad. Never put a brand on a piece
+  the photo or thumbnails beside it show, as those are other makers'.
+- In any list of occasions a new role goes last: the hero's tabs, the message box's examples and questions, the moments,
+  the welcome's photos, the One event page.
 - The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
   same one in both: One event needs that much notice, so never name tomorrow.
 - State the stakes, never a judgment of the reader (no "people will size you up"). "Chief of style" is retired.

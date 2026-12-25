@@ -21,12 +21,13 @@ const Thumbs: React.FC<{ pieces: Piece[]; className?: string }> = ({ pieces, cla
   </span>
 );
 
-/** What Roz sends, by occasion. Links are illustrations, not live. */
+/** What Roz sends, by occasion. Links are illustrations, not live. She names pieces she knows they own; a brand only goes on
+ *  something the photo and thumbnails don't show, as those are other makers' */
 function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: string; attachment: React.ReactNode } {
   switch (kind) {
     case 'Keynote':
       return {
-        text: 'Your keynote is three weeks out. I’ve booked your fitting for the blazer.',
+        text: `Keynote in three weeks: I’ve booked the hem on your brown trousers. Bring the ${men ? 'Suitsupply loafers' : 'Vince heels'}.`,
         attachment: (
           <span className="flex items-center gap-3">
             <span className="w-11 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-white text-center">
@@ -35,7 +36,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold text-stone-900">Fitting with Roz</span>
-              <span className="block text-[12px] text-stone-500">4:30 pm · 45 min · Queen St W</span>
+              <span className="block text-[12px] text-stone-500">4:30 pm<span className="max-[359px]:hidden"> · 45 min</span><span className="max-sm:hidden"> · Queen St W</span></span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-brand">
               <CalendarPlus className="h-3.5 w-3.5" aria-hidden /> Add
@@ -45,13 +46,13 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
       };
     case 'Trip':
       return {
-        text: 'Your New York trip is packed: two days of meetings and the client dinner, one carry-on.',
+        text: 'New York is packed in one carry-on. No Frame jeans this time: the client dinner is dressy.',
         attachment: (
           <span className="flex items-center gap-3">
             <Thumbs pieces={pieces.slice(0, 3)} className="shrink-0" />
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold text-stone-900">{men ? 'New York · 4 outfits' : 'New York · 5 outfits'}</span>
-              <span className="block text-[12px] text-stone-500">styleforage.com/lookbook</span>
+              <span className="block truncate text-[12px] text-stone-500">Your lookbook</span>
             </span>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-stone-400" aria-hidden />
           </span>
@@ -59,7 +60,7 @@ function content(kind: BubbleKind, men: boolean, pieces: Piece[]): { text: strin
       };
     case 'New role':
       return {
-        text: men ? 'For your first day, start with the overcoat you own. Two pieces to add:' : 'For your first day, start with the suit you own. Two pieces to add:',
+        text: `Day one: ${men ? 'the grey overcoat and your Theory trousers' : 'the taupe blazer and your Vince loafers'}. Two pieces to add:`,
         attachment: (
           <span className="flex items-center gap-3">
             <Thumbs pieces={pieces.slice(1, 3)} className="shrink-0" />
@@ -150,7 +151,7 @@ export const HeroBubble: React.FC<{ kind: BubbleKind; men: boolean; pieces: Piec
                 <span className="font-semibold text-stone-900">Roz</span>
                 <span className="text-stone-400">now</span>
               </p>
-              <p className="mt-0.5 text-[14px] leading-snug text-stone-800">{text}</p>
+              <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-800">{text}</p>
               <div className="mt-2.5 rounded-xl border border-stone-200 bg-stone-50 p-2.5">{attachment}</div>
             </div>
           </div>

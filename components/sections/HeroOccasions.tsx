@@ -33,16 +33,6 @@ const ALL_EXAMPLES = [
     menPieces: mensTripPieces,
   },
   {
-    name: 'New role', occasion: 'The first day at a new job', photo: '/images/new-role-laptop.webp',
-    photoPosition: '48% top', menPhotoPosition: '48% 66%',
-    alt: 'A woman holding a laptop in a taupe suit, white top and rust neck scarf',
-    menPhoto: '/images/hero-mens/new-role.webp',
-    menAlt: 'A man in a gray coat and sunglasses',
-    menOccasion: 'The first day at a new job',
-    pieces: workPieces,
-    menPieces: mensWorkPieces,
-  },
-  {
     name: 'Gifts', occasion: 'Holiday gifts for three', photo: '/images/gift-couple.webp',
     photoPosition: '50% 30%', menPhotoPosition: '80% top',
     alt: 'A woman in a Happy New Year star headband smiles over a man\'s shoulder as he holds a teal gift box with a blue velvet bow',
@@ -52,13 +42,23 @@ const ALL_EXAMPLES = [
     pieces: giftPieces,
     menPieces: mensGiftPieces,
   },
+  {
+    name: 'New role', occasion: 'The first day at a new job', photo: '/images/new-role-laptop.webp',
+    photoPosition: '48% top', menPhotoPosition: '48% 66%',
+    alt: 'A woman holding a laptop in a taupe suit, white top and rust neck scarf',
+    menPhoto: '/images/hero-mens/new-role.webp',
+    menAlt: 'A man in a gray coat and sunglasses',
+    menOccasion: 'The first day at a new job',
+    pieces: workPieces,
+    menPieces: mensWorkPieces,
+  },
 ];
 
-export type ExampleName = 'Keynote' | 'Trip' | 'New role' | 'Gifts';
+export type ExampleName = 'Keynote' | 'Trip' | 'Gifts' | 'New role';
 
 /**
  * Occasion photos with tabs; over each photo, one text from Roz carrying what she'd send at that point (HeroBubble).
- * `order` sets which situations show and in what order (default: Keynote, Trip, New role, Gifts).
+ * `order` sets which situations show and in what order (default: Keynote, Trip, Gifts, New role).
  */
 /** True while the welcome (or its reveal) is on screen; index.html and LookWelcome set these classes. */
 const isWelcoming = () => {

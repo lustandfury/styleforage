@@ -118,7 +118,7 @@ export const SERVICES: Service[] = [
     priceLabel: '/ year',
     durationMin: 180,
     notesLabel: 'Your year ahead',
-    notesPlaceholder: "What's coming up in the next 12 months? Talks, travel, a new role, a change in routine. Anything you'd like to get ahead of.",
+    notesPlaceholder: "What's coming up in the next 12 months? Talks, travel, a change in routine, a new role. Anything you'd like to get ahead of.",
     image: '/images/closet overhaul.avif',
   },
   {

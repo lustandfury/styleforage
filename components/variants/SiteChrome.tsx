@@ -27,10 +27,10 @@ export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
 /** The monthly plan: Style Forage reads the client's calendar and Roz texts the plan, without being asked. */
 export const CHECKIN_PLAN = [
-  { when: 'Jan 14', what: 'Board meeting', note: 'Your navy suit, with a new knit underneath.' },
-  { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag for three days, packed in layers.' },
-  { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: a solid knit, no fine stripes.' },
-  { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
+  { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Theory suit, with a new Vince knit under it.' },
+  { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.' },
+  { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.' },
+  { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change the shoes.' },
 ];
 
 /** Where the monthly plan starts: the client's connected calendar, not a message from them */

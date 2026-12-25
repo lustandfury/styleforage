@@ -147,17 +147,18 @@ const Hero: React.FC = () => {
         </p>
         <div className="hero-after mt-8">
           <HeroAsk>
-            <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
+            <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" />
+            {/* With the message box only: beside "Who are we dressing?" they compete with the two answers */}
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
+              <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
+              <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+            </ul>
           </HeroAsk>
         </div>
-        <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
-        </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="hero-with-headline min-w-0">
-        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} onSelect={setShowing} />
+        <HeroOccasions order={['Keynote', 'Trip', 'Gifts', 'New role']} slideSeconds={4.55} onSelect={setShowing} />
       </div>
     </div>
   </section>
@@ -167,7 +168,7 @@ const Hero: React.FC = () => {
 /** What Roz knows by the end of step 1. It sets up step 2's plan: the same dates, the suit that stays, the one new knit */
 const FIRST_NOTES = [
   { label: 'Coming up', note: 'A board meeting, an offsite, a podcast and a client dinner' },
-  { label: 'Staying', note: 'The navy suit, both blazers, the good shoes' },
+  { label: 'Staying', note: 'The navy Theory suit, both blazers, the Frame jeans' },
   { label: 'Not you', note: 'Stiff collars, and anything that needs ironing' },
   { label: 'Missing', note: 'One knit that works under the suit' },
 ];
@@ -534,7 +535,7 @@ const Pricing: React.FC = () => {
 
         <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, an interview, a first week, a camera.</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, a camera, an interview, a first week.</p>
           <p className="mt-8 flex items-baseline gap-2 text-stone-900">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>

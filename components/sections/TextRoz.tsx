@@ -182,13 +182,13 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
 /** Occasions the hero composer cycles through: "Help me get ready for …" */
 const OCCASIONS = [
   'a keynote in March',
-  'a new role in finance',
   'a podcast taping next month',
   'my first board meeting',
   'a week of client meetings in New York',
   'new company headshots',
   'a TV interview next week',
   'a promotion to partner',
+  'a new role in finance',
 ];
 const PREFIX = 'Help me get ready for ';
 
@@ -252,8 +252,6 @@ interface ComposerProps {
   /** Show the "Roz is in now" line under the box (off while it floats over the page) */
   showNote?: boolean;
   stackOnDesktop?: boolean;
-  /** An occasion to type first (the hero passes the next dress-up date of the year) */
-  leadOccasion?: string;
   /** Handles "start a chat" requests from elsewhere on the page (the membership cards). Only one box should. */
   handlesStart?: boolean;
   /** The send button's words (the /c variant leads with Roz, not the $195 event) */
@@ -286,7 +284,6 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   primary = true,
   showNote = true,
   stackOnDesktop = false,
-  leadOccasion,
   handlesStart = false,
   buttonLabel = 'Start with one upcoming event ($195)',
 }) => {
@@ -336,11 +333,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   }, [step]);
 
   const typing = focused || draft.length > 0;
-  const occasions = React.useMemo(
-    () => (leadOccasion ? [leadOccasion, ...OCCASIONS.filter((o) => o !== leadOccasion)] : OCCASIONS),
-    [leadOccasion],
-  );
-  const { text: typed } = useTypewriter(occasions, typing || collapsed || sheetOpen || step !== 'compose');
+  const { text: typed } = useTypewriter(OCCASIONS, typing || collapsed || sheetOpen || step !== 'compose');
   const active = typing || sheetOpen || step !== 'compose';
   useEffect(() => {
     onActiveChange?.(active);

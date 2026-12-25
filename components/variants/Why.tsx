@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { srcSetFor } from '../../utils/srcSet';
+import { useImagePref } from '../../utils/imagePref';
 import { upcomingDay } from '../../utils/upcomingDay';
 import { useReducedMotion } from '../sections/year/yearData';
 import '../sections/year/year.css';
@@ -11,9 +12,9 @@ import { eyebrow, h2, lede } from './SiteChrome';
 
 /** The problem's stakes, as moments the reader will recognise: state the pain, never a judgment of them */
 const MOMENTS = [
-  { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
   { when: 'On camera', what: 'The photos will be online for years, and you picked the outfit that morning.' },
   { when: 'On the road', what: 'Three cities, two client dinners, one carry-on.' },
+  { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
 ];
 
 /** How it works, at a glance: titles only, as each step has its own section straight after (FirstCall, CheckIn, OnACall in VariantD) */
@@ -69,6 +70,7 @@ const LateTexts: React.FC<{ day: string }> = ({ day }) => {
  */
 export const Why: React.FC = () => {
   const [day] = useState(() => upcomingDay());
+  const suit = useImagePref() === 'men' ? 'Suitsupply' : 'Theory';
   // 0 nothing yet · 1 their last text again · 2 Roz typing · 3 her answer, and the colour · 4 "sorted"
   const { ref: answerRef, step: answer } = useTexts(4);
   return (
@@ -141,7 +143,7 @@ export const Why: React.FC = () => {
                     <span className="text-[13px] font-semibold text-stone-900">Roz</span>
                     <span className="text-[12px] text-stone-600">7:05 AM</span>
                   </p>
-                  <p className="mt-0.5 text-pretty">Keep the trousers. Swap the black blazer for the grey one at the back, with a white shirt and your brown shoes.</p>
+                  <p className="mt-0.5 text-pretty">Not the black one. Your grey {suit} blazer is at the back, behind the striped shirts. Wear it with the white Vince tee and the navy trousers we had hemmed.</p>
                 </div>
               </div>
             </div>
