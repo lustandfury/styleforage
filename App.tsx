@@ -137,10 +137,10 @@ const AppLayout = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/evergreen" element={<WardrobeRetainer />} />
               <Route path="/eden" element={<Eden />} />
-              <Route path="/ongoing" element={<MovedTo to="/evergreen" />} />
+              <Route path="/ongoing" element={<MovedTo to="/evergreen/" />} />
               <Route path="/one-event" element={<EventStyling />} />
-              <Route path="/wardrobe-retainer" element={<MovedTo to="/evergreen" />} />
-              <Route path="/event-styling" element={<MovedTo to="/one-event" />} />
+              <Route path="/wardrobe-retainer" element={<MovedTo to="/evergreen/" />} />
+              <Route path="/event-styling" element={<MovedTo to="/one-event/" />} />
               <Route path="/book/*" element={<ToHome />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/inbox" element={<AdminInbox />} />

@@ -30,7 +30,7 @@ Run through this for every new or changed element. None of it should need to be 
 - [ ] **Motion.** Uses the house easing and durations, and has a reduced-motion version that shows the finished
       state.
 - [ ] **Widths.** Checked at 390px (phone), 768px and 1280px or wider.
-- [ ] **Copy.** Follows [Voice and copy](#voice-and-copy); prices match the current offers in `AGENTS.md`.
+- [ ] **Copy.** Follows the [writing style](writing-style.md); prices match the current offers in `AGENTS.md`.
 - [ ] **Build.** `npx vite build` passes.
 
 ## Colour
@@ -84,15 +84,19 @@ than a new size: a size or weight that isn't here makes a section look like it c
 |---|---|---|---|
 | Hero headline | up to 88px | 600, 0.98, -0.02em | Once per page |
 | Statement | 44 → 80px (`clamp`) | 600, 0.98, -0.02em | "Your life is full by design." (76px at most) and the close. Nothing else comes near it |
-| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included. The one exception is About's, 38 → 52px |
+| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included |
 | Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
-| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps |
+| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip) |
 | Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
 | List number | 24px, `text-[1.5rem]` | 600, 1 | 01, 02… beside row titles, in `gold-600` |
 | Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on. Regular weight, so it never reads as a heading |
 | Lede | 17 → 18px, the `lede` constant | 400, 1.6, `stone-600` | Under a section heading, and the section's closing line |
 | Body | 15–16px | 400, 1.6, `stone-600` | Lists, answers, cards. Text messages are 15px, `leading-snug`. A link in a sentence keeps its size, at 500 |
 | Label | 12px, uppercase; the `eyebrow` constant in blue | 600, 0.16em | Above headings; `stone-600` for labels inside a section |
+
+Line breaks: `text-balance` evens out the lines, so use it only for headings, labels and centred text. A sentence in a list
+or a card takes `text-pretty`: it fills the width and never leaves one short word alone. Balanced, it stops halfway and looks
+like its box is too narrow (Dec 25).
 
 ## Shape and depth
 
@@ -101,7 +105,7 @@ than a new size: a size or weight that isn't here makes a section look like it c
 | Buttons, pills, chips, toggles | `rounded-full` | Brand pill: `shadow-[0_10px_30px_-8px_rgba(31,95,214,0.55)]` |
 | Photos and their frames | Square, never rounded | None |
 | Panels and cards | `rounded-[20px]`, `rounded-2xl`, `rounded-3xl` | `shadow-[0_12px_40px_-12px_rgba(28,25,23,0.18)]` |
-| Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md` |
+| Notes over photos (Roz's texts) | `rounded-2xl` | `shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]`, `bg-white/85 backdrop-blur-md`. A client's text is solid `brand` with white text, right-aligned |
 
 Shadows are warm (stone-900 at low alpha) or brand blue under a blue pill; never grey-black.
 
@@ -162,14 +166,17 @@ Other rules:
   the text and the tabs fade out, then the photo; the turn and the parting carry on at the same pace until the photo has
   fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
-- Roz's photo in How it works arrives in black and white and turns to colour once (1.4s) when its top is 40% up the screen
-  (`useColourOnArrival` in `Why.tsx`). With reduced motion, or if it is already on screen or above it at load, it is in colour from the start.
+- The problem and How it works photos carry one conversation, played by scrolling (`Why.tsx`): a client's three late texts
+  over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and her outfit
+  card, "{day}, sorted." (drawn pieces, `components/ui/Garment.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
+  is black and white until her answer lands, then turns to colour in 1.4s; scrolling back rewinds both. Reduced motion shows
+  every text, in colour. Keep the texts clear of Roz's face: on phones the photo is taller to make room.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
 - The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next.",
   and from the first slide change what for follows the slideshow beside it ("for the keynote.", "for the work trip.",
-  and "for the new role." once the slides come round, or if that tab is tapped). On the gifts slide it reads
+  and "for the new role." last, or as soon as that tab is tapped). On the gifts slide it reads
   "Impeccably chosen" / "client gifts.", since gifts aren't worn. Each set must fit its line at every width. The words
   that change fade in over 0.65s, as the photo does (`hero-swap`), and the slideshow runs while any of the hero is on
   screen, because stacked the photo starts below the headline. Reduced motion stops the slides, so the headline stays on
@@ -184,13 +191,11 @@ Other rules:
   over at the end. Clicking "design." replays the period: it rolls away to the right, fades, and comes out of the n again.
   Reduced motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
-- Hovering "design." (`CarvedWord.tsx`), once the entrance is over and only with a real pointer, carves it into the stone:
-  each letter's outline is marked out, then a V-cut inscription in white marble (neutral, matte greys, never cream), lit from the
-  upper left, is revealed from left to right
-  (about 1s), and the period becomes a shaded white orb on the line, which it stays while it rolls on a click. Leaving
-  fades the black letters back in. The inscription is a picture (`public/images/carved-design.webp`, drawn by
-  `scripts/carve-headline.mjs` from the outlines in `carvedDesign.ts`), loaded only after the entrance; phones and reduced
-  motion never load it. Keep carving to this one word.
+- Hovering "design." (`OutlinedWord.tsx`), once the entrance is over and only with a real pointer, leaves just the outline of the
+  word: the black fades out as a thin ink line round each letter fades in (0.25s), and the period becomes a small ring, which
+  it stays while it rolls on a click. Leaving fades the black back. Plain line work only: no bevel, shadow, texture or picture
+  on a letter (a carved-marble version was tried and removed). Phones and reduced motion keep the solid word. Keep the
+  outline to this one word.
 - Kept in the code but not used: the version whose "full" sprouts three leaves (`LeavesHeadline`
   in `HeadlineSprig.tsx`, `hero-leaf`). Never show both.
   The leaves are the logo's own, lines in the text colour and filled white. Don't redraw them. They are cut along the
@@ -200,7 +205,7 @@ Other rules:
   They take no width, so "full" must end its line.
 - Move things with `transform`/`translate`, not by animating layout: an intro that pushes content down after load
   counts as a layout shift (CLS) and hurts search ranking.
-- Scroll-played sequences (`useScrollDriven` in `pages/VariantD.tsx`) follow the scroll both ways and start while
+- Scroll-played sequences (`components/useScrollDriven.ts`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
 - The What's handled marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
   over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into
@@ -241,6 +246,11 @@ Other rules:
   a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The row the footer names lights
   up at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
   line holds for about five; it runs only while the section is on screen, and reduced motion rests every card on Roz.
+  Below 768px each card is one compact row with no mock (Dec 25), because the full cards put the price a screen further down:
+  a photo of the piece the status is about, the status icon as a badge on its corner, then name, job and status. The photo
+  changes with the status, and shows both pieces while Roz reviews the shortlist. The pieces are part of each side's story in
+  `data/sampleClients.ts`, so name only what the photo shows, and keep a status to about 34 characters so it stays on one line.
+  Retailers' photos (`occasion-picks`) aren't used here: they belong next to a link to the product.
 - One hairline joins Roz to the crew cards (`components/variants/CrewLine.tsx`): from the foot of her video on
   desktop, from its left side and down the margin past her story when stacked. It draws down with the scroll and stays attached while the cards
   deal out. A blue glint runs down when a card starts a job and a gold one runs up when it reaches Roz; that card's
@@ -276,7 +286,7 @@ The name and the mark appear together in one arrangement only, the one in the si
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): founding membership (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
   every price panel. Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
   (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address
@@ -336,9 +346,15 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 | Part | Pattern |
 | --- | --- |
 | Question | A text from Roz: the same white bubble as over the hero photo (`rounded-2xl rounded-bl-sm`, her photo, "Roz now"), with a `stone-200` border and 17px words, because it sits on the page and not on a photo |
-| Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 200px tall, 224px from 640px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
+| Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 176 to 320px tall on phones, taking the spare height of the screen, 224px from 768px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
 - When: until they choose, here or with the switch in the top bar. No Close: they can scroll on.
+- On phones (below 768px) the hero's words and the question or message box fill the first screen (`100svh`, the height with the
+  browser's bars showing), and the photo starts below it. Spare height goes to the two photo buttons first, then evenly above
+  and below the words and the box together. The words always sit 32px above the question or the box, so they read as one
+  piece. On the smallest phones it grows past the screen.
+- The two ticks ("Every message read by a real stylist", "Nothing to pay until your plan is confirmed") belong to the message
+  box and show only with it, so nothing competes with the two answers.
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at
   15px over two white 56px pills, each with a round photo of the face. The chosen one turns brand blue with a tick, then
   the usual pill takes their place. The page holds still under them while the hero changes out of sight.
@@ -372,24 +388,23 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 
 ## Voice and copy
 
-- Style Forage is the brand and the subject ("Style Forage plans it"); Roz is the stylist behind it.
-- Short, calm, specific. Sentence case. No exclamation marks.
-- Curly apostrophes and quotes (’ “ ”) in page copy.
+How Style Forage sounds, the words to use and avoid, and the checks for a line are in
+[writing-style.md](writing-style.md). Read it before changing any words. What's left here is how the copy is built:
+
 - The home page takes a reader from the problem to the offer (Dec 23): the hero's second line says what
   Style Forage does; then the problem and its stakes in moments they recognise, then how it works (three steps), before
-  any demo. A new product like this can't open the way a familiar one would.
+  any demo.
 - The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
-  number one and skip another. From `lg` they alternate sides. The samples tell one client's story: what Roz learns in
+  number one and skip another. From `lg` they alternate sides. Every sample (texts, notes, plan, call, morning note) comes in
+  two, for the Women / Men switch: `data/sampleClients.ts`, one client a side. Each side is one story: what Roz learns in
   step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
+- Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
+  two in a row weaken both.
+- A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
+  the welcome's photos, the One event page.
 - The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
   same one in both: One event needs that much notice, so never name tomorrow.
-- State the stakes, never a judgment of the reader (no "people will size you up"). "Chief of style" is retired.
-- One slogan at a time. The hero headline and "Your life is full by design." are the taglines; other headings say
-  plainly what the section is, and body copy is what a person would say about their own week.
-- Name the thing before calling it "it".
-- Calls to action say what happens: "Text Style Forage", "Ask about a retainer".
 - Prices and offers must match `AGENTS.md` and the structured data in `index.html`.
-- Never present the old placeholder testimonials, or any made-up client, as real.
 
 ## Accessibility basics
 

@@ -1,0 +1,107 @@
+import type { GarmentKind } from '../components/ui/Garment';
+import type { ImagePref } from '../utils/imagePref';
+
+/**
+ * The two sample clients behind the page's texts, notes and plans, one for each side of the Women / Men switch. Each is
+ * one person's story from top to bottom (what they own in step 1 is what Roz uses in step 2), so change a side as a whole.
+ * Voice and brand rules: docs/writing-style.md. The hero's own texts are in HeroBubble.tsx.
+ */
+interface SampleClient {
+  /** Late-night texts over the packed closet; "What do I wear on {day}?" follows them (Why.tsx) */
+  late: [string, string];
+  /** Roz's answer the next morning. She works from what she recorded in step 1, so it never sounds as if she can see in */
+  answer: string;
+  /** The outfit card she sends with it: every piece to put on, shoes included */
+  outfit: { kind: GarmentKind; name: string; detail: string }[];
+  /** Step 1: what Roz knows after the call and the closet */
+  notes: { label: string; note: string }[];
+  /** Step 2: the month ahead (home page and /evergreen). It's called a month, so keep the dates within one */
+  plan: { when: string; what: string; note: string }[];
+  /** Step 3: the call's first and third lines, about the pieces it shows (CallMock.tsx) */
+  call: { show: string; add: string };
+  /** What's handled: this morning's note */
+  morning: string;
+  /** What the AI crew is working on (RozCrew.tsx). Name only what the photo shows. `line` is the card's status: keep it
+   *  to about 34 characters, so it fits one line on a phone */
+  crew: {
+    found: Piece & { line: string };
+    watching: Piece;
+    awards: string;
+    lisbon: string;
+    returned: Piece & { line: string };
+    tailor: Piece & { line: string };
+    arriving: Piece & { line: string };
+  };
+}
+interface Piece { name: string; meta: string; photo: string }
+
+const COMING_UP = { label: 'Coming up', note: 'A board meeting, an offsite, a podcast and a client dinner' };
+
+export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
+  women: {
+    late: ['I’ve tried on everything I own.', 'In the black blazer I look like I’m going to a funeral.'],
+    answer: 'Not the black one. Here’s exactly what to wear, all from your closet:',
+    outfit: [
+      { kind: 'blazer', name: 'Grey blazer', detail: 'Theory' },
+      { kind: 'tee', name: 'White tee', detail: 'Vince' },
+      { kind: 'wide-trousers', name: 'Navy trousers', detail: 'Just hemmed' },
+      { kind: 'loafers', name: 'Brown loafers', detail: 'Vince' },
+    ],
+    notes: [
+      COMING_UP,
+      { label: 'Staying', note: 'The navy Theory suit, both blazers, the Frame jeans' },
+      { label: 'Not you', note: 'Shoes you can’t walk in, and anything that needs ironing' },
+      { label: 'Missing', note: 'One knit that works under the suit' },
+    ],
+    plan: [
+      { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Theory suit, with a new Vince knit under it.' },
+      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.' },
+      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.' },
+      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.' },
+    ],
+    call: { show: 'Thursday’s the panel? Show me the cream blazer.', add: 'Add this top and a wide trouser, and you’re set.' },
+    morning: 'Investor call on camera at 10: the navy Vince knit and the gold hoops. Rain later, so take the trench.',
+    crew: {
+      found: { name: 'Camel wool coat', meta: 'Size 8 · 2 stores', photo: '/images/hero-items/camel-coat.webp', line: 'Camel coat found in your size' },
+      watching: { name: 'Cashmere knit', meta: 'Size M · sold out', photo: '/images/hero-items/cashmere-knit.webp' },
+      awards: '/images/hero-items/black-sheath-dress.webp',
+      lisbon: '/images/crew/lisbon-women.webp',
+      returned: { name: 'Ankle boots returned', meta: 'Refund on its way', photo: '/images/hero-items/ankle-boots.webp', line: 'Ankle boots returned' },
+      tailor: { name: 'Blazer at the tailor', meta: 'Pickup Tuesday', photo: '/images/hero-items/navy-blazer.webp', line: 'Roz is checking the blazer’s fit' },
+      arriving: { name: 'Wrap dress arriving', meta: 'Thursday, by noon', photo: '/images/hero-items/wrap-dress.webp', line: 'Tracking your wrap dress' },
+    },
+  },
+  men: {
+    late: ['I’m on my fifth shirt.', 'The navy suit says best man.'],
+    answer: 'Not the full suit. Here’s exactly what to wear, all from your closet:',
+    outfit: [
+      { kind: 'suit-jacket', name: 'Grey blazer', detail: 'Suitsupply' },
+      { kind: 'polo', name: 'White polo', detail: 'Vince' },
+      { kind: 'trousers', name: 'Navy trousers', detail: 'Just hemmed' },
+      { kind: 'loafers', name: 'Brown loafers', detail: 'Suitsupply' },
+    ],
+    notes: [
+      COMING_UP,
+      { label: 'Staying', note: 'The navy Suitsupply suit, the grey blazer, the Frame jeans' },
+      { label: 'Not you', note: 'Stiff collars, and anything that needs ironing' },
+      { label: 'Missing', note: 'One fine knit to wear instead of a shirt and tie' },
+    ],
+    plan: [
+      { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Suitsupply suit and a new Vince knit, no tie.' },
+      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the field jacket, your brown boots.' },
+      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the checked shirt.' },
+      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.' },
+    ],
+    call: { show: 'Thursday’s the panel? Show me the camel blazer.', add: 'Add this knit and the dark trousers, and you’re set.' },
+    morning: 'Investor call on camera at 10: the navy Vince knit, no tie. Rain later, so leave the suede shoes at home.',
+    crew: {
+      found: { name: 'Brown brogues', meta: 'Size 10 · 2 stores', photo: '/images/hero-items/oxford-shoes.webp', line: 'Brogues found in your size' },
+      watching: { name: 'Cashmere knit', meta: 'Size L · sold out', photo: '/images/hero-items/cashmere-knit.webp' },
+      awards: '/images/hero-items/suit-jacket.webp',
+      lisbon: '/images/crew/lisbon-men.webp',
+      returned: { name: 'Straw hat returned', meta: 'Refund on its way', photo: '/images/hero-items/straw-hat.webp', line: 'Straw hat returned' },
+      tailor: { name: 'Overcoat at the tailor', meta: 'Pickup Tuesday', photo: '/images/crew/overcoat.webp', line: 'Roz is checking the overcoat’s fit' },
+      arriving: { name: 'Weekend bag arriving', meta: 'Thursday, by noon', photo: '/images/crew/weekend-bag.webp', line: 'Tracking your weekend bag' },
+    },
+  },
+};

@@ -8,15 +8,21 @@
 /b          /  301!
 /classic    /  301!
 /book       /  301!
+# The old services still turn up in search (Dec 25), so each goes to the offer that took its place
+/book/style-upgrade   /evergreen/  301!
+/book/closet-reset    /evergreen/  301!
+/book/style-refresh   /evergreen/  301!
+/book/membership      /evergreen/  301!
+/book/event-edit      /one-event/  301!
 /book/*     /  301!
 
 # WordPress-era dated archive paths (retired): the home page takes over their ranking.
 /2015/*     /  301!
 
 # The offer pages' first addresses (Dec 20): renamed the same day with the offers; Ongoing became Evergreen on Dec 22
-/wardrobe-retainer   /evergreen  301!
-/ongoing             /evergreen  301!
-/event-styling       /one-event  301!
+/wardrobe-retainer   /evergreen/  301!
+/ongoing             /evergreen/  301!
+/event-styling       /one-event/  301!
 
 # The app's real routes (App.tsx): served by the single-page app with a 200. app.html is the empty app shell
 # (vite.config.ts writes it); index.html is the prerendered home page, which would flash before these pages.

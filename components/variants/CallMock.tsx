@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Pause, Play, PhoneOff, RotateCcw, Video } from 'lucide-react';
 import { keynotePieces } from '../sections/KeynotePieces';
 import { mensKeynotePieces } from '../../data/occasionPieces';
+import { SAMPLE_CLIENTS } from '../../data/sampleClients';
 import { useImagePref } from '../../utils/imagePref';
 import { SwapPhoto } from '../ui/SwapPhoto';
 import { useReducedMotion } from '../sections/year/yearData';
@@ -24,11 +25,11 @@ const CLIENT = {
   men: '/images/who-are-you/02-stepped-up-men-thumb.webp',
 };
 
-/** One frame per beat of the call. `pieces`: how many of the look's pieces are on screen; `ordered`: the preorder has gone in. */
+/** One frame per beat of the call. 'show' and 'add' name the pieces, so those lines come from the sample client. `pieces`: how many of the look's pieces are on screen; `ordered`: the preorder has gone in. */
 const FRAMES = [
-  { clock: '00:12', roz: ROZ_TALKING, caption: 'Thursday’s the panel? Show me the blazer you mentioned.', pieces: 0 },
+  { clock: '00:12', roz: ROZ_TALKING, caption: 'show', pieces: 0 },
   { clock: '01:48', roz: ROZ_LEANING_IN, caption: 'That’s the right note for that room. Let’s build on it.', pieces: 1 },
-  { clock: '04:05', roz: ROZ_TALKING, caption: 'Add this top and a wide trouser, and you’re set.', pieces: 3 },
+  { clock: '04:05', roz: ROZ_TALKING, caption: 'add', pieces: 3 },
   { clock: '06:40', roz: ROZ_TALKING, caption: 'I’ll order both now. They’ll be with you Tuesday.', pieces: 3, ordered: true },
 ];
 const FRAME_MS = 3400;
@@ -60,6 +61,8 @@ export const CallMock: React.FC = () => {
   };
 
   const f = FRAMES[frame];
+  const { call } = SAMPLE_CLIENTS[pref];
+  const caption = f.caption === 'show' || f.caption === 'add' ? call[f.caption] : f.caption;
   const live = state === 'playing' || state === 'paused';
   const label =
     state === 'idle' ? `Play a sample video call with Roz, ${RUNTIME}` :
@@ -137,13 +140,13 @@ export const CallMock: React.FC = () => {
                 {pieces.map((p, i) => (
                   <span key={p.name} className={`transition-[opacity,transform] duration-500 motion-reduce:transition-none ${i < f.pieces ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}>
                     <img src={p.image} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-md bg-stone-100 object-cover" />
-                    <span className="mt-0.5 block truncate text-[9px] text-stone-500">{i === 0 ? 'Yours' : p.retailer === 'Style reference' ? 'New' : p.retailer}</span>
+                    <span className="mt-0.5 block truncate text-[9px] text-stone-500">{i === 0 ? 'Yours' : 'New'}</span>
                   </span>
                 ))}
               </span>
               {f.ordered && (
                 <span className="mt-1.5 flex items-center justify-between rounded-lg bg-brand-50 px-2 py-1 text-[10px] font-semibold text-brand-800">
-                  Ordered · arrives Thu <span aria-hidden>✓</span>
+                  Ordered · arrives Tue <span aria-hidden>✓</span>
                 </span>
               )}
             </span>
@@ -153,7 +156,7 @@ export const CallMock: React.FC = () => {
           {live && (
             <span className="absolute left-3 right-[calc(31%+1.25rem)] bottom-[88px] flex justify-start" aria-live="polite">
               <span key={frame} className="occasion-exchange-in rounded-xl bg-black/65 px-3 py-2 text-left text-[12px] leading-snug text-white backdrop-blur">
-                {f.caption}
+                {caption}
               </span>
             </span>
           )}

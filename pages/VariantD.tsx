@@ -10,10 +10,12 @@ import { HeroOccasions, type ExampleName } from '../components/sections/HeroOcca
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { Why } from '../components/variants/Why';
+import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
+import { ClientQuote } from '../components/variants/ClientQuote';
 import { FoundingRate } from '../components/variants/FoundingRate';
-import { useScrollDriven } from '../components/useScrollDriven';
+import { scrollProgress, scrollSpan, stepIn, useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
@@ -23,7 +25,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, CHECKIN_PLAN, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -71,11 +73,9 @@ function useAfterLoad(): boolean {
 }
 
 const RITUALS = [
-  { title: 'A clear sense of how you come across', body: 'We start with where your work is going and the rooms you’ll be in. What still fits that picture stays; what doesn’t is replaced as the calendar calls for it.' },
-  { title: 'Planned ahead, every month', body: 'Style Forage looks ahead, so each week’s decisions are made and waiting before the week begins.' },
+  { title: 'Shopping without the shopping', body: 'Clothes that suit where you’re headed stay. When something new is worth having, Style Forage finds it and handles the order and any returns.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
-  { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
-  { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Each is adapted from the same picture of you, so you’re recognisably yourself in all of them.' },
+  { title: 'Right for each room, still you', body: 'Roz starts with where your work is going and how you want to come across. A board meeting, a podcast and a client dinner each ask for something different, and you’re recognizably yourself in all of them.' },
 ];
 
 const FAQS = [
@@ -86,6 +86,14 @@ const FAQS = [
   {
     q: 'Who will I be talking to?',
     a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
+  },
+  {
+    q: 'How soon will I hear back?',
+    a: 'The first reply usually comes within minutes, from Style Forage’s AI assistant, which asks what’s coming up. Roz reads every message and picks up the conversation herself, by the next working day at the latest.',
+  },
+  {
+    q: 'What if I don’t like what Roz picks?',
+    a: 'Tell her, and she’ll suggest something else. Nothing is bought until you say yes, and if a new piece isn’t right when it arrives, the return is taken care of.',
   },
   {
     q: 'How does Evergreen work?',
@@ -132,10 +140,13 @@ const Hero: React.FC = () => {
     {/* The headline fades up with the slideshow, then everything else follows
         (index.css: hero-line, hero-with-headline, hero-after). Stacked, the slideshow fades up with the copy above it. */}
     <div className={`${wrap} [container-type:inline-size] lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-14`}>
-      <div data-hero-copy className="min-w-0">
-        <p className={cn(eyebrow, 'hero-after text-stone-600')}>
-          {/* Phones: the places on their own line, without the dot */}
-          Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
+      {/* Phones: this fills the first screen (6rem is the section's top padding), so the photo starts below it. svh: the
+          height with the browser's bars showing. Spare height goes to the two photo buttons first (HeroAsk), then evenly
+          above and below the words and the box together, never between them: they read as one piece */}
+      <div data-hero-copy className="min-w-0 max-md:flex max-md:min-h-[calc(100svh-6rem)] max-md:flex-col max-md:pb-6">
+        <p className={cn(eyebrow, 'hero-after text-balance text-stone-600 max-md:mt-auto max-[374px]:tracking-[0.08em]')}>
+          {/* Phones, and the narrow column from 1024px: the places on their own line, without the dot */}
+          Personal stylist &amp; image consultant<span className="max-sm:hidden lg:max-xl:hidden"> · </span><br className="sm:max-lg:hidden xl:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
         {/* Sized so that each line always fits, whichever words it holds */}
         <h1 className="mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(11.5vw,5.5rem)] lg:text-[min(5.5rem,6.2vw)] leading-[0.98]">
@@ -145,19 +156,20 @@ const Hero: React.FC = () => {
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
         </p>
-        <div className="hero-after mt-8">
+        <div className="hero-after mt-8 max-md:mb-auto">
           <HeroAsk>
-            <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" leadOccasion="a new role in finance" />
+            <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" />
+            {/* With the message box only: beside "Who are we dressing?" they compete with the two answers */}
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
+              <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
+              <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+            </ul>
           </HeroAsk>
         </div>
-        <ul className="hero-after mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
-          <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
-        </ul>
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="hero-with-headline min-w-0">
-        <HeroOccasions order={['New role', 'Keynote', 'Trip', 'Gifts']} slideSeconds={4.55} onSelect={setShowing} />
+        <HeroOccasions order={['Keynote', 'Trip', 'Gifts', 'New role']} slideSeconds={4.55} onSelect={setShowing} />
       </div>
     </div>
   </section>
@@ -165,44 +177,16 @@ const Hero: React.FC = () => {
 };
 
 /**
- * How far an element has risen through the viewport, 0–1: 0 as its top edge comes into view, 1 once all of it is on
- * screen (or, when it's taller than the screen, once its top nears the top), so a scroll-played sequence always
- * finishes while it's still easy to read.
- */
-const scrollProgress = (el: HTMLElement, from = 0.88): number => {
-  const { top, height } = el.getBoundingClientRect();
-  const { start, end } = scrollSpan(height, from);
-  return Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
-};
-
-/** Where `scrollProgress` begins and finishes: the positions of the element's top edge, px. */
-const scrollSpan = (height: number, from: number) => {
-  const vh = window.innerHeight;
-  const start = vh * from; // `from`: where the top edge must reach (fraction of the viewport) before it begins
-  return { start, end: Math.max(vh * 0.95 - height, vh * 0.12) };
-};
-
-/** Fade-and-rise classes for a scroll-played step: shown once `step` reaches `from`. */
-const stepIn = (step: number, from: number) =>
-  `transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${step >= from ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'}`;
-
-/** What Roz knows by the end of step 1. It sets up step 2's plan: the same dates, the suit that stays, the one new knit */
-const FIRST_NOTES = [
-  { label: 'Coming up', note: 'A board meeting, an offsite, a podcast and a client dinner' },
-  { label: 'Staying', note: 'The navy suit, both blazers, the good shoes' },
-  { label: 'Not you', note: 'Stiff collars, and anything that needs ironing' },
-  { label: 'Missing', note: 'One knit that works under the suit' },
-];
-
-/**
- * Step 1, from the first text to what Roz knows about you, played by scrolling like the monthly plan after it.
+ * Step 1: what Roz knows about you by the end of it, filling in as you scroll like the monthly plan after it. No texts here:
+ * the conversation over the closet photos comes straight before (Why.tsx).
  * Without it the page went from the three steps straight to "Step 2" (Dec 24 feedback).
  */
-const FIRST_STEPS = 8;
+const FIRST_STEPS = 5;
 const FirstCall: React.FC = () => {
+  const { notes } = SAMPLE_CLIENTS[useImagePref()];
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  // 0 nothing yet · 1 their text · 2 Roz typing · 3 Roz's reply · 4 the notes' heading · 5–8 each note
+  // 0 nothing yet · 1 the notes' heading · 2–5 each note
   const [step, setStep] = useState(0);
   useScrollDriven(
     reduced,
@@ -218,35 +202,22 @@ const FirstCall: React.FC = () => {
           <p className={eyebrow}>Step 1 · Getting to know you</p>
           <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>A call, then a look through your closet.</h2>
           <p className={`${lede} mt-5 max-w-[44ch] text-pretty`}>
-            Send a text and you’ll set up a call with Roz about your work, what’s coming up, and what you do and don’t like to wear. Then she goes through your closet, in person in Toronto when she can and by photo anywhere else.
+            Send a text and you’ll set up a call with Roz about your work, what’s coming up, and what you do and don’t like to wear. Then she goes through your closet, in person in Toronto when she can and by video anywhere else.
           </p>
           <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
             This is the part that takes the most of your time. After it, you mostly say yes or no.
           </p>
         </div>
-        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" role="group" aria-label="A sample first conversation with Roz, and what she knows afterwards">
-          <div className={`flex justify-end ${show(1)}`}>
-            <p className="max-w-[20rem] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] leading-snug text-white">I start a new role in January and I’m not sure what to wear.</p>
-          </div>
-          <div className="mt-4 flex items-end gap-3">
-            <RozAvatar className={show(2)} />
-            <div className="relative min-h-[2.75rem] flex-1">
-              {step === 2 && (
-                <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
-              )}
-              <p className={`w-fit max-w-[20rem] rounded-2xl rounded-bl-md bg-stone-100 px-4 py-2.5 text-[15px] leading-snug text-stone-800 ${show(3)}`}>
-                Congratulations. Let’s talk it through. Are you free tomorrow at 8:30?
-              </p>
-            </div>
-          </div>
-          <div className={`mt-6 border-t border-stone-200 pt-5 ${show(4)}`}>
+        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" role="group" aria-label="A sample of what Roz knows after step 1">
+          <div className={`flex items-center gap-3 border-b border-stone-100 pb-4 ${show(1)}`}>
+            <RozAvatar className="h-10 w-10" />
             <h3 className="text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">After the call and your closet, Roz knows</h3>
           </div>
-          <dl className="mt-2 divide-y divide-stone-100">
-            {FIRST_NOTES.map((n, i) => (
-              <div key={n.label} className={`grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-3 ${show(5 + i)}`}>
+          <dl className="divide-y divide-stone-100">
+            {notes.map((n, i) => (
+              <div key={n.label} className={`grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-3.5 ${show(2 + i)}`}>
                 <dt className="text-[13px] font-semibold text-brand-700">{n.label}</dt>
-                <dd className="text-[15px] leading-snug text-stone-800">{n.note}</dd>
+                <dd className="text-pretty text-[15px] leading-snug text-stone-800">{n.note}</dd>
               </div>
             ))}
           </dl>
@@ -265,6 +236,7 @@ const FirstCall: React.FC = () => {
  */
 const CHECKIN_STEPS = 8;
 const CheckIn: React.FC = () => {
+  const { plan } = SAMPLE_CLIENTS[useImagePref()];
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   // 0 nothing yet · 1 their calendar · 2 Roz typing · 3 Roz's note · 4–7 each plan line · 8 their reply
@@ -297,17 +269,17 @@ const CheckIn: React.FC = () => {
                 <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
               )}
               <p className={`text-[15px] leading-snug text-stone-800 ${show(3)}`}>
-                <span className="font-semibold text-stone-900">Roz:</span> Busy winter ahead. It’s all from your wardrobe, except one new knit.
+                <span className="font-semibold text-stone-900">Roz:</span> Busy month ahead. It’s all from your wardrobe, except one new knit.
               </p>
             </div>
           </div>
           <ul className="divide-y divide-stone-100">
-            {CHECKIN_PLAN.map((n, i) => (
+            {plan.map((n, i) => (
               <li key={n.when} className={`grid grid-cols-[5.5rem_1fr] gap-3 py-3.5 ${show(4 + i)}`}>
                 <span className="text-[13px] font-semibold text-brand-700">{n.when}</span>
                 <span>
                   <span className="block text-[15px] font-semibold text-stone-900">{n.what}</span>
-                  <span className="block text-[14px] leading-snug text-stone-600">{n.note}</span>
+                  <span className="block text-pretty text-[14px] leading-snug text-stone-600">{n.note}</span>
                 </span>
               </li>
             ))}
@@ -341,7 +313,7 @@ const OnACall: React.FC = () => (
           onClick={() => startChat({ request: 'I’d like to plan what to wear for something coming up, on a call.', answers: { need: 'occasion' } })}
           className="mt-9"
         >
-          Book a call <ArrowRight size={17} aria-hidden />
+          <MessageCircle size={17} aria-hidden /> Text to set up a call
         </Button>
       </div>
       <div>
@@ -373,7 +345,8 @@ const LIST_FULL = (RITUALS.length - 0.5) / RITUALS.length;
  * screen. Reduced motion shows it all.
  */
 const Handled: React.FC = () => {
-  const morning = MORNING[useImagePref()];
+  const imagePref = useImagePref();
+  const morning = MORNING[imagePref];
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const figRef = useRef<HTMLElement>(null);
@@ -437,7 +410,7 @@ const Handled: React.FC = () => {
             <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           </div>
           <p className={`${lede} marble-hush mt-6 md:mt-0`}>
-            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, today is already sorted.
+            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, you know what you&rsquo;re wearing.
           </p>
         </div>
 
@@ -466,7 +439,7 @@ const Handled: React.FC = () => {
                     <span className="text-[11px] text-stone-500">7:12 AM</span>
                   </span>
                   <span className="mt-0.5 block">
-                    Investor call on camera at 10: the navy knit, not the striped shirt. Rain later, so take the trench.
+                    {SAMPLE_CLIENTS[imagePref].morning}
                   </span>
                 </span>
               </span>
@@ -474,7 +447,7 @@ const Handled: React.FC = () => {
           </figure>
 
           <div className="marble-hush">
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What Evergreen takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What’s taken care of with Evergreen, our ongoing service</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>
@@ -520,7 +493,7 @@ const Pricing: React.FC = () => {
         <article ref={panelRef} className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-white p-6 text-stone-900 shadow-xl md:p-10">
           {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">Ongoing wardrobe care for the year.</p>
+          <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-stone-600">Everything on your calendar, planned ahead.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-stone-600">a quarter</span>
@@ -546,7 +519,7 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about Evergreen
           </Button>
-          <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
+          <a href="/evergreen/" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
             <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
           {/* Last, under everything else */}
@@ -556,14 +529,14 @@ const Pricing: React.FC = () => {
 
         <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, an interview, a first week, a camera.</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, a camera, an interview, a first week.</p>
           <p className="mt-8 flex items-baseline gap-2 text-stone-900">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>
           </p>
           <p className="mt-2 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
-            {['How to come across in that room, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready in 24 to 48 hours'].map((item) => (
+            {['How you want to come across, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span>{item}</span>
@@ -574,7 +547,7 @@ const Pricing: React.FC = () => {
           <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
           </Button>
-          <a href="/one-event" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+          <a href="/one-event/" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
             <span className="link-thread link-thread-rest">How one event works</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </article>
@@ -582,6 +555,7 @@ const Pricing: React.FC = () => {
       <p className="mt-6 max-w-[60ch] text-[14px] leading-[1.55] text-stone-500">
         Clothing and alterations are separate. Style Forage texts you every cost for approval first.
       </p>
+      <ClientQuote />
     </div>
   </section>
   </>
@@ -594,7 +568,7 @@ const Closing: React.FC = () => (
       <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
         What’s coming up for you?
       </h2>
-      <p className={`${lede} mt-5 max-w-[42ch]`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach the day before you pay anything.</p>
+      <p className={`${lede} mt-5 max-w-[42ch]`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach it before you pay anything.</p>
       <div className="mt-8">
         <ClosingComposer buttonLabel="Text Style Forage" />
       </div>
@@ -613,11 +587,11 @@ const ANCHOR_ALIASES: Record<string, string> = {
 
 // The search title leads with what people search for; the tagline stays the social share title
 // /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
-const TITLE = 'Style Forage | Personal Stylist in Toronto';
+const TITLE = 'Personal Stylist & Image Consultant, Toronto | Style Forage';
 const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
-// Search results: keeps "personal stylist" and Toronto for local search
+// Search results: the words people search for come first, then the name. index.html has the same pair
 const DESCRIPTION =
-  'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
+  `Personal stylist and image consultant in Toronto. Roz plans what you’ll wear on the days that matter, in person or online. From $${RETAINER.event}.`;
 // Link previews: the title matches the words on the share image (public/images/share-home.jpg)
 const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.';
 

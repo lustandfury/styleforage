@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
 import { GetReadySheet, type Answers } from './GetReadySheet';
+import { track } from '../../utils/track';
 import { recordVisit } from '../../utils/visit';
 
 /**
@@ -179,16 +180,16 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
   );
 };
 
-/** Occasions the hero composer cycles through: "Help me get ready for …" */
+/** Occasions the hero composer cycles through: "Help me get ready for …". Each has to fit one line at 320px (about 27 characters) */
 const OCCASIONS = [
   'a keynote in March',
-  'a new role in finance',
   'a podcast taping next month',
   'my first board meeting',
-  'a week of client meetings in New York',
+  'client meetings in New York',
   'new company headshots',
   'a TV interview next week',
   'a promotion to partner',
+  'a new role in finance',
 ];
 const PREFIX = 'Help me get ready for ';
 
@@ -252,8 +253,6 @@ interface ComposerProps {
   /** Show the "Roz is in now" line under the box (off while it floats over the page) */
   showNote?: boolean;
   stackOnDesktop?: boolean;
-  /** An occasion to type first (the hero passes the next dress-up date of the year) */
-  leadOccasion?: string;
   /** Handles "start a chat" requests from elsewhere on the page (the membership cards). Only one box should. */
   handlesStart?: boolean;
   /** The send button's words (the /c variant leads with Roz, not the $195 event) */
@@ -286,7 +285,6 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   primary = true,
   showNote = true,
   stackOnDesktop = false,
-  leadOccasion,
   handlesStart = false,
   buttonLabel = 'Start with one upcoming event ($195)',
 }) => {
@@ -336,11 +334,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
   }, [step]);
 
   const typing = focused || draft.length > 0;
-  const occasions = React.useMemo(
-    () => (leadOccasion ? [leadOccasion, ...OCCASIONS.filter((o) => o !== leadOccasion)] : OCCASIONS),
-    [leadOccasion],
-  );
-  const { text: typed } = useTypewriter(occasions, typing || collapsed || sheetOpen || step !== 'compose');
+  const { text: typed } = useTypewriter(OCCASIONS, typing || collapsed || sheetOpen || step !== 'compose');
   const active = typing || sheetOpen || step !== 'compose';
   useEffect(() => {
     onActiveChange?.(active);
@@ -372,6 +366,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     const number = (live && info?.number) || ROZ_NUMBER;
     if (onPhone || !live) {
       // Open a text to Style Forage with their request filled in (Messages on phones and Macs)
+      track('generate_lead', { method: 'messages' });
       window.location.href = `sms:${number}?&body=${encodeURIComponent(text)}`;
       // On a computer nothing may open, so also show the number and the message to copy
       if (!onPhone) setStep('direct');
@@ -379,6 +374,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     }
     setStep('number');
   };
+
+  useEffect(() => { if (sheetOpen) track('text_open', {}); }, [sheetOpen]);
 
   const copyMessage = async () => {
     try {
@@ -403,6 +400,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
       setStep('sent');
+      track('generate_lead', { method: 'web_text' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -534,7 +532,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
                 />
                 {!typing && (
                   <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
-                    {PREFIX}
+                    {/* The occasion always gets the second line, so the box never shows a blank one while it types */}
+                    {PREFIX}<br />
                     <span className="font-semibold text-stone-900">{typed}</span>
                     <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-brand-600 animate-pulse motion-reduce:animate-none" />
                   </div>

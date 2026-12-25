@@ -184,7 +184,7 @@ const whenFor = (occasion: string) => {
   return SAYS_WHEN.test(occasion) ? null : when;
 };
 
-const OCCASIONS = ['A talk, a panel or a podcast', 'An interview', 'A new role', 'A board or client meeting', 'A few things in the months ahead', 'A gift for someone'];
+const OCCASIONS = ['A talk, a panel or a podcast', 'An interview', 'A board or client meeting', 'A few things in the months ahead', 'A gift for someone', 'A new role'];
 
 interface Props {
   open: boolean;
@@ -592,7 +592,7 @@ export const GetReadySheet: React.FC<Props> = ({ open, request, onClose, onDone,
             <>
               <div className="quiz-in mt-5 flex items-center gap-3" style={line(1)}>
                 <RozAvatar className="h-10 w-10" />
-                <p className="text-[15px] leading-relaxed text-stone-700">You’ll hear how Roz would approach it first. Nothing goes ahead until you say so.</p>
+                <p className="text-[15px] leading-relaxed text-stone-700">The note below says what’s coming up. You’ll hear how Roz would approach it before you pay anything.</p>
               </div>
               <label className="quiz-in mt-8 block text-[14px] font-semibold" style={line(2)}>
                 Change anything you like

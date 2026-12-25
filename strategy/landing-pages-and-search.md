@@ -53,12 +53,12 @@ It works the same way for men and women.
 
 ### How a season works
 1. **First text.** Tell Roz what's coming up. You'll hear how she'd approach it before you pay anything.
-2. **Getting to know your wardrobe.** **[CONFIRM: in-home closet edit in Toronto? photos or video call elsewhere? how long?]** The first few weeks take a little more of your time.
+2. **Getting to know your wardrobe.** In person in Toronto when Roz can, by video anywhere else (Dec 25). **[CONFIRM: how long?]** The first few weeks take a little more of your time.
 3. **Monthly check-in.** Send a note about the next 60 to 90 days: a board meeting, an offsite, a wedding, a trip.
 4. **Outfits ahead of time.** Each plan arrives before you need it, built mostly from what you own.
 5. **Everything else, handled.** Tailoring, orders and returns happen in the background.
 
-*Use the board meeting / offsite / wedding / client dinner exchange from the home page here as the example (`CHECKIN_ASK` / `CHECKIN_PLAN`). It shows the service better than any list.*
+*Use the board meeting / offsite / wedding / client dinner exchange from the home page here as the example (`plan` in `data/sampleClients.ts`). It shows the service better than any list.*
 
 ### Price
 **$1,500 a quarter.** That's $500 a month, billed each season.
@@ -110,7 +110,7 @@ Style Forage began as a blog more than a decade ago. The stylist behind it is Ro
 
 ### How it works
 1. **Text Roz about the event:** what it is, when and where, the dress code and how you'd like to come across.
-2. **Show her what you have.** **[CONFIRM: photos of your closet? a short call?]**
+2. **Show her what you have**, on a quick video call (Dec 25).
 3. **Get your look**, with anything missing priced for your approval.
 4. **Wear it.** Anything ordered, returned or altered is handled for you.
 

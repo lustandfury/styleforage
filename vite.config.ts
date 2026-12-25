@@ -83,6 +83,8 @@ const notFoundPage = (): Plugin => ({
 });
 
 export default defineConfig({
+  // Netlify names the kind of deploy in CONTEXT. Anything unknown counts as live, so drafts stay hidden by default
+  define: { __PREVIEW__: JSON.stringify(['deploy-preview', 'branch-deploy'].includes(process.env.CONTEXT ?? '')) },
   server: {
     port: 3000,
     host: '0.0.0.0',

@@ -92,7 +92,7 @@ const C_NAV: NavItem[] = [
   { id: 'how', label: 'How Roz works' },
   { id: 'services', label: 'Price' },
   { id: 'questions', label: 'Questions' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 const Hero: React.FC = () => (
@@ -289,7 +289,7 @@ const Retainer: React.FC = () => (
             <span className="block font-semibold text-white">Founding clients</span>
             {FOUNDING_OPEN
               ? `Style Forage is Roz’s own business. The first ${FOUNDING_MEMBERS} clients help shape how it works, and keep their first rate for as long as they stay.`
-              : `Founding membership is closed: all ${FOUNDING_MEMBERS} places are taken.`}
+              : `All ${FOUNDING_MEMBERS} founding places are taken.`}
           </p>
           <div className="flex-1" />
           <button

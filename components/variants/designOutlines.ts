@@ -1,14 +1,13 @@
 /**
- * The outlines of "design" for its carved hover (CarvedWord.tsx) and for the script that carves them
- * (scripts/carve-headline.mjs). Cormorant Garamond at weight 600 with -0.02em tracking, taken from the font file, in
- * thousandths of an em from the start of the word on its baseline. Another font, weight, tracking or word needs new
- * ones, and a new carving.
+ * The outlines of "design" for its hover (OutlinedWord.tsx). Cormorant Garamond at weight 600 with -0.02em tracking,
+ * taken from the font file, in thousandths of an em from the start of the word on its baseline. Another font, weight,
+ * tracking or word needs new ones.
  */
 
-/** The box the outlines and the carved picture are drawn in (CarvedWord's .hh-carve has the same, in ems) */
-export const CARVE_BOX = { x: -400, y: -1000, width: 3400, height: 1400 };
+/** The box the outlines are drawn in (.hh-outline in FullLifeHeadline.css has the same, in ems) */
+export const DESIGN_BOX = { x: -400, y: -1000, width: 3400, height: 1400 };
 
-export const CARVED_LETTERS: string[] = [
+export const DESIGN_LETTERS: string[] = [
   // d
   'M190 13Q148 13 112 -10.5Q76 -34 54.5 -77Q33 -120 33 -181Q33 -240 55 -281.5Q77 -323 111.5 -349Q146 -375 186 -387Q226 -399 262 -399Q298 -399 329 -389Q360 -379 385 -363L366 -287Q344 -330 315.5 -352.5Q287 -375 243 -375Q188 -375 155.5 -336.5Q123 -298 123 -212Q123 -155 138 -114.5Q153 -74 180 -52.5Q207 -31 240 -31Q281 -31 313 -54Q345 -77 374 -109L383 -101Q362 -77 333.5 -50.5Q305 -24 269.5 -5.5Q234 13 190 13ZM427 -714L427 -114Q427 -79 434 -64.5Q441 -50 458 -50Q466 -50 477.5 -53Q489 -56 503 -62Q506 -64 509 -58.5Q512 -53 509 -51L381 11Q378 12 375 12Q364 12 355 -12Q346 -36 346 -82L346 -592Q346 -626 340 -642Q334 -658 316 -658Q308 -658 298 -654.5Q288 -651 276 -646Q272 -644 269 -650Q266 -656 269 -657L409 -724Q411 -725 413 -725Q417 -725 422 -721Q427 -717 427 -714Z',
   // e

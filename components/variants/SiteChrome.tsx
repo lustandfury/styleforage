@@ -25,14 +25,6 @@ export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] te
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
-/** The monthly plan: Style Forage reads the client's calendar and Roz texts the plan, without being asked. */
-export const CHECKIN_PLAN = [
-  { when: 'Jan 14', what: 'Board meeting', note: 'Your navy suit, with a new knit underneath.' },
-  { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag for three days, packed in layers.' },
-  { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: a solid knit, no fine stripes.' },
-  { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office, with one easy swap.' },
-];
-
 /** Where the monthly plan starts: the client's connected calendar, not a message from them */
 export const CalendarSynced: React.FC = () => (
   <p className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-[14px] leading-snug text-stone-600">
@@ -51,15 +43,15 @@ export const HOME_NAV: NavItem[] = [
   { id: 'services', label: 'Price', note: 'Evergreen, or one event' },
   { id: 'questions', label: 'Questions', note: 'Good to know before you text' },
   // Another page: never marked as the section you're in
-  { href: '/contact', label: 'Contact', note: 'Send a note' },
+  { href: '/contact/', label: 'Contact', note: 'Send a note' },
 ];
 
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
-  { href: '/evergreen', label: 'Evergreen', note: 'Every occasion, planned ahead' },
-  { href: '/one-event', label: 'One event', note: 'Ready in 24 to 48 hours' },
+  { href: '/evergreen/', label: 'Evergreen', note: 'Every occasion, planned ahead' },
+  { href: '/one-event/', label: 'One event', note: 'Ready 24 to 48 hours after a video call' },
   { href: '/#behind', label: 'About Roz', note: 'The stylist behind Style Forage' },
-  { href: '/contact', label: 'Contact', note: 'Send a note' },
+  { href: '/contact/', label: 'Contact', note: 'Send a note' },
 ];
 
 /** Scroll distance (px) before the bar lifts off the page and becomes the floating pill */
@@ -109,8 +101,8 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boo
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { floating, active, progress } = useTopBarScroll(nav);
-  // The page you're on, without a trailing slash (/contact/ and /contact are the same page)
-  const currentPath = useLocation().pathname.replace(/(.)\/$/, '$1');
+  // The page you're on, with its trailing slash, as the links have it (/contact/ and /contact are the same page)
+  const currentPath = useLocation().pathname.replace(/\/?$/, '/');
   const menuButton = useRef<HTMLButtonElement>(null);
   // Focus goes back to the menu button, unless a link or the text button then takes it somewhere else
   const closeMenu = useCallback(() => {
@@ -211,8 +203,8 @@ const FOOT_GROUPS = [
   {
     title: 'Get it handled',
     links: [
-      { href: '/evergreen', label: 'Evergreen' },
-      { href: '/one-event', label: 'One event' },
+      { href: '/evergreen/', label: 'Evergreen' },
+      { href: '/one-event/', label: 'One event' },
       // The two offers side by side, with their prices, on the home page
       { href: '/#services', label: 'Compare the two' },
     ],
@@ -222,7 +214,7 @@ const FOOT_GROUPS = [
     links: [
       { href: '/#behind', label: 'About Roz' },
       { href: '/#questions', label: 'Questions' },
-      { href: '/contact', label: 'Contact' },
+      { href: '/contact/', label: 'Contact' },
     ],
   },
 ];

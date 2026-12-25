@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { track } from '../utils/track';
 import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -78,6 +79,7 @@ export const Contact: React.FC = () => {
       });
       if (res.ok) {
         setStatus('success');
+        track('generate_lead', { method: 'contact_form' });
         setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
         setStatus('error');
@@ -92,11 +94,11 @@ export const Contact: React.FC = () => {
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href="https://styleforage.com/contact" />
-        <meta property="og:url" content="https://styleforage.com/contact" />
+        <link rel="canonical" href="https://styleforage.com/contact/" />
+        <meta property="og:url" content="https://styleforage.com/contact/" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta name="twitter:url" content="https://styleforage.com/contact" />
+        <meta name="twitter:url" content="https://styleforage.com/contact/" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
@@ -176,7 +178,7 @@ export const Contact: React.FC = () => {
           <h2 className="mt-4 max-w-[18ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">
             Tell Roz what’s coming up.
           </h2>
-          <p className={`${lede} mt-4 max-w-[44ch]`}>You’ll hear how she’d approach it before you pay anything.</p>
+          <p className={`${lede} mt-4 max-w-[44ch]`}>Send the date and the occasion. You’ll hear how Roz would approach it before you pay anything.</p>
           <div className="mt-8">
             <ClosingComposer buttonLabel="Text Style Forage" />
           </div>
