@@ -7,6 +7,7 @@ import { useImagePref } from '../../utils/imagePref';
 import { upcomingDay } from '../../utils/upcomingDay';
 import { useReducedMotion } from '../sections/year/yearData';
 import '../sections/year/year.css';
+import { Garment } from '../ui/Garment';
 import { RozAvatar } from '../ui/RozAvatar';
 import { scrollProgress, useScrollDriven } from '../useScrollDriven';
 import { eyebrow, h2, lede } from './SiteChrome';
@@ -73,7 +74,7 @@ const LateTexts: React.FC<{ day: string }> = ({ day }) => {
 export const Why: React.FC = () => {
   const [day] = useState(() => upcomingDay());
   const client = SAMPLE_CLIENTS[useImagePref()];
-  // 0 nothing yet · 1 their last text again · 2 Roz typing · 3 her answer, and the colour · 4 "sorted"
+  // 0 nothing yet · 1 their last text again · 2 Roz typing · 3 her answer, and the colour · 4 the outfit card
   const { ref: answerRef, step: answer } = useTexts(4);
   return (
     <>
@@ -113,7 +114,7 @@ export const Why: React.FC = () => {
       </section>
 
       <section className="bg-white lg:grid lg:grid-cols-[45%_55%]">
-        <div className="relative aspect-[2/3] max-[359px]:aspect-[4/7] sm:aspect-[5/4] lg:aspect-auto">
+        <div className="relative aspect-[4/7] max-[359px]:aspect-[1/2] sm:aspect-[5/4] lg:aspect-auto">
           <img
             src={ROZ}
             srcSet={srcSetFor(ROZ)}
@@ -149,7 +150,20 @@ export const Why: React.FC = () => {
                 </div>
               </div>
             </div>
-            <p className={cn(NOTE, 'w-fit px-4 py-2.5 text-[15px] leading-snug text-stone-800', pop(answer >= 4, 'left'))}>That’s {day} sorted.</p>
+            <div className={cn('rounded-2xl bg-white p-3.5 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]', pop(answer >= 4, 'left'))}>
+              <p className="font-serif text-[1.25rem] font-semibold leading-none text-stone-900">{day}, sorted.</p>
+              <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5">
+                {client.outfit.map((piece) => (
+                  <li key={piece.name} className="flex items-center gap-2.5">
+                    <Garment kind={piece.kind} className="h-12 w-12 shrink-0 rounded-lg bg-stone-200/80 p-1 max-[359px]:h-10 max-[359px]:w-10" />
+                    <span className="min-w-0 leading-tight">
+                      <span className="block text-[13px] font-semibold text-stone-900">{piece.name}</span>
+                      <span className="mt-0.5 block text-[12px] text-stone-600">{piece.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
         <div id="how" className={cn(TEXT_RIGHT, 'scroll-mt-10 md:scroll-mt-6 lg:scroll-mt-0')}>

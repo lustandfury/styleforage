@@ -163,10 +163,10 @@ Other rules:
   fully gone, so nothing fades while standing still. It follows the scroll both ways; reduced motion keeps it flat
   and visible. It is the only photo on the site that turns.
 - The problem and How it works photos carry one conversation, played by scrolling (`Why.tsx`): a client's three late texts
-  over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and "That's
-  {day} sorted." Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
+  over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and her outfit
+  card, "{day}, sorted." (drawn pieces, `components/ui/Garment.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
   is black and white until her answer lands, then turns to colour in 1.4s; scrolling back rewinds both. Reduced motion shows
-  every text, in colour. Keep the texts in the lower half, clear of Roz's face, and her answer true to what the photo shows.
+  every text, in colour. Keep the texts clear of Roz's face: on phones the photo is taller to make room.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
@@ -392,8 +392,10 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
   step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
 - Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
   two in a row weaken both.
-- Roz writes as if she knows the client's closet by heart: which piece, whose it is, where it hangs, what was done to it
-  ("the navy trousers we had hemmed"). Brands come from the client profile (Theory, Suitsupply, Vince, Frame;
+- Roz writes as if she knows the client's wardrobe by heart: which piece, whose it is, what was done to it ("just hemmed").
+  She works from what she recorded in step 1, so never as if she can see into the closet (no "at the back, behind the
+  shirts"). When she answers what to wear, she sends an outfit card with every piece on it, shoes included.
+  Brands come from the client profile (Theory, Suitsupply, Vince, Frame;
   `strategy/icp-long-hours-professionals.md`), two at most in one text, or it reads as an ad. Never put a brand on a piece
   the photo or thumbnails beside it show, as those are other makers'.
 - In any list of occasions a new role goes last: the hero's tabs, the message box's examples and questions, the moments,

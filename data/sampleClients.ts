@@ -1,3 +1,4 @@
+import type { GarmentKind } from '../components/ui/Garment';
 import type { ImagePref } from '../utils/imagePref';
 
 /**
@@ -8,8 +9,10 @@ import type { ImagePref } from '../utils/imagePref';
 interface SampleClient {
   /** Late-night texts over the packed closet; "What do I wear on {day}?" follows them (Why.tsx) */
   late: [string, string];
-  /** Roz's answer the next morning, over her own photo. True to what that photo shows: grey jackets at the back */
+  /** Roz's answer the next morning. She works from what she recorded in step 1, so it never sounds as if she can see in */
   answer: string;
+  /** The outfit card she sends with it: every piece to put on, shoes included */
+  outfit: { kind: GarmentKind; name: string; detail: string }[];
   /** Step 1: what Roz knows after the call and the closet */
   notes: { label: string; note: string }[];
   /** Step 2: the month ahead (home page and /evergreen) */
@@ -25,7 +28,13 @@ const COMING_UP = { label: 'Coming up', note: 'A board meeting, an offsite, a po
 export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
   women: {
     late: ['I’ve tried on everything I own.', 'In the black blazer I look like I’m going to a funeral.'],
-    answer: 'Not the black one. Your grey Theory blazer is at the back, behind the striped shirts. Wear it with the white Vince tee and the navy trousers we had hemmed.',
+    answer: 'Not the black one. Here’s exactly what to wear, all from your closet:',
+    outfit: [
+      { kind: 'blazer', name: 'Grey blazer', detail: 'Theory' },
+      { kind: 'tee', name: 'White tee', detail: 'Vince' },
+      { kind: 'wide-trousers', name: 'Navy trousers', detail: 'Just hemmed' },
+      { kind: 'loafers', name: 'Brown loafers', detail: 'Vince' },
+    ],
     notes: [
       COMING_UP,
       { label: 'Staying', note: 'The navy Theory suit, both blazers, the Frame jeans' },
@@ -43,7 +52,13 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
   },
   men: {
     late: ['I’m on my fifth shirt.', 'The navy suit says best man.'],
-    answer: 'Not the full suit. Your grey Suitsupply blazer is at the back, behind the striped shirts. Wear it with the white Vince polo and the navy trousers we had hemmed.',
+    answer: 'Not the full suit. Here’s exactly what to wear, all from your closet:',
+    outfit: [
+      { kind: 'suit-jacket', name: 'Grey blazer', detail: 'Suitsupply' },
+      { kind: 'polo', name: 'White polo', detail: 'Vince' },
+      { kind: 'trousers', name: 'Navy trousers', detail: 'Just hemmed' },
+      { kind: 'loafers', name: 'Brown loafers', detail: 'Suitsupply' },
+    ],
     notes: [
       COMING_UP,
       { label: 'Staying', note: 'The navy Suitsupply suit, the grey blazer, the Frame jeans' },
