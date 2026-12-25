@@ -94,6 +94,10 @@ than a new size: a size or weight that isn't here makes a section look like it c
 | Body | 15–16px | 400, 1.6, `stone-600` | Lists, answers, cards. Text messages are 15px, `leading-snug`. A link in a sentence keeps its size, at 500 |
 | Label | 12px, uppercase; the `eyebrow` constant in blue | 600, 0.16em | Above headings; `stone-600` for labels inside a section |
 
+Line breaks: `text-balance` evens out the lines, so use it only for headings, labels and centred text. A sentence in a list
+or a card takes `text-pretty`: it fills the width and never leaves one short word alone. Balanced, it stops halfway and looks
+like its box is too narrow (Dec 25).
+
 ## Shape and depth
 
 | Element | Radius | Shadow |

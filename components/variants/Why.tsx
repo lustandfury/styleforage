@@ -16,7 +16,7 @@ import { RETAINER } from './shared';
 /** The problem's stakes, as moments the reader will recognise: state the pain, never a judgment of them */
 const MOMENTS = [
   { when: 'On camera', what: 'The photos will be online for years, and you picked the outfit that morning.' },
-  { when: 'On the road', what: 'Three cities, two client dinners, one carry-on.' },
+  { when: 'On the road', what: 'Three cities, two client dinners, one\u00a0carry-on.' },
   { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
 ];
 
@@ -104,7 +104,7 @@ export const Why: React.FC = () => {
             {MOMENTS.map((m) => (
               <div key={m.when} className="grid gap-2 py-[1.375rem] sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
                 <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{m.when}</dt>
-                <dd className="text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{m.what}</dd>
+                <dd className="text-pretty font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{m.what}</dd>
               </div>
             ))}
           </dl>
