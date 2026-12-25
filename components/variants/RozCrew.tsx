@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Package, Search, Shirt } from 'lucide-react';
+import { SAMPLE_CLIENTS } from '../../data/sampleClients';
 import { cn } from '../../utils/cn';
+import { useImagePref } from '../../utils/imagePref';
 import { RozAvatar } from '../ui/RozAvatar';
 import { CrewLine } from './CrewLine';
 import { useReducedMotion } from '../sections/year/yearData';
@@ -13,7 +15,9 @@ import { useCollectAndSpread } from '../useCollectAndSpread';
  * the footer is talking about lights up in the mock: blue while the crew has it, gold once it is with Roz. The cards
  * take turns, one changing at a time, only while the row is on screen; reduced motion rests every card on Roz.
  * A line from Roz's video splits to the cards and carries the same status (CrewLine).
- * On phones each card is one compact row (icon, name, job, status) without its mock, so the price below comes sooner.
+ * On phones each card is one compact row without its mock, so the price below comes sooner: a photo of the piece the
+ * status is about (both, while Roz reviews the shortlist), with the status icon on its corner. The pieces follow the
+ * Women / Men choice (data/sampleClients.ts).
  * On wider screens (768px+) the cards start as a layered stack, squared up with each card's top edge showing above the
  * one in front, and deal out into place front card first as the row scrolls into view (useCollectAndSpread's
  * 'layered' stack); scrolling back up gathers them again.
@@ -51,16 +55,19 @@ const rowSurface = (lit: Lit, i: number) =>
     lit.rows.includes(i) && (lit.roz ? 'bg-[color-mix(in_srgb,var(--color-gold-400)_7%,white)] ring-gold-400' : 'bg-brand-50 ring-brand-600'),
   );
 
-const ForagerMock: React.FC<{ lit: Lit }> = ({ lit }) => (
+type Work = (typeof SAMPLE_CLIENTS)['women']['crew'];
+type MockProps = { lit: Lit; work: Work };
+
+const ForagerMock: React.FC<MockProps> = ({ lit, work }) => (
   <div className={screen}>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">14 stores · your sizes</p>
     <ul className="space-y-2">
       {[
-        { img: '/images/hero-items/cashmere-knit.webp', name: 'Navy cashmere knit', meta: 'Size M · 2 stores', tag: 'In stock', on: true },
-        { img: '/images/hero-items/camel-coat.webp', name: 'Camel wool coat', meta: 'Size 8 · sold out', tag: 'Watching', on: false },
+        { ...work.found, tag: 'In stock', on: true },
+        { ...work.watching, tag: 'Watching', on: false },
       ].map((p, i) => (
         <li key={p.name} className={cn('flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2', rowSurface(lit, i))}>
-          <img src={p.img} alt="" className="h-10 w-10 shrink-0 rounded-md bg-stone-100 object-cover" loading="lazy" />
+          <img src={p.photo} alt="" className="h-10 w-10 shrink-0 rounded-md bg-stone-100 object-cover" loading="lazy" />
           <span className="min-w-0 flex-1">
             <span className={`block truncate ${rowText}`}>{p.name}</span>
             <span className={`block ${metaText}`}>{p.meta}</span>
@@ -72,7 +79,7 @@ const ForagerMock: React.FC<{ lit: Lit }> = ({ lit }) => (
   </div>
 );
 
-const PlannerMock: React.FC<{ lit: Lit }> = ({ lit }) => (
+const PlannerMock: React.FC<MockProps> = ({ lit }) => (
   <div className={screen}>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">Coming up</p>
     <ul className="space-y-2">
@@ -97,11 +104,11 @@ const PlannerMock: React.FC<{ lit: Lit }> = ({ lit }) => (
   </div>
 );
 
-const ConciergeMock: React.FC<{ lit: Lit }> = ({ lit }) => {
+const ConciergeMock: React.FC<MockProps> = ({ lit, work }) => {
   const steps = [
-    { name: 'Loafers returned', meta: 'Refund on its way', done: true },
-    { name: 'Blazer at the tailor', meta: 'Pickup Tuesday', done: true },
-    { name: 'Wrap dress arriving', meta: 'Thursday, by noon', done: false },
+    { ...work.returned, done: true },
+    { ...work.tailor, done: true },
+    { ...work.arriving, done: false },
   ];
   return (
     <div className={screen}>
@@ -131,28 +138,59 @@ const ConciergeMock: React.FC<{ lit: Lit }> = ({ lit }) => {
   );
 };
 
-/** Each status is [the line, the mock rows it lights], in order: working, done, with Roz */
+type Status = [line: string, rows: number[], photos: string[]];
+/** Each status is [the line, the mock rows it lights, its photos on phones], in order: working, done, with Roz */
 const WITH_ROZ = 2;
-const CREW = [
+const crewFor = (w: Work): { role: string; job: string; Mock: React.FC<MockProps>; Icon: typeof Search; status: Status[] }[] => [
   {
     role: 'Forager', job: 'Sources pieces', Mock: ForagerMock, Icon: Search,
-    status: [['Checking 14 stores in your size', []], ['Navy knit found in M', [0]], ['Roz is reviewing the shortlist', [0, 1]]],
+    status: [
+      ['Checking 14 stores in your size', [], [w.watching.photo]],
+      [w.found.line, [0], [w.found.photo]],
+      ['Roz is reviewing the shortlist', [0, 1], [w.found.photo, w.watching.photo]],
+    ],
   },
   {
     role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, Icon: Shirt,
-    status: [['Checking the awards dress code', [1]], ['Lisbon added to March', [2]], ['Roz is choosing your awards outfit', [1]]],
+    status: [
+      ['Checking the awards dress code', [1], [w.awards]],
+      ['Lisbon added to March', [2], [w.lisbon]],
+      ['Roz is choosing your awards outfit', [1], [w.awards]],
+    ],
   },
   {
     role: 'Concierge', job: 'Orders and tailoring', Mock: ConciergeMock, Icon: Package,
-    status: [['Tracking your wrap dress', [2]], ['Loafers returned', [0]], ['Roz is checking the blazer’s fit', [1]]],
+    status: [
+      [w.arriving.line, [2], [w.arriving.photo]],
+      [w.returned.line, [0], [w.returned.photo]],
+      [w.tailor.line, [1], [w.tailor.photo]],
+    ],
   },
-] as const;
+];
 
 /** One card changes every TURN ms, so with three cards each line holds for about five seconds */
 const TURN = 1700;
 
-/** On phones the icon stands to the left of the card's two lines */
-const ICON_PLACE = 'max-md:col-start-1 max-md:row-span-2 max-md:row-start-1';
+/** On phones: what the status is about, one layer per status, fading from one to the next */
+const Photos: React.FC<{ status: Status[]; state: number }> = ({ status, state }) => (
+  <div className="relative col-start-1 row-span-2 row-start-1 aspect-square overflow-hidden rounded-[13px] bg-stone-100 md:hidden" aria-hidden>
+    {status.map(([, , photos], i) => (
+      <div
+        key={i}
+        className={cn(
+          'absolute inset-0 flex gap-[2px] bg-white transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none',
+          i === state ? 'opacity-100' : 'scale-[1.06] opacity-0',
+        )}
+      >
+        {photos.map((src) => <img key={src} src={src} alt="" className="h-full min-w-0 flex-1 object-cover" loading="lazy" />)}
+      </div>
+    ))}
+  </div>
+);
+
+/** On phones the icon is a badge on the photo's corner */
+const ICON_PLACE =
+  'max-md:relative max-md:z-10 max-md:col-start-1 max-md:row-span-2 max-md:row-start-1 max-md:h-[26px] max-md:w-[26px] max-md:self-end max-md:justify-self-end max-md:-mb-1 max-md:-mr-2 max-md:shadow-[0_0_0_4px_#fff]';
 const StatusIcon: React.FC<{ state: number; Icon: typeof Search }> = ({ state, Icon }) => {
   if (state === WITH_ROZ) return <RozAvatar className={cn('crew-in h-8 w-8 ring-[1.5px] ring-gold-400 ring-offset-[1.5px]', ICON_PLACE)} />;
   const done = state === 1;
@@ -166,6 +204,8 @@ const StatusIcon: React.FC<{ state: number; Icon: typeof Search }> = ({ state, I
 
 export const RozCrew: React.FC = () => {
   const reduced = useReducedMotion();
+  const work = SAMPLE_CLIENTS[useImagePref()].crew;
+  const crew = useMemo(() => crewFor(work), [work]);
   // A layered stack (Forager in front) that deals out into the row as it scrolls into view
   const listRef = useCollectAndSpread<HTMLUListElement>('layered');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -187,8 +227,8 @@ export const RozCrew: React.FC = () => {
   }, [reduced]);
   // Card i starts on state i, then moves on at every third tick, one card after another
   const states = useMemo(
-    () => CREW.map(({ status }, i) => (reduced ? WITH_ROZ : (i + Math.floor((tick + CREW.length - 1 - i) / CREW.length)) % status.length)),
-    [reduced, tick],
+    () => crew.map(({ status }, i) => (reduced ? WITH_ROZ : (i + Math.floor((tick + crew.length - 1 - i) / crew.length)) % status.length)),
+    [crew, reduced, tick],
   );
   return (
     <div ref={rootRef} className="mt-10 pt-8 md:mt-12">
@@ -201,14 +241,14 @@ export const RozCrew: React.FC = () => {
         </p>
       </div>
       <ul ref={listRef} className="relative mx-auto mt-8 grid w-full max-w-[460px] grid-cols-1 gap-4 max-md:mt-6 max-md:gap-2.5 lg:left-1/2 lg:-translate-x-1/2 lg:w-[min(1080px,calc(100vw-5rem))] xl:w-[min(1240px,calc(100vw-5rem))] 2xl:w-[min(1320px,calc(100vw-6rem))] lg:mt-14 lg:max-w-none lg:grid-cols-3 lg:gap-5">
-        {CREW.map(({ role, job, Mock, Icon, status }, i) => {
+        {crew.map(({ role, job, Mock, Icon, status }, i) => {
           const state = states[i];
           const [line, rows] = status[state];
           return (
             <li
               key={role}
               data-spread-card
-              className="group/card relative flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform max-md:grid max-md:grid-cols-[2rem_minmax(0,1fr)] max-md:items-center max-md:gap-x-3.5 max-md:gap-y-1 max-md:px-4 max-md:py-3"
+              className="group/card relative flex flex-col rounded-[20px] border border-stone-200 bg-white p-4 shadow-sm will-change-transform max-md:grid max-md:grid-cols-[4.25rem_minmax(0,1fr)] max-md:gap-x-3.5 max-md:gap-y-1.5 max-md:p-2 max-md:pr-3.5"
               style={{ transformOrigin: '50% 0%' }}
             >
               {/* Where the line joins the card; shows once the line and the card are both in place */}
@@ -219,16 +259,17 @@ export const RozCrew: React.FC = () => {
                   state === WITH_ROZ ? 'bg-gold-400' : 'bg-stone-300',
                 )}
               />
-              <div className="mb-3 px-1 max-md:col-start-2 max-md:mb-0 max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-3 max-md:px-0 max-[359px]:gap-2">
+              <Photos status={status} state={state} />
+              <div className="mb-3 px-1 max-md:col-start-2 max-md:mb-0 max-md:self-end max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-3 max-md:px-0">
                 <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900 max-md:text-[1.25rem]">{role}</h3>
-                <p className="mt-1 text-[12.5px] text-stone-500 max-md:mt-0 max-md:whitespace-nowrap max-md:text-[12px] max-[359px]:text-[11px]">{job}</p>
+                <p className="mt-1 text-[12.5px] text-stone-500 max-md:mt-0 max-md:whitespace-nowrap max-md:text-[12px] max-[359px]:hidden">{job}</p>
               </div>
               <div className="flex flex-1 flex-col max-md:hidden [&>div]:flex-1" aria-hidden>
-                <Mock lit={{ rows, roz: state === WITH_ROZ }} />
+                <Mock lit={{ rows, roz: state === WITH_ROZ }} work={work} />
               </div>
               <div key={state} className="flex min-h-[50px] items-center gap-2.5 px-1.5 pt-3.5 max-md:contents" aria-hidden>
                 <StatusIcon state={state} Icon={Icon} />
-                <p className="crew-in text-[13px] font-medium leading-snug text-stone-900 max-md:col-start-2 max-[359px]:text-[12px]">{line}</p>
+                <p className="crew-in text-[13px] font-medium leading-snug text-stone-900 max-md:col-start-2 max-md:self-start max-[359px]:text-[12px]">{line}</p>
               </div>
             </li>
           );
