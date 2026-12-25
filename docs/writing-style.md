@@ -73,7 +73,8 @@ you up" is a threat.
   next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
 - Say what Evergreen is the first time a page names it: "Evergreen, our ongoing service".
 - The big day comes first, then the days in between (Dec 25): "plans what you’ll wear on the days that matter, and keeps your
-  closet ready for all the others". Only Evergreen looks after the days in between, so never promise them with One event. Not
+  closet ready for all the others". The line stops there: "so you can focus on everything else" after it was one vague
+  phrase on top of another. Only Evergreen looks after the days in between, so never promise them with One event. Not
   "decision fatigue", which nobody says about their own morning, and not a closet "for every occasion": sometimes a new
   piece is needed.
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the

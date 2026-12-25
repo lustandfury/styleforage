@@ -154,7 +154,7 @@ const Hero: React.FC = () => {
           <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others, so you can focus on everything else.
+          Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others.
         </p>
         <div className="hero-after mt-8 max-md:mb-auto">
           <HeroAsk>
@@ -593,7 +593,7 @@ const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
 const DESCRIPTION =
   `Personal stylist and image consultant in Toronto. Roz plans what you’ll wear on the days that matter, in person or online. From $${RETAINER.event}.`;
 // Link previews: the title matches the words on the share image (public/images/share-home.jpg)
-const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others, so you can focus on everything else.';
+const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({

@@ -8,8 +8,7 @@ Lines marked **Proposed** are drafts the owner hasn't agreed to yet.
 
 ## In one line
 
-Style Forage plans what you'll wear on the days that matter, and keeps your closet ready for all the others, so you can
-focus on everything else.
+Style Forage plans what you'll wear on the days that matter, and keeps your closet ready for all the others.
 
 - **What people call it:** a personal stylist and image consultant. Those are the words they search for, so titles and
   descriptions use them.
