@@ -65,8 +65,10 @@ you up" is a threat.
 - Two lines are slogans: "Impeccably dressed for what's next." and "Your life is full by design." Other headings say plainly
   what the section is, and never put two slogans in a row.
 - "It", "this" and "that" must point to a word the reader has just read, in the same sentence or the one before. A heading or
-  the previous section doesn't count. If you can't put your finger on the word, name the thing instead. Not "Shopping on its
-  own won't fix it", but "Another shopping trip won’t settle what to wear."
+  the previous section doesn't count. If you can't put your finger on the word, name the thing instead.
+- The same goes for any phrase that leans on something the page hasn't said, such as "the same question" or "in that room".
+  Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
+  next week", but "Another shopping trip gives you more clothes. You still have to work out what to wear."
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Overviews are titles only. Details go in the section that shows them.
@@ -143,7 +145,8 @@ Read it aloud, then check every line:
 - **Recognition:** would a real client say it, or nod at it?
 - **Dignity:** does it describe the situation, not a flaw in them?
 - **Stakes:** is it clear why this matters now?
-- **Plain:** can you point to the word every "it", "this" and "that" stands for? Is one read enough?
+- **Plain:** can you point to the word every "it", "this" and "that" stands for? Does each statement make sense without
+  the reader filling in a gap? Is one read enough?
 - **True:** can we stand behind it?
 - **Moves:** does it take the reader one step further?
 

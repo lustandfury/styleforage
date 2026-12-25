@@ -108,7 +108,7 @@ export const Why: React.FC = () => {
             ))}
           </dl>
           <div className="mt-8 max-w-[44ch] space-y-4 text-pretty font-serif text-[1.35rem] leading-snug text-stone-700 md:mt-10 md:text-[1.6rem]">
-            <p>Another shopping trip won’t settle what to wear. You’ll have a fuller closet, and the same question next week.</p>
+            <p>Another shopping trip gives you more clothes. You still have to work out what to wear.</p>
             <p>Getting the outfit right means knowing what suits you, what’s in style, what each date on your calendar calls for, and where to shop. That’s a job in itself, best left to an expert who knows you.</p>
           </div>
         </div>
