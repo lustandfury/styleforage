@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '../../utils/cn';
-import { CarvedWord } from './CarvedWord';
+import { OutlinedWord } from './OutlinedWord';
 import './FullLifeHeadline.css';
 
 /**
@@ -16,8 +16,8 @@ import './FullLifeHeadline.css';
  * Clicking "design." plays the period again: it rolls away along the line and fades, then comes out of the n once more.
  * A small surprise on the real text, not a control, so it has no button role, and reduced motion leaves it still.
  *
- * Hovering it, once the entrance is over, carves the word into the stone and turns the period into a white orb
- * (CarvedWord.tsx). Only with a real pointer: a tap on a phone just replays the period.
+ * Hovering it, once the entrance is over, leaves just the outline of the word, its period a small ring
+ * (OutlinedWord.tsx). Only with a real pointer: a tap on a phone just replays the period.
  *
  * All the movement is CSS (FullLifeHeadline.css), held at its start until the headline is in view. The letter
  * positions, the n's outline and the period's path are measured from Cormorant Garamond at weight 600 with -0.02em
@@ -54,8 +54,7 @@ export const FullLifeHeadline: React.FC<{ className?: string }> = ({ className }
   }, []);
   const [replaying, setReplaying] = useState(false);
   const [settled, setSettled] = useState(false); // the entrance is over
-  const [carvable, setCarvable] = useState(false); // and the carving's picture has loaded
-  const carve = settled && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+  const outline = settled && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
   const show = useRef<HTMLSpanElement>(null);
   const replay = () => {
     // Not until the entrance has finished, when the moving letters are hidden and the real text shows
@@ -75,8 +74,8 @@ export const FullLifeHeadline: React.FC<{ className?: string }> = ({ className }
       <span className={cn(line, 'text-brand')}>Your life is full</span>{' '}
       <span className={line}>
         by{' '}
-        <span className={cn('hh-design', replaying && 'hh-replay', carvable && 'hh-carvable')} onClick={replay}>
-          {carve && <CarvedWord onReady={() => setCarvable(true)} />}
+        <span className={cn('hh-design', replaying && 'hh-replay', outline && 'hh-outlined')} onClick={replay}>
+          {outline && <OutlinedWord />}
           desig
           <span className="hh-n">
             n

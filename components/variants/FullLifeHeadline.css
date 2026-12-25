@@ -110,38 +110,23 @@
   100% { translate: 0em 0em; rotate: 6.28rad; }
 }
 
-/* Hovering "design." (CarvedWord.tsx), with a real pointer and once the entrance is over: identical outlines stand in
-   for the letters, are marked out, then cut into the stone from left to right, and the period turns into a white orb,
-   which it stays while it rolls. Leaving fades the black letters back. */
+/* Hovering "design." (OutlinedWord.tsx), with a real pointer and once the entrance is over: the black fades out of the
+   letters and their outline fades in, and the period turns into a ring, which it stays while it rolls. */
 .hh-dot { position: relative; display: inline-block; }
 .hh-at { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
-/* The box the outlines and the picture are drawn in (CARVE_BOX), from the start of the word on its baseline */
-.hh-carve { position: absolute; left: -0.4em; top: -1em; width: 3.4em; height: 1.4em; pointer-events: none; visibility: hidden; transition: visibility 0s 0.3s; }
-.hh-carve > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
-.hh-ink { fill: var(--color-stone-900); transition: opacity 0.25s; }
-.hh-cut { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.25s, clip-path 0s 0.3s; }
-.hh-mark {
-  fill: none; stroke: #8c8c8d; stroke-width: 22; stroke-dasharray: 1 1; stroke-dashoffset: 1;
-  opacity: 0; transition: opacity 0.2s, stroke-dashoffset 0s 0.2s;
+/* The box the outline is drawn in (DESIGN_BOX), from the start of the word on its baseline */
+.hh-outline {
+  position: absolute; left: -0.4em; top: -1em; width: 3.4em; height: 1.4em; max-width: none; overflow: visible;
+  pointer-events: none; opacity: 0; transition: opacity 0.25s;
 }
-.hh-carvable { transition: color 0s 0.3s, -webkit-text-fill-color 0s 0.3s; }
-.hh-carvable .hh-dot, .hh-carvable .hh-period { color: var(--color-stone-900); }
-.hh-carvable .hh-dot::after, .hh-carvable .hh-period::after {
-  content: ''; position: absolute; left: 0.013em; top: 0.648em; width: 0.18em; height: 0.18em; border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #fff 0 30%, #fcfcfd 52%, #e2e3e6 78%, #a8a8a9 100%);
-  box-shadow: 0.024em 0.03em 0.042em rgb(28 25 23 / 0.48), inset -0.008em -0.012em 0.022em rgb(100 100 102 / 0.25);
-  opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.25s;
-}
+/* Half of this shows, so the line is 0.016em: about 1px at the smallest size and 1.2px at the largest */
+.hh-outline g path { fill: none; stroke: var(--color-stone-900); stroke-width: 32; stroke-linejoin: round; }
+.hh-outlined { transition: -webkit-text-fill-color 0.25s; }
+.hh-outlined .hh-dot, .hh-outlined .hh-period { -webkit-text-stroke: 0.016em transparent; transition: -webkit-text-stroke-color 0.25s; }
 @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .hh-carvable:hover { color: transparent; -webkit-text-fill-color: transparent; transition-delay: 0s; }
-  .hh-carvable:hover .hh-carve { visibility: visible; transition-delay: 0s; }
-  .hh-carvable:hover .hh-ink { opacity: 0; transition: opacity 0.35s ease calc(0.3s + var(--i) * 75ms); }
-  .hh-carvable:hover .hh-mark { opacity: 0.65; stroke-dashoffset: 0; transition: opacity 0s, stroke-dashoffset 0.45s ease calc(var(--i) * 55ms); }
-  .hh-carvable:hover .hh-cut { opacity: 1; clip-path: inset(0 0 0 0); transition: opacity 0s, clip-path 0.8s cubic-bezier(0.4, 0, 0.5, 1) 0.25s; }
-  .hh-carvable:hover .hh-dot { color: transparent; -webkit-text-fill-color: transparent; transition: color 0s 0.75s, -webkit-text-fill-color 0s 0.75s; }
-  .hh-carvable:hover .hh-dot::after { opacity: 1; transform: none; transition: opacity 0.3s 0.75s, transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s; }
-  .hh-carvable:hover .hh-period { color: transparent; -webkit-text-fill-color: transparent; rotate: none !important; }
-  .hh-carvable:hover .hh-period::after { opacity: 1; transform: none; }
+  .hh-outlined:hover { -webkit-text-fill-color: transparent; }
+  .hh-outlined:hover .hh-outline { opacity: 1; }
+  .hh-outlined:hover .hh-dot, .hh-outlined:hover .hh-period { -webkit-text-stroke-color: var(--color-stone-900); }
 }
 
 /* Clicking "design." (FullLifeHeadline.tsx): a second period stands in for the real one, rolls away along the line, fades,

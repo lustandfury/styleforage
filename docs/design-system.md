@@ -191,13 +191,11 @@ Other rules:
   over at the end. Clicking "design." replays the period: it rolls away to the right, fades, and comes out of the n again.
   Reduced motion shows it finished. The letter positions, the n's outline and the period's path fit this font, weight, tracking,
   leading and wording only. Once on the site, on this headline only.
-- Hovering "design." (`CarvedWord.tsx`), once the entrance is over and only with a real pointer, carves it into the stone:
-  each letter's outline is marked out, then a V-cut inscription in white marble (neutral, matte greys, never cream), lit from the
-  upper left, is revealed from left to right
-  (about 1s), and the period becomes a shaded white orb on the line, which it stays while it rolls on a click. Leaving
-  fades the black letters back in. The inscription is a picture (`public/images/carved-design.webp`, drawn by
-  `scripts/carve-headline.mjs` from the outlines in `carvedDesign.ts`), loaded only after the entrance; phones and reduced
-  motion never load it. Keep carving to this one word.
+- Hovering "design." (`OutlinedWord.tsx`), once the entrance is over and only with a real pointer, leaves just the outline of the
+  word: the black fades out as a thin ink line round each letter fades in (0.25s), and the period becomes a small ring, which
+  it stays while it rolls on a click. Leaving fades the black back. Plain line work only: no bevel, shadow, texture or picture
+  on a letter (a carved-marble version was tried and removed). Phones and reduced motion keep the solid word. Keep the
+  outline to this one word.
 - Kept in the code but not used: the version whose "full" sprouts three leaves (`LeavesHeadline`
   in `HeadlineSprig.tsx`, `hero-leaf`). Never show both.
   The leaves are the logo's own, lines in the text colour and filled white. Don't redraw them. They are cut along the
