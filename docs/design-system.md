@@ -349,7 +349,8 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 - When: until they choose, here or with the switch in the top bar. No Close: they can scroll on.
 - On phones (below 768px) the hero's words and the question or message box fill the first screen (`100svh`, the height with the
   browser's bars showing), and the photo starts below it. Spare height goes to the two photo buttons first, then evenly above
-  and below the words, so the question or the box always sits at the foot. On the smallest phones it grows past the screen.
+  and below the words and the box together. The words always sit 32px above the question or the box, so they read as one
+  piece. On the smallest phones it grows past the screen.
 - The two ticks ("Every message read by a real stylist", "Nothing to pay until your plan is confirmed") belong to the message
   box and show only with it, so nothing competes with the two answers.
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at

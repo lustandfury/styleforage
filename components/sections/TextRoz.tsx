@@ -180,12 +180,12 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
   );
 };
 
-/** Occasions the hero composer cycles through: "Help me get ready for …" */
+/** Occasions the hero composer cycles through: "Help me get ready for …". Each has to fit one line at 320px (about 27 characters) */
 const OCCASIONS = [
   'a keynote in March',
   'a podcast taping next month',
   'my first board meeting',
-  'a week of client meetings in New York',
+  'client meetings in New York',
   'new company headshots',
   'a TV interview next week',
   'a promotion to partner',
@@ -532,7 +532,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
                 />
                 {!typing && (
                   <div aria-hidden className="pointer-events-none absolute inset-0 px-4 py-3 text-base md:text-lg leading-snug text-stone-500">
-                    {PREFIX}
+                    {/* The occasion always gets the second line, so the box never shows a blank one while it types */}
+                    {PREFIX}<br />
                     <span className="font-semibold text-stone-900">{typed}</span>
                     <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-brand-600 animate-pulse motion-reduce:animate-none" />
                   </div>
