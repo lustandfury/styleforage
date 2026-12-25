@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { useImagePref } from '../utils/imagePref';
 import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
 import { ClosingComposer, type StartChat } from '../components/sections/TextRoz';
@@ -9,7 +10,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, CHECKIN_PLAN, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -287,7 +288,9 @@ const RETAINER_STEPS = [
 ];
 
 /** The home page's monthly plan, still: the client's calendar and the plan Roz sends */
-const SampleCheckIn: React.FC = () => (
+const SampleCheckIn: React.FC = () => {
+  const { plan } = SAMPLE_CLIENTS[useImagePref()];
+  return (
   <figure className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7">
     <CalendarSynced />
     <div className="mt-4 flex items-center gap-3 border-b border-stone-100 pb-4">
@@ -295,7 +298,7 @@ const SampleCheckIn: React.FC = () => (
       <p className="text-[14px] text-stone-700">Here’s the plan. Everything’s ready before each date.</p>
     </div>
     <ul className="mt-2 divide-y divide-stone-100">
-      {CHECKIN_PLAN.map((p) => (
+      {plan.map((p) => (
         <li key={p.what} className="grid grid-cols-[4.75rem_1fr] gap-3 py-3 text-[14px]">
           <span className="font-semibold text-stone-500">{p.when}</span>
           <span><span className="font-semibold text-stone-900">{p.what}.</span> <span className="text-stone-600">{p.note}</span></span>
@@ -304,7 +307,8 @@ const SampleCheckIn: React.FC = () => (
     </ul>
     <figcaption className="mt-3 text-center text-[12px] text-stone-500">A sample monthly plan, for illustration.</figcaption>
   </figure>
-);
+  );
+};
 
 export const WardrobeRetainer: React.FC = () => {
   useOpenAtTop();

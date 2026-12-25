@@ -58,7 +58,7 @@ It works the same way for men and women.
 4. **Outfits ahead of time.** Each plan arrives before you need it, built mostly from what you own.
 5. **Everything else, handled.** Tailoring, orders and returns happen in the background.
 
-*Use the board meeting / offsite / wedding / client dinner exchange from the home page here as the example (`CHECKIN_ASK` / `CHECKIN_PLAN`). It shows the service better than any list.*
+*Use the board meeting / offsite / wedding / client dinner exchange from the home page here as the example (`plan` in `data/sampleClients.ts`). It shows the service better than any list.*
 
 ### Price
 **$1,500 a quarter.** That's $500 a month, billed each season.

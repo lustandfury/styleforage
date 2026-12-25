@@ -10,6 +10,7 @@ import { HeroOccasions, type ExampleName } from '../components/sections/HeroOcca
 import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { BehindStory } from '../components/variants/BehindStory';
 import { Why } from '../components/variants/Why';
+import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { FoundingRate } from '../components/variants/FoundingRate';
@@ -23,7 +24,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, CHECKIN_PLAN, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -165,14 +166,6 @@ const Hero: React.FC = () => {
   );
 };
 
-/** What Roz knows by the end of step 1. It sets up step 2's plan: the same dates, the suit that stays, the one new knit */
-const FIRST_NOTES = [
-  { label: 'Coming up', note: 'A board meeting, an offsite, a podcast and a client dinner' },
-  { label: 'Staying', note: 'The navy Theory suit, both blazers, the Frame jeans' },
-  { label: 'Not you', note: 'Stiff collars, and anything that needs ironing' },
-  { label: 'Missing', note: 'One knit that works under the suit' },
-];
-
 /**
  * Step 1: what Roz knows about you by the end of it, filling in as you scroll like the monthly plan after it. No texts here:
  * the conversation over the closet photos comes straight before (Why.tsx).
@@ -180,6 +173,7 @@ const FIRST_NOTES = [
  */
 const FIRST_STEPS = 5;
 const FirstCall: React.FC = () => {
+  const { notes } = SAMPLE_CLIENTS[useImagePref()];
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   // 0 nothing yet · 1 the notes' heading · 2–5 each note
@@ -210,10 +204,10 @@ const FirstCall: React.FC = () => {
             <h3 className="text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">After the call and your closet, Roz knows</h3>
           </div>
           <dl className="divide-y divide-stone-100">
-            {FIRST_NOTES.map((n, i) => (
+            {notes.map((n, i) => (
               <div key={n.label} className={`grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-3.5 ${show(2 + i)}`}>
                 <dt className="text-[13px] font-semibold text-brand-700">{n.label}</dt>
-                <dd className="text-[15px] leading-snug text-stone-800">{n.note}</dd>
+                <dd className="text-pretty text-[15px] leading-snug text-stone-800">{n.note}</dd>
               </div>
             ))}
           </dl>
@@ -232,6 +226,7 @@ const FirstCall: React.FC = () => {
  */
 const CHECKIN_STEPS = 8;
 const CheckIn: React.FC = () => {
+  const { plan } = SAMPLE_CLIENTS[useImagePref()];
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   // 0 nothing yet · 1 their calendar · 2 Roz typing · 3 Roz's note · 4–7 each plan line · 8 their reply
@@ -269,12 +264,12 @@ const CheckIn: React.FC = () => {
             </div>
           </div>
           <ul className="divide-y divide-stone-100">
-            {CHECKIN_PLAN.map((n, i) => (
+            {plan.map((n, i) => (
               <li key={n.when} className={`grid grid-cols-[5.5rem_1fr] gap-3 py-3.5 ${show(4 + i)}`}>
                 <span className="text-[13px] font-semibold text-brand-700">{n.when}</span>
                 <span>
                   <span className="block text-[15px] font-semibold text-stone-900">{n.what}</span>
-                  <span className="block text-[14px] leading-snug text-stone-600">{n.note}</span>
+                  <span className="block text-pretty text-[14px] leading-snug text-stone-600">{n.note}</span>
                 </span>
               </li>
             ))}
@@ -340,7 +335,8 @@ const LIST_FULL = (RITUALS.length - 0.5) / RITUALS.length;
  * screen. Reduced motion shows it all.
  */
 const Handled: React.FC = () => {
-  const morning = MORNING[useImagePref()];
+  const imagePref = useImagePref();
+  const morning = MORNING[imagePref];
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const figRef = useRef<HTMLElement>(null);
@@ -433,7 +429,7 @@ const Handled: React.FC = () => {
                     <span className="text-[11px] text-stone-500">7:12 AM</span>
                   </span>
                   <span className="mt-0.5 block">
-                    Investor call on camera at 10: the navy knit, not the striped shirt. Rain later, so take the trench.
+                    {SAMPLE_CLIENTS[imagePref].morning}
                   </span>
                 </span>
               </span>

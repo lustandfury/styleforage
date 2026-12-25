@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { SAMPLE_CLIENTS } from '../../data/sampleClients';
 import { srcSetFor } from '../../utils/srcSet';
 import { useImagePref } from '../../utils/imagePref';
 import { upcomingDay } from '../../utils/upcomingDay';
@@ -51,12 +52,13 @@ const NOTE = 'rounded-2xl border border-white/60 bg-white/85 shadow-[0_18px_40px
 
 /** Late at night, and no one to ask: three texts that go unanswered until the next photo */
 const LateTexts: React.FC<{ day: string }> = ({ day }) => {
+  const [first, second] = SAMPLE_CLIENTS[useImagePref()].late;
   const { ref, step } = useTexts(3);
   return (
     <div ref={ref} role="group" aria-label="Sample texts from a client" className="absolute inset-x-4 bottom-5 space-y-2 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[20rem] lg:bottom-[14%] lg:right-10">
       <p className={cn('ml-auto w-fit rounded-full bg-white/85 px-2.5 py-1 text-[12px] font-medium text-stone-700 backdrop-blur-md', pop(step >= 1, 'right'))}>11:40 PM</p>
-      <p className={cn(SENT, pop(step >= 1, 'right'))}>I’ve tried on everything I own.</p>
-      <p className={cn(SENT, pop(step >= 2, 'right'))}>In the black blazer I look like I’m going to a funeral.</p>
+      <p className={cn(SENT, pop(step >= 1, 'right'))}>{first}</p>
+      <p className={cn(SENT, pop(step >= 2, 'right'))}>{second}</p>
       <p className={cn(SENT, pop(step >= 3, 'right'))}>What do I wear on {day}?</p>
     </div>
   );
@@ -70,7 +72,7 @@ const LateTexts: React.FC<{ day: string }> = ({ day }) => {
  */
 export const Why: React.FC = () => {
   const [day] = useState(() => upcomingDay());
-  const suit = useImagePref() === 'men' ? 'Suitsupply' : 'Theory';
+  const client = SAMPLE_CLIENTS[useImagePref()];
   // 0 nothing yet · 1 their last text again · 2 Roz typing · 3 her answer, and the colour · 4 "sorted"
   const { ref: answerRef, step: answer } = useTexts(4);
   return (
@@ -111,7 +113,7 @@ export const Why: React.FC = () => {
       </section>
 
       <section className="bg-white lg:grid lg:grid-cols-[45%_55%]">
-        <div className="relative aspect-[2/3] sm:aspect-[5/4] lg:aspect-auto">
+        <div className="relative aspect-[2/3] max-[359px]:aspect-[4/7] sm:aspect-[5/4] lg:aspect-auto">
           <img
             src={ROZ}
             srcSet={srcSetFor(ROZ)}
@@ -143,7 +145,7 @@ export const Why: React.FC = () => {
                     <span className="text-[13px] font-semibold text-stone-900">Roz</span>
                     <span className="text-[12px] text-stone-600">7:05 AM</span>
                   </p>
-                  <p className="mt-0.5 text-pretty">Not the black one. Your grey {suit} blazer is at the back, behind the striped shirts. Wear it with the white Vince tee and the navy trousers we had hemmed.</p>
+                  <p className="mt-0.5 text-pretty">{client.answer}</p>
                 </div>
               </div>
             </div>

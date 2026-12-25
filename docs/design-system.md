@@ -384,8 +384,9 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
   Style Forage does; then the problem and its stakes in moments they recognise, then how it works (three steps), before
   any demo. A new product like this can't open the way a familiar one would.
 - The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
-  number one and skip another. From `lg` they alternate sides. The samples tell one client's story: what Roz learns in
-  step 1 (the dates, the navy Theory suit, the missing knit) is what step 2's plan uses, so change them together.
+  number one and skip another. From `lg` they alternate sides. Every sample (texts, notes, plan, call, morning note) comes in
+  two, for the Women / Men switch: `data/sampleClients.ts`, one client a side. Each side is one story: what Roz learns in
+  step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
 - Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
   two in a row weaken both.
 - Roz writes as if she knows the client's closet by heart: which piece, whose it is, where it hangs, what was done to it

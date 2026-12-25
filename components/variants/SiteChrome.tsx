@@ -25,14 +25,6 @@ export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] te
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
-/** The monthly plan: Style Forage reads the client's calendar and Roz texts the plan, without being asked. */
-export const CHECKIN_PLAN = [
-  { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Theory suit, with a new Vince knit under it.' },
-  { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.' },
-  { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.' },
-  { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change the shoes.' },
-];
-
 /** Where the monthly plan starts: the client's connected calendar, not a message from them */
 export const CalendarSynced: React.FC = () => (
   <p className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-[14px] leading-snug text-stone-600">
