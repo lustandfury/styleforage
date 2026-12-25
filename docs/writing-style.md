@@ -74,7 +74,8 @@ you up" is a threat.
 - Say what Evergreen is the first time a page names it: "Evergreen, our ongoing service".
 - The big day comes first, then the days in between (Dec 25): "plans what you’ll wear on the days that matter, and keeps your
   closet ready for all the others". The line stops there: "so you can focus on everything else" after it was one vague
-  phrase on top of another. Only Evergreen looks after the days in between, so never promise them with One event. Not
+  phrase on top of another. Only Evergreen looks after the days in between, so never promise them with One event. Show
+  them as a moment: a quiet day until a client asks about dinner tonight, or a weekend away with the blazers left at home. Not
   "decision fatigue", which nobody says about their own morning, and not a closet "for every occasion": sometimes a new
   piece is needed.
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the

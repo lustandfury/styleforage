@@ -436,7 +436,7 @@ const Handled: React.FC = () => {
                 <span className="min-w-0 text-[13px] leading-snug text-stone-700">
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-stone-900">Style Forage</span>
-                    <span className="text-[11px] text-stone-500">7:12 AM</span>
+                    <span className="text-[11px] text-stone-500">8:40 AM</span>
                   </span>
                   <span className="mt-0.5 block">
                     {SAMPLE_CLIENTS[imagePref].morning}
