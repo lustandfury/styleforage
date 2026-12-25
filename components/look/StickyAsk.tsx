@@ -8,10 +8,6 @@ import { StickyCta } from '../variants/SiteChrome';
 import { useStickyCta } from '../variants/shared';
 import { PICKED_MS, SIDES } from './HeroAsk';
 
-const CLOSED_KEY = 'sf-sticky-ask-closed';
-/** Closed for the rest of this visit. With storage blocked the question never shows (needsPrefPrompt) */
-const wasClosed = (): boolean => { try { return sessionStorage.getItem(CLOSED_KEY) !== null; } catch { return false; } };
-const rememberClosed = (): void => { try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch { /* closed until the page reloads */ } };
 /** How long the closed question takes to fade before the usual button comes in */
 const CLOSE_MS = 200;
 
@@ -68,12 +64,12 @@ const AskPills: React.FC<{ picked: ImagePref | null; closing: boolean; onClose: 
 
 /**
  * The home page's floating button. For someone who scrolled past the hero's "Who are we dressing?" (HeroAsk.tsx) it is
- * that question, until they choose or close it; then it is the usual "Text Style Forage". Closing answers nothing: the
- * hero still asks, and the page stays on Women.
+ * that question, until they choose or close it; then it is the usual "Text Style Forage". Closing answers nothing, and
+ * isn't remembered: the hero still asks, the page stays on Women, and the next load asks here again until they choose.
  */
 export const StickyAsk: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
-  const [asking, setAsking] = useState(() => needsPrefPrompt() && !wasClosed());
+  const [asking, setAsking] = useState(needsPrefPrompt);
   const [picked, setPicked] = useState<ImagePref | null>(null);
   const [closing, setClosing] = useState(false);
 
@@ -87,7 +83,7 @@ export const StickyAsk: React.FC = () => {
     return () => window.clearTimeout(id);
   }, [picked, closing]);
 
-  const close = () => { rememberClosed(); keepFocus(); setClosing(true); };
+  const close = () => { keepFocus(); setClosing(true); };
 
   return <div ref={root} tabIndex={-1} className="outline-none">{asking ? <AskPills picked={picked} closing={closing} onClose={close} /> : <StickyCta />}</div>;
 };

@@ -364,8 +364,9 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
   15px over two white 56px pills, each with a round photo of the face. The chosen one turns brand blue with a tick, then
   the usual pill takes their place. The page holds still under them while the hero changes out of sight.
 - That floating question follows them down the page, so it can be closed: a white 44px round button level with the bubble, at the
-  right edge of the pills. The question fades in 200ms, the usual pill takes its place, and it stays closed for the rest of the
-  visit. Closing chooses nothing: the hero still asks (Dec 25).
+  right edge of the pills. The question fades in 200ms, the usual pill takes its place, and it stays closed until the page
+  is loaded again. Closing chooses nothing: the hero still asks, and a refresh, or coming back from another page, brings
+  the floating question back until they choose (Dec 25).
 - The browser remembers the choice (`utils/imagePref.ts`).
 - Both the question and the message box are in the page; `html.sf-asking`, set before the first paint in `index.html`, picks
   which one shows, so nothing flashes or jumps on load.
