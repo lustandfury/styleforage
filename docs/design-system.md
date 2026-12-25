@@ -386,6 +386,8 @@ before the text. Full screen at every width (Dec 22; before that a bottom sheet 
 - The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
   number one and skip another. From `lg` they alternate sides. The samples tell one client's story: what Roz learns in
   step 1 (the dates, the navy Theory suit, the missing knit) is what step 2's plan uses, so change them together.
+- Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
+  two in a row weaken both.
 - Roz writes as if she knows the client's closet by heart: which piece, whose it is, where it hangs, what was done to it
   ("the navy trousers we had hemmed"). Brands come from the client profile (Theory, Suitsupply, Vince, Frame;
   `strategy/icp-long-hours-professionals.md`), two at most in one text, or it reads as an ad. Never put a brand on a piece

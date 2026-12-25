@@ -174,14 +174,15 @@ const FIRST_NOTES = [
 ];
 
 /**
- * Step 1, from the first text to what Roz knows about you, played by scrolling like the monthly plan after it.
+ * Step 1: what Roz knows about you by the end of it, filling in as you scroll like the monthly plan after it. No texts here:
+ * the conversation over the closet photos comes straight before (Why.tsx).
  * Without it the page went from the three steps straight to "Step 2" (Dec 24 feedback).
  */
-const FIRST_STEPS = 8;
+const FIRST_STEPS = 5;
 const FirstCall: React.FC = () => {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  // 0 nothing yet · 1 their text · 2 Roz typing · 3 Roz's reply · 4 the notes' heading · 5–8 each note
+  // 0 nothing yet · 1 the notes' heading · 2–5 each note
   const [step, setStep] = useState(0);
   useScrollDriven(
     reduced,
@@ -203,27 +204,14 @@ const FirstCall: React.FC = () => {
             This is the part that takes the most of your time. After it, you mostly say yes or no.
           </p>
         </div>
-        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" role="group" aria-label="A sample first conversation with Roz, and what she knows afterwards">
-          <div className={`flex justify-end ${show(1)}`}>
-            <p className="max-w-[20rem] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] leading-snug text-white">I start a new role in January and I’m not sure what to wear.</p>
-          </div>
-          <div className="mt-4 flex items-end gap-3">
-            <RozAvatar className={show(2)} />
-            <div className="relative min-h-[2.75rem] flex-1">
-              {step === 2 && (
-                <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
-              )}
-              <p className={`w-fit max-w-[20rem] rounded-2xl rounded-bl-md bg-stone-100 px-4 py-2.5 text-[15px] leading-snug text-stone-800 ${show(3)}`}>
-                Congratulations. Let’s talk it through. Are you free tomorrow at 8:30?
-              </p>
-            </div>
-          </div>
-          <div className={`mt-6 border-t border-stone-200 pt-5 ${show(4)}`}>
+        <div ref={ref} className="mt-12 rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7 lg:mt-0" role="group" aria-label="A sample of what Roz knows after step 1">
+          <div className={`flex items-center gap-3 border-b border-stone-100 pb-4 ${show(1)}`}>
+            <RozAvatar className="h-10 w-10" />
             <h3 className="text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">After the call and your closet, Roz knows</h3>
           </div>
-          <dl className="mt-2 divide-y divide-stone-100">
+          <dl className="divide-y divide-stone-100">
             {FIRST_NOTES.map((n, i) => (
-              <div key={n.label} className={`grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-3 ${show(5 + i)}`}>
+              <div key={n.label} className={`grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-3.5 ${show(2 + i)}`}>
                 <dt className="text-[13px] font-semibold text-brand-700">{n.label}</dt>
                 <dd className="text-[15px] leading-snug text-stone-800">{n.note}</dd>
               </div>
