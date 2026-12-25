@@ -128,6 +128,7 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, labelled, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
+- One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
 - Two promises are confirmed (Dec 25), so other copy must match them. Roz picks up a new conversation herself by the next
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.

@@ -49,7 +49,7 @@ export const HOME_NAV: NavItem[] = [
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
   { href: '/evergreen/', label: 'Evergreen', note: 'Every occasion, planned ahead' },
-  { href: '/one-event/', label: 'One event', note: 'Ready in 24 to 48 hours' },
+  { href: '/one-event/', label: 'One event', note: 'Ready 24 to 48 hours after a video call' },
   { href: '/#behind', label: 'About Roz', note: 'The stylist behind Style Forage' },
   { href: '/contact/', label: 'Contact', note: 'Send a note' },
 ];

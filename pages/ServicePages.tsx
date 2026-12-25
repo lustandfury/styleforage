@@ -482,7 +482,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'How quickly will I get my outfits?',
-    a: 'Within 24 to 48 hours, depending on the event and how much it involves. Text at least two days ahead, and earlier if something may need to be ordered or altered.',
+    a: 'Within 24 to 48 hours of your video call, depending on the event and how much it involves. Text at least two days ahead, and earlier if something may need to be ordered or altered.',
   },
   {
     q: 'How many outfits do I get?',
@@ -514,7 +514,7 @@ const EVENT_SUMMARY =
   `Help from Roz, a personal stylist, for one high-visibility moment: a talk, a podcast or video appearance, an ` +
   `interview, a first week in a new role. She works out how you want to come across, puts together one to ` +
   `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
-  `online, ready in 24 to 48 hours.`;
+  `online, and ready within 24 to 48 hours of a quick video call.`;
 
 const OCCASIONS = [
   { title: 'Talks and panels', body: 'A keynote, a conference panel, or moderating a room that knows you.' },
@@ -528,7 +528,7 @@ const OCCASIONS = [
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Go through your closet together on a quick video call, so she builds from what you already own.' },
-  { title: 'Get the plan', body: 'How to come across, and one to three outfits to match, within 24 to 48 hours. Anything missing is priced for your approval.' },
+  { title: 'Get the plan', body: 'How to come across, and one to three outfits to match, within 24 to 48 hours of your call. Anything missing is priced for your approval.' },
   { title: 'Wear it', body: 'Anything ordered, returned or altered is handled for you.' },
 ];
 
@@ -561,7 +561,7 @@ export const EventStyling: React.FC = () => {
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="font-serif text-[2.75rem] font-semibold leading-none">${RETAINER.event}</span>
-            <span className="text-[15px] text-stone-500">one event · ready in 24 to 48 hours</span>
+            <span className="text-[15px] text-stone-500">one event · ready 24 to 48 hours after your call</span>
           </p>
         }
         cta={{ label: 'Start with one event', chat: CHAT_RETAINER.event }}
@@ -577,7 +577,7 @@ export const EventStyling: React.FC = () => {
         facts={[
           ['Price', `$${RETAINER.event} for one event`],
           ['You get', 'One to three outfits, depending on the event'],
-          ['Ready in', '24 to 48 hours, depending on the event'],
+          ['Ready', 'Within 24 to 48 hours of your call'],
           ['Where', 'Online, wherever you are'],
           ['Clothing', 'Separate, and you approve every cost'],
         ]}
@@ -619,7 +619,7 @@ export const EventStyling: React.FC = () => {
                 'One to three outfits, from your closet first',
                 'Anything missing priced for your approval, then ordered',
                 'Returns and alterations handled',
-                'Ready in 24 to 48 hours',
+                'Ready 24 to 48 hours after your call',
               ]}
             />
             <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-8">
