@@ -110,7 +110,7 @@ Style Forage began as a blog more than a decade ago. The stylist behind it is Ro
 
 ### How it works
 1. **Text Roz about the event:** what it is, when and where, the dress code and how you'd like to come across.
-2. **Show her what you have.** **[CONFIRM: photos of your closet? a short call?]**
+2. **Show her what you have**, on a quick video call (Dec 25).
 3. **Get your look**, with anything missing priced for your approval.
 4. **Wear it.** Anything ordered, returned or altered is handled for you.
 

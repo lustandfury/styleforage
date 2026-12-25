@@ -527,7 +527,7 @@ const OCCASIONS = [
 
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
-  { title: 'Show her what you have', body: 'Share a few photos of what you own, or talk it through on a quick call, so she builds from your wardrobe.' },
+  { title: 'Show her what you have', body: 'Go through your closet together on a quick video call, so she builds from what you already own.' },
   { title: 'Get the plan', body: 'How to come across, and one to three outfits to match, within 24 to 48 hours. Anything missing is priced for your approval.' },
   { title: 'Wear it', body: 'Anything ordered, returned or altered is handled for you.' },
 ];
