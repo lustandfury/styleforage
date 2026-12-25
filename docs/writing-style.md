@@ -71,10 +71,12 @@ you up" is a threat.
 - The same goes for any phrase that leans on something the page hasn't said, such as "the same question" or "in that room".
   Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
   next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
+- Say what Evergreen is the first time a page names it: "Evergreen, our ongoing service".
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Overviews are titles only. Details go in the section that shows them.
-- Buttons say what happens next: "Text Style Forage", "Ask about Evergreen", "Start with one event".
+- Buttons say what happens next: "Text Style Forage", "Ask about Evergreen", "Start with one event". A button that
+  opens the text questions says so: "Text to set up a call", not "Book a call".
 - Near a button, reassure in the same words every time: "You’ll hear how Roz would approach it before you pay anything."
   The sentence before must say what "it" is: "Send the date and the occasion."
 - In a list of occasions, a new role goes last. Lead with work moments; trips and gifts belong too. Weddings and personal

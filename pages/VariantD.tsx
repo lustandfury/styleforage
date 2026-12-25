@@ -269,7 +269,7 @@ const CheckIn: React.FC = () => {
                 <span className="year-dots absolute left-0 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden><i /><i /><i /></span>
               )}
               <p className={`text-[15px] leading-snug text-stone-800 ${show(3)}`}>
-                <span className="font-semibold text-stone-900">Roz:</span> Busy winter ahead. It’s all from your wardrobe, except one new knit.
+                <span className="font-semibold text-stone-900">Roz:</span> Busy month ahead. It’s all from your wardrobe, except one new knit.
               </p>
             </div>
           </div>
@@ -313,7 +313,7 @@ const OnACall: React.FC = () => (
           onClick={() => startChat({ request: 'I’d like to plan what to wear for something coming up, on a call.', answers: { need: 'occasion' } })}
           className="mt-9"
         >
-          Book a call <ArrowRight size={17} aria-hidden />
+          <MessageCircle size={17} aria-hidden /> Text to set up a call
         </Button>
       </div>
       <div>
@@ -447,7 +447,7 @@ const Handled: React.FC = () => {
           </figure>
 
           <div className="marble-hush">
-          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What Evergreen takes care of</h3>
+          <h3 id="how-list" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">What’s taken care of with Evergreen, our ongoing service</h3>
           <ol ref={listRef} aria-labelledby="how-list" className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
             {RITUALS.map((r, i) => (
               <li key={r.title} className={`grid grid-cols-[3rem_1fr] gap-4 py-6 ${stepIn(shown, i + 1)}`}>

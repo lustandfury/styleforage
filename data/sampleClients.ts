@@ -15,7 +15,7 @@ interface SampleClient {
   outfit: { kind: GarmentKind; name: string; detail: string }[];
   /** Step 1: what Roz knows after the call and the closet */
   notes: { label: string; note: string }[];
-  /** Step 2: the month ahead (home page and /evergreen) */
+  /** Step 2: the month ahead (home page and /evergreen). It's called a month, so keep the dates within one */
   plan: { when: string; what: string; note: string }[];
   /** Step 3: the call's first and third lines, about the pieces it shows (CallMock.tsx) */
   call: { show: string; add: string };
@@ -55,9 +55,9 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
     ],
     plan: [
       { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Theory suit, with a new Vince knit under it.' },
-      { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.' },
-      { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.' },
-      { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.' },
+      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.' },
+      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.' },
+      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.' },
     ],
     call: { show: 'Thursday’s the panel? Show me the cream blazer.', add: 'Add this top and a wide trouser, and you’re set.' },
     morning: 'Investor call on camera at 10: the navy Vince knit and the gold hoops. Rain later, so take the trench.',
@@ -88,9 +88,9 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
     ],
     plan: [
       { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Suitsupply suit and a new Vince knit, no tie.' },
-      { when: 'Feb 2–5', what: 'Team offsite', note: 'One bag: the Frame jeans, the field jacket, your brown boots.' },
-      { when: 'Feb 18', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the checked shirt.' },
-      { when: 'Mar 10', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.' },
+      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the field jacket, your brown boots.' },
+      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the checked shirt.' },
+      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.' },
     ],
     call: { show: 'Thursday’s the panel? Show me the camel blazer.', add: 'Add this knit and the dark trousers, and you’re set.' },
     morning: 'Investor call on camera at 10: the navy Vince knit, no tie. Rain later, so leave the suede shoes at home.',
