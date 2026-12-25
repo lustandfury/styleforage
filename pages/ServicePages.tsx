@@ -253,7 +253,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do you work with clients outside Toronto?',
-    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, it runs remotely: a call, photos of your wardrobe, and the same monthly plan by text.',
+    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, it runs remotely: a call, a closet edit by video, and the same monthly plan by text.',
   },
   {
     q: 'Who will I be talking to?',
@@ -285,7 +285,7 @@ const RETAINER_INCLUDED = [
 
 const RETAINER_STEPS = [
   { title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
-  { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, you share photos of your wardrobe.' },
+  { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
   { title: 'Your month gets planned', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
   { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background, with every cost approved by you.' },

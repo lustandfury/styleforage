@@ -53,7 +53,7 @@ It works the same way for men and women.
 
 ### How a season works
 1. **First text.** Tell Roz what's coming up. You'll hear how she'd approach it before you pay anything.
-2. **Getting to know your wardrobe.** **[CONFIRM: in-home closet edit in Toronto? photos or video call elsewhere? how long?]** The first few weeks take a little more of your time.
+2. **Getting to know your wardrobe.** In person in Toronto when Roz can, by video anywhere else (Dec 25). **[CONFIRM: how long?]** The first few weeks take a little more of your time.
 3. **Monthly check-in.** Send a note about the next 60 to 90 days: a board meeting, an offsite, a wedding, a trip.
 4. **Outfits ahead of time.** Each plan arrives before you need it, built mostly from what you own.
 5. **Everything else, handled.** Tailoring, orders and returns happen in the background.

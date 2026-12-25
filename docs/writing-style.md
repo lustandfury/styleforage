@@ -124,7 +124,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 
 - Prices are exact: "That’s $500 a month", never "about $500".
 - When clothing comes up near a price, say that it's separate and that they approve every cost.
-- Promise only what always happens: "in person in Toronto when she can".
+- Promise only what always happens: "in person in Toronto when she can". Anywhere else, Roz goes through the closet by video,
+  never "by photo" (Dec 25).
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, labelled, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - Two promises are confirmed (Dec 25), so other copy must match them. Roz picks up a new conversation herself by the next

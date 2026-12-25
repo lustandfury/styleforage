@@ -202,7 +202,7 @@ const FirstCall: React.FC = () => {
           <p className={eyebrow}>Step 1 · Getting to know you</p>
           <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>A call, then a look through your closet.</h2>
           <p className={`${lede} mt-5 max-w-[44ch] text-pretty`}>
-            Send a text and you’ll set up a call with Roz about your work, what’s coming up, and what you do and don’t like to wear. Then she goes through your closet, in person in Toronto when she can and by photo anywhere else.
+            Send a text and you’ll set up a call with Roz about your work, what’s coming up, and what you do and don’t like to wear. Then she goes through your closet, in person in Toronto when she can and by video anywhere else.
           </p>
           <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
             This is the part that takes the most of your time. After it, you mostly say yes or no.

@@ -108,10 +108,13 @@ export const Why: React.FC = () => {
               </div>
             ))}
           </dl>
-          <div className="mt-8 max-w-[44ch] space-y-4 text-pretty font-serif text-[1.35rem] leading-snug text-stone-700 md:mt-10 md:text-[1.6rem]">
-            <p>Another shopping trip gives you more clothes, but not necessarily an outfit.</p>
-            <p>Getting the outfit right means knowing what suits you, what’s in style, what each date on your calendar calls for, and where to shop. That’s a job in itself, best left to an expert who knows you.</p>
-          </div>
+          {/* The turn from the problem to hiring someone: a headline, so a skimmer catches it, but smaller than the section's own */}
+          <h3 className="mt-10 text-balance font-serif text-[1.9rem] font-semibold leading-tight text-stone-900 md:mt-12">
+            Another shopping trip gives you more clothes, but not necessarily an outfit.
+          </h3>
+          <p className={`${lede} mt-4 max-w-[48ch] text-pretty`}>
+            Getting the outfit right means knowing what suits you, what’s in style, what each date on your calendar calls for, and where to shop. That’s a job in itself, best left to an expert who knows you.
+          </p>
         </div>
       </section>
 
