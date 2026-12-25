@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { track } from './track';
 
 /**
  * The Women / Men choice (the switch in the top bar). `/women` and `/men` are the home page with that side already
@@ -49,6 +50,7 @@ export function needsPrefPrompt(): boolean {
 /** A choice made by the visitor: saved, shown everywhere at once and, on the home page, put in the address, so the link
  *  they copy opens the same side. Replaces the address in place: no reload, no scroll, no extra step for the back button. */
 export function chooseImagePref(pref: ImagePref): void {
+  track('choose_side', { side: pref });
   saveImagePref(pref);
   if (isHomePath(window.location.pathname)) {
     const url = new URL(window.location.href);

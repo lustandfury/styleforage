@@ -236,6 +236,10 @@ const RETAINER_FAQS: Faq[] = [
     a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
   },
   {
+    q: 'How is Evergreen different from a one-time closet edit?',
+    a: 'A closet edit goes through what you own, once. Evergreen starts with a closet edit and keeps going: each month Roz plans what you’ll wear to what’s on your calendar, and the shopping, tailoring and returns are taken care of.',
+  },
+  {
     q: 'Is there a minimum commitment?',
     a: 'It starts with one quarter, three months. After that it renews each quarter, and you can cancel any time before the next renewal.',
   },
@@ -315,10 +319,10 @@ export const WardrobeRetainer: React.FC = () => {
   return (
     <div className="bg-sand-50 font-sans text-stone-900 antialiased">
       <Head
-        path="/evergreen"
+        path="/evergreen/"
         title="Personal Stylist on Retainer in Toronto | Style Forage"
         shareTitle="Your whole calendar, handled | Style Forage"
-        description={`Evergreen: ongoing help from a personal stylist. How you come across, worked out, then planned around your calendar, with tailoring and shopping handled. $${RETAINER.quarter.toLocaleString()} a quarter.`}
+        description={`A personal stylist on retainer: Roz plans what you’ll wear around your calendar, with tailoring, shopping and returns taken care of. $${RETAINER.quarter.toLocaleString()} a quarter.`}
         name="Evergreen"
         faqs={RETAINER_FAQS}
         schema={{
@@ -347,7 +351,7 @@ export const WardrobeRetainer: React.FC = () => {
           </p>
         }
         cta={{ label: 'Ask about Evergreen', chat: CHAT_RETAINER.retainer }}
-        aside={<a href="/one-event" className={textLink}><span className="link-thread link-thread-rest">Or start with one event</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
+        aside={<a href="/one-event/" className={textLink}><span className="link-thread link-thread-rest">Or start with one event</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
           women: '/images/morning-women.webp',
           men: '/images/morning-men.webp',
@@ -453,7 +457,7 @@ export const WardrobeRetainer: React.FC = () => {
               <MessageCircle size={17} aria-hidden /> Ask about Evergreen
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Not ready for a quarter? Start with <a href="/one-event" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">one event</a> for
+              Not ready for a quarter? Start with <a href="/one-event/" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">one event</a> for
               ${RETAINER.event}. Continue within 30 days and the full ${RETAINER.event} counts toward your first quarter.
             </p>
           </article>
@@ -533,7 +537,7 @@ export const EventStyling: React.FC = () => {
   return (
     <div className="bg-sand-50 font-sans text-stone-900 antialiased">
       <Head
-        path="/one-event"
+        path="/one-event/"
         title="A Personal Stylist for One Event | Style Forage"
         shareTitle="Your next big moment, handled | Style Forage"
         description={`A personal stylist for one high-visibility moment: a talk, a podcast, an interview, a first week. How to come across, then the outfits. Online, $${RETAINER.event}.`}
@@ -545,7 +549,7 @@ export const EventStyling: React.FC = () => {
           serviceType: 'Online personal styling for an event',
           description: EVENT_SUMMARY,
           areaServed: 'Worldwide',
-          availableChannel: { '@type': 'ServiceChannel', name: 'Online, by text', serviceUrl: `${SITE}/one-event` },
+          availableChannel: { '@type': 'ServiceChannel', name: 'Online, by text', serviceUrl: `${SITE}/one-event/` },
           offers: { '@type': 'Offer', price: RETAINER.event, priceCurrency: 'CAD' },
         }}
       />
@@ -561,7 +565,7 @@ export const EventStyling: React.FC = () => {
           </p>
         }
         cta={{ label: 'Start with one event', chat: CHAT_RETAINER.event }}
-        aside={<a href="/evergreen" className={textLink}><span className="link-thread link-thread-rest">Or see Evergreen</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
+        aside={<a href="/evergreen/" className={textLink}><span className="link-thread link-thread-rest">Or see Evergreen</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
           women: '/images/keynote/outfit.webp',
           men: '/images/keynote/outfit-mens.webp',
@@ -623,7 +627,7 @@ export const EventStyling: React.FC = () => {
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
               Clothing and alterations are separate. Want this for everything on your calendar?{' '}
-              <a href="/evergreen" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Evergreen</a> is
+              <a href="/evergreen/" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Evergreen</a> is
               ${RETAINER.quarter.toLocaleString()} a quarter, and your ${RETAINER.event} counts toward it if you join within 30 days.
             </p>
           </article>

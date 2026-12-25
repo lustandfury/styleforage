@@ -519,7 +519,7 @@ const Pricing: React.FC = () => {
           <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-10">
             <MessageCircle size={17} aria-hidden /> Ask about Evergreen
           </Button>
-          <a href="/evergreen" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
+          <a href="/evergreen/" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
             <span className="link-thread link-thread-rest">What’s included</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
           {/* Last, under everything else */}
@@ -547,7 +547,7 @@ const Pricing: React.FC = () => {
           <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-10">
             Start with one event
           </Button>
-          <a href="/one-event" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+          <a href="/one-event/" className="mt-4 inline-flex items-center justify-center gap-1.5 self-center text-[14px] font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
             <span className="link-thread link-thread-rest">How one event works</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </article>
@@ -587,11 +587,11 @@ const ANCHOR_ALIASES: Record<string, string> = {
 
 // The search title leads with what people search for; the tagline stays the social share title
 // /evergreen owns "personal stylist on retainer"; the home page takes the broader search (strategy/landing-pages-and-search.md)
-const TITLE = 'Style Forage | Personal Stylist in Toronto';
+const TITLE = 'Personal Stylist & Image Consultant, Toronto | Style Forage';
 const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
-// Search results: keeps "personal stylist" and Toronto for local search
+// Search results: the words people search for come first, then the name. index.html has the same pair
 const DESCRIPTION =
-  'A personal stylist for professionals with high-visibility moments ahead: how you come across, decided and planned around your calendar. Toronto & worldwide.';
+  `Personal stylist and image consultant in Toronto. Roz plans what you’ll wear on the days that matter, in person or online. From $${RETAINER.event}.`;
 // Link previews: the title matches the words on the share image (public/images/share-home.jpg)
 const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.';
 

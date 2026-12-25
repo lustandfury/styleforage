@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Loader2, Check, Copy } from 'lucide-react';
 import { GetReadySheet, type Answers } from './GetReadySheet';
+import { track } from '../../utils/track';
 import { recordVisit } from '../../utils/visit';
 
 /**
@@ -365,6 +366,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     const number = (live && info?.number) || ROZ_NUMBER;
     if (onPhone || !live) {
       // Open a text to Style Forage with their request filled in (Messages on phones and Macs)
+      track('generate_lead', { method: 'messages' });
       window.location.href = `sms:${number}?&body=${encodeURIComponent(text)}`;
       // On a computer nothing may open, so also show the number and the message to copy
       if (!onPhone) setStep('direct');
@@ -372,6 +374,8 @@ export const HeroComposer: React.FC<ComposerProps> = ({
     }
     setStep('number');
   };
+
+  useEffect(() => { if (sheetOpen) track('text_open', {}); }, [sheetOpen]);
 
   const copyMessage = async () => {
     try {
@@ -396,6 +400,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
       setStep('sent');
+      track('generate_lead', { method: 'web_text' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {

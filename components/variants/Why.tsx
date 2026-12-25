@@ -186,7 +186,7 @@ export const Why: React.FC = () => {
           </p>
           <p className="mt-4 text-[15px] text-stone-600">
             Only one date on your mind?{' '}
-            <a href="/one-event" className="inline-flex items-center gap-1.5 whitespace-nowrap py-2 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
+            <a href="/one-event/" className="inline-flex items-center gap-1.5 whitespace-nowrap py-2 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
               <span className="link-thread link-thread-rest">Start with one event</span>
               <ArrowRight size={14} aria-hidden className="link-arrow" />
             </a>

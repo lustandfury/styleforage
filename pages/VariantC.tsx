@@ -92,7 +92,7 @@ const C_NAV: NavItem[] = [
   { id: 'how', label: 'How Roz works' },
   { id: 'services', label: 'Price' },
   { id: 'questions', label: 'Questions' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 const Hero: React.FC = () => (

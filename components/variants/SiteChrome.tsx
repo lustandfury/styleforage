@@ -43,15 +43,15 @@ export const HOME_NAV: NavItem[] = [
   { id: 'services', label: 'Price', note: 'Evergreen, or one event' },
   { id: 'questions', label: 'Questions', note: 'Good to know before you text' },
   // Another page: never marked as the section you're in
-  { href: '/contact', label: 'Contact', note: 'Send a note' },
+  { href: '/contact/', label: 'Contact', note: 'Send a note' },
 ];
 
 /** The service pages' bar: the two offers, Roz and Contact (all other pages, so none is a section you're in) */
 export const SERVICE_NAV: NavItem[] = [
-  { href: '/evergreen', label: 'Evergreen', note: 'Every occasion, planned ahead' },
-  { href: '/one-event', label: 'One event', note: 'Ready in 24 to 48 hours' },
+  { href: '/evergreen/', label: 'Evergreen', note: 'Every occasion, planned ahead' },
+  { href: '/one-event/', label: 'One event', note: 'Ready in 24 to 48 hours' },
   { href: '/#behind', label: 'About Roz', note: 'The stylist behind Style Forage' },
-  { href: '/contact', label: 'Contact', note: 'Send a note' },
+  { href: '/contact/', label: 'Contact', note: 'Send a note' },
 ];
 
 /** Scroll distance (px) before the bar lifts off the page and becomes the floating pill */
@@ -101,8 +101,8 @@ export const TopBar: React.FC<{ nav?: NavItem[]; textHref?: string; onDark?: boo
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const { floating, active, progress } = useTopBarScroll(nav);
-  // The page you're on, without a trailing slash (/contact/ and /contact are the same page)
-  const currentPath = useLocation().pathname.replace(/(.)\/$/, '$1');
+  // The page you're on, with its trailing slash, as the links have it (/contact/ and /contact are the same page)
+  const currentPath = useLocation().pathname.replace(/\/?$/, '/');
   const menuButton = useRef<HTMLButtonElement>(null);
   // Focus goes back to the menu button, unless a link or the text button then takes it somewhere else
   const closeMenu = useCallback(() => {
@@ -203,8 +203,8 @@ const FOOT_GROUPS = [
   {
     title: 'Get it handled',
     links: [
-      { href: '/evergreen', label: 'Evergreen' },
-      { href: '/one-event', label: 'One event' },
+      { href: '/evergreen/', label: 'Evergreen' },
+      { href: '/one-event/', label: 'One event' },
       // The two offers side by side, with their prices, on the home page
       { href: '/#services', label: 'Compare the two' },
     ],
@@ -214,7 +214,7 @@ const FOOT_GROUPS = [
     links: [
       { href: '/#behind', label: 'About Roz' },
       { href: '/#questions', label: 'Questions' },
-      { href: '/contact', label: 'Contact' },
+      { href: '/contact/', label: 'Contact' },
     ],
   },
 ];

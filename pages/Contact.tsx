@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { track } from '../utils/track';
 import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -78,6 +79,7 @@ export const Contact: React.FC = () => {
       });
       if (res.ok) {
         setStatus('success');
+        track('generate_lead', { method: 'contact_form' });
         setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
         setStatus('error');
@@ -92,11 +94,11 @@ export const Contact: React.FC = () => {
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href="https://styleforage.com/contact" />
-        <meta property="og:url" content="https://styleforage.com/contact" />
+        <link rel="canonical" href="https://styleforage.com/contact/" />
+        <meta property="og:url" content="https://styleforage.com/contact/" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta name="twitter:url" content="https://styleforage.com/contact" />
+        <meta name="twitter:url" content="https://styleforage.com/contact/" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>

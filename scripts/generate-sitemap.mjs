@@ -7,13 +7,14 @@ const SITE_URL = 'https://styleforage.com';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outPath = join(__dirname, '..', 'public', 'sitemap.xml');
 
-const lastmod = new Date().toISOString().slice(0, 10);
+// Netlify serves each page at its address with a slash on the end and redirects the one without, so list the first.
+// No lastmod: the build date isn't when a page changed, and search engines learn to ignore dates that are wrong.
+const address = (path) => `${SITE_URL}${path.replace(/\/?$/, '/')}`;
 
 const urls = getPublicRoutes()
   .map(
     ({ path, priority, changefreq }) => `  <url>
-    <loc>${SITE_URL}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${address(path)}</loc>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority.toFixed(1)}</priority>
   </url>`

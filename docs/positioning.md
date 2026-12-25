@@ -1,0 +1,96 @@
+# Style Forage positioning
+
+What Style Forage is, who it's for, and why they'd choose it. Read it before writing a page, an ad, a caption or a plan.
+How to say it is in [writing-style.md](writing-style.md). Prices and offers are in [AGENTS.md](../AGENTS.md).
+
+Version 1, Dec 25, 2026. This repository is public: no client details, names from conversations, or competitors' names here.
+Lines marked **Proposed** are drafts the owner hasn't agreed to yet.
+
+## In one line
+
+Style Forage plans what you'll wear on the days that matter, so you can focus on everything else.
+
+- **What people call it:** a personal stylist and image consultant. Those are the words they search for, so titles and
+  descriptions use them.
+- **What it really is:** ongoing help. Most stylists sell a session. Style Forage looks after what you wear all year, planned
+  around your calendar.
+- **What they're hiring:** an expert's judgment about what suits them, what's in style and what each occasion calls for.
+
+## Who it's for
+
+People whose work puts them in front of others: a talk, a podcast, a board meeting, an interview, a new role. They're busy,
+they already pay people to look after parts of their life, and most have never hired a stylist. Women and men equally, in
+Toronto first.
+
+**Not a fit (Proposed):** someone who enjoys choosing clothes and wants ideas, someone after a one-day makeover, or someone
+comparing stylists by the hour.
+
+## What moves them, and what holds them back
+
+| | What it is |
+| --- | --- |
+| **Push** | A visible day is coming and what to wear isn't settled. The closet is full, but it's dressed for the last job. |
+| **Pull** | The deciding is done. The right things arrive and fit. Someone remembers what worked last time. |
+| **Habit** | Buying in a hurry, wearing the safe outfit again, asking a partner. |
+| **Worry** | It will take time. I'll look like someone else. It will cost too much. |
+
+The site is strong on push. Pull needs real clients' stories, which we don't have yet.
+
+## What else they could do
+
+| Instead of us | What they get | Where it falls short |
+| --- | --- | --- |
+| Nothing, or a rushed shopping trip | It's familiar and costs nothing up front | More clothes, but not necessarily an outfit |
+| A stylist's one-time session | A closet edit or a shopping trip. In Toronto, published prices run from about $250 to $575 for a session and about $450 to $3,000 for a package | It ends. Nobody is there for the next date on the calendar |
+| A store's personal shopper | Quick, often at no charge | They know the store, not your closet |
+| A styling app or clothing box | Cheap, and there's no one to talk to | It doesn't know you, or the room you're walking into |
+| A partner or a friend | They know you | It's a favour, and they may not tell you |
+
+Toronto prices come from search summaries on Dec 25, 2026. Check them again before quoting any, and never name a competitor.
+
+## Why us
+
+1. **It's planned around your calendar, and it keeps going.** We found no Toronto stylist who describes their service this way.
+2. **One person who knows you.** Roz makes every decision. The AI crew does the legwork.
+3. **She'll tell you the truth,** and if you don't like a pick, she suggests something else.
+4. **The price is on the page,** and one event at $195 is a small way to start.
+
+## Worries, and the answers we can stand behind
+
+| They think | We say |
+| --- | --- |
+| It will take too much of my time | Connect your calendar once. After that it's a quick yes or no. The first few weeks take a bit more. |
+| I'll end up looking like someone else | Roz starts with what you like and what you'd never wear. |
+| What if I don't like it? | Tell her, and she'll suggest something else. Nothing is bought until you say yes. |
+| It's a lot of money | Start with one event, $195. It counts in full toward the first quarter of Evergreen if you continue within 30 days. |
+| Why not a one-time closet edit? | Evergreen starts with one and keeps going. |
+
+## Proof
+
+**We have:** Roz's work for Sharp Magazine, the Huffington Post and Today's Parent; a blog that began more than a decade ago;
+published prices; Roz's own videos.
+
+**We don't have:** a client's own words, a public review, a client story, or any result we can put a number on. Until we do,
+don't write around the gap with bigger claims.
+
+## What we've learned
+
+Newest first. Retire a line with a reason instead of deleting it.
+
+| Date | Learning | Evidence | Status |
+| --- | --- | --- | --- |
+| Dec 25 | Say "personal stylist & image consultant" on the first screen | Neither the phone's nor the desktop's first screen said it; not tested with readers | Active |
+| Dec 25 | Search still describes the services we retired in December, with their old prices | Four old booking pages turned up in web searches | Watch until they're gone |
+| Dec 23 | Explain what this is before showing it at work | Feedback that the page had no clear picture of the service | Active |
+| Dec 20 | Lead with career moments, not weddings or being stylish | The owner's decision | Active |
+| Dec 18 | "Your life is full by design" lands. "Membership" and anything that feels like software don't | About a dozen conversations in one room | Active |
+
+## Still to decide
+
+- What the next 90 days should aim for: how many Evergreen clients, and how many Roz can look after well.
+- Who isn't a fit.
+
+## Changes
+
+- **v1, Dec 25:** first version, drawn from the site, the strategy notes and the owner's decisions. Adds the alternatives and
+  worries, which weren't written down anywhere.

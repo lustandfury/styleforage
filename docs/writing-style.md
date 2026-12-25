@@ -6,7 +6,8 @@ previews, ads). Read it before writing or changing any words a visitor or client
 This is a first version (Dec 25, 2026). Rules marked **Proposed** come from how the site already reads, and nobody has
 decided them yet. The rest are decisions. When a decision changes a rule, change it here in the same commit.
 
-Prices, offers and what we may promise are in [AGENTS.md](../AGENTS.md). This page is about how to say them.
+Prices, offers and what we may promise are in [AGENTS.md](../AGENTS.md). What we are, who it's for and what they're worried
+about is in [positioning.md](positioning.md). This page is about how to say it.
 
 ## In short
 
