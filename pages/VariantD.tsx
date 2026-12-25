@@ -13,6 +13,7 @@ import { Why } from '../components/variants/Why';
 import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
+import { ClientQuote } from '../components/variants/ClientQuote';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { scrollProgress, scrollSpan, stepIn, useScrollDriven } from '../components/useScrollDriven';
 import { CallMock } from '../components/variants/CallMock';
@@ -72,11 +73,9 @@ function useAfterLoad(): boolean {
 }
 
 const RITUALS = [
-  { title: 'A clear sense of how you come across', body: 'We start with where your work is going and the rooms you’ll be in. Clothes that suit where you’re headed stay, and the rest are replaced as your calendar needs.' },
-  { title: 'Planned ahead, every month', body: 'Style Forage looks ahead, so each week’s decisions are made and waiting before the week begins.' },
+  { title: 'Shopping without the shopping', body: 'Clothes that suit where you’re headed stay. When something new is worth having, Style Forage finds it and handles the order and any returns.' },
   { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations happen in the background. You just find things fitting better.' },
-  { title: 'Shopping without the shopping', body: 'When something new is worth having, Style Forage finds it and handles the order and any returns.' },
-  { title: 'Right for each room, still you', body: 'A board meeting, a podcast and a client dinner each ask for something different. Every outfit starts from how you want to come across, so you’re recognizably yourself in all of them.' },
+  { title: 'Right for each room, still you', body: 'Roz starts with where your work is going and how you want to come across. A board meeting, a podcast and a client dinner each ask for something different, and you’re recognizably yourself in all of them.' },
 ];
 
 const FAQS = [
@@ -87,6 +86,14 @@ const FAQS = [
   {
     q: 'Who will I be talking to?',
     a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
+  },
+  {
+    q: 'How soon will I hear back?',
+    a: 'The first reply usually comes within minutes, from Style Forage’s AI assistant, which asks what’s coming up. Roz reads every message and picks up the conversation herself, by the next working day at the latest.',
+  },
+  {
+    q: 'What if I don’t like what Roz picks?',
+    a: 'Tell her, and she’ll suggest something else. Nothing is bought until you say yes, and if a new piece isn’t right when it arrives, the return is taken care of.',
   },
   {
     q: 'How does Evergreen work?',
@@ -137,9 +144,9 @@ const Hero: React.FC = () => {
           height with the browser's bars showing. Spare height goes to the two photo buttons first (HeroAsk), then evenly
           above and below the words, so the question or the message box always sits at the foot of the screen */}
       <div data-hero-copy className="min-w-0 max-md:flex max-md:min-h-[calc(100svh-6rem)] max-md:flex-col max-md:pb-6">
-        <p className={cn(eyebrow, 'hero-after text-stone-600 max-md:mt-auto')}>
-          {/* Phones: the places on their own line, without the dot */}
-          Personal image and wardrobe<span className="max-sm:hidden"> · </span><br className="sm:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
+        <p className={cn(eyebrow, 'hero-after text-balance text-stone-600 max-md:mt-auto max-[374px]:tracking-[0.08em]')}>
+          {/* Phones, and the narrow column from 1024px: the places on their own line, without the dot */}
+          Personal stylist &amp; image consultant<span className="max-sm:hidden lg:max-xl:hidden"> · </span><br className="sm:max-lg:hidden xl:hidden" />{' '}<span className="whitespace-nowrap">Toronto &amp; Worldwide</span>
         </p>
         {/* Sized so that each line always fits, whichever words it holds */}
         <h1 className="mt-4 font-serif font-semibold tracking-[-0.02em] text-stone-900 text-[min(11.5vw,5.5rem)] lg:text-[min(5.5rem,6.2vw)] leading-[0.98]">
@@ -548,6 +555,7 @@ const Pricing: React.FC = () => {
       <p className="mt-6 max-w-[60ch] text-[14px] leading-[1.55] text-stone-500">
         Clothing and alterations are separate. Style Forage texts you every cost for approval first.
       </p>
+      <ClientQuote />
     </div>
   </section>
   </>

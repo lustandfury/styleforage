@@ -53,7 +53,8 @@ you up" is a threat.
 
 - **Style Forage** is the brand, and the subject when we say what the service does: "Style Forage plans what you'll wear".
 - **Roz** is named when a person's judgment matters: getting to know you, deciding, the call. The first time on a page, say
-  who she is: "Roz, the stylist behind Style Forage".
+  who she is: "Roz, the stylist behind Style Forage". In a label, she's a "personal stylist & image consultant" (Dec 25), and
+  the first screen has to say so: without it, Style Forage could be an app.
 - **You** is the reader. Most sentences should be about their day.
 - **We** is for answers and longer explanations, once Style Forage has been named. Not in headings. (**Proposed**)
 - **I** appears only inside a text message, from Roz or from a client.
@@ -121,7 +122,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Prices are exact: "That’s $500 a month", never "about $500".
 - When clothing comes up near a price, say that it's separate and that they approve every cost.
 - Promise only what always happens: "in person in Toronto when she can".
-- Never present a made-up client, quote or testimonial as real. Sample texts and plans say they're samples.
+- Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, labelled, and never on
+  the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - Say only what Roz has confirmed about her background and her clients.
 - Never put a brand name on a piece shown in a photo unless it's that brand.
 
@@ -130,6 +132,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Sentence case everywhere. Small labels get their capitals from the design, not from typing them.
 - Contractions, always: "you'll", "isn't", "what's".
 - No exclamation marks, except in a greeting inside a text: "Hi Roz!"
+- Avoid sentence shapes that read as machine-written: "no X, no Y" lists, "it's not X, it's Y" reveals, and more than one list of
+  three in a section.
 - No em dashes. Use a full stop, a comma or a colon. (**Proposed**)
 - Curly quotes and apostrophes (’ “ ”) in page copy.
 - A heading that's a full thought ends with a full stop. Labels and list titles don't. (**Proposed**)

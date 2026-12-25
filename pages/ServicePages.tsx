@@ -514,7 +514,7 @@ const EVENT_SUMMARY =
 
 const OCCASIONS = [
   { title: 'Talks and panels', body: 'A keynote, a conference panel, or moderating a room that knows you.' },
-  { title: 'Podcasts and video', body: 'A podcast circuit, a YouTube interview, an investor’s video series. Dressed for the frame, not the room.' },
+  { title: 'Podcasts and video', body: 'A podcast circuit, a YouTube interview, an investor’s video series. Dressed for what the camera sees.' },
   { title: 'Board and investor meetings', body: 'A first board meeting, a fundraising round, the quarterly review.' },
   { title: 'Headshots and profiles', body: 'A company page, a press kit, a profile that needs updating.' },
   { title: 'Awards and black tie', body: 'Awards dinners, charity galas and industry nights, and the dress code nobody can quite explain.' },

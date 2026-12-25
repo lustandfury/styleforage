@@ -171,7 +171,7 @@ export const Why: React.FC = () => {
           <p className={eyebrow}>How it works</p>
           <h2 className={heading}>With <span className="whitespace-nowrap">Style Forage,</span> {day} is already sorted.</h2>
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
-            Roz, the stylist behind Style Forage, knows you, your closet and your calendar, and has your outfits decided before the day arrives. No makeover, and no new hobby.
+            Roz, the stylist behind Style Forage, has worked for Sharp Magazine, the Huffington Post and Today’s Parent. She knows you, your closet and your calendar, and has your outfits decided before the day arrives.
           </p>
           <ol className="mt-12 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
             {STEPS.map((title, i) => (
