@@ -8,7 +8,8 @@ Lines marked **Proposed** are drafts the owner hasn't agreed to yet.
 
 ## In one line
 
-Style Forage plans what you'll wear on the days that matter, so you can focus on everything else.
+Style Forage plans what you'll wear on the days that matter, and keeps your closet ready for all the others, so you can
+focus on everything else.
 
 - **What people call it:** a personal stylist and image consultant. Those are the words they search for, so titles and
   descriptions use them.
@@ -79,6 +80,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 25 | The big day leads, and the closet that's ready in between comes second. A date is why someone texts this week; the rest of the year is why they stay, and what sets Evergreen apart from One event | The owner's decision; not tested with readers | Active |
 | Dec 25 | Say "personal stylist & image consultant" on the first screen | Neither the phone's nor the desktop's first screen said it; not tested with readers | Active |
 | Dec 25 | Search still describes the services we retired in December, with their old prices | Four old booking pages turned up in web searches | Watch until they're gone |
 | Dec 23 | Explain what this is before showing it at work | Feedback that the page had no clear picture of the service | Active |

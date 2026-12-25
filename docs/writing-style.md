@@ -72,6 +72,10 @@ you up" is a threat.
   Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
   next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
 - Say what Evergreen is the first time a page names it: "Evergreen, our ongoing service".
+- The big day comes first, then the days in between (Dec 25): "plans what you’ll wear on the days that matter, and keeps your
+  closet ready for all the others". Only Evergreen looks after the days in between, so never promise them with One event. Not
+  "decision fatigue", which nobody says about their own morning, and not a closet "for every occasion": sometimes a new
+  piece is needed.
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Overviews are titles only. Details go in the section that shows them.

@@ -154,7 +154,7 @@ const Hero: React.FC = () => {
           <span className="hero-line block text-brand"><Swap>{what}</Swap></span>
         </h1>
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
-          Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.
+          Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others, so you can focus on everything else.
         </p>
         <div className="hero-after mt-8 max-md:mb-auto">
           <HeroAsk>
@@ -493,7 +493,7 @@ const Pricing: React.FC = () => {
         <article ref={panelRef} className="relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-white p-6 text-stone-900 shadow-xl md:p-10">
           {showCard && <Suspense fallback={null}><WardrobeCard program="retainer" finish="black" /></Suspense>}
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight">Evergreen</h3>
-          <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-stone-600">Everything on your calendar, planned ahead.</p>
+          <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-stone-600">Everything on your calendar planned ahead, and a closet that works on the days in between.</p>
           <p className="mt-8 flex items-baseline gap-2">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
             <span className="text-[15px] text-stone-600">a quarter</span>
@@ -593,7 +593,7 @@ const SHARE_TITLE = 'Style Forage | Impeccably dressed for what’s next.';
 const DESCRIPTION =
   `Personal stylist and image consultant in Toronto. Roz plans what you’ll wear on the days that matter, in person or online. From $${RETAINER.event}.`;
 // Link previews: the title matches the words on the share image (public/images/share-home.jpg)
-const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, so you can focus on everything else.';
+const SHARE_DESCRIPTION = 'Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others, so you can focus on everything else.';
 
 /** The questions as FAQPage structured data, so search and answer engines can read them */
 const FAQ_SCHEMA = JSON.stringify({
