@@ -31,7 +31,68 @@ Run through this for every new or changed element. None of it should need to be 
       state.
 - [ ] **Widths.** Checked at 390px (phone), 768px and 1280px or wider.
 - [ ] **Copy.** Follows the [writing style](writing-style.md); prices match the current offers in `AGENTS.md`.
+- [ ] **Lean.** You've looked at it once more and taken something out. See [Keep it lean](#keep-it-lean).
 - [ ] **Build.** `npx vite build` passes.
+
+## Keep it lean
+
+What to leave out. Adapted on Dec 25 from the `deslop-ui` skill
+([gwevans/skills](https://github.com/gwevans/skills/tree/main/skills/deslop-ui), as of commit `bccaa78`), keeping what helps
+this site. If the skill and this page ever disagree, this page wins.
+
+**Words**
+
+- **One fact, one place.** Say a price, a time or a promise where the visitor first needs it, and once more beside the button
+  that acts on it. An answer under Questions may repeat it, because someone has asked. Never twice in one screen.
+- **A label earns its place.** The small label above a heading says something the heading doesn't: not "Price" over a price.
+- **Numbers mean order.** Number steps. A list whose order doesn't matter has no 1, 2, 3 and no 01, 02, 03.
+- **A list of what's included uses plain names**, the ones a client would search for: "Tailoring and alterations". Save the
+  character for the sentence under it.
+- **A tick means "you get this".** A cost, a limit or a condition goes in the small print, never beside a tick.
+- **No invented numbers**, in a sample card either. Sample plans, texts and calls say on the page that they're samples.
+- Short text of a sentence or two uses the width it has. Only a paragraph that would run past three lines is held to 50–60
+  characters.
+
+**Boxes and decoration**
+
+- **No box in a box.** Inside a card, separate things with space or one hairline. Buttons and form fields don't count.
+- **A badge is for the exception** a visitor must notice, never for the normal state.
+- Panels are plain. Gradients only darken a photo behind words or make foil. No glows, pulsing dots, sparkle icons or emoji as icons.
+- Leave out counts and timestamps the visitor can't use: not "4 dates coming up" above four dates.
+
+**Layout and behaviour**
+
+- **One filled button on screen at a time.** The floating pill steps aside for any other way to text: put `data-text-start` on
+  it, or `data-variant-pricing` on a price panel. A page's own main action is filled wherever it appears.
+- The main button shows without scrolling on a small laptop (1366×650) and a small phone (390×664).
+- The same thing looks the same on every page: steps, price panels, sample plans. Change one, change them all.
+- Selecting or hovering never pushes anything around it or changes a font weight. (A button's 2px rise pushes nothing.)
+- Things that belong together sit close; the bigger gap goes between groups. A control sits next to what it changes.
+- For a big redesign, show about three different layouts and wait for a choice. When something goes, its code goes too.
+
+**What we didn't take**, so nobody brings it in later:
+
+| The skill says | Here | Why |
+| --- | --- | --- |
+| No small labels above headings, no capitals | Kept, with the limit above | Headings here are sentences, so the label is what tells a skimmer where they are |
+| No `·` between words | Fine in labels and captions, once a line; never in a sentence | It's how a phone shows "4:30 PM · 45 min" |
+| Secondary explanations go in tooltips | Under Questions | Tooltips don't work on a phone |
+| No slogans | Two, named in the [writing style](writing-style.md) | They're the brand's own lines |
+| Logos in place of names | Publications Roz worked for stay in words | Their logos would read as an endorsement |
+| No numbering like 01, 02 | The phone menu keeps its numbers | A settled design; see [The phone menu](#the-phone-menu) |
+| Charts, tables, empty states, skeletons, monospace | Follow the skill in admin | The public pages have none |
+
+**Not true everywhere yet.** Found on Dec 25 and waiting for a decision. Fix these when asked; if one is kept on purpose, change
+the rule above to say so.
+
+- The offer pages repeat their facts: `/evergreen` gives $1,500 five times, `/one-event` gives "24 to 48 hours" six times, and both
+  heroes say the price twice. Both main buttons fall below the first screen at 1366×650.
+- `/evergreen`'s price panel puts a tick beside "Clothing and alterations are separate", and has a grey-blue gradient.
+- On the home page the Step 3 button and the floating pill show together. On `/one-event` the price panel's button is outlined.
+- What's handled numbers three services 01 to 03 straight after the three steps, and names two of them playfully. `/evergreen` does too.
+- The crew cards nest boxes three deep and count "14 stores". The monthly plan has a boxed "4 dates coming up".
+- Evergreen's founding rate shows "Open" while it is open.
+- The home page's Step 1 card, monthly plan and crew cards don't say on the page that they're samples.
 
 ## Colour
 
