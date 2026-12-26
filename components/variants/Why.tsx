@@ -17,6 +17,8 @@ import { RETAINER } from './shared';
 const MOMENTS = [
   { when: 'On camera', what: 'The photos will be online for years, and you picked the outfit that morning.' },
   { when: 'On the road', what: 'Three cities, two client dinners, one\u00a0carry-on.' },
+  // The days nobody can plan for: why the closet has to be ready, and not just the calendar
+  { when: 'Short notice', what: 'A quiet day, until a client asks if you’re free for dinner tonight.' },
   { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
 ];
 

@@ -626,8 +626,8 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The white marble behind the home page's What's handled, its Evergreen price panel and the footer (scripts/marble-texture.mjs; components/sections/
-   MarbleBackdrop.tsx). .marble covers the section and clips; the slab inside it fills the whole section and scrolls
+/* The white marble behind the home page's What's handled, the Evergreen price panels (home page and /evergreen) and the
+   footer (scripts/marble-texture.mjs; components/sections/MarbleBackdrop.tsx). .marble covers the section and clips; the slab inside it fills the whole section and scrolls
    with it, like a printed background. At rest the slab shows the texture as a
    CSS background. As the section scrolls away MarbleBackdrop swaps in its two layers (.is-live hides the CSS copy):
    the clouding, which fades, and the veins on a canvas, which break up into grains that fly off. With reduced motion
@@ -646,7 +646,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
   mask-image: linear-gradient(rgb(0 0 0 / var(--marble-strength)), rgb(0 0 0 / var(--marble-strength)));
   /* 25%: over the darkest vein, which can lie behind any line of the section, this keeps the
-     section's 12px label (brand-700) at 5.85:1, stone-600 text at 5.58:1 and the gold numerals at 3.19:1. Brand-600
+     section's 12px label (brand-700) at 5.85:1, stone-600 text at 5.58:1 and the panels' gold ticks at 3.19:1. Brand-600
      text would fall to 4.19:1, so the label is brand-700 here. */
   --marble-strength: 0.25;
 }
@@ -674,8 +674,12 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   mask-image: linear-gradient(180deg, #000 calc(100% - 120px), transparent);
 }
 /* The slab's two layers once it is live: the clouding, and the veins (and their grains) multiplied over it */
-/* The footer's and the Evergreen panel's: they end at an edge, so there is nothing to melt into */
+/* The footer's and the Evergreen panels': they end at an edge, so there is nothing to melt into */
 .marble-still .marble-slab { -webkit-mask-image: none; mask-image: none; }
+/* A price panel on the marble: over the panel's own white, under the words (and the home page's card). The panel isolates, so
+   the marble's negative layer stays inside it; it doesn't move with the panel's contents as they settle (WardrobeCard.css) */
+.marble-panel { isolation: isolate; }
+.marble-panel > .marble { z-index: -1; border-radius: inherit; translate: none !important; }
 .marble-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: center / cover no-repeat; }
 .marble-veins { mix-blend-mode: multiply; }
 .marble-slab.is-live { background-image: none !important; }
@@ -780,6 +784,9 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
 /* Hero card tab timer: the outline draws itself around the active tab (the rect has pathLength=100) */
 @keyframes occ-tab-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .occ-tab-progress { stroke-dasharray: 100; animation: occ-tab-trace linear both; opacity: 0.7; }
+/* A second, invisible timer on the same outline, for the opening words' share of the slide: it stops and starts with it */
+@keyframes occ-tab-opening { from { stroke-linecap: butt; } to { stroke-linecap: butt; } }
+.occ-tab-progress.occ-tab-opening { animation-name: occ-tab-trace, occ-tab-opening; }
 .occasion-showcase:focus-within .occ-tab-progress { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .occasion-showcase .occ-tab-progress { animation: none; stroke-dashoffset: 0; }

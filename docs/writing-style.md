@@ -72,6 +72,12 @@ you up" is a threat.
   Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
   next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
 - Say what Evergreen is the first time a page names it: "Evergreen, our ongoing service".
+- The big day comes first, then the days in between (Dec 25): "plans what you’ll wear on the days that matter, and keeps your
+  closet ready for all the others". The line stops there: "so you can focus on everything else" after it was one vague
+  phrase on top of another. Only Evergreen looks after the days in between, so never promise them with One event. Show
+  them as a moment: a quiet day until a client asks about dinner tonight, or a weekend away with the blazers left at home. Not
+  "decision fatigue", which nobody says about their own morning, and not a closet "for every occasion": sometimes a new
+  piece is needed.
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Overviews are titles only. Details go in the section that shows them.
@@ -126,7 +132,7 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - When clothing comes up near a price, say that it's separate and that they approve every cost.
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
-- Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, labelled, and never on
+- Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
 - Two promises are confirmed (Dec 25), so other copy must match them. Roz picks up a new conversation herself by the next

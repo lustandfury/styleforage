@@ -31,7 +31,59 @@ Run through this for every new or changed element. None of it should need to be 
       state.
 - [ ] **Widths.** Checked at 390px (phone), 768px and 1280px or wider.
 - [ ] **Copy.** Follows the [writing style](writing-style.md); prices match the current offers in `AGENTS.md`.
+- [ ] **Lean.** You've looked at it once more and taken something out. See [Keep it lean](#keep-it-lean).
 - [ ] **Build.** `npx vite build` passes.
+
+## Keep it lean
+
+What to leave out. Adapted on Dec 25 from the `deslop-ui` skill
+([gwevans/skills](https://github.com/gwevans/skills/tree/main/skills/deslop-ui), as of commit `bccaa78`), keeping what helps
+this site. If the skill and this page ever disagree, this page wins.
+
+**Words**
+
+- **One fact, one place.** Say a price, a time or a promise where the visitor first needs it, and once more beside the button
+  that acts on it. An answer under Questions may repeat it, because someone has asked. Never twice in one screen.
+- **A label earns its place.** The small label above a heading says something the heading doesn't: not "Price" over a price.
+- **Numbers mean order.** Number steps. A list whose order doesn't matter has no 1, 2, 3 and no 01, 02, 03.
+- **A list of what's included uses plain names**, the ones a client would search for: "Tailoring and alterations". Save the
+  character for the sentence under it.
+- **A tick means "you get this".** A cost, a limit or a condition goes in the small print, never beside a tick.
+- **No invented numbers**, in a sample card either. Sample plans, texts and calls say on the page that they're samples.
+- Short text of a sentence or two uses the width it has. Only a paragraph that would run past three lines is held to 50–60
+  characters.
+
+**Boxes and decoration**
+
+- **No box in a box.** Inside a card, separate things with space or one hairline. Buttons and form fields don't count.
+- **A badge is for the exception** a visitor must notice, never for the normal state.
+- Panels are plain. Gradients only darken a photo behind words or make foil. No glows, pulsing dots, sparkle icons or emoji as icons.
+- Leave out counts and timestamps the visitor can't use: not "4 dates coming up" above four dates.
+
+**Layout and behaviour**
+
+- **One filled button on screen at a time.** The floating pill steps aside for any other way to text: put `data-text-start` on
+  it, or `data-variant-pricing` on a price panel. A page's own main action is filled wherever it appears.
+- The main button shows without scrolling on a small laptop (1366×650) and a small phone (390×664).
+- The same thing looks the same on every page: steps, price panels, sample plans. Change one, change them all.
+- Selecting or hovering never pushes anything around it or changes a font weight. (A button's 2px rise pushes nothing.)
+- Things that belong together sit close; the bigger gap goes between groups. A control sits next to what it changes.
+- For a big redesign, show about three different layouts and wait for a choice. When something goes, its code goes too.
+
+**What we didn't take**, so nobody brings it in later:
+
+| The skill says | Here | Why |
+| --- | --- | --- |
+| No small labels above headings, no capitals | Kept, with the limit above | Headings here are sentences, so the label is what tells a skimmer where they are |
+| No `·` between words | Fine in labels and captions, once a line; never in a sentence | It's how a phone shows "4:30 PM · 45 min" |
+| Secondary explanations go in tooltips | Under Questions | Tooltips don't work on a phone |
+| No slogans | Two, named in the [writing style](writing-style.md) | They're the brand's own lines |
+| Logos in place of names | Publications Roz worked for stay in words | Their logos would read as an endorsement |
+| No numbering like 01, 02 | The phone menu keeps its numbers | A settled design; see [The phone menu](#the-phone-menu) |
+| Charts, tables, empty states, skeletons, monospace | Follow the skill in admin | The public pages have none |
+
+Every public page was checked against these rules on Dec 25 and the exceptions were fixed the next day. If you keep
+something that breaks one, change the rule to say so.
 
 ## Colour
 
@@ -60,14 +112,14 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: What's handled and the Evergreen price panel on the home page, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
+- Texture: What's handled on the home page, Evergreen's price panel there and on `/evergreen`, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site besides the hidden `/eden` page; keep it to those three. The footer's and the panel's stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
+  site besides the hidden `/eden` page; keep it to those. The footer's and the panels' (`.marble-panel` on the panel) stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
   (`--marble-strength`). That section's marble is 40% in its open space, with a soft white wash behind each block of
   text (`.marble-hush`) that brings it back to 25% there; give any new text in that section the class. Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
-  the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
-  vein). The gold numerals reach 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
+  the panels' gold ticks at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
+  vein). `gold-600` reaches 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
   A `border-t` line separates the hero from the problem section below it.
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-20 md:py-28`), separated by `border-t border-stone-200` or a change of surface.
@@ -86,9 +138,8 @@ than a new size: a size or weight that isn't here makes a section look like it c
 | Statement | 44 → 80px (`clamp`) | 600, 0.98, -0.02em | "Your life is full by design." (76px at most) and the close. Nothing else comes near it |
 | Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included |
 | Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
-| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip) |
+| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip). Evergreen's name on its price panels is larger, 36 → 40px, so its leaves read (`EvergreenName`) |
 | Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
-| List number | 24px, `text-[1.5rem]` | 600, 1 | 01, 02… beside row titles, in `gold-600` |
 | Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on. Regular weight, so it never reads as a heading |
 | Lede | 17 → 18px, the `lede` constant | 400, 1.6, `stone-600` | Under a section heading, and the section's closing line |
 | Body | 15–16px | 400, 1.6, `stone-600` | Lists, answers, cards. Text messages are 15px, `leading-snug`. A link in a sentence keeps its size, at 500 |
@@ -174,9 +225,10 @@ Other rules:
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
-- The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next.",
-  and from the first slide change what for follows the slideshow beside it ("for the keynote.", "for the work trip.",
-  and "for the new role." last, or as soon as that tab is tapped). On the gifts slide it reads
+- The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next." for
+  3.6s, then what for follows the slideshow beside it ("for the keynote.", "for the work trip.", and "for the new role."
+  last). Every time the slides come round it opens on "for what's next." again, over the keynote photo, which stays on
+  screen that much longer. A tapped tab gives its own words straight away. On the gifts slide it reads
   "Impeccably chosen" / "client gifts.", since gifts aren't worn. Each set must fit its line at every width. The words
   that change fade in over 0.65s, as the photo does (`hero-swap`), and the slideshow runs while any of the hero is on
   screen, because stacked the photo starts below the headline. Reduced motion stops the slides, so the headline stays on
@@ -207,6 +259,9 @@ Other rules:
   counts as a layout shift (CLS) and hurts search ranking.
 - Scroll-played sequences (`components/useScrollDriven.ts`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
+- The client quote under the prices (`components/variants/ClientQuote.tsx`) lights up word by word with the scroll: each word goes
+  from 22% to full strength, then the name fades in over the last fifth. Before the end it follows the scroll both ways; once it
+  has been read it stays lit, the one exception to the rule above. Reduced motion shows it plain. For one quote, not for headings or body text.
 - The What's handled marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
   over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into
   3px grains, starting with what is on screen, a drifting patch at a time and roughly top to bottom; each grain flies
@@ -243,8 +298,8 @@ Other rules:
   place and the panel is on screen, and the One event card follows 0.3s later (`.land-settle` in
   `WardrobeCard.css`). Both just show when the page opens on the prices, and with reduced motion.
 - The crew cards (`components/variants/RozCrew.tsx`) step through three states in a footer: working (the job's icon in
-  a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The row the footer names lights
-  up at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
+  a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The mock above it is plain
+  rows on the card, with no panel, outlines or badges. The row the footer names takes a tint at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
   line holds for about five; it runs only while the section is on screen, and reduced motion rests every card on Roz.
   Below 768px each card is one compact row with no mock (Dec 25), because the full cards put the price a screen further down:
   a photo of the piece the status is about, the status icon as a badge on its corner, then name, job and status. The photo
@@ -286,8 +341,13 @@ The name and the mark appear together in one arrangement only, the one in the si
   (it was gold foil until Dec 21). The favicon is the bold sprig in black on white (`public/images/favicon*.png`); the app icons
   (`app-icon-180.png`, `app-icon-192.png`, and the 800px `app-icon.png` used as the structured-data logo) are the fine
   line sprig in black on white, at 55% of the icon's height.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
-  every price panel. Type between hairlines with a gold label, not a box inside the panel.
+- `EvergreenName` (`components/variants/EvergreenName.tsx`): "Evergreen" with a small branch and two leaves growing out of its last n,
+  for the name on the price panels (home page and `/evergreen`). The leaves are the logo's, solid because its fine lines
+  vanish at this size, and in the text's own colour, so they read as part of the word: never green, blue or gold. It fits
+  Cormorant Garamond 600 with no letter-spacing, at 36px or larger; smaller, the leaves look like an apostrophe. In a
+  sentence, a menu or a label, Evergreen is just text.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate, directly under Evergreen's price on
+  every price panel. The headline says it's open ("Join now"); only once it's full does the label add "Closed" (`FOUNDING_OPEN`). Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
   (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address
   (`/women`, `/men`), so the link can be shared; read the choice with `useImagePref()` (`utils/imagePref.ts`). No text button: the floating one covers it. `onDark` turns it
@@ -348,7 +408,7 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 | Question | A text from Roz: the same white bubble as over the hero photo (`rounded-2xl rounded-bl-sm`, her photo, "Roz now"), with a `stone-200` border and 17px words, because it sits on the page and not on a photo |
 | Answers | Under it, two photo buttons as wide as the message box together: "Woman" and "Man" (the top-bar switch stays "Women" and "Men"), the welcome's New role pair cropped to the face and jacket. 176 to 320px tall on phones, taking the spare height of the screen, 224px from 768px, `rounded-2xl` (they are buttons, so not square like large photos), darkened at the foot, with a white serif label and arrow. On hover the photo grows slightly and the arrow moves. The chosen one gets a blue ring and tick for 400ms while the other fades |
 
-- When: until they choose, here or with the switch in the top bar. No Close: they can scroll on.
+- When: until they choose, here or with the switch in the top bar. No Close in the hero: they can scroll on.
 - On phones (below 768px) the hero's words and the question or message box fill the first screen (`100svh`, the height with the
   browser's bars showing), and the photo starts below it. Spare height goes to the two photo buttons first, then evenly above
   and below the words and the box together. The words always sit 32px above the question or the box, so they read as one
@@ -358,6 +418,10 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at
   15px over two white 56px pills, each with a round photo of the face. The chosen one turns brand blue with a tick, then
   the usual pill takes their place. The page holds still under them while the hero changes out of sight.
+- That floating question follows them down the page, so it can be closed: a white 44px round button level with the bubble, at the
+  right edge of the pills. The question fades in 200ms, the usual pill takes its place, and it stays closed until the page
+  is loaded again. Closing chooses nothing: the hero still asks, and a refresh, or coming back from another page, brings
+  the floating question back until they choose (Dec 25).
 - The browser remembers the choice (`utils/imagePref.ts`).
 - Both the question and the message box are in the page; `html.sf-asking`, set before the first paint in `index.html`, picks
   which one shows, so nothing flashes or jumps on load.

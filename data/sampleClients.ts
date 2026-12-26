@@ -19,7 +19,8 @@ interface SampleClient {
   plan: { when: string; what: string; note: string }[];
   /** Step 3: the call's first and third lines, about the pieces it shows (CallMock.tsx) */
   call: { show: string; add: string };
-  /** What's handled: this morning's note */
+  /** What's handled: this morning's note, over a photo of them at home. A weekend away, because looking good off duty
+   *  counts too. It's on the calendar like everything else Roz plans: a text on a day with no plans isn't something we do */
   morning: string;
   /** What the AI crew is working on (RozCrew.tsx). Name only what the photo shows. `line` is the card's status: keep it
    *  to about 34 characters, so it fits one line on a phone */
@@ -60,10 +61,10 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
       { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.' },
     ],
     call: { show: 'Thursday’s the panel? Show me the cream blazer.', add: 'Add this top and a wide trouser, and you’re set.' },
-    morning: 'Investor call on camera at 10: the navy Vince knit and the gold hoops. Rain later, so take the trench.',
+    morning: 'Off to the cottage today: the Frame jeans, the navy knit and your white sneakers. The blazers stay home.',
     crew: {
-      found: { name: 'Camel wool coat', meta: 'Size 8 · 2 stores', photo: '/images/hero-items/camel-coat.webp', line: 'Camel coat found in your size' },
-      watching: { name: 'Cashmere knit', meta: 'Size M · sold out', photo: '/images/hero-items/cashmere-knit.webp' },
+      found: { name: 'Camel wool coat', meta: 'Size 8 · in stock', photo: '/images/hero-items/camel-coat.webp', line: 'Camel coat found in your size' },
+      watching: { name: 'Cashmere knit', meta: 'Size M · watching for a restock', photo: '/images/hero-items/cashmere-knit.webp' },
       awards: '/images/hero-items/black-sheath-dress.webp',
       lisbon: '/images/crew/lisbon-women.webp',
       returned: { name: 'Ankle boots returned', meta: 'Refund on its way', photo: '/images/hero-items/ankle-boots.webp', line: 'Ankle boots returned' },
@@ -93,10 +94,10 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
       { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.' },
     ],
     call: { show: 'Thursday’s the panel? Show me the camel blazer.', add: 'Add this knit and the dark trousers, and you’re set.' },
-    morning: 'Investor call on camera at 10: the navy Vince knit, no tie. Rain later, so leave the suede shoes at home.',
+    morning: 'Off to the cottage today: the Frame jeans, the field jacket and your brown boots. The suit stays home.',
     crew: {
-      found: { name: 'Brown brogues', meta: 'Size 10 · 2 stores', photo: '/images/hero-items/oxford-shoes.webp', line: 'Brogues found in your size' },
-      watching: { name: 'Cashmere knit', meta: 'Size L · sold out', photo: '/images/hero-items/cashmere-knit.webp' },
+      found: { name: 'Brown brogues', meta: 'Size 10 · in stock', photo: '/images/hero-items/oxford-shoes.webp', line: 'Brogues found in your size' },
+      watching: { name: 'Cashmere knit', meta: 'Size L · watching for a restock', photo: '/images/hero-items/cashmere-knit.webp' },
       awards: '/images/hero-items/suit-jacket.webp',
       lisbon: '/images/crew/lisbon-men.webp',
       returned: { name: 'Straw hat returned', meta: 'Refund on its way', photo: '/images/hero-items/straw-hat.webp', line: 'Straw hat returned' },
