@@ -225,9 +225,10 @@ Other rules:
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
   in 0.65s, as the hero's slides do, once it has loaded. Roz's text in the hero comes in again with it. Reduced motion swaps them.
 - On each slide change Roz's text fades out (0.3s), her typing dots show, then the next text fades in (`HeroBubble.tsx`).
-- The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next.",
-  and from the first slide change what for follows the slideshow beside it ("for the keynote.", "for the work trip.",
-  and "for the new role." last, or as soon as that tab is tapped). On the gifts slide it reads
+- The hero's headline is two lines, the second in brand blue. It opens on "Impeccably dressed" / "for what's next." for
+  3.6s, then what for follows the slideshow beside it ("for the keynote.", "for the work trip.", and "for the new role."
+  last). Every time the slides come round it opens on "for what's next." again, over the keynote photo, which stays on
+  screen that much longer. A tapped tab gives its own words straight away. On the gifts slide it reads
   "Impeccably chosen" / "client gifts.", since gifts aren't worn. Each set must fit its line at every width. The words
   that change fade in over 0.65s, as the photo does (`hero-swap`), and the slideshow runs while any of the hero is on
   screen, because stacked the photo starts below the headline. Reduced motion stops the slides, so the headline stays on

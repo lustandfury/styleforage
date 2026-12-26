@@ -114,8 +114,8 @@ const FAQS = [
   },
 ];
 
-/** The headline opens on the tagline, then its words follow the slides beside it (HeroOccasions). Gifts are chosen, not
- *  worn */
+/** The headline opens on the tagline, then its words follow the slides beside it (HeroOccasions). Each time the slides come
+ *  round, it opens on the tagline again. Gifts are chosen, not worn */
 const OPENING: [verb: string, what: string] = ['dressed', 'for what’s next.'];
 const HEADLINES: Record<ExampleName, [verb: string, what: string]> = {
   'New role': ['dressed', 'for the new role.'],
@@ -170,7 +170,7 @@ const Hero: React.FC = () => {
       </div>
       {/* The live home page's situations: a photo per occasion, with the text Roz would send, cycling on a timer */}
       <div className="hero-with-headline min-w-0">
-        <HeroOccasions order={['Keynote', 'Trip', 'Gifts', 'New role']} slideSeconds={4.55} onSelect={setShowing} />
+        <HeroOccasions order={['Keynote', 'Trip', 'Gifts', 'New role']} slideSeconds={4.55} openingSeconds={3.6} onSelect={setShowing} />
       </div>
     </div>
   </section>

@@ -66,13 +66,16 @@ const isWelcoming = () => {
   return list.contains('sf-welcoming') || list.contains('sf-reveal');
 };
 
-/** `slideSeconds`: how long each situation shows before the next. `onSelect`: told of each one the timer or a tab brings up
- *  (not the one it opens on). */
-export function HeroOccasions({ order, slideSeconds = 6.5, onSelect }: { order?: ExampleName[]; slideSeconds?: number; onSelect?: (name: ExampleName) => void } = {}) {
+/** `slideSeconds`: how long each situation shows before the next. `openingSeconds`: how much longer the first one shows each
+ *  time the slides come round to it, for the page's own opening words. `onSelect`: told of each one the timer or a tab brings
+ *  up; when the slides come round, it gets null first, then the first situation once the opening words have had their time. */
+export function HeroOccasions({ order, slideSeconds = 6.5, openingSeconds = 0, onSelect }: { order?: ExampleName[]; slideSeconds?: number; openingSeconds?: number; onSelect?: (name: ExampleName | null) => void } = {}) {
   const examples = order ? order.map((name) => ALL_EXAMPLES.find((e) => e.name === name)!) : ALL_EXAMPLES;
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [motion, setMotion] = useState(true);
+  // Whether the slide on screen began with the opening words. It stays true for the whole slide, so its timer never jumps
+  const [opening, setOpening] = useState(openingSeconds > 0);
   const example = examples[index];
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -136,11 +139,17 @@ export function HeroOccasions({ order, slideSeconds = 6.5, onSelect }: { order?:
     return () => window.clearTimeout(timeout);
   }, [index, previousIndex]);
 
-  const select = (next: number) => {
-    onSelect?.(examples[next].name as ExampleName);
+  const select = (next: number, withOpening = false) => {
+    onSelect?.(withOpening ? null : (examples[next].name as ExampleName));
     if (next === index) return;
+    setOpening(withOpening);
     setPreviousIndex(index);
     setIndex(next);
+  };
+  /** The timer's next slide. Only the timer brings the opening words back: a tapped tab says what it's for straight away */
+  const advance = () => {
+    const next = (index + 1) % examples.length;
+    select(next, next === 0 && openingSeconds > 0);
   };
 
   useEffect(() => {
@@ -167,9 +176,9 @@ export function HeroOccasions({ order, slideSeconds = 6.5, onSelect }: { order?:
           <div aria-hidden className="pointer-events-none absolute inset-1">
             <div className="occ-pill relative h-full rounded-full bg-white text-brand-600 shadow-sm" style={{ width: `${100 / examples.length}%`, transform: `translateX(${index * 100}%)` }}>
               <svg key={index} className="absolute inset-0 h-full w-full" aria-hidden>
-                <rect className="occ-tab-progress" x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
-                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: `${slideSeconds}s`, animationPlayState: visible && !welcoming ? undefined : 'paused' }}
-                  onAnimationEnd={() => select((index + 1) % examples.length)} />
+                <rect className={opening ? 'occ-tab-progress occ-tab-opening' : 'occ-tab-progress'} x="1" y="1" rx="18" pathLength="100" fill="none" stroke="currentColor" strokeWidth="2"
+                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)', animationDuration: opening ? `${openingSeconds + slideSeconds}s, ${openingSeconds}s` : `${slideSeconds}s`, animationPlayState: visible && !welcoming ? undefined : 'paused' }}
+                  onAnimationEnd={(e) => (e.animationName === 'occ-tab-opening' ? select(index) : advance())} />
               </svg>
             </div>
           </div>
