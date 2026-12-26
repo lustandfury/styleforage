@@ -258,6 +258,9 @@ Other rules:
   counts as a layout shift (CLS) and hurts search ranking.
 - Scroll-played sequences (`components/useScrollDriven.ts`) follow the scroll both ways and start while
   the element is still coming into view, so the reader sees them play.
+- The client quote under the prices (`components/variants/ClientQuote.tsx`) lights up word by word with the scroll: each word goes
+  from 22% to full strength, then the name fades in over the last fifth. Before the end it follows the scroll both ways; once it
+  has been read it stays lit, the one exception to the rule above. Reduced motion shows it plain. For one quote, not for headings or body text.
 - The What's handled marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
   over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into
   3px grains, starting with what is on screen, a drifting patch at a time and roughly top to bottom; each grain flies
