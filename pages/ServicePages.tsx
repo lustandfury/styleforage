@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { useImagePref } from '../utils/imagePref';
 import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
+import { MarbleBackdrop } from '../components/sections/MarbleBackdrop';
 import { ClosingComposer, type StartChat } from '../components/sections/TextRoz';
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
@@ -11,7 +12,7 @@ import { FoundingRate } from '../components/variants/FoundingRate';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, Foot, Questions, SERVICE_NAV, SampleNote, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -22,8 +23,9 @@ import { cn } from '../utils/cn';
  * /evergreen and /one-event (strategy/landing-pages-and-search.md). They share the home page's frame
  * (components/variants/SiteChrome.tsx) and send every call to action into the same text flow.
  *
- * Each page opens with a short paragraph that says what the offer is, who it's for, where and what it costs, so a
- * search snippet or an AI answer can quote it whole. The facts here must match the home page's pricing cards,
+ * Each page opens with two short sentences on what the offer is. The price is under them and the place above, once
+ * each, so the button shows on a small laptop's first screen. The whole description, for search and AI answers, is in
+ * the structured data (RETAINER_SUMMARY, EVENT_SUMMARY). The facts here must match the home page's pricing cards,
  * RETAINER (components/variants/shared.tsx), index.html's structured data and the text assistant
  * (netlify/functions/lib/onboarding.ts): change them together.
  */
@@ -44,7 +46,7 @@ const Ticks: React.FC<{ items: React.ReactNode[]; tone?: 'gold' | 'sage'; classN
   </ul>
 );
 
-/** The hero: what it is in one paragraph, the price, the way in, and a photo by the Women / Men switch */
+/** The hero: what it is in two short sentences, the price, the way in, and a photo by the Women / Men switch */
 const Hero: React.FC<{
   id: string;
   kicker: string;
@@ -98,12 +100,12 @@ const Hero: React.FC<{
   );
 };
 
-/** The facts in one place, as a definition list: the part answer engines lift most often */
+/** What the hero hasn’t said yet, as a definition list: the part answer engines lift most often. The price is just above, so not here */
 const AtAGlance: React.FC<{ facts: [string, string][] }> = ({ facts }) => (
   <section aria-labelledby="glance" className="border-y border-stone-200 bg-white">
     <div className={`${wrap} py-10 md:py-12`}>
       <h2 id="glance" className="sr-only">At a glance</h2>
-      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {facts.map(([term, detail]) => (
           <div key={term}>
             <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">{term}</dt>
@@ -172,7 +174,7 @@ const Closing: React.FC<{ title: string; body: string }> = ({ title, body }) => 
       <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
         {title}
       </h2>
-      <p className={`${lede} mt-5 max-w-[42ch]`}>{body}</p>
+      <p className={`${lede} mt-5`}>{body}</p>
       <div className="mt-8">
         <ClosingComposer buttonLabel="Text Style Forage" />
       </div>
@@ -270,17 +272,22 @@ const RETAINER_FAQS: Faq[] = [
   },
 ];
 
+/** For search and AI answers (structured data); the page's own opening is RETAINER_INTRO */
 const RETAINER_SUMMARY =
   `Evergreen is ongoing help from Roz, a personal stylist: she works out how you want to come across, then plans what you wear ` +
   `around everything on your calendar. Your wardrobe is edited to match, and tailoring, shopping and returns are ` +
   `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else.`;
 
+const RETAINER_INTRO =
+  'Evergreen is ongoing help from Roz, a personal stylist. She plans what you wear around everything on your calendar, ' +
+  'and looks after the tailoring, shopping and returns.';
+
 const RETAINER_INCLUDED = [
   { title: 'How you want to come across', body: 'First, the thinking: where your work is going, the rooms you’ll be in and what you want people to take away. Everything else follows from it.' },
   { title: 'A wardrobe for where you’re headed', body: 'Clothes that still suit your work stay, and the rest are replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
   { title: 'Planned from your calendar', body: 'Connect your calendar once. We look ahead each month, and every decision is made before the week begins.' },
-  { title: 'Tailoring, out of sight', body: 'Hems, fittings and alterations are arranged for you. You just find things fitting better.' },
-  { title: 'Shopping without the shopping', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
+  { title: 'Tailoring and alterations', body: 'Hems and fittings are arranged for you. You just find things fitting better.' },
+  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
@@ -289,7 +296,7 @@ const RETAINER_STEPS = [
   { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
   { title: 'Your month gets planned', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
-  { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background, with every cost approved by you.' },
+  { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background.' },
 ];
 
 /** The home page's monthly plan, still: the client's calendar and the plan Roz sends */
@@ -298,7 +305,7 @@ const SampleCheckIn: React.FC = () => {
   return (
   <figure className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7">
     <CalendarSynced />
-    <div className="mt-4 flex items-center gap-3 border-b border-stone-100 pb-4">
+    <div className="mt-3 flex items-center gap-3 border-b border-stone-100 pb-4">
       <RozAvatar />
       <p className="text-[14px] text-stone-700">Here’s the plan. Everything’s ready before each date.</p>
     </div>
@@ -310,13 +317,14 @@ const SampleCheckIn: React.FC = () => {
         </li>
       ))}
     </ul>
-    <figcaption className="mt-3 text-center text-[12px] text-stone-500">A sample monthly plan, for illustration.</figcaption>
+    <SampleNote as="figcaption">Sample monthly plan, for illustration.</SampleNote>
   </figure>
   );
 };
 
 export const WardrobeRetainer: React.FC = () => {
   useOpenAtTop();
+  const panelRef = useRef<HTMLElement>(null);
   return (
     <div className="bg-sand-50 font-sans text-stone-900 antialiased">
       <Head
@@ -344,7 +352,7 @@ export const WardrobeRetainer: React.FC = () => {
         id="retainer-hero"
         kicker="Evergreen · Toronto & remote"
         title="Your whole calendar, handled."
-        summary={RETAINER_SUMMARY}
+        summary={RETAINER_INTRO}
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="font-serif text-[2.75rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
@@ -363,7 +371,6 @@ export const WardrobeRetainer: React.FC = () => {
       />
       <AtAGlance
         facts={[
-          ['Price', `$${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month`],
           ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
           ['For', 'Professionals with visible, full calendars'],
@@ -394,7 +401,7 @@ export const WardrobeRetainer: React.FC = () => {
       <section className={`${section} border-t border-stone-200 bg-white`}>
         <div className={wrap}>
           <p className={eyebrow}>What’s included</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>How you show up, looked after.</h2>
+          <h2 className={`${h2} mt-4 max-w-[16ch]`}>Everything Evergreen covers.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {RETAINER_INCLUDED.map((r) => (
               <li key={r.title} className="border-t border-stone-200 pt-5">
@@ -437,30 +444,35 @@ export const WardrobeRetainer: React.FC = () => {
               It starts with one quarter. After that it renews each quarter, and you can cancel any time before the next renewal.
             </p>
           </div>
-          <article className="mt-10 rounded-[20px] border border-stone-200 bg-gradient-to-b from-white to-[#f3f5f7] p-6 shadow-xl md:mt-0 md:p-10">
+          {/* The home page's Evergreen panel without the card: the same white marble. Over it, small text is stone-600 or
+              gold-700 and links brand-700 (--marble-strength in index.css) */}
+          <article ref={panelRef} className="marble-panel relative mt-10 rounded-[20px] border border-stone-200 bg-white p-6 shadow-xl md:mt-0 md:p-10">
             <h3 className="font-serif text-[2.25rem] font-semibold leading-tight md:text-[2.5rem]"><EvergreenName /></h3>
             <p className="mt-6 flex items-baseline gap-2">
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.quarter.toLocaleString()}</span>
-              <span className="text-[15px] text-stone-500">a quarter</span>
+              <span className="text-[15px] text-stone-600">a quarter</span>
             </p>
-            <p className="mt-2 text-[14px] text-stone-500">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
+            <p className="mt-2 text-[14px] text-stone-600">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
             <FoundingRate className="mt-8" />
             <Ticks
               tone="gold"
               className="mt-6 border-t border-stone-200 pt-6 text-[15px]"
               items={[
-                'Clothing and alterations are separate, and you approve every cost first',
+                'A plan each month for what’s on your calendar',
+                'Shopping, orders, returns and tailoring arranged for you',
                 'Preferred pricing at partner brands, passed on to you in full',
-                'One quarter to start, then cancel any time before renewal',
               ]}
             />
             <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-8">
               <MessageCircle size={17} aria-hidden /> Ask about Evergreen
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Not ready for a quarter? Start with <a href="/one-event/" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">one event</a> for
-              ${RETAINER.event}. Continue within 30 days and the full ${RETAINER.event} counts toward your first quarter.
+              Clothing and alterations are separate, and you approve every cost first. Not ready for a quarter? Start
+              with <a href="/one-event/" className="link-thread link-thread-rest font-medium text-brand-700 hover:text-brand-800">one event</a> for
+              ${RETAINER.event}. Continue within 30 days and all of it counts toward your first quarter.
             </p>
+            {/* Last, under everything else */}
+            <MarbleBackdrop sectionRef={panelRef} still />
           </article>
         </div>
       </section>
@@ -511,11 +523,16 @@ const EVENT_FAQS: Faq[] = [
   },
 ];
 
+/** For search and AI answers (structured data); the page's own opening is EVENT_INTRO */
 const EVENT_SUMMARY =
   `Help from Roz, a personal stylist, for one high-visibility moment: a talk, a podcast or video appearance, an ` +
   `interview, a first week in a new role. She works out how you want to come across, puts together one to ` +
   `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
   `online, and ready within 24 to 48 hours of a quick video call.`;
+
+const EVENT_INTRO =
+  'Help from Roz, a personal stylist, for one high-visibility moment, such as a talk or an interview. She works out how ' +
+  'you want to come across, then puts together one to three outfits, from your closet first.';
 
 const OCCASIONS = [
   { title: 'Talks and panels', body: 'A keynote, a conference panel, or moderating a room that knows you.' },
@@ -529,8 +546,8 @@ const OCCASIONS = [
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Go through your closet together on a quick video call, so she builds from what you already own.' },
-  { title: 'Get the plan', body: 'How to come across, and one to three outfits to match, within 24 to 48 hours of your call. Anything missing is priced for your approval.' },
-  { title: 'Wear it', body: 'Anything ordered, returned or altered is handled for you.' },
+  { title: 'Get the plan', body: 'How to come across, and the outfits to match. Anything missing is priced for your approval.' },
+  { title: 'Wear it', body: 'On the day, you get dressed and go. If something you ordered isn’t right, the return is arranged for you.' },
 ];
 
 export const EventStyling: React.FC = () => {
@@ -558,7 +575,7 @@ export const EventStyling: React.FC = () => {
         id="event-hero"
         kicker="One event · online, anywhere"
         title="Your next big moment, handled."
-        summary={EVENT_SUMMARY}
+        summary={EVENT_INTRO}
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="font-serif text-[2.75rem] font-semibold leading-none">${RETAINER.event}</span>
@@ -576,9 +593,8 @@ export const EventStyling: React.FC = () => {
       />
       <AtAGlance
         facts={[
-          ['Price', `$${RETAINER.event} for one event`],
-          ['You get', 'One to three outfits, depending on the event'],
-          ['Ready', 'Within 24 to 48 hours of your call'],
+          ['For', 'Work moments, and weddings and dinners too'],
+          ['When to text', 'At least two days ahead'],
           ['Where', 'Online, wherever you are'],
           ['Clothing', 'Separate, and you approve every cost'],
         ]}
@@ -607,8 +623,7 @@ export const EventStyling: React.FC = () => {
             <div className="mt-12"><Steps steps={EVENT_STEPS} /></div>
           </div>
           <article id="price" data-variant-pricing className="mt-14 scroll-mt-24 rounded-[20px] border border-stone-200 bg-white p-6 md:p-10 lg:sticky lg:top-28 lg:mt-24">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Price</p>
-            <h3 className="mt-3 font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
+            <h3 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
             <p className="mt-6 flex items-baseline gap-2">
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
               <span className="text-[15px] text-stone-500">one event</span>
@@ -619,17 +634,17 @@ export const EventStyling: React.FC = () => {
                 'How you want to come across, decided with you',
                 'One to three outfits, from your closet first',
                 'Anything missing priced for your approval, then ordered',
-                'Returns and alterations handled',
+                'Returns and alterations arranged for you',
                 'Ready 24 to 48 hours after your call',
               ]}
             />
-            <Button variant="brand-outline" size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-8">
-              Start with one event
+            <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.event)} className="mt-8">
+              <MessageCircle size={17} aria-hidden /> Start with one event
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
               Clothing and alterations are separate. Want this for everything on your calendar?{' '}
               <a href="/evergreen/" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Evergreen</a> is
-              ${RETAINER.quarter.toLocaleString()} a quarter, and your ${RETAINER.event} counts toward it if you join within 30 days.
+              ${RETAINER.quarter.toLocaleString()} a quarter, and this fee counts toward it in full if you join within 30 days.
             </p>
           </article>
         </div>

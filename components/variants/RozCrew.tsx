@@ -5,14 +5,16 @@ import { cn } from '../../utils/cn';
 import { useImagePref } from '../../utils/imagePref';
 import { RozAvatar } from '../ui/RozAvatar';
 import { CrewLine } from './CrewLine';
+import { SampleNote } from './SiteChrome';
 import { useReducedMotion } from '../sections/year/yearData';
 import { useCollectAndSpread } from '../useCollectAndSpread';
 
 /**
  * The Forager / Planner / Concierge cards in /d's Roz section. Each card shows a small mock of that agent's work
  * (finds, a calendar, an order tracker) above a status footer that steps through three states: working (the job's icon
- * in a turning ring), done (a solid tick) and with Roz (Roz's photo), so every story ends on Roz's decision. The row
- * the footer is talking about lights up in the mock: blue while the crew has it, gold once it is with Roz. The cards
+ * in a turning ring), done (a solid tick) and with Roz (Roz's photo), so every story ends on Roz's decision. The mock is
+ * plain rows on the card, no box of its own: the row the footer is talking about takes a tint, blue while the crew has
+ * it, gold once it is with Roz. The cards
  * take turns, one changing at a time, only while the row is on screen; reduced motion rests every card on Roz.
  * A line from Roz's video splits to the cards and carries the same status (CrewLine).
  * On phones each card is one compact row without its mock, so the price below comes sooner: a photo of the piece the
@@ -41,67 +43,56 @@ const CSS = `
 const Styles = () => <style>{CSS}</style>;
 
 /* Shared bits of the mini screens */
-const screen = 'rounded-xl border border-stone-200 bg-stone-50 p-3';
-const rowText = 'text-[12.5px] font-medium leading-tight text-stone-900';
-const metaText = 'mt-0.5 text-[11px] leading-tight text-stone-600';
-const pill = 'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]';
+const row = 'flex items-center gap-3 rounded-lg p-2';
+const rowText = 'text-[14px] font-medium leading-tight text-stone-900';
+const metaText = 'mt-1 text-[12.5px] leading-tight text-stone-600';
 
 /** Which of a mock's rows the status is about, and whose hands it is in */
 type Lit = { rows: readonly number[]; roz: boolean };
-/** A mock row's surface: plain, or lit blue (the crew has it) or gold (it is with Roz) */
+/** A mock row's surface: plain, or tinted blue (the crew has it) or gold (it is with Roz) */
 const rowSurface = (lit: Lit, i: number) =>
   cn(
-    'ring-[1.5px] ring-transparent transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none',
-    lit.rows.includes(i) && (lit.roz ? 'bg-[color-mix(in_srgb,var(--color-gold-400)_7%,white)] ring-gold-400' : 'bg-brand-50 ring-brand-600'),
+    'transition-colors duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none',
+    lit.rows.includes(i) && (lit.roz ? 'bg-[color-mix(in_srgb,var(--color-gold-400)_10%,white)]' : 'bg-brand-50'),
   );
 
 type Work = (typeof SAMPLE_CLIENTS)['women']['crew'];
 type MockProps = { lit: Lit; work: Work };
 
 const ForagerMock: React.FC<MockProps> = ({ lit, work }) => (
-  <div className={screen}>
-    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">14 stores · your sizes</p>
-    <ul className="space-y-2">
-      {[
-        { ...work.found, tag: 'In stock', on: true },
-        { ...work.watching, tag: 'Watching', on: false },
-      ].map((p, i) => (
-        <li key={p.name} className={cn('flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2', rowSurface(lit, i))}>
-          <img src={p.photo} alt="" className="h-10 w-10 shrink-0 rounded-md bg-stone-100 object-cover" loading="lazy" />
-          <span className="min-w-0 flex-1">
-            <span className={`block truncate ${rowText}`}>{p.name}</span>
-            <span className={`block ${metaText}`}>{p.meta}</span>
-          </span>
-          <span className={`${pill} ${p.on ? 'bg-brand-100 text-brand-700' : 'bg-stone-200 text-stone-600'}`}>{p.tag}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <ul className="space-y-1">
+    {[work.found, work.watching].map((p, i) => (
+      <li key={p.name} className={cn(row, rowSurface(lit, i))}>
+        {/* Larger than the other cards' dates and dots, so two rows fill the height of their three */}
+        <img src={p.photo} alt="" className="h-[4.25rem] w-[4.25rem] shrink-0 rounded-md bg-stone-100 object-cover" loading="lazy" />
+        <span className="min-w-0 flex-1">
+          <span className={`block ${rowText}`}>{p.name}</span>
+          <span className={`block ${metaText}`}>{p.meta}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
 );
 
 const PlannerMock: React.FC<MockProps> = ({ lit }) => (
-  <div className={screen}>
-    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">Coming up</p>
-    <ul className="space-y-2">
-      {[
-        { mon: 'Feb', day: '27', name: 'Board meeting', meta: 'Outfit ready', flag: false },
-        { mon: 'Mar', day: '14', name: 'Industry awards', meta: 'Black tie · 3 weeks', flag: true },
-        { mon: 'Mar', day: '22', name: 'Lisbon, 5 days', meta: 'Packing list started', flag: false },
-      ].map((e, i) => (
-        <li key={e.name} className={cn('flex items-center gap-2.5 rounded-lg bg-white p-1.5 pr-2', rowSurface(lit, i))}>
-          <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-md border border-stone-200 leading-none">
-            <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-gold-700">{e.mon}</span>
-            <span className="mt-0.5 font-serif text-[1.05rem] font-semibold text-stone-900">{e.day}</span>
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className={`block truncate ${rowText}`}>{e.name}</span>
-            <span className={`block ${metaText}`}>{e.meta}</span>
-          </span>
-          {e.flag && <span className={`${pill} bg-[color-mix(in_srgb,var(--color-gold-400)_15%,white)] text-gold-700`}>Flagged</span>}
-        </li>
-      ))}
-    </ul>
-  </div>
+  <ul className="space-y-1">
+    {[
+      { mon: 'Feb', day: '27', name: 'Board meeting', meta: 'Outfit ready' },
+      { mon: 'Mar', day: '14', name: 'Industry awards', meta: 'Black tie · 3 weeks away' },
+      { mon: 'Mar', day: '22', name: 'Lisbon, 5 days', meta: 'Packing list started' },
+    ].map((e, i) => (
+      <li key={e.name} className={cn(row, rowSurface(lit, i))}>
+        <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center leading-none">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-gold-700">{e.mon}</span>
+          <span className="mt-1 font-serif text-[1.35rem] font-semibold text-stone-900">{e.day}</span>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className={`block ${rowText}`}>{e.name}</span>
+          <span className={`block ${metaText}`}>{e.meta}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
 );
 
 const ConciergeMock: React.FC<MockProps> = ({ lit, work }) => {
@@ -111,30 +102,30 @@ const ConciergeMock: React.FC<MockProps> = ({ lit, work }) => {
     { ...work.arriving, done: false },
   ];
   return (
-    <div className={screen}>
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">This week</p>
-      <ol className="rounded-lg bg-white p-1">
-        {steps.map((s, i) => (
-          <li key={s.name} className={cn('relative flex gap-2.5 rounded-md p-1.5', rowSurface(lit, i))}>
-            {i < steps.length - 1 && <span className="absolute left-[12.5px] top-[22px] h-[calc(100%-14px)] w-px bg-stone-200" />}
+    <ol className="space-y-1">
+      {steps.map((s, i) => (
+        <li key={s.name} className={cn('relative h-14', row, rowSurface(lit, i))}>
+          {/* From this dot to the next: both sit in the middle of their rows */}
+          {i < steps.length - 1 && <span className="absolute left-[27.5px] top-[calc(50%+13px)] z-10 h-[calc(100%-22px)] w-px bg-stone-300" />}
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center">
             <span
-              className="relative mt-[2px] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border"
+              className="flex h-[18px] w-[18px] items-center justify-center rounded-full border"
               style={s.done ? { backgroundColor: gold, borderColor: gold } : { borderColor: gold }}
             >
               {s.done && (
-                <svg viewBox="0 0 12 12" className="h-2 w-2 text-white" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="M2.5 6.2 5 8.5 9.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               )}
             </span>
-            <span className="min-w-0">
-              <span className={`block ${rowText}`}>{s.name}</span>
-              <span className={`block ${metaText}`}>{s.meta}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
+          </span>
+          <span className="min-w-0">
+            <span className={`block ${rowText}`}>{s.name}</span>
+            <span className={`block ${metaText}`}>{s.meta}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 };
 
@@ -145,7 +136,7 @@ const crewFor = (w: Work): { role: string; job: string; Mock: React.FC<MockProps
   {
     role: 'Forager', job: 'Sources pieces', Mock: ForagerMock, Icon: Search,
     status: [
-      ['Checking 14 stores in your size', [], [w.watching.photo]],
+      ['Checking stores in your size', [], [w.watching.photo]],
       [w.found.line, [0], [w.found.photo]],
       ['Roz is reviewing the shortlist', [0, 1], [w.found.photo, w.watching.photo]],
     ],
@@ -260,14 +251,14 @@ export const RozCrew: React.FC = () => {
                 )}
               />
               <Photos status={status} state={state} />
-              <div className="mb-3 px-1 max-md:col-start-2 max-md:mb-0 max-md:self-end max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-3 max-md:px-0">
+              <div className="mb-3 px-2 max-md:col-start-2 max-md:mb-0 max-md:self-end max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-3 max-md:px-0">
                 <h3 className="font-serif text-[1.35rem] font-semibold leading-none text-stone-900 max-md:text-[1.25rem]">{role}</h3>
                 <p className="mt-1 text-[12.5px] text-stone-500 max-md:mt-0 max-md:whitespace-nowrap max-md:text-[12px] max-[359px]:hidden">{job}</p>
               </div>
-              <div className="flex flex-1 flex-col max-md:hidden [&>div]:flex-1" aria-hidden>
+              <div className="flex-1 max-md:hidden" aria-hidden>
                 <Mock lit={{ rows, roz: state === WITH_ROZ }} work={work} />
               </div>
-              <div key={state} className="flex min-h-[50px] items-center gap-2.5 px-1.5 pt-3.5 max-md:contents" aria-hidden>
+              <div key={state} className="mx-2 mt-3 flex min-h-[50px] items-center gap-2.5 border-t border-stone-200 pt-3.5 max-md:contents" aria-hidden>
                 <StatusIcon state={state} Icon={Icon} />
                 <p className="crew-in text-[13px] font-medium leading-snug text-stone-900 max-md:col-start-2 max-md:self-start max-[359px]:text-[12px]">{line}</p>
               </div>
@@ -275,6 +266,7 @@ export const RozCrew: React.FC = () => {
           );
         })}
       </ul>
+      <SampleNote className="mt-4">Sample finds, dates and orders, for illustration.</SampleNote>
     </div>
   );
 };

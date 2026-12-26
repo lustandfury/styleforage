@@ -4,6 +4,7 @@ import { CalendarCheck, Instagram, Linkedin, Menu, Plus } from 'lucide-react';
 import { RozAvatar } from '../ui/RozAvatar';
 import { BrandSwitch } from './BrandSwitch';
 import { MarbleBackdrop } from '../sections/MarbleBackdrop';
+import { cn } from '../../utils/cn';
 import { isHomePath } from '../../utils/imagePref';
 import { ReachMark } from './ReachMark';
 import { MenuOverlay } from './MenuOverlay';
@@ -27,10 +28,16 @@ export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
 /** Where the monthly plan starts: the client's connected calendar, not a message from them */
 export const CalendarSynced: React.FC = () => (
-  <p className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-[14px] leading-snug text-stone-600">
-    <CalendarCheck size={18} className="shrink-0 text-brand-700" aria-hidden />
-    <span><span className="font-semibold text-stone-900">Your calendar</span> · 4 dates coming up</span>
+  <p className="flex items-center gap-3 text-[14px] leading-snug text-stone-600">
+    {/* As wide as Roz's photo under it, so the two lines of text start together */}
+    <span className="grid w-9 shrink-0 place-items-center text-brand-700" aria-hidden><CalendarCheck size={20} /></span>
+    Your calendar is connected
   </p>
+);
+
+/** The small line under anything invented to show the service: a plan, notes, a call, the crew's cards */
+export const SampleNote: React.FC<{ as?: 'p' | 'figcaption'; className?: string; children: React.ReactNode }> = ({ as: Tag = 'p', className, children }) => (
+  <Tag className={cn('mt-3 text-center text-[12px] text-stone-600', className)}>{children}</Tag>
 );
 
 /** `note`: the line under the label in the full-screen menu */

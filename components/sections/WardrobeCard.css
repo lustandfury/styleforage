@@ -32,10 +32,6 @@
     --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
   }
 }
-/* White marble behind the Evergreen panel's details (MarbleBackdrop, still): over the panel's own white, under the card
-   and the words. The panel isolates, so the marble's negative layer stays inside it */
-.membership-feature article {isolation:isolate}
-.membership-feature article > .marble {z-index:-1;border-radius:inherit;translate:none !important}
 .membership-feature .wardrobe-card {
   margin-top: calc(-1 * var(--overhang));
 }

@@ -82,17 +82,8 @@ this site. If the skill and this page ever disagree, this page wins.
 | No numbering like 01, 02 | The phone menu keeps its numbers | A settled design; see [The phone menu](#the-phone-menu) |
 | Charts, tables, empty states, skeletons, monospace | Follow the skill in admin | The public pages have none |
 
-**Not true everywhere yet.** Found on Dec 25 and waiting for a decision. Fix these when asked; if one is kept on purpose, change
-the rule above to say so.
-
-- The offer pages repeat their facts: `/evergreen` gives $1,500 five times, `/one-event` gives "24 to 48 hours" six times, and both
-  heroes say the price twice. Both main buttons fall below the first screen at 1366×650.
-- `/evergreen`'s price panel puts a tick beside "Clothing and alterations are separate", and has a grey-blue gradient.
-- On the home page the Step 3 button and the floating pill show together. On `/one-event` the price panel's button is outlined.
-- What's handled numbers three services 01 to 03 straight after the three steps, and names two of them playfully. `/evergreen` does too.
-- The crew cards nest boxes three deep and count "14 stores". The monthly plan has a boxed "4 dates coming up".
-- Evergreen's founding rate shows "Open" while it is open.
-- The home page's Step 1 card, monthly plan and crew cards don't say on the page that they're samples.
+Every public page was checked against these rules on Dec 25 and the exceptions were fixed the next day. If you keep
+something that breaks one, change the rule to say so.
 
 ## Colour
 
@@ -121,14 +112,14 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: What's handled and the Evergreen price panel on the home page, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
+- Texture: What's handled on the home page, Evergreen's price panel there and on `/evergreen`, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
-  site besides the hidden `/eden` page; keep it to those three. The footer's and the panel's stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
+  site besides the hidden `/eden` page; keep it to those. The footer's and the panels' (`.marble-panel` on the panel) stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
   (`--marble-strength`). That section's marble is 40% in its open space, with a soft white wash behind each block of
   text (`.marble-hush`) that brings it back to 25% there; give any new text in that section the class. Over the darkest vein that keeps the section's 12px label at 5.85:1 in `brand-700` (its
   eyebrow is `brand-700` here, not the usual `brand-600`, which would fall to 4.19:1), `stone-600` text at 5.58:1 and
-  the gold numerals at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
-  vein). The gold numerals reach 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
+  the panels' gold ticks at 3.19:1. The small grey label is `stone-600` for the same reason (`stone-500` fails over any
+  vein). `gold-600` reaches 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
   A `border-t` line separates the hero from the problem section below it.
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-20 md:py-28`), separated by `border-t border-stone-200` or a change of surface.
@@ -149,7 +140,6 @@ than a new size: a size or weight that isn't here makes a section look like it c
 | Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
 | Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip). Evergreen's name on its price panels is larger, 36 → 40px, so its leaves read (`EvergreenName`) |
 | Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
-| List number | 24px, `text-[1.5rem]` | 600, 1 | 01, 02… beside row titles, in `gold-600` |
 | Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on. Regular weight, so it never reads as a heading |
 | Lede | 17 → 18px, the `lede` constant | 400, 1.6, `stone-600` | Under a section heading, and the section's closing line |
 | Body | 15–16px | 400, 1.6, `stone-600` | Lists, answers, cards. Text messages are 15px, `leading-snug`. A link in a sentence keeps its size, at 500 |
@@ -304,8 +294,8 @@ Other rules:
   place and the panel is on screen, and the One event card follows 0.3s later (`.land-settle` in
   `WardrobeCard.css`). Both just show when the page opens on the prices, and with reduced motion.
 - The crew cards (`components/variants/RozCrew.tsx`) step through three states in a footer: working (the job's icon in
-  a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The row the footer names lights
-  up at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
+  a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The mock above it is plain
+  rows on the card, with no panel, outlines or badges. The row the footer names takes a tint at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
   line holds for about five; it runs only while the section is on screen, and reduced motion rests every card on Roz.
   Below 768px each card is one compact row with no mock (Dec 25), because the full cards put the price a screen further down:
   a photo of the piece the status is about, the status icon as a badge on its corner, then name, job and status. The photo
@@ -352,8 +342,8 @@ The name and the mark appear together in one arrangement only, the one in the si
   vanish at this size, and in the text's own colour, so they read as part of the word: never green, blue or gold. It fits
   Cormorant Garamond 600 with no letter-spacing, at 36px or larger; smaller, the leaves look like an apostrophe. In a
   sentence, a menu or a label, Evergreen is just text.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate (open or closed, `FOUNDING_OPEN`), directly under Evergreen's price on
-  every price panel. Type between hairlines with a gold label, not a box inside the panel.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate, directly under Evergreen's price on
+  every price panel. The headline says it's open ("Join now"); only once it's full does the label add "Closed" (`FOUNDING_OPEN`). Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
   (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address
   (`/women`, `/men`), so the link can be shared; read the choice with `useImagePref()` (`utils/imagePref.ts`). No text button: the floating one covers it. `onDark` turns it

@@ -46,8 +46,8 @@ It works the same way for men and women.
 ### What's included
 - **A wardrobe built around what you own.** We start with your closet, keep what works and fill only the gaps, so every piece goes with the rest.
 - **Outfits planned for your calendar.** A short check-in each month: tell us what's ahead, and your outfits are planned before the week begins.
-- **Tailoring, out of sight.** Hems, fittings and alterations are arranged for you. **[CONFIRM: batched each season?]**
-- **Shopping without the shopping.** When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.
+- **Tailoring and alterations.** Hems, fittings and alterations are arranged for you. **[CONFIRM: batched each season?]**
+- **Shopping, orders and returns.** When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.
 - **Discounts passed on.** If a retailer gives us a discount on your purchase, the full discount is yours.
 - **Roz, by text.** Your looks and your questions go to her. **[CONFIRM: reply time, e.g. within one business day]**
 
