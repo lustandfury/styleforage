@@ -236,7 +236,7 @@ const Roz: React.FC = () => (
         <h2 className={`${h2} mt-4`}>A person, not a subscription.</h2>
         <div className={`${lede} mt-6 max-w-[52ch] space-y-4`}>
           <p>
-            Roz styled for national magazines, wrote for luxury fashion titles and ran PR for lifestyle brands. Now she looks after a small circle of clients the way a friend with great taste would: she remembers your calendar, knows what suits you and tells you the truth in the fitting room.
+            Roz styled for national magazines, wrote for luxury fashion titles and did PR for food and fashion brands. Now she looks after a small circle of clients the way a friend with great taste would: she remembers your calendar, knows what suits you and tells you the truth in the fitting room.
           </p>
           <p>
             Her AI crew does the legwork, sourcing pieces and chasing orders and returns. Roz is the editor: every look, every purchase and anything out of the ordinary goes through her.

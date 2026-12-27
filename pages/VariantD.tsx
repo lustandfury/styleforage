@@ -78,7 +78,7 @@ function useAfterLoad(): boolean {
 }
 
 const RITUALS = [
-  { title: 'Shopping, orders and returns', body: 'Clothes that suit where you’re headed stay. When something new is worth having, Style Forage finds it, orders it and sends back what isn’t right.' },
+  { title: 'Shopping, orders and returns', body: 'Clothes that suit where you’re headed stay. When something new is worth having, Style Forage finds it, orders it and sends back what isn’t right. Roz has always loved shopping, so leave that part to her.' },
   { title: 'Tailoring and alterations', body: 'Hems and fittings are arranged for you. You just find things fitting better.' },
   { title: 'An outfit for each occasion', body: 'Roz starts with where your work is going and how you want to come across. A board meeting, a podcast and a client dinner each ask for something different, and you’re recognizably yourself in all of them.' },
 ];

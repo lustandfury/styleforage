@@ -160,7 +160,12 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   suggests something else.
 - Say only what Roz has confirmed about her background and her clients.
 - Of her past work, name Sharp Magazine and leave out the Huffington Post and Today's Parent (Dec 27): a credit earns its
-  place only if these clients would see it as their world. "Styled for national magazines" covers the rest.
+  place only if these clients would see it as their world.
+- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "the agency The PR Department", or it reads as
+  Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
+  grow up there.
+- Roz loves shopping, and that's a benefit to someone who doesn't: say it that way. "Shopaholic" and "fashionista" stay off the
+  site, because these clients worry about the cost and are hiring judgment. (**Proposed**)
 - Never put a brand name on a piece shown in a photo unless it's that brand.
 
 ## The details
