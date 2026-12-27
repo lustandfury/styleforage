@@ -1,4 +1,4 @@
-import type { GarmentKind } from '../components/ui/Garment';
+import type { PieceId } from './closet';
 import type { ImagePref } from '../utils/imagePref';
 
 /**
@@ -12,11 +12,11 @@ interface SampleClient {
   /** Roz's answer the next morning. She works from what she recorded in step 1, so it never sounds as if she can see in */
   answer: string;
   /** The outfit card she sends with it: every piece to put on, shoes included */
-  outfit: { kind: GarmentKind; name: string; detail: string }[];
-  /** Step 1: what Roz knows after the call and the closet */
+  outfit: { piece: PieceId; name: string; detail: string }[];
+  /** Step 1: the notes in the client profile, under the closet itself (data/closet.ts), which shows what's staying */
   notes: { label: string; note: string }[];
   /** Step 2: the month ahead (home page and /evergreen). It's called a month, so keep the dates within one */
-  plan: { when: string; what: string; note: string }[];
+  plan: { when: string; what: string; note: string; pieces: PieceId[] }[];
   /** Step 3: the call's first and third lines, about the pieces it shows (CallMock.tsx) */
   call: { show: string; add: string };
   /** What's handled: this morning's note, over a photo of them at home. A weekend away, because looking good off duty
@@ -43,22 +43,21 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
     late: ['I’ve tried on everything I own.', 'In the black blazer I look like I’m going to a funeral.'],
     answer: 'Not the black one. Here’s exactly what to wear, all from your closet:',
     outfit: [
-      { kind: 'blazer', name: 'Grey blazer', detail: 'Theory' },
-      { kind: 'tee', name: 'White tee', detail: 'Vince' },
-      { kind: 'wide-trousers', name: 'Navy trousers', detail: 'Just hemmed' },
-      { kind: 'loafers', name: 'Brown loafers', detail: 'Vince' },
+      { piece: 'grey-blazer', name: 'Grey blazer', detail: 'Theory' },
+      { piece: 'white-tee', name: 'White tee', detail: 'Vince' },
+      { piece: 'navy-trousers', name: 'Navy trousers', detail: 'Just hemmed' },
+      { piece: 'brown-loafers', name: 'Brown loafers', detail: 'Vince' },
     ],
     notes: [
       COMING_UP,
-      { label: 'Staying', note: 'The navy Theory suit, both blazers, the Frame jeans' },
-      { label: 'Not you', note: 'Shoes you can’t walk in, and anything that needs ironing' },
+      { label: 'Not you', note: 'Shoes you can’t walk in, and loud prints' },
       { label: 'Missing', note: 'One knit that works under the suit' },
     ],
     plan: [
-      { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Theory suit, with a new Vince knit under it.' },
-      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.' },
-      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.' },
-      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.' },
+      { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Theory suit, with a new Vince knit under it.', pieces: ['navy-jacket', 'new-knit', 'navy-trousers'] },
+      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the grey blazer, your white sneakers.', pieces: ['jeans', 'grey-blazer', 'white-sneakers'] },
+      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.', pieces: ['new-knit'] },
+      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.', pieces: ['navy-jacket', 'navy-trousers', 'black-heels'] },
     ],
     call: { show: 'Thursday’s the panel? Show me the cream blazer.', add: 'Add this top and a wide trouser, and you’re set.' },
     morning: 'Off to the cottage today: the Frame jeans, the navy knit and your white sneakers. The blazers stay home.',
@@ -76,22 +75,21 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
     late: ['I’m on my fifth shirt.', 'The navy suit says best man.'],
     answer: 'Not the full suit. Here’s exactly what to wear, all from your closet:',
     outfit: [
-      { kind: 'suit-jacket', name: 'Grey blazer', detail: 'Suitsupply' },
-      { kind: 'polo', name: 'White polo', detail: 'Vince' },
-      { kind: 'trousers', name: 'Navy trousers', detail: 'Just hemmed' },
-      { kind: 'loafers', name: 'Brown loafers', detail: 'Suitsupply' },
+      { piece: 'grey-blazer', name: 'Grey blazer', detail: 'Suitsupply' },
+      { piece: 'white-polo', name: 'White polo', detail: 'Vince' },
+      { piece: 'navy-trousers', name: 'Navy trousers', detail: 'Just hemmed' },
+      { piece: 'brown-loafers', name: 'Brown loafers', detail: 'Suitsupply' },
     ],
     notes: [
       COMING_UP,
-      { label: 'Staying', note: 'The navy Suitsupply suit, the grey blazer, the Frame jeans' },
-      { label: 'Not you', note: 'Stiff collars, and anything that needs ironing' },
+      { label: 'Not you', note: 'Ties, and anything with a logo on it' },
       { label: 'Missing', note: 'One fine knit to wear instead of a shirt and tie' },
     ],
     plan: [
-      { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Suitsupply suit and a new Vince knit, no tie.' },
-      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the field jacket, your brown boots.' },
-      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the checked shirt.' },
-      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.' },
+      { when: 'Jan 14', what: 'Board meeting', note: 'Your navy Suitsupply suit and a new Vince knit, no tie.', pieces: ['navy-jacket', 'new-knit', 'navy-trousers'] },
+      { when: 'Jan 19–21', what: 'Team offsite', note: 'One bag: the Frame jeans, the field jacket, your brown boots.', pieces: ['jeans', 'field-jacket', 'brown-boots'] },
+      { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the checked shirt.', pieces: ['new-knit'] },
+      { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.', pieces: ['navy-jacket', 'navy-trousers', 'brown-loafers'] },
     ],
     call: { show: 'Thursday’s the panel? Show me the camel blazer.', add: 'Add this knit and the dark trousers, and you’re set.' },
     morning: 'Off to the cottage today: the Frame jeans, the field jacket and your brown boots. The suit stays home.',

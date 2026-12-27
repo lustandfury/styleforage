@@ -7,7 +7,7 @@ import { useImagePref } from '../../utils/imagePref';
 import { upcomingDay } from '../../utils/upcomingDay';
 import { useReducedMotion } from '../sections/year/yearData';
 import '../sections/year/year.css';
-import { Garment } from '../ui/Garment';
+import { FlatLay } from '../ui/FlatLay';
 import { RozAvatar } from '../ui/RozAvatar';
 import { scrollProgress, useScrollDriven } from '../useScrollDriven';
 import { eyebrow, h2, lede } from './SiteChrome';
@@ -162,7 +162,7 @@ export const Why: React.FC = () => {
               <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5">
                 {client.outfit.map((piece) => (
                   <li key={piece.name} className="flex items-center gap-2.5">
-                    <Garment kind={piece.kind} className="h-12 w-12 shrink-0 rounded-lg bg-stone-200/80 p-1 max-[359px]:h-10 max-[359px]:w-10" />
+                    <FlatLay piece={piece.piece} className="w-12 shrink-0 rounded-lg bg-stone-100 max-[359px]:w-10" />
                     <span className="min-w-0 leading-tight">
                       <span className="block text-[13px] font-semibold text-stone-900">{piece.name}</span>
                       <span className="mt-0.5 block text-[12px] text-stone-600">{piece.detail}</span>

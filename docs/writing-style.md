@@ -136,6 +136,9 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   shopping, orders, returns and tailoring" and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
+- **The client profile** is the closet in pictures plus Roz's notes, and Roz plans from it. Photographing the closet is promised
+  for a home visit only, until Roz settles how it works by video. Say who takes the photos ("we photograph"), and that the client
+  has no app to download. Say nothing about storing or deleting the photos until there's a policy to quote.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.

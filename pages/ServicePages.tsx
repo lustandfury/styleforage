@@ -8,9 +8,11 @@ import { ClosingComposer, type StartChat } from '../components/sections/TextRoz'
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
+import { ClientProfile } from '../components/variants/ClientProfile';
 import { ClothingNote } from '../components/variants/ClothingNote';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { EvergreenName } from '../components/variants/EvergreenName';
+import { PlanLine } from '../components/variants/PlanLine';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
   CalendarSynced, Foot, Questions, SERVICE_NAV, SampleNote, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
@@ -296,6 +298,7 @@ const RETAINER_INCLUDED = [
 const RETAINER_STEPS = [
   { title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
+  { title: 'Your client profile', body: 'On a home visit, we photograph every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
   { title: 'Your month gets planned', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
   { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background.' },
@@ -305,7 +308,8 @@ const RETAINER_STEPS = [
 const SampleCheckIn: React.FC = () => {
   const { plan } = SAMPLE_CLIENTS[useImagePref()];
   return (
-  <figure className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7">
+  <figure>
+    <div className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7">
     <CalendarSynced />
     <div className="mt-3 flex items-center gap-3 border-b border-stone-100 pb-4">
       <RozAvatar />
@@ -313,12 +317,13 @@ const SampleCheckIn: React.FC = () => {
     </div>
     <ul className="mt-2 divide-y divide-stone-100">
       {plan.map((p) => (
-        <li key={p.what} className="grid grid-cols-[4.75rem_1fr] gap-3 py-3 text-[14px]">
-          <span className="font-semibold text-stone-500">{p.when}</span>
-          <span><span className="font-semibold text-stone-900">{p.what}.</span> <span className="text-stone-600">{p.note}</span></span>
+        <li key={p.what} className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
+          <span className="text-[13px] font-semibold text-brand-700">{p.when}</span>
+          <PlanLine {...p} />
         </li>
       ))}
     </ul>
+    </div>
     <SampleNote as="figcaption">Sample monthly plan, for illustration.</SampleNote>
   </figure>
   );
@@ -432,7 +437,8 @@ export const WardrobeRetainer: React.FC = () => {
             <h2 className={`${h2} mt-4 max-w-[14ch]`}>A plan each month, before you ask.</h2>
             <div className="mt-12"><Steps steps={RETAINER_STEPS} /></div>
           </div>
-          <div className="mt-14 lg:sticky lg:top-28 lg:mt-24"><SampleCheckIn /></div>
+          {/* In the steps' order: the profile, then the plan made from it */}
+          <div className="mt-14 space-y-10 lg:mt-24"><ClientProfile /><SampleCheckIn /></div>
         </div>
       </section>
 

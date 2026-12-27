@@ -219,7 +219,7 @@ Other rules:
   and visible. It is the only photo on the site that turns.
 - The problem and How it works photos carry one conversation, played by scrolling (`Why.tsx`): a client's three late texts
   over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and her outfit
-  card, "{day}, sorted." (drawn pieces, `components/ui/Garment.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
+  card, "{day}, sorted." (flat lays, `components/ui/FlatLay.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
   is black and white until her answer lands, then turns to colour in 1.4s; scrolling back rewinds both. Reduced motion shows
   every text, in colour. Keep the texts clear of Roz's face: on phones the photo is taller to make room.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
@@ -373,6 +373,8 @@ The name and the mark appear together in one arrangement only, the one in the si
 - Photos are warm, natural light, real clothes. Frames are square-cornered with `object-cover` and a set
   `aspect-*` so nothing jumps while loading.
 - Any large photo shown on phones gets a smaller copy and `srcSetFor()` with `sizes` (see `AGENTS.md`).
+- The sample closet is drawn, not photographed, because its pieces carry brand names. Use `FlatLay`, and don't mix in
+  retailers' product photos or another app's pictures.
 - Every image has alt text that says what's in it; decorative images use `alt=""`.
 - The 404 has its own share image, `share-404.jpg`: its painting and headline (`scripts/share-404.mjs`), set in `404.html` by `vite.config.ts`.
 - The share image is `public/images/share-home.jpg` (1200×630), drawn by `scripts/share-home.mjs` with the home hero's
@@ -465,8 +467,13 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
   number one and skip another. From `lg` they alternate sides. Every sample (texts, notes, plan, call, morning note) comes in
   two, for the Women / Men switch: `data/sampleClients.ts`, one client a side. Each side is one story: what Roz learns in
   step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
-- Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
-  two in a row weaken both.
+- Step 1's card is the client profile (`components/variants/ClientProfile.tsx`, Dec 27; also on `/evergreen`): the closet as
+  photos taken at home, each row turning into flat lays as it nears the middle of the screen, then Roz's notes. The piece the
+  notes call missing is a dashed empty place. It has no texts: the conversation over the closet photos comes straight before
+  it, and two in a row weaken both. It's **Roz's file, not an app**: no tabs, search, filters, counts or buttons, and its
+  heading says the client never has to open it.
+- A piece looks the same wherever it appears: the profile, Roz's outfit card and the monthly plan (`PlanLine`) all use the
+  flat lays in `public/images/closet/`, listed in `data/closet.ts` and drawn by `scripts/closet-art.mjs`.
 - A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
   the welcome's photos, the One event page.
 - The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
