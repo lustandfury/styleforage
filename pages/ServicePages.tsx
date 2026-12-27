@@ -8,6 +8,7 @@ import { ClosingComposer, type StartChat } from '../components/sections/TextRoz'
 import { RozAvatar } from '../components/ui/RozAvatar';
 import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
+import { ClothingNote } from '../components/variants/ClothingNote';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
@@ -40,7 +41,7 @@ const Ticks: React.FC<{ items: React.ReactNode[]; tone?: 'gold' | 'sage'; classN
     {items.map((item, i) => (
       <li key={i} className="flex gap-3">
         <Check size={18} className={cn('mt-[3px] shrink-0', tone === 'gold' ? 'text-gold-600' : 'text-brand-600')} aria-hidden />
-        <span>{item}</span>
+        <span className="text-pretty">{item}</span>
       </li>
     ))}
   </ul>
@@ -69,8 +70,9 @@ const Hero: React.FC<{
             {title}
           </h1>
           <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-stone-700 md:text-lg">{summary}</p>
-          <div className="mt-7">{price}</div>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-6">{price}</div>
+          <ClothingNote className="mt-3" />
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <Button size="xl" onClick={() => startChat(cta.chat)}>
               <MessageCircle size={17} aria-hidden /> {cta.label}
             </Button>
@@ -100,12 +102,12 @@ const Hero: React.FC<{
   );
 };
 
-/** What the hero hasn’t said yet, as a definition list: the part answer engines lift most often. The price is just above, so not here */
+/** What the hero hasn’t said yet, as a definition list: the part answer engines lift most often. The price is just above, with what it doesn't cover, so not here */
 const AtAGlance: React.FC<{ facts: [string, string][] }> = ({ facts }) => (
   <section aria-labelledby="glance" className="border-y border-stone-200 bg-white">
     <div className={`${wrap} py-10 md:py-12`}>
       <h2 id="glance" className="sr-only">At a glance</h2>
-      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
         {facts.map(([term, detail]) => (
           <div key={term}>
             <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">{term}</dt>
@@ -236,7 +238,7 @@ const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-
 const RETAINER_FAQS: Faq[] = [
   {
     q: 'How much does a personal stylist on retainer cost?',
-    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month, billed each quarter. Clothing and alterations are separate, and you approve every cost before anything is bought.`,
+    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month, billed each quarter. Clothing, alterations and gifts are separate, and you approve every cost before anything is bought.`,
   },
   {
     q: 'How is Evergreen different from a one-time closet edit?',
@@ -276,7 +278,7 @@ const RETAINER_FAQS: Faq[] = [
 const RETAINER_SUMMARY =
   `Evergreen is ongoing help from Roz, a personal stylist: she works out how you want to come across, then plans what you wear ` +
   `around everything on your calendar. Your wardrobe is edited to match, and tailoring, shopping and returns are ` +
-  `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else.`;
+  `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else. Clothing and alterations are separate.`;
 
 const RETAINER_INTRO =
   'Evergreen is ongoing help from Roz, a personal stylist. She plans what you wear around everything on your calendar, ' +
@@ -374,7 +376,6 @@ export const WardrobeRetainer: React.FC = () => {
           ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
           ['For', 'Professionals with visible, full calendars'],
-          ['Clothing & Gifts', 'Separate, and you approve every cost'],
         ]}
       />
 
@@ -453,13 +454,14 @@ export const WardrobeRetainer: React.FC = () => {
               <span className="text-[15px] text-stone-600">a quarter</span>
             </p>
             <p className="mt-2 text-[14px] text-stone-600">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
+            <ClothingNote className="mt-3" />
             <FoundingRate className="mt-8" />
             <Ticks
               tone="gold"
               className="mt-6 border-t border-stone-200 pt-6 text-[15px]"
               items={[
                 'A plan each month for what’s on your calendar',
-                'Shopping, orders, returns and tailoring arranged for you',
+                'Arranged for you: shopping, orders, returns and tailoring',
                 'Preferred pricing at partner brands, passed on to you in full',
               ]}
             />
@@ -467,8 +469,7 @@ export const WardrobeRetainer: React.FC = () => {
               <MessageCircle size={17} aria-hidden /> Ask about Evergreen
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Clothing and alterations are separate, and you approve every cost first. Not ready for a quarter? Start
-              with <a href="/one-event/" className="link-thread link-thread-rest font-medium text-brand-700 hover:text-brand-800">one event</a> for
+              Not ready for a quarter? Start with <a href="/one-event/" className="link-thread link-thread-rest font-medium text-brand-700 hover:text-brand-800">one event</a> for
               ${RETAINER.event}. Continue within 30 days and all of it counts toward your first quarter.
             </p>
             {/* Last, under everything else */}
@@ -528,7 +529,7 @@ const EVENT_SUMMARY =
   `Help from Roz, a personal stylist, for one high-visibility moment: a talk, a podcast or video appearance, an ` +
   `interview, a first week in a new role. She works out how you want to come across, puts together one to ` +
   `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
-  `online, and ready within 24 to 48 hours of a quick video call.`;
+  `online, and ready within 24 to 48 hours of a quick video call. Clothing and alterations are separate.`;
 
 const EVENT_INTRO =
   'Help from Roz, a personal stylist, for one high-visibility moment, such as a talk or an interview. She works out how ' +
@@ -596,7 +597,6 @@ export const EventStyling: React.FC = () => {
           ['For', 'Work moments, and weddings and dinners too'],
           ['When to text', 'At least two days ahead'],
           ['Where', 'Online, wherever you are'],
-          ['Clothing', 'Separate, and you approve every cost'],
         ]}
       />
 
@@ -628,13 +628,14 @@ export const EventStyling: React.FC = () => {
               <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
               <span className="text-[15px] text-stone-500">one event</span>
             </p>
+            <ClothingNote className="mt-3" />
             <Ticks
               className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
               items={[
                 'How you want to come across, decided with you',
-                'One to three outfits, from your closet first',
+                'One to three outfits chosen for you, from your closet first',
                 'Anything missing priced for your approval, then ordered',
-                'Returns and alterations arranged for you',
+                'Arranged for you: returns and alterations',
                 'Ready 24 to 48 hours after your call',
               ]}
             />
@@ -642,7 +643,7 @@ export const EventStyling: React.FC = () => {
               <MessageCircle size={17} aria-hidden /> Start with one event
             </Button>
             <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-              Clothing and alterations are separate. Want this for everything on your calendar?{' '}
+              Want this for everything on your calendar?{' '}
               <a href="/evergreen/" className="link-thread link-thread-rest font-medium text-brand-600 hover:text-brand-700">Evergreen</a> is
               ${RETAINER.quarter.toLocaleString()} a quarter, and this fee counts toward it in full if you join within 30 days.
             </p>

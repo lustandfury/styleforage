@@ -346,7 +346,10 @@ The name and the mark appear together in one arrangement only, the one in the si
   vanish at this size, and in the text's own colour, so they read as part of the word: never green, blue or gold. It fits
   Cormorant Garamond 600 with no letter-spacing, at 36px or larger; smaller, the leaves look like an apostrophe. In a
   sentence, a menu or a label, Evergreen is just text.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate, directly under Evergreen's price on
+- `ClothingNote` (`components/variants/ClothingNote.tsx`): what the price doesn't cover, directly under every price (the home
+  page's cards, and each offer page's opening and price panel). 15px in `stone-900`, so it reads as part of the price rather
+  than as small print. A new place that shows a price gets one too; don't repeat it further down the same panel.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate, under Evergreen's price and its `ClothingNote` on
   every price panel. The headline says it's open ("Join now"); only once it's full does the label add "Closed" (`FOUNDING_OPEN`). Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
   (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address

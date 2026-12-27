@@ -14,6 +14,7 @@ import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { ClientQuote } from '../components/variants/ClientQuote';
+import { ClothingNote } from '../components/variants/ClothingNote';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { scrollProgress, scrollSpan, stepIn, useScrollDriven } from '../components/useScrollDriven';
@@ -488,7 +489,7 @@ const Pricing: React.FC = () => {
       <p className={eyebrow}>Price</p>
       <h2 className={`${h2} mt-4 max-w-[18ch]`}>Two ways to work with Style Forage.</h2>
       <p className={`${lede} mt-5`}>
-        Evergreen is one fee each quarter for everything on your calendar. Or start with a single event.
+        Evergreen plans everything on your calendar, for one fee each quarter. Or start with a single event.
       </p>
 
       <div className="mt-12 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
@@ -504,18 +505,19 @@ const Pricing: React.FC = () => {
             <span className="text-[15px] text-stone-600">a quarter</span>
           </p>
           <p className="mt-2 text-[14px] text-stone-600">That’s ${RETAINER.monthly} a month, billed each quarter.</p>
+          <ClothingNote className="mt-3" />
           <FoundingRate className="mt-8" />
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'How you want to come across, worked out together',
               'What to wear planned ahead for what’s on your calendar',
               'A wardrobe edited to match: what stays, what goes, what’s missing',
-              'Shopping, orders, returns and tailoring arranged for you',
+              'Arranged for you: shopping, orders, returns and tailoring',
               'Preferred pricing at partner brands, passed on to you in full',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
-                <span>{item}</span>
+                <span className="text-pretty">{item}</span>
               </li>
             ))}
           </ul>
@@ -538,12 +540,13 @@ const Pricing: React.FC = () => {
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>
           </p>
-          <p className="mt-2 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
+          <ClothingNote className="mt-3" />
+          <p className="mt-3 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
-            {['How you want to come across, decided with you', 'One to three outfits, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
+            {['How you want to come across, decided with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
-                <span>{item}</span>
+                <span className="text-pretty">{item}</span>
               </li>
             ))}
           </ul>
@@ -556,9 +559,6 @@ const Pricing: React.FC = () => {
           </a>
         </article>
       </div>
-      <p className="mt-6 text-[14px] leading-[1.55] text-stone-600">
-        Clothing and alterations are separate. Style Forage texts you every cost for approval first.
-      </p>
       <ClientQuote />
     </div>
   </section>

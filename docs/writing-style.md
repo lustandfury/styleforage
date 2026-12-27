@@ -129,7 +129,11 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 ## Keeping it true
 
 - Prices are exact: "That’s $500 a month", never "about $500".
-- When clothing comes up near a price, say that it's separate and that they approve every cost.
+- Every price says what it doesn't cover, right under the number and in the same words: "Clothing and alterations are
+  separate, and you approve every cost first." Never only in small print further down (Dec 27: a test reader couldn't tell).
+  In a text, say it in the message that gives the price.
+- Near a price, make clear that the client is paying for the service. Start with what we do, then the things: "Arranged for you:
+  shopping, orders, returns and tailoring" and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
