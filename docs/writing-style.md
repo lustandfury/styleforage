@@ -159,6 +159,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.
 - Say only what Roz has confirmed about her background and her clients.
+- Of her past work, name Sharp Magazine and leave out the Huffington Post and Today's Parent (Dec 27): a credit earns its
+  place only if these clients would see it as their world. "Styled for national magazines" covers the rest.
 - Never put a brand name on a piece shown in a photo unless it's that brand.
 
 ## The details

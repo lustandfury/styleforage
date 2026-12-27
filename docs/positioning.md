@@ -71,7 +71,7 @@ Toronto prices come from search summaries on Dec 25, 2026. Check them again befo
 
 ## Proof
 
-**We have:** Roz's work for Sharp Magazine, the Huffington Post and Today's Parent; a blog that began more than a decade ago;
+**We have:** Roz's work for Sharp Magazine (and the Huffington Post and Today's Parent, which don't speak to these clients, so pages leave them out); a blog that began more than a decade ago;
 published prices; Roz's own videos.
 
 **We don't have:** a client's own words, a public review, a client story, or any result we can put a number on. Until we do,

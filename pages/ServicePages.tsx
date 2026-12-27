@@ -154,8 +154,8 @@ const AboutRoz: React.FC = () => (
         </div>
         <p className="mt-6 max-w-[56ch] font-serif text-[1.25rem] leading-[1.5] text-stone-800">
           Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is today.
-          Roz has worked for Sharp Magazine, the Huffington Post and Today’s Parent. She has styled for national
-          magazines, written for luxury fashion titles and run PR for lifestyle brands.
+          Roz has worked for Sharp Magazine, styled for national magazines, written for luxury fashion titles and run PR
+          for lifestyle brands.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
           Now she looks after a small circle of clients: she learns how you want to come across, remembers what’s coming up,
