@@ -15,6 +15,7 @@ import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { ClientProfile } from '../components/variants/ClientProfile';
 import { ClientQuote } from '../components/variants/ClientQuote';
+import { RozCredits } from '../components/variants/RozCredits';
 import { ClothingNote } from '../components/variants/ClothingNote';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { FoundingRate } from '../components/variants/FoundingRate';
@@ -85,7 +86,11 @@ const RITUALS = [
 const FAQS = [
   {
     q: 'How much of my time does this take?',
-    a: 'Very little. Connect your calendar once, then it’s a quick yes or no on anything we suggest. The first few weeks take a bit more while we get to know your wardrobe.',
+    a: 'With Evergreen, plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in most months, mostly yes or no texts. A fitting, or a call before a big day, adds a little more. One event takes about an hour in all.',
+  },
+  {
+    q: 'Do I have to connect my work calendar?',
+    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Who will I be talking to?',
@@ -100,8 +105,8 @@ const FAQS = [
     a: 'Tell her, and she’ll suggest something else. Nothing is bought until you say yes, and if a new piece isn’t right when it arrives, the return is taken care of.',
   },
   {
-    q: 'How does Evergreen work?',
-    a: 'You pay one fee each quarter and Style Forage looks after everything on your calendar for that stretch. It starts with one quarter; after that, you can cancel any time before it renews. The longer we work together, the better we know what works for you.',
+    q: 'When do I pay?',
+    a: `Only once you’ve heard how Roz would approach it and decided to go ahead. One event is $${RETAINER.event}, paid before your video call. Evergreen is $${RETAINER.quarter.toLocaleString()} at the start of each quarter, and the first payment comes after your call with Roz, before the closet edit. You can cancel any time before the next quarter.`,
   },
   {
     q: 'Is clothing included?',
@@ -110,10 +115,6 @@ const FAQS = [
   {
     q: 'Do you dress men too?',
     a: 'Yes. Everything works the same way for men and women.',
-  },
-  {
-    q: 'Can I start with just one event?',
-    a: `Yes. One event is $${RETAINER.event}. If you continue with Evergreen within 30 days, the full $${RETAINER.event} counts toward your first quarter.`,
   },
 ];
 
@@ -160,13 +161,14 @@ const Hero: React.FC = () => {
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others.
         </p>
+        <RozCredits className="hero-after mt-3" />
         <div className="hero-after mt-8 max-md:mb-auto">
           <HeroAsk>
             <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" />
             {/* With the message box only: beside "Who are we dressing?" they compete with the two answers */}
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
               <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
-              <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+              <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until you decide to go ahead</li>
             </ul>
           </HeroAsk>
         </div>
@@ -198,7 +200,7 @@ const FirstCall: React.FC = () => (
           With Evergreen, we then send a photographer to your home to capture every piece you’re keeping. AI turns each photo into a clean picture, and the pictures and Roz’s notes make your client profile. She plans from it, and you get the plan by text.
         </p>
         <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
-          After the setup, your part is mostly <span className="whitespace-nowrap">yes or no</span> texts.
+          After the setup, it takes about 15 minutes in most months, mostly <span className="whitespace-nowrap">yes or no</span> texts.
         </p>
       </div>
       <div className="mt-12 lg:mt-0"><ClientProfile /></div>

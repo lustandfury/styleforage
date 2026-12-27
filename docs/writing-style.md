@@ -142,6 +142,15 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
+- Give the client's time as a number, never "very little" (Dec 27): Evergreen is four or five hours across the first few weeks,
+  then about 15 minutes in most months, and a little more for a fitting or a call before a big day. One event is about an
+  hour in all. (**Proposed** until Roz confirms the hours.)
+- Payment comes after someone has heard how Roz would approach it and decided to go ahead (Dec 27): before the video call for
+  One event; after the call with Roz and before the closet edit for Evergreen, then at the start of each quarter. Near a
+  button say "Nothing to pay until you decide to go ahead", not "until your plan is confirmed": the plan is also what they're
+  buying. (**Proposed** until Roz confirms the timing.)
+- A work calendar can be confidential, so nobody has to connect theirs (Dec 27): a separate one with only the dates they want
+  planned works too. It's still connected once. Never write it as sending us dates.
 - Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
   makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
   rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in

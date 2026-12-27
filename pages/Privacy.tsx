@@ -27,7 +27,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <ul className="list-disc space-y-2 pl-5 marker:text-stone-400">
         <li>When you text us: your number, your name and the conversation. If you ask us from the website to text you, also when you agreed to it and your internet (IP) address.</li>
         <li>When you use the contact form: what you put in it.</li>
-        <li>When you become a client: your sizes, what you like and don’t, Roz’s notes, your pictures, and your calendar if you connect it.</li>
+        <li>When you become a client: your sizes, what you like and don’t, Roz’s notes, your pictures, and the calendar you connect, which can be one with only the dates you want planned.</li>
         <li>When you pay: a record of the payment. Stripe takes your card details, and we never see the full number.</li>
         <li>When you visit the site: Google Analytics uses cookies to count visits. If you tap to text us, we also save what you typed or chose, how you found us, and whether you’re on a phone or a computer.</li>
       </ul>

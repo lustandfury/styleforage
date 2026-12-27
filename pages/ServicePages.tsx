@@ -10,6 +10,7 @@ import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { ClientProfile } from '../components/variants/ClientProfile';
 import { ClothingNote } from '../components/variants/ClothingNote';
+import { RozCredits } from '../components/variants/RozCredits';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { PlanLine } from '../components/variants/PlanLine';
@@ -80,9 +81,10 @@ const Hero: React.FC<{
             </Button>
             {aside}
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
+          <RozCredits className="mt-6 max-w-[46ch]" />
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
             <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
-            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until you decide to go ahead</li>
           </ul>
         </div>
         <div className="mt-12 min-w-0 lg:mt-0">
@@ -251,8 +253,16 @@ const RETAINER_FAQS: Faq[] = [
     a: 'It starts with one quarter, three months. After that it renews each quarter, and you can cancel any time before the next renewal.',
   },
   {
+    q: 'When do I pay?',
+    a: 'The first quarter is paid after your call with Roz, once you’ve decided to go ahead, and before the closet edit. After that, it’s billed at the start of each quarter.',
+  },
+  {
     q: 'How much of my time does it take?',
-    a: 'Very little. Connect your calendar once, then it’s a quick yes or no on anything suggested. The first few weeks take a bit more while we get to know your wardrobe.',
+    a: 'Plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in most months, mostly yes or no texts. A fitting, or a call before a big day, adds a little more.',
+  },
+  {
+    q: 'Do I have to connect my work calendar?',
+    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
@@ -508,6 +518,14 @@ const EVENT_FAQS: Faq[] = [
   {
     q: 'How quickly will I get my outfits?',
     a: 'Within 24 to 48 hours of your video call, depending on the event and how much it involves. Two days’ notice is ideal, and more if something may need to be ordered or altered. If it’s today or tomorrow, text anyway: Roz can help in an emergency, mostly with what you already own.',
+  },
+  {
+    q: 'How much of my time does it take?',
+    a: 'About an hour in all: a few texts, then a video call of 30 to 45 minutes to go through your closet.',
+  },
+  {
+    q: 'When do I pay?',
+    a: 'Once you’ve heard how Roz would approach it and decided to go ahead, and before your video call.',
   },
   {
     q: 'How many outfits do I get?',

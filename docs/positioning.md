@@ -59,7 +59,9 @@ Toronto prices come from search summaries on Dec 25, 2026. Check them again befo
 
 | They think | We say |
 | --- | --- |
-| It will take too much of my time | Connect your calendar once. After that it's a quick yes or no. The first few weeks take a bit more. |
+| It will take too much of my time | Four or five hours across the first few weeks, then about 15 minutes in most months. One event takes about an hour. |
+| My work calendar is confidential | Connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. |
+| When do I pay? | Once you've heard how Roz would approach it and decided to go ahead. One event: before the video call. Evergreen: after the call with Roz, before the closet edit, then at the start of each quarter. |
 | I'll end up looking like someone else | Roz starts with what you like and what you'd never wear. |
 | What if I don't like it? | Tell her, and she'll suggest something else. Nothing is bought until you say yes. |
 | Is this another app? | No. Roz keeps your closet on file and plans from it. You get the plan by text. |
@@ -81,6 +83,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 27 | Say who Roz has worked for on the first screen, and answer time, calendar and payment with specifics | A read of the live site as the client in "Who it's for", not a real reader. The credits were six phone screens down, "very little" gave no number, and nothing said what to do about a confidential work calendar | Active; the hours and payment timing are estimates until Roz confirms them |
 | Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use. It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
 | Dec 27 | Say that clothing is separate right beside the price | One test reader couldn't tell whether it was included. The answer was in small print below both cards, nearly two phone screens from Evergreen's price | Fixed; ask the next readers what they think the price covers |
 | Dec 25 | The big day leads, and the closet that's ready in between comes second. A date is why someone texts this week; the rest of the year is why they stay, and what sets Evergreen apart from One event | The owner's decision; not tested with readers | Active |
@@ -100,6 +103,8 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 27:** adds two worries (a confidential work calendar, and when to pay) and puts hours on the time one. The hours and the
+  payment timing are reasonable estimates the owner asked for. **Roz confirms them before they go live.**
 - **Dec 27:** adds "Is clothing included?" to the worries, from a test reader's feedback. Adds the client profile, with its
   worry ("Is this another app?") and the questions to settle before it goes live. The owner decided that every Evergreen
   client gets a photographer, included in the fee wherever they live, and that One event stays a video walkthrough with
