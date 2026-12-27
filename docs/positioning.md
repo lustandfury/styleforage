@@ -62,6 +62,8 @@ Toronto prices come from search summaries on Dec 25, 2026. Check them again befo
 | It will take too much of my time | Connect your calendar once. After that it's a quick yes or no. The first few weeks take a bit more. |
 | I'll end up looking like someone else | Roz starts with what you like and what you'd never wear. |
 | What if I don't like it? | Tell her, and she'll suggest something else. Nothing is bought until you say yes. |
+| Is this another app? | No. Roz keeps your closet on file and plans from it. You get the plan by text. |
+| Is clothing included? | No. Clothing and alterations are separate, and you approve every cost first. |
 | It's a lot of money | Start with one event, $195. It counts in full toward the first quarter of Evergreen if you continue within 30 days. |
 | Why not a one-time closet edit? | Evergreen starts with one and keeps going. |
 
@@ -79,6 +81,8 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use. It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
+| Dec 27 | Say that clothing is separate right beside the price | One test reader couldn't tell whether it was included. The answer was in small print below both cards, nearly two phone screens from Evergreen's price | Fixed; ask the next readers what they think the price covers |
 | Dec 25 | The big day leads, and the closet that's ready in between comes second. A date is why someone texts this week; the rest of the year is why they stay, and what sets Evergreen apart from One event | The owner's decision; not tested with readers | Active |
 | Dec 25 | Say "personal stylist & image consultant" on the first screen | Neither the phone's nor the desktop's first screen said it; not tested with readers | Active |
 | Dec 25 | Search still describes the services we retired in December, with their old prices | Four old booking pages turned up in web searches | Watch until they're gone |
@@ -90,8 +94,15 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 - What the next 90 days should aim for: how many Evergreen clients, and how many Roz can look after well.
 - Who isn't a fit.
+- The client profile, before the first client: the photographer agrees in writing to hand over the photos and keep no copies, and
+  the AI tool that makes the flat lays doesn't keep them or train on them. `/privacy` depends on both.
+- How long to keep a past client's photos. `/privacy` says we delete them when asked, and no more than that.
 
 ## Changes
 
+- **Dec 27:** adds "Is clothing included?" to the worries, from a test reader's feedback. Adds the client profile, with its
+  worry ("Is this another app?") and the questions to settle before it goes live. The owner decided that every Evergreen
+  client gets a photographer, included in the fee wherever they live, and that One event stays a video walkthrough with
+  Roz's notes and screenshots.
 - **v1, Dec 25:** first version, drawn from the site, the strategy notes and the owner's decisions. Adds the alternatives and
   worries, which weren't written down anywhere.

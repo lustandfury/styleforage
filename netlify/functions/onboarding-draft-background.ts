@@ -1,9 +1,11 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { requireAdmin } from './lib/auth';
 import {
+  alertRoz,
   draftNextReply,
   getConversation,
   getSettings,
+  isUrgent,
   isWithinHours,
   normalizePhone,
   notifyRoz,
@@ -20,6 +22,8 @@ import {
  * - When Roz is away (after hours, or busy when the front desk checked), getting-to-know-you questions
  *   go out automatically from the openly-AI assistant (if enabled); anything else (first look, offers)
  *   waits for Roz (texted to her in hours, or in the morning digest).
+ * - If they need help today or tomorrow, Roz is texted right away whatever the hour, and keeps hearing about
+ *   that conversation for two days (isUrgent).
  * - Drafts Roz asks for from the Inbox ("manual") always wait for her.
  */
 const handler: Handler = async (event: HandlerEvent) => {
@@ -46,8 +50,9 @@ const handler: Handler = async (event: HandlerEvent) => {
     if (manual) {
       // Asked for from the Inbox: waits there for Roz
     } else if ((!inHours || rozBusy) && assistantMayAsk) {
-      await sendDraft(event, convo, draft.id, undefined, 'assistant');
-    } else if (inHours) {
+      const told = !!draft.urgent && (await alertRoz(event, convo));
+      await sendDraft(event, convo, draft.id, told ? `${draft.body} I've let Roz know it's urgent.` : undefined, 'assistant');
+    } else if (inHours || draft.urgent || isUrgent(convo)) {
       await notifyRoz(event, convo, draft);
     }
     // Otherwise (after hours) it waits quietly for the morning digest

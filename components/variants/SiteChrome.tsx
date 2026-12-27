@@ -222,6 +222,7 @@ const FOOT_GROUPS = [
       { href: '/#behind', label: 'About Roz' },
       { href: '/#questions', label: 'Questions' },
       { href: '/contact/', label: 'Contact' },
+      { href: '/privacy/', label: 'Privacy' },
     ],
   },
 ];

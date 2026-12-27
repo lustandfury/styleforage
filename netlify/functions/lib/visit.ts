@@ -89,6 +89,10 @@ export async function getVisit(event: HandlerEvent, ref: string): Promise<Visit 
   return (await store(event).get(key(ref), { type: 'json' })) as Visit | null;
 }
 
+export async function deleteVisit(event: HandlerEvent, ref: string): Promise<void> {
+  if (isRef(ref)) await store(event).delete(key(ref));
+}
+
 /** If a text carries a reference, return the visit it came from */
 export async function visitFromText(event: HandlerEvent, text: string): Promise<Visit | null> {
   const ref = parseRef(text);

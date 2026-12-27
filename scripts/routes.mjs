@@ -8,6 +8,7 @@ export function getPublicRoutes() {
     { path: '/contact', priority: 0.9, changefreq: 'monthly' },
     { path: '/evergreen', priority: 0.9, changefreq: 'monthly' },
     { path: '/one-event', priority: 0.9, changefreq: 'monthly' },
+    { path: '/privacy', priority: 0.2, changefreq: 'monthly' },
     // The booking pages (/book/:id) are retired for now; enquiries start as a text to Roz from the home page.
   ];
 }

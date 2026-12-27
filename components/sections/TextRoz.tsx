@@ -54,6 +54,13 @@ function smsHref(number: string): string {
   return `sms:${number}?&body=${encodeURIComponent(PREFILLED_TEXT)}`;
 }
 
+/** Beside a request for someone's details. In a new tab, so what they've typed stays */
+export const PrivacyLink: React.FC = () => (
+  <a href="/privacy/" target="_blank" className="underline underline-offset-2 transition-opacity duration-200 hover:opacity-75">
+    Privacy<span className="sr-only"> (opens in a new tab)</span>
+  </a>
+);
+
 /** One line setting expectations: who answers, and when. */
 export const AvailabilityNote: React.FC<{ info: TextStartInfo; dark?: boolean }> = ({ info, dark }) => {
   if (info.open === null) return null;
@@ -162,7 +169,7 @@ export const TextStartForm: React.FC<FormProps> = ({ info, dark = false, hero = 
             <input type="checkbox" className="mt-0.5 cursor-pointer accent-[#FDD245]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>
               Text me about my request. Style Forage uses an AI assistant, and Roz reviews its replies. Message and data rates may
-              apply. Reply STOP to opt out anytime.
+              apply. Reply STOP to opt out anytime. <PrivacyLink />
             </span>
           </label>
           {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
@@ -478,7 +485,7 @@ export const HeroComposer: React.FC<ComposerProps> = ({
             <input type="checkbox" className="mt-0.5 cursor-pointer accent-brand" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>
               Text me about my request. Style Forage uses an AI assistant, and Roz reviews its replies. Message and data rates may
-              apply. Reply STOP to opt out anytime.
+              apply. Reply STOP to opt out anytime. <PrivacyLink />
             </span>
           </label>
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}

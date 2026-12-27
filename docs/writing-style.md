@@ -42,7 +42,7 @@ Calm, warm, specific, honest. The lines on the right are made up, to show the di
 | **Calm** | On the day, you get dressed and go. | Never stress about an outfit again! |
 | **Warm** | If it isn’t working, she’ll be the first to say so. | Our experts provide honest feedback. |
 | **Specific** | Three cities, two client dinners, one carry-on. | Perfect for busy travellers. |
-| **Honest** | This is the part that takes the most of your time. | Zero effort required. |
+| **Honest** | The first few weeks take a bit more while we get to know your wardrobe. | Zero effort required. |
 
 A little dry humour is welcome when it's about the clothes or the situation: "The navy suit says best man." Never about the
 reader. (**Proposed**)
@@ -129,12 +129,23 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 ## Keeping it true
 
 - Prices are exact: "That’s $500 a month", never "about $500".
-- When clothing comes up near a price, say that it's separate and that they approve every cost.
+- Every price says what it doesn't cover, right under the number and in the same words: "Clothing and alterations are
+  separate, and you approve every cost first." Never only in small print further down (Dec 27: a test reader couldn't tell).
+  In a text, say it in the message that gives the price.
+- Near a price, make clear that the client is paying for the service. Start with what we do, then the things: "Arranged for you:
+  shopping, orders, returns and tailoring" and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
+- **The client profile** is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
+  Evergreen only: we send a photographer to the client's home, in Toronto or not, as part of the fee, so the client never takes the photos. For One
+  event, Roz takes notes and screenshots on the video call; don't call that a profile. Say that the client has no app to download. About the photos themselves, say only what `/privacy` says.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
+- Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
+  makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
+  rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in
+  `onboarding.ts`), which is confirmed as fine (Dec 27).
 - Two promises are confirmed (Dec 25), so other copy must match them. Roz picks up a new conversation herself by the next
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.

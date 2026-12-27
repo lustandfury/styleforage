@@ -219,7 +219,7 @@ Other rules:
   and visible. It is the only photo on the site that turns.
 - The problem and How it works photos carry one conversation, played by scrolling (`Why.tsx`): a client's three late texts
   over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and her outfit
-  card, "{day}, sorted." (drawn pieces, `components/ui/Garment.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
+  card, titled with the weekday itself ("Monday, sorted."; flat lays, `components/ui/FlatLay.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
   is black and white until her answer lands, then turns to colour in 1.4s; scrolling back rewinds both. Reduced motion shows
   every text, in colour. Keep the texts clear of Roz's face: on phones the photo is taller to make room.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
@@ -346,7 +346,10 @@ The name and the mark appear together in one arrangement only, the one in the si
   vanish at this size, and in the text's own colour, so they read as part of the word: never green, blue or gold. It fits
   Cormorant Garamond 600 with no letter-spacing, at 36px or larger; smaller, the leaves look like an apostrophe. In a
   sentence, a menu or a label, Evergreen is just text.
-- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate, directly under Evergreen's price on
+- `ClothingNote` (`components/variants/ClothingNote.tsx`): what the price doesn't cover, directly under every price (the home
+  page's cards, and each offer page's opening and price panel). 15px in `stone-900`, so it reads as part of the price rather
+  than as small print. A new place that shows a price gets one too; don't repeat it further down the same panel.
+- `FoundingRate` (`components/variants/FoundingRate.tsx`): the founding clients' rate, under Evergreen's price and its `ClothingNote` on
   every price panel. The headline says it's open ("Join now"); only once it's full does the label add "Closed" (`FOUNDING_OPEN`). Type between hairlines with a gold label, not a box inside the panel.
 - Top bar (`TopBar`): the wordmark with the Women / Men switch beside it, then the links. The two are one lockup
   (`BrandSwitch`, a hairline between them), on screen at every width and repeated in the same place at the top of the phone menu. On the home page the switch puts the choice in the address
@@ -370,6 +373,8 @@ The name and the mark appear together in one arrangement only, the one in the si
 - Photos are warm, natural light, real clothes. Frames are square-cornered with `object-cover` and a set
   `aspect-*` so nothing jumps while loading.
 - Any large photo shown on phones gets a smaller copy and `srcSetFor()` with `sizes` (see `AGENTS.md`).
+- The sample closet is drawn, not photographed, because its pieces carry brand names. Use `FlatLay`, and don't mix in
+  retailers' product photos or another app's pictures.
 - Every image has alt text that says what's in it; decorative images use `alt=""`.
 - The 404 has its own share image, `share-404.jpg`: its painting and headline (`scripts/share-404.mjs`), set in `404.html` by `vite.config.ts`.
 - The share image is `public/images/share-home.jpg` (1200×630), drawn by `scripts/share-home.mjs` with the home hero's
@@ -462,12 +467,18 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
   number one and skip another. From `lg` they alternate sides. Every sample (texts, notes, plan, call, morning note) comes in
   two, for the Women / Men switch: `data/sampleClients.ts`, one client a side. Each side is one story: what Roz learns in
   step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
-- Step 1's card is Roz's notes only, with no texts: the conversation over the closet photos comes straight before it, and
-  two in a row weaken both.
+- Step 1's card is the client profile (`components/variants/ClientProfile.tsx`, Dec 27; also on `/evergreen`): the closet as
+  photos taken at home, each row turning into flat lays as it nears the middle of the screen, then Roz's notes. The piece the
+  notes call missing is a dashed empty place. It has no texts: the conversation over the closet photos comes straight before
+  it, and two in a row weaken both. It's **Roz's file, not an app**: no tabs, search, filters, counts or buttons, and its
+  heading says the client never has to open it.
+- A piece looks the same wherever it appears: the profile, Roz's outfit card and the monthly plan (`PlanLine`) all use the
+  flat lays in `public/images/closet/`, listed in `data/closet.ts` and drawn by `scripts/closet-art.mjs`.
 - A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
   the welcome's photos, the One event page.
-- The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
-  same one in both: One event needs that much notice, so never name tomorrow.
+- The problem and How it works headings say "tomorrow" (`utils/bigDay.ts`), the same in both: people look for help in the
+  middle of the problem, and Roz can help in an emergency (Dec 27). On a Friday or Saturday they say Monday. Never use
+  today's weekday, which reads as next week. Roz's outfit card names the weekday, because she sends it the next morning.
 - Prices and offers must match `AGENTS.md` and the structured data in `index.html`.
 
 ## Accessibility basics
