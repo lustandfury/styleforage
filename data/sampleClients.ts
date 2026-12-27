@@ -7,7 +7,7 @@ import type { ImagePref } from '../utils/imagePref';
  * Voice and brand rules: docs/writing-style.md. The hero's own texts are in HeroBubble.tsx.
  */
 interface SampleClient {
-  /** Late-night texts over the packed closet; "What do I wear on {day}?" follows them (Why.tsx) */
+  /** Late-night texts over the packed closet; "What do I wear tomorrow?" follows them (Why.tsx) */
   late: [string, string];
   /** Roz's answer the next morning. She works from what she recorded in step 1, so it never sounds as if she can see in */
   answer: string;

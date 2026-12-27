@@ -93,7 +93,7 @@ const FAQS = [
   },
   {
     q: 'How soon will I hear back?',
-    a: 'The first reply usually comes within minutes, from Style Forage’s AI assistant, which asks what’s coming up. Roz reads every message and picks up the conversation herself, by the next working day at the latest.',
+    a: 'The first reply usually comes within minutes, from Style Forage’s AI assistant, which asks what’s coming up. Roz reads every message and picks up the conversation herself, by the next working day at the latest. If it’s urgent, say so, and she’s told right away, evenings and weekends included.',
   },
   {
     q: 'What if I don’t like what Roz picks?',
@@ -198,7 +198,7 @@ const FirstCall: React.FC = () => (
           With Evergreen, we then send a photographer to your home to capture every piece you’re keeping. AI turns each photo into a clean picture, and the pictures and Roz’s notes make your client profile. She plans from it, and you get the plan by text.
         </p>
         <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
-          Getting set up takes the most of your time. After that, you mostly say yes or no.
+          After the setup, your part is mostly yes-or-no texts.
         </p>
       </div>
       <div className="mt-12 lg:mt-0"><ClientProfile /></div>

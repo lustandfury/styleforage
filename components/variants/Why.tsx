@@ -4,7 +4,7 @@ import { cn } from '../../utils/cn';
 import { SAMPLE_CLIENTS } from '../../data/sampleClients';
 import { srcSetFor } from '../../utils/srcSet';
 import { useImagePref } from '../../utils/imagePref';
-import { upcomingDay } from '../../utils/upcomingDay';
+import { bigDay, type BigDay } from '../../utils/bigDay';
 import { useReducedMotion } from '../sections/year/yearData';
 import '../sections/year/year.css';
 import { FlatLay } from '../ui/FlatLay';
@@ -55,7 +55,7 @@ const SENT = 'ml-auto w-fit max-w-[17rem] rounded-2xl rounded-br-md bg-brand px-
 const NOTE = 'rounded-2xl border border-white/60 bg-white/85 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)] backdrop-blur-md';
 
 /** Late at night, and no one to ask: three texts that go unanswered until the next photo */
-const LateTexts: React.FC<{ day: string }> = ({ day }) => {
+const LateTexts: React.FC<{ day: BigDay }> = ({ day }) => {
   const [first, second] = SAMPLE_CLIENTS[useImagePref()].late;
   const { ref, step } = useTexts(3);
   return (
@@ -63,19 +63,19 @@ const LateTexts: React.FC<{ day: string }> = ({ day }) => {
       <p className={cn('ml-auto w-fit rounded-full bg-white/85 px-2.5 py-1 text-[12px] font-medium text-stone-700 backdrop-blur-md', pop(step >= 1, 'right'))}>11:40 PM</p>
       <p className={cn(SENT, pop(step >= 1, 'right'))}>{first}</p>
       <p className={cn(SENT, pop(step >= 2, 'right'))}>{second}</p>
-      <p className={cn(SENT, pop(step >= 3, 'right'))}>What do I wear on {day}?</p>
+      <p className={cn(SENT, pop(step >= 3, 'right'))}>What do I wear {day.when}?</p>
     </div>
   );
 };
 
 /**
  * The problem first, then what Style Forage is: the reader needs both before the demos make sense (Dec 23 feedback).
- * Both headings name the same day (utils/upcomingDay.ts): it "still isn't sorted", then with Style Forage it is.
+ * Both headings name the same day (utils/bigDay.ts): it "still isn't sorted", then with Style Forage it is.
  * Two facing photos carry the turn: a client's late texts over a packed rail in black and white, then Roz's answer over
  * her own photo, which turns to colour as the answer lands.
  */
 export const Why: React.FC = () => {
-  const [day] = useState(() => upcomingDay());
+  const [day] = useState(() => bigDay());
   const client = SAMPLE_CLIENTS[useImagePref()];
   // 0 nothing yet · 1 their last text again · 2 Roz typing · 3 her answer, and the colour · 4 the outfit card
   const { ref: answerRef, step: answer } = useTexts(4);
@@ -98,9 +98,9 @@ export const Why: React.FC = () => {
         </div>
         <div className={TEXT_LEFT}>
           <p className={eyebrow}>Before a big day</p>
-          <h2 className={heading}>A full closet, and nothing to wear on {day}.</h2>
+          <h2 className={heading}>A full closet, and nothing to wear {day.when}.</h2>
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
-            {day} has been on your calendar for months. The deck is done, the flights are booked, and what to wear still isn’t sorted.
+            {day.name === 'tomorrow' ? 'Tomorrow' : day.name} has been on your calendar for months. The deck is done, the flights are booked, and what to wear still isn’t sorted.
           </p>
           <dl className="mt-12 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
             {MOMENTS.map((m) => (
@@ -138,7 +138,7 @@ export const Why: React.FC = () => {
             )}
           />
           <div ref={answerRef} role="group" aria-label="Sample answer from Roz" className="absolute inset-x-4 bottom-5 space-y-2 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[21rem] lg:bottom-[12%] lg:left-10">
-            <p className={cn(SENT, pop(answer >= 1, 'right'))}>What do I wear on {day}?</p>
+            <p className={cn(SENT, pop(answer >= 1, 'right'))}>What do I wear {day.when}?</p>
             <div className="relative">
               {answer === 2 && (
                 <span className={cn(NOTE, 'absolute left-0 top-0 flex items-center gap-3 p-3 pr-4 text-stone-600')} aria-hidden>
@@ -158,7 +158,7 @@ export const Why: React.FC = () => {
               </div>
             </div>
             <div className={cn('rounded-2xl bg-white p-3.5 shadow-[0_18px_40px_-20px_rgba(28,25,23,0.5)]', pop(answer >= 4, 'left'))}>
-              <p className="font-serif text-[1.25rem] font-semibold leading-none text-stone-900">{day}, sorted.</p>
+              <p className="font-serif text-[1.25rem] font-semibold leading-none text-stone-900">{day.weekday}, sorted.</p>
               <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5">
                 {client.outfit.map((piece) => (
                   <li key={piece.name} className="flex items-center gap-2.5">
@@ -175,7 +175,7 @@ export const Why: React.FC = () => {
         </div>
         <div id="how" className={cn(TEXT_RIGHT, 'scroll-mt-10 md:scroll-mt-6 lg:scroll-mt-0')}>
           <p className={eyebrow}>How it works</p>
-          <h2 className={heading}>With <span className="whitespace-nowrap">Style Forage,</span> {day} is already sorted.</h2>
+          <h2 className={heading}>With <span className="whitespace-nowrap">Style Forage,</span> {day.name} is already sorted.</h2>
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
             Roz, the stylist behind Style Forage, has worked for Sharp Magazine, the Huffington Post and Today’s Parent. She knows you, your closet and your calendar, and has your outfits decided before the day arrives.
           </p>

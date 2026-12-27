@@ -54,6 +54,8 @@ export interface Draft {
   status: 'pending' | 'sent' | 'discarded' | 'superseded';
   /** Sent by the AI on its own, outside business hours */
   autoSent?: boolean;
+  /** They need it today or tomorrow, or before Roz is next in */
+  urgent?: boolean;
   createdAt: string;
   decidedAt?: string;
   sentBody?: string;
@@ -97,6 +99,8 @@ export interface Conversation {
   phone: string;
   /** The live check, when the conversation started in business hours (absent for older or after-hours ones) */
   live?: LiveCheck;
+  /** When Roz was last texted that this one can't wait. She hears about it at any hour for a while after (isUrgent) */
+  urgentAt?: string;
   status: ConvoStatus;
   stage: Stage;
   consent: { at: string; source: 'web' | 'text-in'; ip?: string };
@@ -242,6 +246,16 @@ export function isWithinHours(hours: BusinessHours, now: Date = new Date()): boo
 /** Calendar date (YYYY-MM-DD) in Roz's time zone, for once-a-day jobs. */
 export function localDate(hours: BusinessHours, now: Date = new Date()): string {
   return localNow(hours.timezone, now).date;
+}
+
+/** e.g. "Sunday, December 27, 2026 at 11:40 PM", so "tomorrow" and "Friday" can be worked out */
+function nowLabel(hours: BusinessHours, now: Date = new Date()): string {
+  const format = (timeZone?: string) => new Intl.DateTimeFormat('en-US', { timeZone, dateStyle: 'full', timeStyle: 'short' }).format(now);
+  try {
+    return format(hours.timezone);
+  } catch {
+    return format();
+  }
 }
 
 function formatTime(hhmm: string): string {
@@ -407,7 +421,7 @@ interface QueueItem {
   draftId: string;
   code: string;
   at: string;
-  kind?: 'draft' | 'live';
+  kind?: 'draft' | 'live' | 'urgent';
 }
 
 async function getApprovalQueue(event: HandlerEvent): Promise<QueueItem[]> {
@@ -430,7 +444,7 @@ export async function notifyRoz(event: HandlerEvent, convo: Conversation, draft:
   const who = convo.intake.name ? `${convo.intake.name} ${displayPhone(convo.phone)}` : displayPhone(convo.phone);
   const lastIn = [...convo.messages].reverse().find(m => m.direction === 'in');
   const text =
-    `[${draft.code}] ${who}` +
+    `[${draft.code}] ${draft.urgent ? 'URGENT: ' : ''}${who}` +
     (lastIn ? `\nThey said: "${lastIn.body.slice(0, 160)}"` : '') +
     `\n\nDraft: ${draft.body}` +
     `\n\nReply 1 to send, 0 to skip, or type your own reply.` +
@@ -440,6 +454,42 @@ export async function notifyRoz(event: HandlerEvent, convo: Conversation, draft:
   } catch (error) {
     console.error('Could not text Roz:', error);
   }
+}
+
+/** Was Roz told in the last two days that this one can't wait? If so, she's texted about it outside her hours too. */
+export function isUrgent(convo: Conversation, now: Date = new Date()): boolean {
+  return !!convo.urgentAt && now.getTime() - new Date(convo.urgentAt).getTime() < 48 * 60 * 60 * 1000;
+}
+
+/**
+ * Text Roz, at any hour, that someone needs help today or tomorrow, while the assistant keeps getting the details.
+ * Once per emergency. Returns whether she was told, so the client only hears that she was when it's true.
+ */
+export async function alertRoz(event: HandlerEvent, convo: Conversation): Promise<boolean> {
+  const roz = rozPhone();
+  if (!roz || isUrgent(convo)) return false;
+  const code = draftCode();
+  const queue = (await getApprovalQueue(event)).filter(q => q.phone !== convo.phone);
+  const lastIn = [...convo.messages].reverse().find(m => m.direction === 'in');
+  const who = convo.intake.name ? `${convo.intake.name} ${displayPhone(convo.phone)}` : displayPhone(convo.phone);
+  try {
+    await sendMessage(
+      roz,
+      `[${code}] URGENT: ${who}` +
+        (lastIn ? `\nThey said: "${lastIn.body.slice(0, 200)}"` : '') +
+        `\n\nI'm getting the details. Reply 1 to take over (I'll draft your first text), 0 to leave it with me, or type your own text to them.` +
+        (queue.length > 0 ? ` Start with ${code} to answer this one later.` : '')
+    );
+  } catch (error) {
+    console.error('Could not text Roz:', error);
+    return false;
+  }
+  const now = new Date().toISOString();
+  queue.push({ phone: convo.phone, draftId: '', code, at: now, kind: 'urgent' });
+  await setApprovalQueue(event, queue);
+  convo.urgentAt = now;
+  await saveConversation(event, convo);
+  return true;
 }
 
 /**
@@ -548,6 +598,7 @@ export async function handleRozCommand(event: HandlerEvent, body: string): Promi
   const who = convo.intake.name || displayPhone(convo.phone);
 
   if (item.kind === 'live') return answerLiveCheck(event, convo, item, text, who);
+  if (item.kind === 'urgent') return answerUrgent(event, convo, item, text, who);
 
   try {
     if (/^(1|y|yes|send|ok)$/i.test(text)) {
@@ -686,6 +737,20 @@ async function answerLiveCheck(event: HandlerEvent, convo: Conversation, item: Q
     return `No problem. I've told ${who} you'll pick this up later today and started getting details.`;
   }
   if (!text) return "Reply 1 to chat now, 0 if you're busy, or type your own hello.";
+  return takeOver(event, convo, text, who);
+}
+
+/** Roz answered an urgent text: 1 = take over, 0 = leave it with the assistant, anything else = her own text to them. */
+async function answerUrgent(event: HandlerEvent, convo: Conversation, item: QueueItem, text: string, who: string): Promise<string> {
+  if (!text) return 'Reply 1 to take over, 0 to leave it with me, or type your own text to them.';
+  const queue = await getApprovalQueue(event);
+  await setApprovalQueue(event, queue.filter(q => !(q.phone === item.phone && q.kind === 'urgent')));
+  if (/^(0|n|no|skip|busy|later)$/i.test(text)) return `OK. I'll keep getting the details from ${who}. You can pick it up from your inbox.`;
+  return takeOver(event, convo, text, who);
+}
+
+/** Roz takes the conversation: 1 = draft her hello, anything else is her own and goes straight to the client. */
+async function takeOver(event: HandlerEvent, convo: Conversation, text: string, who: string): Promise<string> {
   if (convo.status === 'stopped') return `${who} has opted out of texts.`;
 
   if (/^(1|y|yes|ok|sure)$/i.test(text)) {
@@ -716,6 +781,7 @@ interface DraftResult {
   purpose: Draft['purpose'];
   stage: 'intake' | 'first_look' | 'offer';
   recommendedTier?: Tier | null;
+  urgent?: boolean;
   intake?: Intake;
 }
 
@@ -750,9 +816,9 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     (asRoz ? '' : `Never claim to be Roz or a human. `) +
     `Never invent prices, availability, discounts or promises. Never give medical or body-related judgments; talk about clothes and occasions.\n\n` +
     `Clients come to Roz because a high-visibility moment is coming up (a talk, a podcast or video appearance, an interview, a board meeting, a new role) and they want the thinking and the decisions taken off their plate. Talk about how they want to come across and what to wear; never call it "styling" or "a look", and never say "retainer", "Event Styling" or "discount". The two offers are One event and Evergreen.\n` +
-    `Getting in touch commits the client to nothing: they hear how Roz would approach it before they decide or pay. Never call the first text or inquiry "free". Whenever you give a price, say in the same message that clothing and alterations are separate and that they approve every cost first. One event is $195, done online wherever the client is: how to come across at that moment, then one to three outfits depending on the event, built mostly from the client's own wardrobe, with options for any gaps priced for their approval, ready within 24 to 48 hours of the video call, depending on the event type and complexity; orders, returns and alterations are handled. Clothing and alterations are separate.\n` +
+    `Getting in touch commits the client to nothing: they hear how Roz would approach it before they decide or pay. Never call the first text or inquiry "free". Whenever you give a price, say in the same message that clothing and alterations are separate and that they approve every cost first. One event is $195, done online wherever the client is: how to come across at that moment, then one to three outfits depending on the event, built mostly from the client's own wardrobe, with options for any gaps priced for their approval, ready within 24 to 48 hours of the video call, depending on the event type and complexity; orders, returns and alterations are handled. Clothing and alterations are separate. Two days' notice is ideal, and more if something has to be ordered or altered. If it's sooner, even today or tomorrow, never turn them away: Roz can help in an emergency, mostly with what they already own. Never say when she'll reply, and never mention a rush fee; if they ask about either, Roz confirms it.\n` +
     `Evergreen is ongoing help, at $1,500 a quarter ($500 a month, billed each quarter). It covers working out how they want to come across, a wardrobe edited to match (what stays, what goes, what's missing), what to wear planned ahead from their calendar (they connect it once, and Style Forage looks ahead each month and sends the plan without waiting to be asked; Roz sets the connection up with them, so never describe how it works or name an app), tailoring and alterations taken care of, and shopping, orders and returns handled, with every cost approved by the client first. It starts with a call, then an in-home closet edit in Toronto when possible; elsewhere it runs remotely, with the closet edit by video. Wherever the client is, Style Forage arranges a photographer to come to their home and capture every piece they're keeping, and AI turns the photos into clean pictures; with Roz's notes these make the client profile Roz plans from. The photographer is included in the quarterly fee wherever the client lives, and the client never has to photograph anything. The client has no app to download and nothing to keep up to date. If they ask when the photographer comes, say Roz will arrange it with them; never guess. If they ask about privacy, for either offer: only Roz and the people working on their wardrobe can see their photos and screenshots, these are never used in marketing without a yes in writing, and they're deleted whenever the client asks. The rest is at styleforage.com/privacy; for anything it doesn't cover, say Roz will answer. The minimum term is one quarter (three months); after that it renews each quarter and they can cancel any time before the next renewal. Clothing and alterations are separate. Evergreen also comes with preferred pricing at partner brands, passed on to the client in full; mention it as a small perk, never as the reason to join, and never name a partner brand or a saving: Roz confirms those. Only if asked about other retailer pricing: any price reduction a retailer gives Style Forage on a purchase goes to the client in full. ${FOUNDING_OPEN ? `Founding places are open: the first ${FOUNDING_MEMBERS} clients to join Evergreen keep their starting rate for as long as they stay. Never say how many places are left; Roz confirms that.` : `Founding places are closed: all ${FOUNDING_MEMBERS} places are taken, so never offer the founding rate. Clients who already have it keep it for as long as they stay.`} For One event, the client walks Roz through their closet on a quick video call and she takes notes and screenshots, so never ask for photos of their closet; the photographer and the client profile come only with Evergreen. A One event client who continues with Evergreen within 30 days gets the full $195 credited toward their first quarter and owes $1,305 for it.\n` +
-    `During intake, ask only for what's still missing, one question per message, in this order: the event date; the dress code (for the event and at work); a piece they own and love to build around; where they usually shop (never ask for a budget figure); what never works on them or what they won't wear; their usual sizes. Use information already in the thread. Roz confirms scope and timing before requesting payment. Never promise a free look.\n` +
+    `During intake, ask only for what's still missing, one question per message, in this order: the event date; the dress code (for the event and at work); a piece they own and love to build around; where they usually shop (never ask for a budget figure); what never works on them or what they won't wear; their usual sizes. Use information already in the thread. If they need it today or tomorrow, ask only about the event, the dress code and what they already own. Roz confirms scope and timing before requesting payment. Never promise a free look.\n` +
     `After the first suggestions, ask what else is coming up this year (trips, events, a change of season, a new role). Several dates or ongoing needs point to Evergreen; a single moment points to One event.\n` +
     (asRoz ? `Before the offer, if it fits naturally, Roz may ask whether their company would cover the cost.\n` : `Never ask about money, budgets or whether their company would pay; Roz handles that.\n`) +
     `For internal recommendedTier, event-edit means One event and membership means Evergreen. At the offer stage, use One event for a single moment or Evergreen for everything on their calendar. For an upgrade, have Roz confirm eligibility and use only the credited upgrade link. When the correct link is unavailable, arrange manual follow-up with Roz. Never reuse another offer's link. Share a lookbook only after Roz confirms payment.\n` +
@@ -763,6 +829,7 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     (!asRoz && rozAway
       ? `ROZ IS ${afterHours ? 'OFFLINE' : 'BUSY'}${afterHours ? ` (outside ${hoursLabel(settings.hours)})` : ''}. This reply may be sent without her review, so during intake only ask the next getting-to-know-you question. Do not promise picks, prices, offers or timing beyond "Roz will pick this up when she's free".\n`
       : '') +
+    `NOW: ${nowLabel(settings.hours)}. Roz works ${hoursLabel(settings.hours)}.\n` +
     `CURRENT STAGE: ${convo.stage}\n` +
     `WHAT WE KNOW: ${JSON.stringify(convo.intake)}\n` +
     `RECOMMENDED TIER SO FAR: ${convo.recommendedTier || 'none'}\n` +
@@ -770,8 +837,9 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     `PAYMENT LINKS: One event: ${links.eventReadiness || 'none'}; Evergreen (first quarter): ${links.retainer || 'none'}; credited first quarter after One event: ${links.retainerUpgrade || 'none'}\n\n` +
     `CONVERSATION\n${transcript(convo)}\n\n` +
     `Draft the next message to the client. Also extract anything new you learned.\n` +
+    `Set "urgent" to true only if they've said they need help today or tomorrow, or before Roz is next in; if they haven't said when, it's false. Never write that you've told Roz it's urgent: that's added for you when it's true.\n` +
     `Reply with JSON only:\n` +
-    `{"reply": "...", "purpose": "question|first_look|offer|other", "stage": "intake|first_look|offer", "recommendedTier": "event-edit|membership|null", ` +
+    `{"reply": "...", "purpose": "question|first_look|offer|other", "stage": "intake|first_look|offer", "recommendedTier": "event-edit|membership|null", "urgent": false, ` +
     `"intake": {"name": "", "upcoming": "", "work": "", "frustration": "", "nextDate": "", "scope": "", "sizes": "", "loves": "", "shops": "", "avoids": "", "dressCode": "", "yearAhead": "", "companyCovers": "", "notes": ""}}\n` +
     `Leave intake fields empty if nothing new.`;
 
@@ -802,6 +870,7 @@ export async function draftNextReply(event: HandlerEvent, convo: Conversation): 
     body: reply,
     purpose: purposes.includes(parsed.purpose) ? parsed.purpose : 'other',
     status: 'pending',
+    ...(parsed.urgent === true && { urgent: true }),
     createdAt: new Date().toISOString(),
   };
   convo.drafts.push(draft);

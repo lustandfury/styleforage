@@ -76,6 +76,7 @@ interface Topic {
 const WHEN = { question: 'When is it?', lead: 'It’s' };
 /** What each choice adds to the date's sentence: "It’s this week." */
 const DATES: [label: string, phrase: string | null][] = [
+  ['Today or tomorrow', 'today or tomorrow'],
   ['This week', 'this week'],
   ['Within a month', 'within a month'],
   ['Later than that', 'in more than a month'],

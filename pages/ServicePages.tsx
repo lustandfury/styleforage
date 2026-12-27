@@ -507,7 +507,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'How quickly will I get my outfits?',
-    a: 'Within 24 to 48 hours of your video call, depending on the event and how much it involves. Text at least two days ahead, and earlier if something may need to be ordered or altered.',
+    a: 'Within 24 to 48 hours of your video call, depending on the event and how much it involves. Two days’ notice is ideal, and more if something may need to be ordered or altered. If it’s today or tomorrow, text anyway: Roz can help in an emergency, mostly with what you already own.',
   },
   {
     q: 'How many outfits do I get?',
@@ -610,7 +610,7 @@ export const EventStyling: React.FC = () => {
       <AtAGlance
         facts={[
           ['For', 'Work moments, and weddings and dinners too'],
-          ['When to text', 'At least two days ahead'],
+          ['When to text', 'Two days ahead, or right away if it’s urgent'],
           ['Where', 'Online, wherever you are'],
         ]}
       />

@@ -42,7 +42,7 @@ Calm, warm, specific, honest. The lines on the right are made up, to show the di
 | **Calm** | On the day, you get dressed and go. | Never stress about an outfit again! |
 | **Warm** | If it isn’t working, she’ll be the first to say so. | Our experts provide honest feedback. |
 | **Specific** | Three cities, two client dinners, one carry-on. | Perfect for busy travellers. |
-| **Honest** | This is the part that takes the most of your time. | Zero effort required. |
+| **Honest** | The first few weeks take a bit more while we get to know your wardrobe. | Zero effort required. |
 
 A little dry humour is welcome when it's about the clothes or the situation: "The navy suit says best man." Never about the
 reader. (**Proposed**)
@@ -142,6 +142,9 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
+- Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
+  makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
+  rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in `onboarding.ts`).
 - Two promises are confirmed (Dec 25), so other copy must match them. Roz picks up a new conversation herself by the next
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.

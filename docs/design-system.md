@@ -219,7 +219,7 @@ Other rules:
   and visible. It is the only photo on the site that turns.
 - The problem and How it works photos carry one conversation, played by scrolling (`Why.tsx`): a client's three late texts
   over the packed rail, unanswered; then over Roz's photo their last text again, her typing dots, her answer, and her outfit
-  card, "{day}, sorted." (flat lays, `components/ui/FlatLay.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
+  card, titled with the weekday itself ("Monday, sorted."; flat lays, `components/ui/FlatLay.tsx`, each with its name and brand). Each text pops in from its own corner in 450ms, the client's from the right, Roz's from the left. Roz's photo
   is black and white until her answer lands, then turns to colour in 1.4s; scrolling back rewinds both. Reduced motion shows
   every text, in colour. Keep the texts clear of Roz's face: on phones the photo is taller to make room.
 - Photos that follow the Women / Men switch use `SwapPhoto` (`components/ui/SwapPhoto.tsx`): the new one fades in over the old
@@ -476,8 +476,9 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
   flat lays in `public/images/closet/`, listed in `data/closet.ts` and drawn by `scripts/closet-art.mjs`.
 - A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
   the welcome's photos, the One event page.
-- The problem and How it works headings name a weekday two days from the visitor's today (`utils/upcomingDay.ts`), the
-  same one in both: One event needs that much notice, so never name tomorrow.
+- The problem and How it works headings say "tomorrow" (`utils/bigDay.ts`), the same in both: people look for help in the
+  middle of the problem, and Roz can help in an emergency (Dec 27). On a Friday or Saturday they say Monday. Never use
+  today's weekday, which reads as next week. Roz's outfit card names the weekday, because she sends it the next morning.
 - Prices and offers must match `AGENTS.md` and the structured data in `index.html`.
 
 ## Accessibility basics
