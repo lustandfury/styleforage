@@ -198,7 +198,7 @@ const FirstCall: React.FC = () => (
           With Evergreen, we then send a photographer to your home to capture every piece you’re keeping. AI turns each photo into a clean picture, and the pictures and Roz’s notes make your client profile. She plans from it, and you get the plan by text.
         </p>
         <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
-          After the setup, your part is mostly yes-or-no texts.
+          After the setup, your part is mostly <span className="whitespace-nowrap">yes or no</span> texts.
         </p>
       </div>
       <div className="mt-12 lg:mt-0"><ClientProfile /></div>
