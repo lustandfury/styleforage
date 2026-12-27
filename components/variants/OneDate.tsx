@@ -215,7 +215,7 @@ export const OneDate: React.FC = () => {
 
         <div className="mt-8 md:mt-12 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <p className={`${lede} max-w-[56ch] text-pretty`}>
-            After the first few weeks, Evergreen takes about 15 minutes of your time in most months. Shopping, tailoring and returns are taken care of, and on the day you get dressed and go.
+            After the first few weeks, Evergreen takes about 15 minutes of your time in most months, mostly yes or no texts. We order what you approve, book the tailor and return anything that isn’t right.
           </p>
           <p className="mt-4 text-[15px] text-stone-600 md:mt-0">
             Only one date on your mind?{' '}

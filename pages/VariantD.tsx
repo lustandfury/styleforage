@@ -42,8 +42,8 @@ import {
  *  - from the live home page: the hero cycles through situations (HeroOccasions), each with a text from Roz
  */
 
-// The client card is far below the fold: it loads in its own chunk after the page
-const ClientCard = lazy(() => import('../components/sections/ClientCard').then((m) => ({ default: m.ClientCard })));
+// The client card (GSAP and all) is far below the fold: it loads in its own chunk after the page
+const WardrobeCard = lazy(() => import('../components/sections/WardrobeCard').then((m) => ({ default: m.WardrobeCard })));
 
 /**
  * True once the page has loaded and the browser is idle. The client card waits for it, so its code and styles stay
@@ -211,7 +211,7 @@ const Handled: React.FC = () => {
           <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>The days in between</p>
           <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           <p className={`${lede} mt-6 max-w-[44ch] text-pretty`}>
-            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, you know what you&rsquo;re wearing.
+            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, you&rsquo;re ready to take on the day.
           </p>
           <a href="/evergreen/" className="mt-5 inline-flex items-center gap-1.5 py-2 text-[15px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
             <span className="link-thread link-thread-rest">Everything Evergreen takes care of</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
@@ -253,12 +253,16 @@ const Handled: React.FC = () => {
   );
 };
 
-// The client card lies half over the top of the Evergreen panel (.membership-feature in index.css). What's in each offer is
-// kept to four lines: the whole list is on the offer's own page, linked under the button.
+// The client card flies in through the runway and lands half over the top of the Evergreen panel (WardrobeCard needs #services
+// and .membership-feature). It comes to rest with no effect of its own: Evergreen fades in quickly as it lands, and One event
+// follows (.land-settle in WardrobeCard.css). What's in each offer is kept to four lines: the whole list is on the offer's own
+// page, linked under the button.
 const Pricing: React.FC = () => {
   const showCard = useAfterLoad();
   const panelRef = useRef<HTMLElement>(null);
   return (
+  <>
+  <div className="membership-runway" aria-hidden="true" />
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
@@ -267,9 +271,9 @@ const Pricing: React.FC = () => {
       <div className="mt-10 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The Evergreen panel, white marble, with the black Evergreen card. Over the marble: stone-600, gold-700 and
             brand-700 or darker (--marble-strength in index.css) */}
-        <div className="membership-feature quiet flex">
+        <div className="membership-feature platinum quiet land-settle flex">
         <article ref={panelRef} className="marble-panel relative flex w-full flex-col rounded-[20px] border border-stone-200 bg-white p-6 text-stone-900 shadow-xl md:p-10">
-          {showCard ? <Suspense fallback={<div className="client-card-space" />}><ClientCard /></Suspense> : <div className="client-card-space" />}
+          {showCard ? <Suspense fallback={<div className="client-card-space" />}><WardrobeCard program="retainer" finish="black" /></Suspense> : <div className="client-card-space" />}
           <h3 className="font-serif text-[2.25rem] font-semibold leading-tight md:text-[2.5rem]"><EvergreenName /></h3>
           <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-stone-600">Everything on your calendar planned ahead, and a closet that works on the days in between.</p>
           <p className="mt-6 flex items-baseline gap-2 md:mt-8">
@@ -304,7 +308,7 @@ const Pricing: React.FC = () => {
         </article>
         </div>
 
-        <article className="flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
+        <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
           <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, a camera, an interview, a first week.</p>
           <p className="mt-6 flex items-baseline gap-2 text-stone-900 md:mt-8">
@@ -333,6 +337,7 @@ const Pricing: React.FC = () => {
       <ClientQuote />
     </div>
   </section>
+  </>
   );
 };
 

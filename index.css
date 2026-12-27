@@ -898,7 +898,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   }
 }
 
-/* The Evergreen panel the client card sits on, half above its edge (ClientCard.tsx), and the space held for the card until its
+/* The Evergreen panel the client card sits on, half above its edge (WardrobeCard.tsx), and the space held for the card until its
    code and styles arrive, after the page has loaded: without it the prices would jump down as the card came in */
 .membership-feature {container-type: inline-size}
 .membership-feature article {
@@ -917,7 +917,9 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   .membership-feature article {--overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem)}
 }
 
-/* /c, where the card flies in (WardrobeCard.tsx): its white ground, and the blank stretch it flies through */
+/* The client card's white ground, and the blank stretch it flies through (WardrobeCard, on the home page and /c). Sized here,
+   not with the card's own styles, which arrive after the page has loaded: a /#services link had scrolled to the prices by
+   then, and was left a screen short of them */
 .membership-stage,
 .membership-runway {
   --membership-ground: 255 255 255;

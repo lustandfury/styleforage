@@ -1,0 +1,8 @@
+Small square crops (240x240 WebP) for the crew cards on phones (components/variants/RozCrew.tsx).
+Cut from photos already on the site; the cards' other photos come from ../hero-items (see its SOURCE.txt).
+Don't use the photos in ../occasion-picks here: they belong to the retailers, and those cards link to the product.
+
+lisbon-women.webp  from ../trip-woman.webp
+lisbon-men.webp    from ../hero-mens/resort.webp (Unsplash)
+weekend-bag.webp   from ../hero-mens/resort.webp (Unsplash)
+overcoat.webp      from ../hero-mens/new-role.webp (Unsplash)
