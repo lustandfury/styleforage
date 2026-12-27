@@ -144,7 +144,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
 - Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
   makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
-  rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in `onboarding.ts`).
+  rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in
+  `onboarding.ts`), which is confirmed as fine (Dec 27).
 - Two promises are confirmed (Dec 25), so other copy must match them. Roz picks up a new conversation herself by the next
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.
