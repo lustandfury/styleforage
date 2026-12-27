@@ -4,16 +4,7 @@
   inherits: true;
 }
 
-.membership-feature {
-  container-type: inline-size;
-}
-.membership-feature article {
-  /* Reserve the exposed card height above the velvet panel. */
-  --overhang: calc(min(100cqw - 3rem - 2px, 25rem) / 1.65 - 2rem);
-  margin-top: var(--overhang);
-  height: auto;
-  padding-top: 0;
-}
+/* The panel's own layout, with the room it keeps for the card, is in index.css */
 .membership-feature article::before {
   content: '';
   position: absolute;
@@ -26,11 +17,6 @@
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
-}
-@media (min-width: 768px) {
-  .membership-feature article {
-    --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
-  }
 }
 .membership-feature .wardrobe-card {
   margin-top: calc(-1 * var(--overhang));
@@ -458,10 +444,6 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 .wardrobe-card.platinum .value.amount.gold-text {filter:drop-shadow(0 1px 0 rgb(255 255 255 / .8))}
 .wardrobe-card.platinum .edge {background:linear-gradient(90deg,#9aa6b0,#fff 28%,#c9d3da 53%,#fff 88%,#8d979f)}
 .membership-stage .wardrobe-card.platinum .face {box-shadow:inset 0 0 0 1px #8d979f55, 0 12px 32px -16px #37485940}
-/* A white panel waits pale, not dimmed with a dark veil, until the card plugs in. */
-.membership-feature.platinum[data-card='waiting'] article {
-  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / .4);
-}
 /* The small member number needs a solid gold to read on platinum; both faces get the light metal edge. */
 .wardrobe-card.platinum .value.number.gold-text {background:none;-webkit-text-fill-color:#7d5a1c;color:#7d5a1c;text-shadow:0 1px 0 rgb(255 255 255 / .7)}
 .wardrobe-card.platinum .face.back {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #9aa6b0,0 2px 0 #b9c2c9,0 4px 1px #8b959d,0 23px 34px -14px #0004}
@@ -476,33 +458,12 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 .membership-feature.subtle .beam-trail {opacity:.7}
 .membership-feature.subtle[data-card='plugged'] .panel-beam {--beam-run:2.6s cubic-bezier(.45,0,.25,1) .15s}
 
-/* The clean retainer card (/c, /d): the hand medallion back in the centre, with nothing between brand and name */
+/* The clean retainer card (the home page and /c): the hand medallion back in the centre, with nothing between brand and name */
 .wardrobe-card.clean .medallion {inset:0;margin:auto;height:56%;width:17%}
 
-/* Quiet plug-ins (/d), in place of the gold trace: no beam. The panel's edge fades in as a still platinum hairline,
-   and its contents fade in as the card arrives (.land-settle). */
-.membership-feature.quiet .panel-beam {display:none !important}
-.membership-feature.quiet[data-card] article::before {
-  background:linear-gradient(135deg,#ffffff 0%,#c4ccd3 35%,#8d979f 65%,#e9edf0 100%);
-  opacity:0;
-  transition:opacity 1.4s ease .3s;
-}
-.membership-feature.quiet[data-card='plugged'] article::before {opacity:1}
-.membership-feature.quiet[data-card='waiting'] article {
-  box-shadow:0 20px 25px -5px transparent, 0 8px 10px -6px transparent, inset 0 0 0 100vmax rgb(255 255 255 / .55);
-}
-
-/* Settle: the card lands as it is, with no flash or movement of its own. Evergreen fades in quickly as the card comes in
-   to land, and the card beside it (One event) follows. */
-.membership-feature.land-settle[data-card] article {transition:box-shadow .35s ease}
-.membership-feature.land-settle[data-card] article::before {transition:opacity .35s ease}
-.membership-feature.land-settle[data-card] article > :not(.wardrobe-card, .panel-beam) {transition:opacity .35s ease, translate .35s cubic-bezier(.2,.8,.2,1)}
-.membership-feature.land-settle[data-card='waiting'] article > :not(.wardrobe-card, .panel-beam) {opacity:0;translate:0 8px}
-.membership-feature.land-settle[data-card] ~ .membership-beside {transition:opacity .35s ease .3s, translate .35s cubic-bezier(.2,.8,.2,1) .3s}
-.membership-feature.land-settle[data-card='waiting'] ~ .membership-beside {opacity:0;translate:0 8px}
-/* Never hide what the keyboard is on */
-.membership-feature.land-settle[data-card='waiting'] article > :focus-visible,
-.membership-feature.land-settle[data-card='waiting'] ~ .membership-beside:focus-within {opacity:1;translate:none}
+/* The home page's panel, where the card lies still (ClientCard.tsx): a platinum hairline for an edge */
+.membership-feature.quiet article {border-color:transparent}
+.membership-feature.quiet article::before {background:linear-gradient(135deg,#ffffff 0%,#c4ccd3 35%,#8d979f 65%,#e9edf0 100%)}
 
 @media (prefers-reduced-motion: reduce) {
   .membership-feature.quiet .wardrobe-card, .membership-feature.quiet .medallion, .membership-feature.quiet .medallion::before {animation:none !important}

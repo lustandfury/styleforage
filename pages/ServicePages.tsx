@@ -305,7 +305,7 @@ const RETAINER_INCLUDED = [
   { title: 'A wardrobe for where you’re headed', body: 'Clothes that still suit your work stay, and the rest are replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
   { title: 'Planned from your calendar', body: 'Connect your calendar once. We look ahead each month, and every decision is made before the week begins.' },
   { title: 'Tailoring and alterations', body: 'Hems and fittings are arranged for you. You just find things fitting better.' },
-  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
+  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. Roz has always loved shopping, so leave that part to her. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 

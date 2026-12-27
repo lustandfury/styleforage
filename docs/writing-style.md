@@ -59,11 +59,15 @@ you up" is a threat.
 - **You** is the reader. Most sentences should be about their day.
 - **We** is for answers and longer explanations, once Style Forage has been named. Not in headings. (**Proposed**)
 - **I** appears only inside a text message, from Roz or from a client.
-- **The AI crew** does the legwork and never decides. The texting assistant always says it's an AI and never claims to be Roz.
+- **The AI crew** does the legwork and never decides. On the home page it gets one sentence, at the end of Roz's story (Dec 27). The texting assistant always says it's an AI and never claims to be Roz.
 
 ## Building a page
 
-- Explain what this is before showing it at work. A new kind of service can't open the way a familiar one would.
+- Explain what this is before showing it at work. A new kind of service can't open the way a familiar one would, so start from
+  something they already have (Dec 27): "You already have people for your taxes, your home and your health. Roz, the stylist
+  behind Style Forage, looks after what you wear."
+- Then follow one example all the way through instead of describing each part in general (Dec 27). One board meeting, from the
+  closet to the call, explains more than three sections of features, in a third of the space.
 - Two lines are slogans: "Impeccably dressed for what's next." and "Your life is full by design." Other headings say plainly
   what the section is, and never put two slogans in a row.
 - "It", "this" and "that" must point to a word the reader has just read, in the same sentence or the one before. A heading or
@@ -80,7 +84,7 @@ you up" is a threat.
   piece is needed.
 - Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
   home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
-- Overviews are titles only. Details go in the section that shows them.
+- Say it once on the home page. The full list of what's included is on the offer's own page.
 - Buttons say what happens next: "Text Style Forage", "Ask about Evergreen", "Start with one event". A button that
   opens the text questions says so: "Text to set up a call", not "Book a call".
 - Near a button, reassure in the same words every time: "You’ll hear how Roz would approach it before you pay anything."

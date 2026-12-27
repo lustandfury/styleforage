@@ -112,7 +112,7 @@ Rules:
   4.3:1 on white and fails for small text. 600 is 5.7:1 on white and 5.1:1 on `sand-100`.
 - Small gold text is `gold-700` (5.6:1); `gold-600` is 4.4:1, so only for icons and large numerals.
 - One accent per element. Don't put gold text on a blue button or blue text on a gold foil.
-- Texture: What's handled on the home page, Evergreen's price panel there and on `/evergreen`, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
+- Texture: the days in between (`Handled`) on the home page, Evergreen's price panel there and on `/evergreen`, and the footer on every page, sit on a white marble (`.marble` in `index.css`, `MarbleBackdrop.tsx`, made
   by `scripts/marble-texture.mjs`: warm grey clouding and hairline veins, no colour). It is the only texture on the
   site besides the hidden `/eden` page; keep it to those. The footer's and the panels' (`.marble-panel` on the panel) stay still and run to the edge; over them small text is `stone-600` or `gold-700` and links or link hovers `brand-700`. Any vein can lie behind any line of text, so behind text it is held at 25%
   (`--marble-strength`). That section's marble is 40% in its open space, with a soft white wash behind each block of
@@ -122,8 +122,8 @@ Rules:
   vein). `gold-600` reaches 3:1 at no more than 28%. Check again if you strengthen it or put lighter small text in the section. It fades out at its bottom edge.
   A `border-t` line separates the hero from the problem section below it.
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
-- Sections: the `section` constant (`py-20 md:py-28`), separated by `border-t border-stone-200` or a change of surface.
-- Section heads: eyebrow, then title (`mt-4`), then lede (`mt-5`/`mt-6`); content starts `mt-12 md:mt-16` below.
+- Sections: the `section` constant (`py-16 md:py-28`; 80px on phones until Dec 27), separated by `border-t border-stone-200` or a change of surface.
+- Section heads: eyebrow, then title (`mt-4`), then lede (`mt-5`/`mt-6`); content starts `mt-8 md:mt-14` to `mt-10 md:mt-16` below.
 - Two-column sections use a 7/5 split (`grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`) with `gap-16` on desktop, stacked
   on phones.
 
@@ -136,11 +136,11 @@ than a new size: a size or weight that isn't here makes a section look like it c
 |---|---|---|---|
 | Hero headline | up to 88px | 600, 0.98, -0.02em | Once per page |
 | Statement | 44 → 80px (`clamp`) | 600, 0.98, -0.02em | "Your life is full by design." (76px at most) and the close. Nothing else comes near it |
-| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section, the numbered steps included |
-| Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`. Never larger than the section's heading |
-| Card title | 30px, `text-[1.9rem]` (step titles: 22 → 30px) | 600, `leading-tight` | Price cards, How it works steps, a headline partway through a section (the problem's shopping trip). Evergreen's name on its price panels is larger, 36 → 40px, so its leaves read (`EvergreenName`) |
-| Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the problem's moments |
-| Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on. Regular weight, so it never reads as a heading |
+| Section heading | 40 → 60px, the `h2` constant | 600, 1.04, -0.01em | Every section |
+| Figure | 52px (step numbers: 40 → 52px) | 600, 1 | Prices, and the How it works numbers in `gold-600`, with `lining-nums` (an old-style 1 reads as a small I). Never larger than the section's heading |
+| Card title | 30px, `text-[1.9rem]` | 600, `leading-tight` | Price cards, a headline partway through a section (the problem's shopping trip). Evergreen's name on its price panels is larger, 36 → 40px, so its leaves read (`EvergreenName`) |
+| Row title | 22px, `text-[1.4rem]` | 600, `leading-tight` | Titles in lists and small cards, the How it works steps, the problem's moments |
+| Serif prose | 22 → 26px, `text-[1.35rem] md:text-[1.6rem]` | 400, `leading-snug`, `stone-700` | One short passage a section turns on, and Roz's words on the call (22px). Regular weight, so it never reads as a heading |
 | Lede | 17 → 18px, the `lede` constant | 400, 1.6, `stone-600` | Under a section heading, and the section's closing line |
 | Body | 15–16px | 400, 1.6, `stone-600` | Lists, answers, cards. Text messages are 15px, `leading-snug`. A link in a sentence keeps its size, at 500 |
 | Label | 12px, uppercase; the `eyebrow` constant in blue | 600, 0.16em | Above headings; `stone-600` for labels inside a section |
@@ -235,7 +235,7 @@ Other rules:
   the opening words. The lines fade up one after the other, the second 0.45s behind (`hero-line` in `index.css`), painted
   from the first frame, in the background colour, because the headline is one of the page's largest paints. The line
   under it is two sentences, one per line, the second with balanced wrapping on small phones.
-- "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of What's handled (the hero's until
+- "Your life is full by design." (`FullLifeHeadline.tsx`, `FullLifeHeadline.css`), the headline of the days in between (the hero's until
   Dec 23), plays once when it scrolls into view. It rises letter by letter, 45ms apart; "Your life is full"
   fills with brand blue from the bottom like water, starting just as its last letter lands, and stays blue; "by design." follows, and its period comes out of
   the n's shoulder and rolls down the letter's edge to its place (4.4s in all, readable at about 2s). Letters only
@@ -262,14 +262,16 @@ Other rules:
 - The client quote under the prices (`components/variants/ClientQuote.tsx`) lights up word by word with the scroll: each word goes
   from 22% to full strength, then the name fades in over the last fifth. Before the end it follows the scroll both ways; once it
   has been read it stays lit, the one exception to the rule above. Reduced motion shows it plain. For one quote, not for headings or body text.
-- The What's handled marble fills the whole section and scrolls with it (it is not pinned to the screen), fading out
-  over its last 120px into the section below. As soon as the list's last item has filled in, the veins break up into
+- The marble behind the days in between fills the whole section and scrolls with it (it is not pinned to the screen), fading out
+  over its last 120px into the section below. As soon as the photo's foot is four fifths of the way down the screen, the veins break up into
   3px grains, starting with what is on screen, a drifting patch at a time and roughly top to bottom; each grain flies
   outward and up and fades, while the clouding fades out behind them; gone as the section's foot nears the top of the
   screen (`components/sections/MarbleBackdrop.tsx`, a canvas built ahead of the crumble). It follows the scroll both
   ways and does not move on its own. It loads when the section is within a screen of view and fades in once over 1.2s;
   reduced motion shows it still and without the fade. Grains are never darker than the darkest vein.
-- The Evergreen card (`WardrobeCard`, `finish="black"`): brushed near-black metal (fine horizontal strokes) with a thin bright rim, EVERGREEN
+- The Evergreen card (`ClientCard.tsx`) lies still, half over the top of the home page's Evergreen panel (Dec 27; it flew in
+  before, over more than a screen of scrolling, and still does on the `/c` test, `WardrobeCard.tsx`). It tilts under the pointer and turns over when
+  clicked. Brushed near-black metal (fine horizontal strokes) with a thin bright rim, EVERGREEN
   under the Style Forage name, the hand in gold foil, the lettering pressed in gloss black, tone on tone. The metal is lighter
   behind the words so they can be made out (below 4.5:1, an exception for this sample card; its content is in the button's
   label). The back holds only "It's handled", the code (a gold plate with dark squares: it is real and must scan, and is a link once the card is turned) and "Reach us any time". The hand, the client's number
@@ -288,28 +290,6 @@ Other rules:
   The painting sinks into its own dark, which carries the words (white, 85% for the lede, 70% at least for small text), and
   is sized so the headline and both buttons fit on the first screen. It comes up over 1s, the words rise after it, and the
   snake's tongue stays out and wiggles slightly; reduced motion shows it still.
-- As the member card flies in through its runway (`WardrobeCard`), eight status updates of the kind a client gets
-  (coat shipped, tailoring ready, an approval, a return) swirl around it in 3D, turning about one and a quarter
-  times with the scroll and passing in front of the card and behind it; from about halfway each lifts, widens its
-  orbit and fades, so all are gone before the card docks (`components/sections/StatusOrbit.tsx`, styles in
-  `WardrobeCard.css`). Decorative and off with reduced motion, like the fly-in itself. The runway's height is set in
-  `index.css`, so it is there before the card's code loads and `/#services` lands on the prices.
-- On the home page's price cards, Evergreen comes in first: its panel fades in (0.35s) as the flying card nears its
-  place and the panel is on screen, and the One event card follows 0.3s later (`.land-settle` in
-  `WardrobeCard.css`). Both just show when the page opens on the prices, and with reduced motion.
-- The crew cards (`components/variants/RozCrew.tsx`) step through three states in a footer: working (the job's icon in
-  a turning ring), done (a solid blue tick) and with Roz (Roz's photo in a gold ring). The mock above it is plain
-  rows on the card, with no panel, outlines or badges. The row the footer names takes a tint at the same time, blue while the crew has it and gold once it is with Roz. One card changes every 1.7s, so each
-  line holds for about five; it runs only while the section is on screen, and reduced motion rests every card on Roz.
-  Below 768px each card is one compact row with no mock (Dec 25), because the full cards put the price a screen further down:
-  a photo of the piece the status is about, the status icon as a badge on its corner, then name, job and status. The photo
-  changes with the status, and shows both pieces while Roz reviews the shortlist. The pieces are part of each side's story in
-  `data/sampleClients.ts`, so name only what the photo shows, and keep a status to about 34 characters so it stays on one line.
-  Retailers' photos (`occasion-picks`) aren't used here: they belong next to a link to the product.
-- One hairline joins Roz to the crew cards (`components/variants/CrewLine.tsx`): from the foot of her video on
-  desktop, from its left side and down the margin past her story when stacked. It draws down with the scroll and stays attached while the cards
-  deal out. A blue glint runs down when a card starts a job and a gold one runs up when it reaches Roz; that card's
-  branch stays gold while it is with her. Reduced motion shows the finished line without glints.
 - Reduced motion: every animation needs a still version. Use `motion-reduce:` utilities, the
   `prefers-reduced-motion` block in `index.css`, or `useReducedMotion()` for scripted motion, and show the finished
   state rather than nothing.
@@ -321,7 +301,7 @@ The name and the mark appear together in one arrangement only, the one in the si
 
 - Never stack the apples above or below the words, set them beside the name, or set "Style Forage" in type as a logo.
 - The one exception is a place where the wordmark stands on its own with no mark joined to it, like the 3D member card
-  (`WardrobeCard`, and the logo on its Wallet pass).
+  (`ClientCard`, and the logo on its Wallet pass).
 - The apples alone are a mark, not a lockup (favicon, app icons, the card's medallion). The name in running text (a
   sentence, an email sign-off, a notification's app name) is just text.
 - On the site use `Wordmark`, or `ReachMark` in the footer. In generated images use `lockup()` from
@@ -464,17 +444,21 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
 [writing-style.md](writing-style.md). Read it before changing any words. What's left here is how the copy is built:
 
 - The home page takes a reader from the problem to the offer (Dec 23): the hero's second line says what
-  Style Forage does; then the problem and its stakes in moments they recognise, then how it works (three steps), before
-  any demo.
-- The How it works list is titles only, a quick overview. Every step in it gets its own numbered section, in order (`FirstCall`, `CheckIn`, `OnACall`); never
-  number one and skip another. From `lg` they alternate sides. Every sample (texts, notes, plan, call, morning note) comes in
-  two, for the Women / Men switch: `data/sampleClients.ts`, one client a side. Each side is one story: what Roz learns in
-  step 1 (the dates, the navy suit, the missing knit) is what step 2's plan uses, so change them together.
-- Step 1's card is the client profile (`components/variants/ClientProfile.tsx`, Dec 27; also on `/evergreen`): the closet as
+  Style Forage does; then the problem and its stakes in moments they recognise, then what this is, then how it works on one real-looking date.
+  Lists of what's included live on the offer pages, one link away; the price panels keep to four lines each.
+- How it works is one card, not three sections (`components/variants/OneDate.tsx`, Dec 27): a sample client's board meeting on
+  January 14, followed through the closet, the plan and the call. Side by side from `lg`, stacked below, divided by hairlines. The small label
+  over each title says how often the step happens ("Once, at the start", "Every month", "Before a big day"), which explains
+  the service to someone who only skims. The pictures play one after another with the scroll: the closet's photos turn into flat lays and pale until
+  only the suit is left, beside the empty place of the missing knit; the plan arrives; Roz gives her verdict on the call and the outfit
+  appears, shoes included.
+- Every sample (texts, closet, plan, call, morning note) comes in two, for the Women / Men switch: `data/sampleClients.ts`,
+  one client a side. Each side is one story: the suit and the missing knit in step 1 are what step 2's plan uses and what
+  Roz confirms in step 3, so change them together.
+- The client profile (`components/variants/ClientProfile.tsx`, on `/evergreen`) is the full version of step 1's picture: the closet as
   photos taken at home, each row turning into flat lays as it nears the middle of the screen, then Roz's notes. The piece the
-  notes call missing is a dashed empty place. It has no texts: the conversation over the closet photos comes straight before
-  it, and two in a row weaken both. It's **Roz's file, not an app**: no tabs, search, filters, counts or buttons, and its
-  heading says the client never has to open it.
+  notes call missing is a dashed empty place. It's **Roz's file, not an app**: no tabs, search, filters, counts or buttons, and
+  wherever it shows, a line says the client never has to open it.
 - A piece looks the same wherever it appears: the profile, Roz's outfit card and the monthly plan (`PlanLine`) all use the
   flat lays in `public/images/closet/`, listed in `data/closet.ts` and drawn by `scripts/closet-art.mjs`.
 - A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,

@@ -83,6 +83,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 27 | A new kind of service needs a familiar start and one worked example, not more sections. The home page now opens from what clients already have (people for their taxes, home and health) and follows one board meeting through all three steps | A read of the site as the client in "Who it's for", not a real reader: the page ran to about 27 phone screens, with the price about 21 down (now about 20, and 15). Ask the next readers what they think this is after the first three screens | Active |
 | Dec 27 | Say who Roz has worked for on the first screen, and answer time, calendar and payment with specifics | A read of the live site as the client in "Who it's for", not a real reader. The credits were six phone screens down, "very little" gave no number, and nothing said what to do about a confidential work calendar | Active; the hours and payment timing are estimates until Roz confirms them |
 | Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use. It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
 | Dec 27 | Say that clothing is separate right beside the price | One test reader couldn't tell whether it was included. The answer was in small print below both cards, nearly two phone screens from Evergreen's price | Fixed; ask the next readers what they think the price covers |
@@ -103,6 +104,8 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 27:** the home page is about a quarter shorter on a phone. The three steps are one card, the crew's cards are one sentence, the
+  list of what Evergreen takes care of moved to `/evergreen`, and the client card no longer flies in.
 - **Dec 27:** adds two worries (a confidential work calendar, and when to pay) and puts hours on the time one. The hours and the
   payment timing are reasonable estimates the owner asked for. **Roz confirms them before they go live.**
 - **Dec 27:** adds "Is clothing included?" to the worries, from a test reader's feedback. Adds the client profile, with its

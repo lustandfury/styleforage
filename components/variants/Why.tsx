@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { SAMPLE_CLIENTS } from '../../data/sampleClients';
 import { srcSetFor } from '../../utils/srcSet';
@@ -11,26 +10,21 @@ import { FlatLay } from '../ui/FlatLay';
 import { RozAvatar } from '../ui/RozAvatar';
 import { scrollProgress, useScrollDriven } from '../useScrollDriven';
 import { eyebrow, h2, lede } from './SiteChrome';
-import { RETAINER } from './shared';
 
 /** The problem's stakes, as moments the reader will recognise: state the pain, never a judgment of them */
 const MOMENTS = [
   { when: 'On camera', what: 'The photos will be online for years, and you picked the outfit that morning.' },
-  { when: 'On the road', what: 'Three cities, two client dinners, one\u00a0carry-on.' },
   // The days nobody can plan for: why the closet has to be ready, and not just the calendar
   { when: 'Short notice', what: 'A quiet day, until a client asks if you’re free for dinner tonight.' },
   { when: 'A new role', what: 'You got the job. Your closet is still dressed for the last one.' },
 ];
-
-/** How it works, at a glance: titles only, as each step has its own section straight after (FirstCall, CheckIn, OnACall in VariantD) */
-const STEPS = ['Roz gets to know you', 'Your month gets planned', 'The big days get a call'];
 
 const RAIL = '/images/closet/packed-rail.webp';
 const ROZ = '/images/closet/roz-closet.webp';
 
 // The photo runs to the edge of the screen; the words keep to `wrap`'s left or right edge at every width.
 // 100% is the text column (55% of the page), so 100% / 0.55 is the page.
-const TEXT = 'px-5 pb-20 pt-12 sm:px-8 md:pb-28 md:pt-16 lg:pt-28';
+const TEXT = 'px-5 pb-16 pt-10 sm:px-8 md:pb-28 md:pt-16 lg:pt-28';
 const TEXT_LEFT = `${TEXT} lg:pr-14 xl:pr-[4.5rem] lg:pl-[calc(2.5rem+max(0px,(100%/0.55-1200px)/2))] xl:pl-[calc(2.5rem+max(0px,(100%/0.55-1360px)/2))] 2xl:pl-[calc(3rem+max(0px,(100%/0.55-1440px)/2))]`;
 const TEXT_RIGHT = `${TEXT} lg:pl-14 xl:pl-[4.5rem] lg:pr-[calc(2.5rem+max(0px,(100%/0.55-1200px)/2))] xl:pr-[calc(2.5rem+max(0px,(100%/0.55-1360px)/2))] 2xl:pr-[calc(3rem+max(0px,(100%/0.55-1440px)/2))]`;
 const heading = `${h2} mt-4 text-balance`;
@@ -102,7 +96,7 @@ export const Why: React.FC = () => {
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
             {day.name === 'tomorrow' ? 'Tomorrow' : day.name} has been on your calendar for months. The deck is done, the flights are booked, and what to wear still isn’t sorted.
           </p>
-          <dl className="mt-12 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
+          <dl className="mt-8 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
             {MOMENTS.map((m) => (
               <div key={m.when} className="grid gap-2 py-[1.375rem] sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
                 <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{m.when}</dt>
@@ -115,13 +109,13 @@ export const Why: React.FC = () => {
             Another shopping trip gives you more clothes, but not necessarily an outfit.
           </h3>
           <p className={`${lede} mt-4 max-w-[48ch] text-pretty`}>
-            Getting the outfit right means knowing what suits you, what’s in style, what each date on your calendar calls for, and where to shop. That’s a job in itself, best left to an expert who knows you.
+            Getting the outfit right means knowing what suits you, what’s in style, what each date calls for and where to shop. That’s a job in itself, best left to an expert who knows you.
           </p>
         </div>
       </section>
 
       <section className="bg-white lg:grid lg:grid-cols-[45%_55%]">
-        <div className="relative aspect-[4/7] max-[359px]:aspect-[1/2] sm:aspect-[5/4] lg:aspect-auto">
+        <div className="relative aspect-[4/7] max-[359px]:aspect-[1/2] sm:aspect-[5/4] lg:aspect-auto lg:min-h-[42rem]">
           <img
             src={ROZ}
             srcSet={srcSetFor(ROZ)}
@@ -173,29 +167,14 @@ export const Why: React.FC = () => {
             </div>
           </div>
         </div>
-        <div id="how" className={cn(TEXT_RIGHT, 'scroll-mt-10 md:scroll-mt-6 lg:scroll-mt-0')}>
-          <p className={eyebrow}>How it works</p>
+        <div className={cn(TEXT_RIGHT, 'lg:self-center')}>
+          <p className={eyebrow}>Your own stylist</p>
           <h2 className={heading}>With <span className="whitespace-nowrap">Style Forage,</span> {day.name} is already sorted.</h2>
           <p className={`${lede} mt-5 max-w-[48ch] text-pretty`}>
-            Roz, the stylist behind Style Forage, knows you, your closet and your calendar, and has your outfits decided before the day arrives.
+            You already have people for your taxes, your home and your health. Roz, the stylist behind Style Forage, looks after what you wear.
           </p>
-          <ol className="mt-12 divide-y divide-stone-200 border-y border-stone-200 md:mt-16">
-            {STEPS.map((title, i) => (
-              <li key={title} className="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline pb-5 pt-3 md:grid-cols-[4.5rem_minmax(0,1fr)] md:pb-6 md:pt-3">
-                <span className="font-serif text-[2.5rem] font-semibold leading-none text-gold-600 md:text-[3.25rem]" aria-hidden>{i + 1}</span>
-                <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900 md:text-[1.9rem]">{title}</h3>
-              </li>
-            ))}
-          </ol>
-          <p className={`${lede} mt-7 max-w-[52ch] text-pretty`}>
-            New pieces, tailoring and returns are taken care of, and you approve each cost first. On the day, you get dressed and go.
-          </p>
-          <p className="mt-4 text-[15px] text-stone-600">
-            Only one date on your mind?{' '}
-            <a href="/one-event/" className="inline-flex items-center gap-1.5 whitespace-nowrap py-2 font-medium text-brand-600 transition-colors duration-200 hover:text-brand-700">
-              <span className="link-thread link-thread-rest">Start with one event, ${RETAINER.event}</span>
-              <ArrowRight size={14} aria-hidden className="link-arrow" />
-            </a>
+          <p className={`${lede} mt-4 max-w-[48ch] text-pretty`}>
+            She knows you, your closet and your calendar, and has your outfits decided before the day arrives.
           </p>
         </div>
       </section>

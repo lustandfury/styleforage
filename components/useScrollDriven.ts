@@ -43,7 +43,7 @@ export const scrollProgress = (el: HTMLElement, from = 0.88): number => {
 };
 
 /** Where `scrollProgress` begins and finishes: the positions of the element's top edge, px. */
-export const scrollSpan = (height: number, from: number) => {
+const scrollSpan = (height: number, from: number) => {
   const vh = window.innerHeight;
   const start = vh * from; // `from`: where the top edge must reach (fraction of the viewport) before it begins
   return { start, end: Math.max(vh * 0.95 - height, vh * 0.12) };

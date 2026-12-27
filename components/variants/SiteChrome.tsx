@@ -21,7 +21,7 @@ import './SiteFoot.css';
  */
 
 export const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12';
-export const section = 'py-20 md:py-28';
+export const section = 'py-16 md:py-28';
 export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
@@ -35,7 +35,7 @@ export const CalendarSynced: React.FC = () => (
   </p>
 );
 
-/** The small line under anything invented to show the service: a plan, notes, a call, the crew's cards */
+/** The small line under anything invented to show the service: a closet, a plan, a call */
 export const SampleNote: React.FC<{ as?: 'p' | 'figcaption'; className?: string; children: React.ReactNode }> = ({ as: Tag = 'p', className, children }) => (
   <Tag className={cn('mt-3 text-center text-[12px] text-stone-600', className)}>{children}</Tag>
 );
