@@ -2,7 +2,7 @@
 
 /* Prevent horizontal scroll on mobile; date picker scrolls inside its container. clip, not hidden: hidden makes body
    a scroll box of its own, and then nothing on the page can stick to the screen (position: sticky, e.g. the
-   What's handled marble). hidden stays as the fallback for browsers without clip. */
+   marble behind the days in between). hidden stays as the fallback for browsers without clip. */
 html, body {
   overflow-x: hidden;
   overflow-x: clip;
@@ -626,7 +626,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   .sf-wipe-up { opacity: 0; transition: opacity 0.2s; }
 }
 
-/* The white marble behind the home page's What's handled, the Evergreen price panels (home page and /evergreen) and the
+/* The white marble behind the home page's days in between, the Evergreen price panels (home page and /evergreen) and the
    footer (scripts/marble-texture.mjs; components/sections/MarbleBackdrop.tsx). .marble covers the section and clips; the slab inside it fills the whole section and scrolls
    with it, like a printed background. At rest the slab shows the texture as a
    CSS background. As the section scrolls away MarbleBackdrop swaps in its two layers (.is-live hides the CSS copy):
@@ -650,7 +650,7 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
      text would fall to 4.19:1, so the label is brand-700 here. */
   --marble-strength: 0.25;
 }
-/* The marble behind What's handled (not the still ones) is stronger, so its veins and flying grains show in the open space.
+/* The marble behind the days in between (not the still ones) is stronger, so its veins and flying grains show in the open space.
    Behind each block of text there (.marble-hush) a soft wash of the page's white brings it back to about 25%
    (0.4 × (1 − 0.38)), which is what keeps the contrast above */
 .marble:not(.marble-still) { --marble-strength: 0.4; }
@@ -898,8 +898,27 @@ html.sf-welcoming :is(.hero-ask-typing, .hero-ask-text, .hero-ask-answer) { anim
   }
 }
 
-/* The member card's white ground, and the blank stretch it flies through (WardrobeCard, on /d and /c). Sized here, not
-   with the card's own styles, which arrive after the page has loaded: a /#services link had scrolled to the prices by
+/* The Evergreen panel the client card sits on, half above its edge (WardrobeCard.tsx), and the space held for the card until its
+   code and styles arrive, after the page has loaded: without it the prices would jump down as the card came in */
+.membership-feature {container-type: inline-size}
+.membership-feature article {
+  --overhang: calc(min(100cqw - 3rem - 2px, 25rem) / 1.65 - 2rem);
+  margin-top: var(--overhang);
+  height: auto;
+  padding-top: 0;
+}
+.client-card-space {
+  flex: none;
+  width: min(100%, 25rem);
+  aspect-ratio: 1.65;
+  margin: calc(-1 * var(--overhang)) auto 2rem;
+}
+@media (min-width: 768px) {
+  .membership-feature article {--overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem)}
+}
+
+/* The client card's white ground, and the blank stretch it flies through (WardrobeCard, on the home page and /c). Sized here,
+   not with the card's own styles, which arrive after the page has loaded: a /#services link had scrolled to the prices by
    then, and was left a screen short of them */
 .membership-stage,
 .membership-runway {

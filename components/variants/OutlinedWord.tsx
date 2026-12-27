@@ -2,7 +2,7 @@ import React, { useId } from 'react';
 import { DESIGN_BOX, DESIGN_LETTERS } from './designOutlines';
 
 /**
- * What hovering "design." shows in the What's handled headline (FullLifeHeadline.tsx): the same letters as a thin
+ * What hovering "design." shows in the headline of the days in between (FullLifeHeadline.tsx): the same letters as a thin
  * outline, exactly over the real ones, which fade out from under it. A decoration only; the fade and the period's ring
  * are in FullLifeHeadline.css. Drawn rather than done with -webkit-text-stroke, which would also trace the places where
  * the font's own shapes overlap inside a letter.

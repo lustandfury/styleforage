@@ -4,16 +4,7 @@
   inherits: true;
 }
 
-.membership-feature {
-  container-type: inline-size;
-}
-.membership-feature article {
-  /* Reserve the exposed card height above the velvet panel. */
-  --overhang: calc(min(100cqw - 3rem - 2px, 25rem) / 1.65 - 2rem);
-  margin-top: var(--overhang);
-  height: auto;
-  padding-top: 0;
-}
+/* The panel's own layout, with the room it keeps for the card, is in index.css */
 .membership-feature article::before {
   content: '';
   position: absolute;
@@ -26,11 +17,6 @@
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
-}
-@media (min-width: 768px) {
-  .membership-feature article {
-    --overhang: calc(min(100cqw - 4rem - 2px, 25rem) / 1.65 - 2rem);
-  }
 }
 .membership-feature .wardrobe-card {
   margin-top: calc(-1 * var(--overhang));
@@ -482,8 +468,8 @@ html[data-theme='light'] .wardrobe-card .qr {background-color:#8e6826}
 /* Quiet plug-ins (/d), in place of the gold trace: no beam. The panel's edge fades in as a still platinum hairline,
    and its contents fade in as the card arrives (.land-settle). */
 .membership-feature.quiet .panel-beam {display:none !important}
+.membership-feature.quiet article::before {background:linear-gradient(135deg,#ffffff 0%,#c4ccd3 35%,#8d979f 65%,#e9edf0 100%)}
 .membership-feature.quiet[data-card] article::before {
-  background:linear-gradient(135deg,#ffffff 0%,#c4ccd3 35%,#8d979f 65%,#e9edf0 100%);
   opacity:0;
   transition:opacity 1.4s ease .3s;
 }

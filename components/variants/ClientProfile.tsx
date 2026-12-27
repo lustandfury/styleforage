@@ -12,7 +12,7 @@ import { SampleNote } from './SiteChrome';
 
 /**
  * The client profile Roz works from, filling in as you scroll (both ways): the closet as photos taken at home, each row
- * turning into flat lays, then what she learned on the call. On the home page's step 1 and on /evergreen.
+ * turning into flat lays, then what she learned on the call. On /evergreen; the home page shows a short version (OneDate.tsx).
  * It is her file, not an app for the client: no tabs, search, counts or buttons, and the heading says they never have to
  * open it ("anything that feels like software" doesn't land: docs/positioning.md).
  */

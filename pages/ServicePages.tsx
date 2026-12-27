@@ -10,6 +10,7 @@ import { Button } from '../components/ui/Button';
 import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { ClientProfile } from '../components/variants/ClientProfile';
 import { ClothingNote } from '../components/variants/ClothingNote';
+import { RozCredits } from '../components/variants/RozCredits';
 import { FoundingRate } from '../components/variants/FoundingRate';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { PlanLine } from '../components/variants/PlanLine';
@@ -80,9 +81,10 @@ const Hero: React.FC<{
             </Button>
             {aside}
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
+          <RozCredits className="mt-6 max-w-[46ch]" />
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-stone-600">
             <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Every message read by a real stylist</li>
-            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until your plan is confirmed</li>
+            <li className="inline-flex items-center gap-1.5"><Check size={15} className="text-brand-600" aria-hidden />Nothing to pay until you decide to go ahead</li>
           </ul>
         </div>
         <div className="mt-12 min-w-0 lg:mt-0">
@@ -152,8 +154,8 @@ const AboutRoz: React.FC = () => (
         </div>
         <p className="mt-6 max-w-[56ch] font-serif text-[1.25rem] leading-[1.5] text-stone-800">
           Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is today.
-          Roz has worked for Sharp Magazine, the Huffington Post and Today’s Parent. She has styled for national
-          magazines, written for luxury fashion titles and run PR for lifestyle brands.
+          In Toronto, Roz was a stylist for Sharp Magazine and did PR for food and fashion brands at the agency The PR
+          Department. She has also styled for national magazines and written for luxury fashion titles.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
           Now she looks after a small circle of clients: she learns how you want to come across, remembers what’s coming up,
@@ -251,8 +253,16 @@ const RETAINER_FAQS: Faq[] = [
     a: 'It starts with one quarter, three months. After that it renews each quarter, and you can cancel any time before the next renewal.',
   },
   {
+    q: 'When do I pay?',
+    a: 'The first quarter is paid after your call with Roz, once you’ve decided to go ahead, and before the closet edit. After that, it’s billed at the start of each quarter.',
+  },
+  {
     q: 'How much of my time does it take?',
-    a: 'Very little. Connect your calendar once, then it’s a quick yes or no on anything suggested. The first few weeks take a bit more while we get to know your wardrobe.',
+    a: 'Plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in most months, mostly yes or no texts. A fitting, or a call before a big day, adds a little more.',
+  },
+  {
+    q: 'Do I have to connect my work calendar?',
+    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
@@ -295,7 +305,7 @@ const RETAINER_INCLUDED = [
   { title: 'A wardrobe for where you’re headed', body: 'Clothes that still suit your work stay, and the rest are replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
   { title: 'Planned from your calendar', body: 'Connect your calendar once. We look ahead each month, and every decision is made before the week begins.' },
   { title: 'Tailoring and alterations', body: 'Hems and fittings are arranged for you. You just find things fitting better.' },
-  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. You approve every cost by text first.' },
+  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. Roz has always loved shopping, so leave that part to her. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
@@ -508,6 +518,14 @@ const EVENT_FAQS: Faq[] = [
   {
     q: 'How quickly will I get my outfits?',
     a: 'Within 24 to 48 hours of your video call, depending on the event and how much it involves. Two days’ notice is ideal, and more if something may need to be ordered or altered. If it’s today or tomorrow, text anyway: Roz can help in an emergency, mostly with what you already own.',
+  },
+  {
+    q: 'How much of my time does it take?',
+    a: 'About an hour in all: a few texts, then a video call of 30 to 45 minutes to go through your closet.',
+  },
+  {
+    q: 'When do I pay?',
+    a: 'Once you’ve heard how Roz would approach it and decided to go ahead, and before your video call.',
   },
   {
     q: 'How many outfits do I get?',

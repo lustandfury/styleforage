@@ -40,7 +40,6 @@ const Field: React.FC<FieldProps> = ({ name, label, optional, type = 'text', ...
 
 /** Where and how, as a definition list like the offer pages' "at a glance" */
 const DETAILS: [string, React.ReactNode][] = [
-  ['Based in', 'Toronto'],
   ['Works', 'In person in Toronto and the GTA, online everywhere else'],
   [
     'Instagram',

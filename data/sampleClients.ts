@@ -17,9 +17,11 @@ interface SampleClient {
   notes: { label: string; note: string }[];
   /** Step 2: the month ahead (home page and /evergreen). It's called a month, so keep the dates within one */
   plan: { when: string; what: string; note: string; pieces: PieceId[] }[];
-  /** Step 3: the call's first and third lines, about the pieces it shows (CallMock.tsx) */
-  call: { show: string; add: string };
-  /** What's handled: this morning's note, over a photo of them at home. A weekend away, because looking good off duty
+  /** Step 1, on the home page: the piece the notes above call missing, in a few words */
+  missing: string;
+  /** Step 3: Roz's verdict on the call before the plan's first date, and the whole outfit, shoes included (OneDate.tsx) */
+  call: { line: string; outfit: { piece: PieceId; name: string }[] };
+  /** The days in between: this morning's note, over a photo of them at home. A weekend away, because looking good off duty
    *  counts too. It's on the calendar like everything else Roz plans: a text on a day with no plans isn't something we do */
   morning: string;
   /** What the AI crew is working on (RozCrew.tsx). Name only what the photo shows. `line` is the card's status: keep it
@@ -59,7 +61,16 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
       { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the striped shirt.', pieces: ['new-knit'] },
       { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the heels.', pieces: ['navy-jacket', 'navy-trousers', 'black-heels'] },
     ],
-    call: { show: 'Thursday’s the panel? Show me the cream blazer.', add: 'Add this top and a wide trouser, and you’re set.' },
+    missing: 'One knit to go under it',
+    call: {
+      line: 'The knit works. Brown loafers, not the heels: you’ll be on your feet.',
+      outfit: [
+        { piece: 'navy-jacket', name: 'Navy jacket' },
+        { piece: 'new-knit', name: 'New knit' },
+        { piece: 'navy-trousers', name: 'Navy trousers' },
+        { piece: 'brown-loafers', name: 'Brown loafers' },
+      ],
+    },
     morning: 'Off to the cottage today: the Frame jeans, the navy knit and your white sneakers. The blazers stay home.',
     crew: {
       found: { name: 'Camel wool coat', meta: 'Size 8 · in stock', photo: '/images/hero-items/camel-coat.webp', line: 'Camel coat found in your size' },
@@ -91,7 +102,16 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
       { when: 'Jan 27', what: 'Podcast taping', note: 'On camera from the waist up: the new knit, not the checked shirt.', pieces: ['new-knit'] },
       { when: 'Feb 4', what: 'Client dinner', note: 'Straight from the office. Keep the suit, change into the loafers.', pieces: ['navy-jacket', 'navy-trousers', 'brown-loafers'] },
     ],
-    call: { show: 'Thursday’s the panel? Show me the camel blazer.', add: 'Add this knit and the dark trousers, and you’re set.' },
+    missing: 'One fine knit, instead of a tie',
+    call: {
+      line: 'The knit works without a tie. Brown loafers, not the black oxfords.',
+      outfit: [
+        { piece: 'navy-jacket', name: 'Navy jacket' },
+        { piece: 'new-knit', name: 'New knit' },
+        { piece: 'navy-trousers', name: 'Navy trousers' },
+        { piece: 'brown-loafers', name: 'Brown loafers' },
+      ],
+    },
     morning: 'Off to the cottage today: the Frame jeans, the field jacket and your brown boots. The suit stays home.',
     crew: {
       found: { name: 'Brown brogues', meta: 'Size 10 · in stock', photo: '/images/hero-items/oxford-shoes.webp', line: 'Brogues found in your size' },

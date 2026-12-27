@@ -8,8 +8,8 @@ import { h2 } from './SiteChrome';
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
  * sideways as the page scrolls, with Roz's footwear Reel floating in front of it in the middle, the headline on the
- * left and her story on the right, signed by Roz, with a link to more on Instagram under the Reel; the AI crew cards follow, joined to
- * the Reel by a fine line (CrewLine). Stacked on phones,
+ * left and her story on the right, signed by Roz, with a link to more on Instagram under the Reel; the AI crew cards follow,
+ * joined to the Reel by a fine line (CrewLine). Stacked on phones,
  * ROZ sits behind the headline and the Reel floats in below it.
  *
  * The Reel sits in a plain rounded frame at iPhone proportions (393×852) at every screen size: no phone body, one
@@ -155,9 +155,9 @@ export const BehindStory: React.FC = () => {
   }, [reduced]);
 
   return (
-    <section id="behind" className="relative overflow-hidden border-t border-stone-200 py-20 md:py-28">
+    <section id="behind" className="relative overflow-hidden border-t border-stone-200 py-16 md:py-28">
       <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
-      <div ref={stage} className="relative mt-10 md:mt-14">
+      <div ref={stage} className="relative mt-8 md:mt-14">
         {/* ROZ, behind everything: behind the headline on phones, across the middle side by side (lg) */}
         <div className="pointer-events-none absolute inset-x-0 top-0 select-none lg:top-1/2 lg:-translate-y-1/2" aria-hidden>
           <p

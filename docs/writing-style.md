@@ -63,7 +63,11 @@ you up" is a threat.
 
 ## Building a page
 
-- Explain what this is before showing it at work. A new kind of service can't open the way a familiar one would.
+- Explain what this is before showing it at work. A new kind of service can't open the way a familiar one would, so start from
+  something they already have (Dec 27): "You already have people for your taxes, your home and your health. Roz, the stylist
+  behind Style Forage, looks after what you wear."
+- Then follow one example all the way through instead of describing each part in general (Dec 27). One board meeting, from the
+  closet to the call, explains more than three sections of features, in a third of the space.
 - Two lines are slogans: "Impeccably dressed for what's next." and "Your life is full by design." Other headings say plainly
   what the section is, and never put two slogans in a row.
 - "It", "this" and "that" must point to a word the reader has just read, in the same sentence or the one before. A heading or
@@ -78,9 +82,11 @@ you up" is a threat.
   them as a moment: a quiet day until a client asks about dinner tonight, or a weekend away with the blazers left at home. Not
   "decision fatigue", which nobody says about their own morning, and not a closet "for every occasion": sometimes a new
   piece is needed.
-- Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
-  home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
-- Overviews are titles only. Details go in the section that shows them.
+- Repeat a phrase only on purpose. "Still isn't sorted", "already sorted", "Monday, sorted." and step 3's heading, "The big days
+  get sorted in advance" (the owner's, Dec 27), are one thread through the home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
+- Say who does what (Dec 27). "Shopping, tailoring and returns are taken care of, and on the day you get dressed and go" meant nothing to
+  the owner. "We order what you approve, book the tailor and return anything that isn't right" does.
+- Say it once on the home page. The full list of what's included is on the offer's own page.
 - Buttons say what happens next: "Text Style Forage", "Ask about Evergreen", "Start with one event". A button that
   opens the text questions says so: "Text to set up a call", not "Book a call".
 - Near a button, reassure in the same words every time: "You’ll hear how Roz would approach it before you pay anything."
@@ -142,6 +148,15 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
+- Give the client's time as a number, never "very little" (Dec 27): Evergreen is four or five hours across the first few weeks,
+  then about 15 minutes in most months, and a little more for a fitting or a call before a big day. One event is about an
+  hour in all. (**Proposed** until Roz confirms the hours.)
+- Payment comes after someone has heard how Roz would approach it and decided to go ahead (Dec 27): before the video call for
+  One event; after the call with Roz and before the closet edit for Evergreen, then at the start of each quarter. Near a
+  button say "Nothing to pay until you decide to go ahead", not "until your plan is confirmed": the plan is also what they're
+  buying. (**Proposed** until Roz confirms the timing.)
+- A work calendar can be confidential, so nobody has to connect theirs (Dec 27): a separate one with only the dates they want
+  planned works too. It's still connected once. Never write it as sending us dates.
 - Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
   makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
   rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in
@@ -150,6 +165,13 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.
 - Say only what Roz has confirmed about her background and her clients.
+- Of her past work, name Sharp Magazine and leave out the Huffington Post and Today's Parent (Dec 27): a credit earns its
+  place only if these clients would see it as their world.
+- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "the agency The PR Department", or it reads as
+  Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
+  grow up there.
+- Roz loves shopping, and that's a benefit to someone who doesn't: say it that way. "Shopaholic" and "fashionista" stay off the
+  site, because these clients worry about the cost and are hiring judgment. (**Proposed**)
 - Never put a brand name on a piece shown in a photo unless it's that brand.
 
 ## The details
