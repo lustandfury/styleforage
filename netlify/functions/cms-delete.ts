@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
+import { deleteKeys } from './lib/clientData';
 import { requireAdmin } from './lib/auth';
 import { asV2 } from './lib/v2';
 
@@ -79,10 +80,13 @@ const handler: Handler = async (event: HandlerEvent) => {
           body: JSON.stringify({ error: 'Image not found in entry' }),
         };
       }
-      try {
-        await store.delete(keyToDelete);
-      } catch {
-        // Ignore blob delete errors
+      // Keep it in the entry if it's still in storage, so it can be deleted again
+      if (await deleteKeys(store, [keyToDelete])) {
+        return {
+          statusCode: 500,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: 'The photo couldn’t be deleted. Please try again.' }),
+        };
       }
       const newKeys = keys.filter(k => k !== keyToDelete);
       let updatedEntries: EditorialEntry[];
@@ -114,12 +118,12 @@ const handler: Handler = async (event: HandlerEvent) => {
 
     // Delete whole entry and all its image blobs
     const keysToDelete = (entry.imageKeys && entry.imageKeys.length > 0) ? entry.imageKeys : [entry.imageKey];
-    for (const key of keysToDelete) {
-      try {
-        await store.delete(key);
-      } catch {
-        // Ignore
-      }
+    if (await deleteKeys(store, keysToDelete)) {
+      return {
+        statusCode: 500,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error: 'Some photos couldn’t be deleted, so the entry is still here. Please try again.' }),
+      };
     }
 
     const updatedEntries = entries.filter((_, i) => i !== entryIndex);

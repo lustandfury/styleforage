@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import { getStorage } from './lib/storage';
+import { clientKeys, deleteKeys } from './lib/clientData';
 import { generateId, generateAccessToken, requireAdmin } from './lib/auth';
 import { asV2 } from './lib/v2';
 
@@ -243,19 +244,19 @@ const handler: Handler = async (event: HandlerEvent) => {
         };
       }
 
-      // Get entries to delete their images
-      const entriesData = await store.get(`entries/${slug}`, { type: 'json' });
+      // The photos first, from the newest list (a photo added a moment ago could be missing from a stale one)
+      const entriesData = await store.get(`entries/${slug}`, { type: 'json', consistency: 'strong' });
       const entries: { imageKey: string; imageKeys?: string[] }[] = entriesData || [];
 
-      for (const entry of entries) {
-        const keys = (entry.imageKeys && entry.imageKeys.length > 0) ? entry.imageKeys : [entry.imageKey];
-        for (const key of keys) {
-          try {
-            await store.delete(key);
-          } catch {
-            // Ignore errors deleting individual images
-          }
-        }
+      const photos = entries.flatMap((entry) => (entry.imageKeys && entry.imageKeys.length > 0) ? entry.imageKeys : [entry.imageKey]);
+      const failed = await deleteKeys(store, [...photos, ...clientKeys(slug)]);
+      if (failed) {
+        // Keep the lookbook and its list of photos, so deleting again picks up what's left
+        return {
+          statusCode: 500,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: `${failed} of this client’s files couldn’t be deleted, so the lookbook is still here. Please delete it again.` }),
+        };
       }
 
       // Delete entries index

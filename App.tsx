@@ -10,6 +10,7 @@ import { prefFromPath, saveImagePref } from './utils/imagePref';
 import { VariantD } from './pages/VariantD';
 import { Contact } from './pages/Contact';
 import { WardrobeRetainer, EventStyling } from './pages/ServicePages';
+import { Privacy } from './pages/Privacy';
 
 // The booking pages (pages/BookingPage) are retired for now: every enquiry starts as a text to Roz from the home page.
 const Admin = lazy(() => import('./pages/Admin').then(module => ({ default: module.Admin })));
@@ -136,6 +137,7 @@ const AppLayout = () => {
               <Route path="/d" element={<ToHome />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/evergreen" element={<WardrobeRetainer />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/eden" element={<Eden />} />
               <Route path="/ongoing" element={<MovedTo to="/evergreen/" />} />
               <Route path="/one-event" element={<EventStyling />} />

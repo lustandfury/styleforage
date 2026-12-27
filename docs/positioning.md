@@ -94,8 +94,9 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 - What the next 90 days should aim for: how many Evergreen clients, and how many Roz can look after well.
 - Who isn't a fit.
-- The client profile, before it goes live: where the photos (and One event's screenshots) are kept, who can see them, and what
-  happens to them when a client leaves.
+- The client profile, before the first client: the photographer agrees in writing to hand over the photos and keep no copies, and
+  the AI tool that makes the flat lays doesn't keep them or train on them. `/privacy` depends on both.
+- How long to keep a past client's photos. `/privacy` says we delete them when asked, and no more than that.
 
 ## Changes
 

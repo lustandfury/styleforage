@@ -661,7 +661,7 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
   };
 
   const handleDelete = async (slug: string, clientName: string) => {
-    if (!confirm(`Are you sure you want to delete "${clientName}"'s lookbook? This will delete all their photos.`)) return;
+    if (!confirm(`Delete ${clientName}’s lookbook and everything in it? This removes their photos, sizes, notes, shopping list, tips and links, and can’t be undone. Their texts are deleted separately, in the inbox.`)) return;
 
     try {
       const res = await fetch(`/.netlify/functions/cms-lookbooks?slug=${slug}`, {
@@ -672,7 +672,8 @@ const LookbookList: React.FC<LookbookListProps> = ({ onLogout }) => {
       if (res.ok) {
         setLookbooks(lookbooks.filter((l) => l.slug !== slug));
       } else {
-        setError('Failed to delete lookbook');
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || 'Failed to delete lookbook');
       }
     } catch {
       setError('Failed to delete lookbook');
@@ -1194,7 +1195,8 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
       if (res.ok) {
         setEntries(prev => prev.filter((e) => e.id !== id));
       } else {
-        setError('Failed to delete entry');
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || 'Failed to delete entry');
       }
     } catch {
       setError('Failed to delete entry');
@@ -1418,7 +1420,8 @@ const LookbookEditor: React.FC<LookbookEditorProps> = ({ slug, initialTab }) => 
           );
         });
       } else {
-        setError('Failed to remove photo');
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || 'Failed to remove photo');
       }
     } catch {
       setError('Failed to remove photo');

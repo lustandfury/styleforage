@@ -1,6 +1,7 @@
 import type { Handler, HandlerEvent } from '@netlify/functions';
 import sharp from 'sharp';
 import { getStorage } from './lib/storage';
+import { deleteKeys } from './lib/clientData';
 import { normalizePastedText } from './lib/text';
 import { generateId, requireAdmin } from './lib/auth';
 import { asV2 } from './lib/v2';
@@ -266,12 +267,12 @@ const handler: Handler = async (event: HandlerEvent) => {
         ? existingEntry.imageKeys
         : [existingEntry.imageKey];
 
-      for (const key of keysToDelete) {
-        try {
-          await store.delete(key);
-        } catch {
-          // Ignore
-        }
+      if (await deleteKeys(store, keysToDelete)) {
+        return {
+          statusCode: 500,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: 'The old photo couldn’t be deleted, so it hasn’t been replaced. Please try again.' }),
+        };
       }
 
       const newImageKey = `images/${entryId}-${Date.now()}`;

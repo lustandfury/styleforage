@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { cn } from '../utils/cn';
-import { ClosingComposer } from '../components/sections/TextRoz';
+import { ClosingComposer, PrivacyLink } from '../components/sections/TextRoz';
 import { Foot, SERVICE_NAV, TopBar, eyebrow, lede, wrap } from '../components/variants/SiteChrome';
 
 const FORM_NAME = 'contact';
@@ -167,6 +167,7 @@ export const Contact: React.FC = () => {
             <Button type="submit" size="xl" disabled={status === 'submitting'} className="mt-8 w-full sm:w-auto">
               {status === 'submitting' ? 'Sending…' : <><Send size={16} aria-hidden /> Send message</>}
             </Button>
+            <p className="mt-4 text-[14px] leading-[1.5] text-stone-600">Roz uses this to reply to you. <PrivacyLink /></p>
           </form>
         </div>
       </section>

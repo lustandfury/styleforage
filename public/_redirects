@@ -26,7 +26,7 @@
 
 # The app's real routes (App.tsx): served by the single-page app with a 200. app.html is the empty app shell
 # (vite.config.ts writes it); index.html is the prerendered home page, which would flash before these pages.
-# /, /women, /men, /contact, /evergreen and /one-event are prerendered files (scripts/prerender.mjs), so Netlify serves them before these rules.
+# /, /women, /men, /contact, /evergreen, /one-event and /privacy are prerendered files (scripts/prerender.mjs), so Netlify serves them before these rules.
 /women        /app.html  200
 /men          /app.html  200
 /c            /app.html  200
@@ -34,6 +34,7 @@
 /evergreen    /app.html  200
 /eden         /app.html  200
 /one-event    /app.html  200
+/privacy      /app.html  200
 /admin        /app.html  200
 /admin/*      /app.html  200
 /lookbook     /app.html  200

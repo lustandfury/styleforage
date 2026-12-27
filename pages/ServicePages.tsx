@@ -259,6 +259,10 @@ const RETAINER_FAQS: Faq[] = [
     a: 'Only what the next stretch calls for. Many clients start at a turning point, such as a new role or a more public one, so some change is often the point. Roz keeps what still works, spends where it will show, and you approve every cost first.',
   },
   {
+    q: 'What happens to the photos of my closet?',
+    a: 'Roz plans what you wear from them. Only she and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.',
+  },
+  {
     q: 'Do you work with clients outside Toronto?',
     a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, she does it with you by video. Either way, we send a photographer to capture what you’re keeping, and your monthly plan comes by text.',
   },
@@ -512,6 +516,10 @@ const EVENT_FAQS: Faq[] = [
   {
     q: 'Do I have to buy something new?',
     a: 'No. Roz starts with your closet. New pieces are suggested only where they’ll make a difference, each with its price, and only bought with your approval.',
+  },
+  {
+    q: 'Does Roz keep anything from the video call?',
+    a: 'Notes and screenshots of the pieces you show her, to plan your outfits from. Only she and the people working on your event can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.',
   },
   {
     q: 'Can you help if I’m not in Toronto?',
