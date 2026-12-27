@@ -17,7 +17,7 @@ import { RETAINER } from './shared';
 /**
  * How it works, shown once: one sample client's board meeting, followed through the three steps on a single card. Until
  * Dec 27 this was a list of the steps and then a section for each, over six phone screens. The label over each title says how
- * often the step happens, because "once, every month, before a big day" is the service at a glance.
+ * often the step happens, because "once, every month, when it matters" is the service at a glance.
  * The same pieces run through all three pictures (the navy suit, and the knit the closet is missing), so change a side of
  * data/sampleClients.ts as a whole. The full client profile and the whole month's plan are on /evergreen.
  */
@@ -33,8 +33,8 @@ const STEPS = [
     body: 'Connect your calendar once, or a separate one if your work calendar is confidential. Roz texts you the plan while there’s still time to order a piece or book a tailor.',
   },
   {
-    when: 'Before a big day',
-    title: 'You settle the outfit together',
+    when: 'When it matters',
+    title: 'The big days get sorted in advance',
     body: 'Most dates only need a text. For a board meeting, you and Roz go through the outfit on a video call, with time left to change something.',
   },
 ];

@@ -468,7 +468,7 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
   Lists of what's included live on the offer pages, one link away; the price panels keep to four lines each.
 - How it works is one card, not three sections (`components/variants/OneDate.tsx`, Dec 27): a sample client's board meeting on
   January 14, followed through the closet, the plan and the call. Side by side from `lg`, stacked below, divided by hairlines. The small label
-  over each title says how often the step happens ("Once, at the start", "Every month", "Before a big day"), which explains
+  over each title says how often the step happens ("Once, at the start", "Every month", "When it matters"), which explains
   the service to someone who only skims. The pictures play one after another with the scroll: the closet's photos turn into flat lays and pale until
   only the suit is left, beside the empty place of the missing knit; the plan arrives; Roz gives her verdict on the call and the outfit
   appears, shoes included.

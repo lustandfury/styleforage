@@ -82,8 +82,8 @@ you up" is a threat.
   them as a moment: a quiet day until a client asks about dinner tonight, or a weekend away with the blazers left at home. Not
   "decision fatigue", which nobody says about their own morning, and not a closet "for every occasion": sometimes a new
   piece is needed.
-- Repeat a phrase only on purpose. "Still isn't sorted", "already sorted" and "Monday, sorted." are one thread through the
-  home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
+- Repeat a phrase only on purpose. "Still isn't sorted", "already sorted", "Monday, sorted." and step 3's heading, "The big days
+  get sorted in advance" (the owner's, Dec 27), are one thread through the home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Say who does what (Dec 27). "Shopping, tailoring and returns are taken care of, and on the day you get dressed and go" meant nothing to
   the owner. "We order what you approve, book the tailor and return anything that isn't right" does.
 - Say it once on the home page. The full list of what's included is on the offer's own page.
