@@ -201,7 +201,7 @@ export const OneDate: React.FC = () => {
                     <span className="font-serif text-[2.5rem] font-semibold lining-nums leading-none text-gold-600 md:text-[3.25rem]" aria-hidden>{i + 1}</span>
                     <div>
                       <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{when}</p>
-                      <h3 className="mt-1 font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{title}</h3>
+                      <h3 className="mt-1 text-balance font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{title}</h3>
                     </div>
                   </div>
                   <p className="mt-4 text-pretty text-[15px] leading-[1.6] text-stone-600">{body}</p>
