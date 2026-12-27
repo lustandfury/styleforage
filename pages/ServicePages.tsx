@@ -260,7 +260,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do you work with clients outside Toronto?',
-    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, it runs remotely: a call, a closet edit by video, and the same monthly plan by text.',
+    a: 'Yes. In Toronto, Roz comes to your home for the closet edit whenever she can. Anywhere else, she does it with you by video. Either way, we send a photographer to capture what you’re keeping, and your monthly plan comes by text.',
   },
   {
     q: 'Who will I be talking to?',
@@ -298,7 +298,7 @@ const RETAINER_INCLUDED = [
 const RETAINER_STEPS = [
   { title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
-  { title: 'Your client profile', body: 'On a home visit, we photograph every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
+  { title: 'Your client profile', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
   { title: 'Your month gets planned', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
   { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background.' },
@@ -552,7 +552,7 @@ const OCCASIONS = [
 
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
-  { title: 'Show her what you have', body: 'Go through your closet together on a quick video call, so she builds from what you already own.' },
+  { title: 'Show her what you have', body: 'Walk her through your closet on a quick video call. She takes notes and screenshots as you go, then builds from what you already own.' },
   { title: 'Get the plan', body: 'How to come across, and the outfits to match. Anything missing is priced for your approval.' },
   { title: 'Wear it', body: 'On the day, you get dressed and go. If something you ordered isn’t right, the return is arranged for you.' },
 ];

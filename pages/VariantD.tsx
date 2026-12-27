@@ -195,7 +195,7 @@ const FirstCall: React.FC = () => (
           Send a text and you’ll set up a call with Roz about your work, what’s coming up, and what you do and don’t like to wear. Then she goes through your closet, in person in Toronto when she can and by video anywhere else.
         </p>
         <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
-          On a home visit, we photograph every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your client profile: she plans from it, and you get the plan by text.
+          With Evergreen, we then send a photographer to your home to capture every piece you’re keeping. AI turns each photo into a clean picture, and the pictures and Roz’s notes make your client profile. She plans from it, and you get the plan by text.
         </p>
         <p className={`${lede} mt-4 max-w-[44ch] text-pretty`}>
           Getting set up takes the most of your time. After that, you mostly say yes or no.

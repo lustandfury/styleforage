@@ -94,12 +94,14 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 - What the next 90 days should aim for: how many Evergreen clients, and how many Roz can look after well.
 - Who isn't a fit.
-- The client profile, before it goes live: who takes the photos when the closet edit is by video, where the photos are kept and
-  who can see them, and what happens to them when a client leaves.
+- The client profile, before it goes live: where the photos (and One event's screenshots) are kept, who can see them, and what
+  happens to them when a client leaves.
+- Whether the photographer is covered by Evergreen's quarterly fee everywhere. The site reads as if it is.
 
 ## Changes
 
 - **Dec 27:** adds "Is clothing included?" to the worries, from a test reader's feedback. Adds the client profile, with its
-  worry ("Is this another app?") and the questions to settle before it goes live.
+  worry ("Is this another app?") and the questions to settle before it goes live. The owner decided that every Evergreen
+  client gets a photographer, and that One event stays a video walkthrough with Roz's notes and screenshots.
 - **v1, Dec 25:** first version, drawn from the site, the strategy notes and the owner's decisions. Adds the alternatives and
   worries, which weren't written down anywhere.
