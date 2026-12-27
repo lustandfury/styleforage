@@ -483,6 +483,7 @@ const Pricing: React.FC = () => {
               'How you want to come across, worked out together',
               'What to wear planned ahead for what’s on your calendar',
               'A wardrobe edited to match: what stays, what goes, what’s missing',
+              'Your whole closet, photographed and\u00a0on\u00a0file',
               'Arranged for you: shopping, orders, returns and tailoring',
               'Preferred pricing at partner brands, passed on to you in full',
             ].map((item) => (

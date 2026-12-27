@@ -137,7 +137,7 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
 - **The client profile** is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
-  Evergreen only: we send a photographer to the client's home, in Toronto or not, so the client never takes the photos. For One
+  Evergreen only: we send a photographer to the client's home, in Toronto or not, as part of the fee, so the client never takes the photos. For One
   event, Roz takes notes and screenshots on the video call; don't call that a profile. Say that the client has no app to download. Say nothing about storing or deleting the photos until there's a policy to quote.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.

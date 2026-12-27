@@ -240,7 +240,7 @@ const textLink = 'inline-flex items-center gap-1.5 text-[15px] font-medium text-
 const RETAINER_FAQS: Faq[] = [
   {
     q: 'How much does a personal stylist on retainer cost?',
-    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month, billed each quarter. Clothing, alterations and gifts are separate, and you approve every cost before anything is bought.`,
+    a: `At Style Forage, Evergreen is $${RETAINER.quarter.toLocaleString()} a quarter, or $${RETAINER.monthly} a month, billed each quarter. That includes the photographer who captures your closet. Clothing, alterations and gifts are separate, and you approve every cost before anything is bought.`,
   },
   {
     q: 'How is Evergreen different from a one-time closet edit?',
@@ -279,7 +279,7 @@ const RETAINER_FAQS: Faq[] = [
 /** For search and AI answers (structured data); the page's own opening is RETAINER_INTRO */
 const RETAINER_SUMMARY =
   `Evergreen is ongoing help from Roz, a personal stylist: she works out how you want to come across, then plans what you wear ` +
-  `around everything on your calendar. Your wardrobe is edited to match, and tailoring, shopping and returns are ` +
+  `around everything on your calendar. Your wardrobe is edited to match and photographed, and tailoring, shopping and returns are ` +
   `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else. Clothing and alterations are separate.`;
 
 const RETAINER_INTRO =
@@ -466,6 +466,7 @@ export const WardrobeRetainer: React.FC = () => {
               tone="gold"
               className="mt-6 border-t border-stone-200 pt-6 text-[15px]"
               items={[
+                'Your whole closet, photographed and\u00a0on\u00a0file',
                 'A plan each month for what’s on your calendar',
                 'Arranged for you: shopping, orders, returns and tailoring',
                 'Preferred pricing at partner brands, passed on to you in full',

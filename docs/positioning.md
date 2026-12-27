@@ -96,12 +96,12 @@ Newest first. Retire a line with a reason instead of deleting it.
 - Who isn't a fit.
 - The client profile, before it goes live: where the photos (and One event's screenshots) are kept, who can see them, and what
   happens to them when a client leaves.
-- Whether the photographer is covered by Evergreen's quarterly fee everywhere. The site reads as if it is.
 
 ## Changes
 
 - **Dec 27:** adds "Is clothing included?" to the worries, from a test reader's feedback. Adds the client profile, with its
   worry ("Is this another app?") and the questions to settle before it goes live. The owner decided that every Evergreen
-  client gets a photographer, and that One event stays a video walkthrough with Roz's notes and screenshots.
+  client gets a photographer, included in the fee wherever they live, and that One event stays a video walkthrough with
+  Roz's notes and screenshots.
 - **v1, Dec 25:** first version, drawn from the site, the strategy notes and the owner's decisions. Adds the alternatives and
   worries, which weren't written down anywhere.
