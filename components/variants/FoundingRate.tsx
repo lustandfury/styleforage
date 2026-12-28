@@ -6,7 +6,7 @@ import { FOUNDING_MEMBERS, FOUNDING_OPEN } from '../sections/memberCard';
  * The founding clients' rate on Evergreen's price panels (home page and /evergreen). While it's open the headline says so
  * by itself ("Join now"); once it closes, the label says "Closed" (FOUNDING_OPEN in components/sections/memberCard.ts). It is a promise about the price, so it sits right under the
  * price and its ClothingNote, set in type between hairlines rather than in a box, with the benefit as the headline. The gold label matches
- * "Founding Client" on the member card above it. The reason is Roz's own business and the clients who help shape it,
+ * "Founding client" on the member card above it. The reason is Roz's own business and the clients who help shape it,
  * not an exclusive club (strategy/icp-long-hours-professionals.md).
  */
 export const FoundingRate: React.FC<{ className?: string }> = ({ className }) => (

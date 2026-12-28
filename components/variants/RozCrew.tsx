@@ -78,8 +78,8 @@ const PlannerMock: React.FC<MockProps> = ({ lit }) => (
   <ul className="space-y-1">
     {[
       { mon: 'Feb', day: '27', name: 'Board meeting', meta: 'Outfit ready' },
-      { mon: 'Mar', day: '14', name: 'Industry awards', meta: 'Black tie · 3 weeks away' },
-      { mon: 'Mar', day: '22', name: 'Lisbon, 5 days', meta: 'Packing list started' },
+      { mon: 'Mar', day: '14', name: 'Industry awards', meta: 'Black tie · three weeks away' },
+      { mon: 'Mar', day: '22', name: 'Lisbon, five days', meta: 'Packing list started' },
     ].map((e, i) => (
       <li key={e.name} className={cn(row, rowSurface(lit, i))}>
         <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center leading-none">
@@ -142,7 +142,7 @@ const crewFor = (w: Work): { role: string; job: string; Mock: React.FC<MockProps
     ],
   },
   {
-    role: 'Planner', job: 'Keeps your calendar', Mock: PlannerMock, Icon: Shirt,
+    role: 'Planner', job: 'Watches your calendar', Mock: PlannerMock, Icon: Shirt,
     status: [
       ['Checking the awards dress code', [1], [w.awards]],
       ['Lisbon added to March', [2], [w.lisbon]],

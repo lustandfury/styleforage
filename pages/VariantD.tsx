@@ -97,7 +97,7 @@ const FAQS = [
   },
   {
     q: 'When do I pay?',
-    a: `Only once you’ve heard how Roz would approach it and decided to go ahead. One event is $${RETAINER.event}, paid before your video call. Evergreen is $${RETAINER.quarter.toLocaleString()} at the start of each quarter, and the first payment comes after your call with Roz, before the closet edit. You can cancel any time before the next quarter.`,
+    a: `Only once you’ve heard how Roz would approach your date and decided to go ahead. One event is $${RETAINER.event}, paid before your video call. Evergreen is $${RETAINER.quarter.toLocaleString()} at the start of each quarter, and the first payment comes after your call with Roz, before the closet edit. You can cancel any time before the next quarter.`,
   },
   {
     q: 'Is clothing included?',
@@ -214,7 +214,7 @@ const Handled: React.FC = () => {
             Your closet holds only what works, and anything on your calendar is already planned. By the time you&rsquo;ve poured the coffee, you&rsquo;re ready to take on the day.
           </p>
           <a href="/evergreen/" className="mt-5 inline-flex items-center gap-1.5 py-2 text-[15px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
-            <span className="link-thread link-thread-rest">Everything Evergreen takes care of</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
+            <span className="link-thread link-thread-rest">Everything Evergreen covers</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
           </a>
         </div>
 
@@ -285,7 +285,7 @@ const Pricing: React.FC = () => {
           <FoundingRate className="mt-6 md:mt-8" />
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
-              'How you want to come across, worked out together',
+              'How you want to come across, worked out with you',
               'Outfits planned ahead for everything on your calendar',
               'Your closet edited, photographed and\u00a0on\u00a0file',
               'Arranged for you: shopping, orders, returns and tailoring',
@@ -318,7 +318,7 @@ const Pricing: React.FC = () => {
           <ClothingNote className="mt-3" />
           <p className="mt-3 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] md:mt-8 leading-[1.5] text-stone-700">
-            {['How you want to come across, decided with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
+            {['How you want to come across, worked out with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span className="text-pretty">{item}</span>

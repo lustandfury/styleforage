@@ -15,7 +15,8 @@ import { CalendarSynced, SampleNote, eyebrow, h2, lede, section, wrap } from './
 import { RETAINER } from './shared';
 
 /**
- * How it works, shown once: one sample client's board meeting, followed through the three steps on a single card. Until
+ * How it works, shown once: one sample client's board meeting, followed through the three steps on a single card. The intro
+ * names the three steps, not the date (Dec 28): step 1 happens weeks before any date, so a date in the intro didn't connect. Until
  * Dec 27 this was a list of the steps and then a section for each, over six phone screens. The label over each title says how
  * often the step happens, because "once, every month, when it matters" is the service at a glance.
  * The same pieces run through all three pictures (the navy suit, and the knit the closet is missing), so change a side of
@@ -49,7 +50,7 @@ const Closet: React.FC<{ step: number }> = ({ step }) => {
   return (
     <>
       <p className="text-[15px] font-semibold leading-snug text-stone-900">Your closet, on file</p>
-      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Roz plans from it. You never have to open it.</p>
+      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Roz plans from it. There’s no app for you to open.</p>
       <div className="mt-4 grid grid-cols-6 gap-1.5" aria-hidden>
         {CLOSETS[pref].map(({ pieces }, row) => pieces.map((piece) => piece === 'new-knit' ? (
           <span key={piece} className={cn('rounded-lg border border-dashed transition-colors duration-500 motion-reduce:transition-none', picked ? 'border-brand-600 bg-brand-50' : 'border-stone-300')} />
@@ -186,7 +187,8 @@ export const OneDate: React.FC = () => {
         <p className={eyebrow}>How it works</p>
         <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>How Roz gets you ready.</h2>
         <p className={`${lede} mt-5 max-w-[56ch] text-pretty`}>
-          With Evergreen, Roz plans every date on your calendar. Say the next one is a board meeting on January 14.
+          With Evergreen, Roz plans every date on your calendar. She gets to know you and your closet first, then plans each
+          month ahead and goes over the big days with you.
         </p>
         <ol
           ref={card}

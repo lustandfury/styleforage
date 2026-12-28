@@ -47,7 +47,7 @@ export interface NavItem { id?: string; href?: string; label: string; note?: str
 export const HOME_NAV: NavItem[] = [
   { id: 'how', label: 'How it works', note: 'From first text to the day itself' },
   { id: 'behind', label: 'About', note: 'Meet Roz' },
-  { id: 'services', label: 'Price', note: 'Evergreen, or one event' },
+  { id: 'services', label: 'Price', note: 'Evergreen or one event' },
   { id: 'questions', label: 'Questions', note: 'Good to know before you text' },
   // Another page: never marked as the section you're in
   { href: '/contact/', label: 'Contact', note: 'Send a note' },
@@ -208,7 +208,7 @@ export const Questions: React.FC<{ faqs: Faq[]; title?: string; eyebrowText?: st
  *  so they work from every page; on the home page they scroll to the section. */
 const FOOT_GROUPS = [
   {
-    title: 'Get it handled',
+    title: 'Work with Roz',
     links: [
       { href: '/evergreen/', label: 'Evergreen' },
       { href: '/one-event/', label: 'One event' },

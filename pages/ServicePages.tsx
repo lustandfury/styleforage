@@ -50,7 +50,8 @@ const Ticks: React.FC<{ items: React.ReactNode[]; tone?: 'gold' | 'sage'; classN
   </ul>
 );
 
-/** The hero: what it is in two short sentences, the price, the way in, and a photo by the Women / Men switch */
+/** The hero: what it is in two short sentences, the price, the way in, and a photo. One event's follows the Women / Men
+ *  switch; Evergreen's is Roz, because the person you'd be hiring is what that page sells */
 const Hero: React.FC<{
   id: string;
   kicker: string;
@@ -60,7 +61,9 @@ const Hero: React.FC<{
   cta: { label: string; chat: StartChat };
   aside?: React.ReactNode;
   photo: { women: string; men: string; alt: { women: string; men: string }; position?: { women: string; men: string }; landscape?: boolean };
-}> = ({ id, kicker, title, summary, price, cta, aside, photo }) => {
+  /** A line under the photo, when it needs saying who's in it */
+  caption?: string;
+}> = ({ id, kicker, title, summary, price, cta, aside, photo, caption }) => {
   const pref = useImagePref();
   const src = photo[pref];
   return (
@@ -100,6 +103,7 @@ const Hero: React.FC<{
             style={{ objectPosition: photo.position?.[pref] ?? 'center' }}
           />
           </div>
+          {caption && <p className="mx-auto mt-3 w-(--tall-photo) max-w-xl text-[14px] text-stone-600 lg:mr-0">{caption}</p>}
         </div>
       </div>
     </section>
@@ -123,14 +127,17 @@ const AtAGlance: React.FC<{ facts: [string, string][] }> = ({ facts }) => (
   </section>
 );
 
-const Steps: React.FC<{ steps: { title: string; body: string }[] }> = ({ steps }) => (
+/** Numbered steps. A step with `when` starts a group ("Once, at the start", "Every month"): its label sits over the title,
+ *  as on the home page's three steps, with more room above it */
+const Steps: React.FC<{ steps: { title: string; body: string; when?: string }[] }> = ({ steps }) => (
   <ol className="space-y-7">
     {steps.map((s, i) => (
-      <li key={s.title} className="flex gap-5">
+      <li key={s.title} className={cn('flex gap-5', s.when && i > 0 && '!mt-12')}>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-stone-300 font-serif text-[1.1rem] font-semibold text-stone-900" aria-hidden>
           {i + 1}
         </span>
         <div>
+          {s.when && <p className="mb-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-600">{s.when}</p>}
           <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">{s.title}</h3>
           <p className="mt-1.5 max-w-[52ch] text-[16px] leading-[1.6] text-stone-600">{s.body}</p>
         </div>
@@ -140,8 +147,8 @@ const Steps: React.FC<{ steps: { title: string; body: string }[] }> = ({ steps }
 );
 
 /** Roz, briefly, with the publications by name: the page's proof that a real, experienced stylist does the work */
-const AboutRoz: React.FC = () => (
-  <section className={`${section} border-t border-stone-200 bg-sand-50`}>
+const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }) => (
+  <section className={cn(section, 'border-t border-stone-200', className)}>
     <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
       <div>
         <p className={eyebrow}>Behind Style Forage</p>
@@ -153,13 +160,13 @@ const AboutRoz: React.FC = () => (
           <p className="text-[15px] text-stone-600">Roz Costanzo, founder and stylist</p>
         </div>
         <p className="mt-6 max-w-[56ch] font-serif text-[1.25rem] leading-[1.5] text-stone-800">
-          Style Forage started as a blog more than a decade ago. Roz has styled for national magazines and written for luxury
-          fashion titles. In Toronto, she was a stylist for Sharp Magazine, and she did PR for food and fashion brands at an
-          agency, The PR Department.
+          Roz was a stylist for Sharp Magazine in Toronto, and did PR for food and fashion brands at an agency, The PR
+          Department. She has also styled for national magazines and written for luxury fashion titles. She started Style Forage
+          as a blog more than a decade ago.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
-          Now she looks after a small circle of clients: she learns how you want to come across, remembers what’s coming up,
-          and is honest about what works.
+          Now she works with a small circle of clients, so she can learn how you want to come across, remember what’s
+          coming up and tell you honestly what works.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-stone-900">
           <a href="/#behind" className="inline-flex items-center gap-1.5 text-brand-600 transition-colors duration-200 hover:text-brand-700">
@@ -250,7 +257,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Is there a minimum commitment?',
-    a: 'It starts with one quarter, three months. After that it renews each quarter, and you can cancel any time before the next renewal.',
+    a: 'Evergreen starts with one quarter, which is three months. After that it renews each quarter, and you can cancel any time before the next renewal.',
   },
   {
     q: 'When do I pay?',
@@ -266,7 +273,11 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
-    a: 'Only what the next stretch calls for. Many clients start at a turning point, such as a new role or a more public one, so some change is often the point. Roz keeps what still works, spends where it will show, and you approve every cost first.',
+    a: 'Only what the next stretch calls for. A turning point, such as a new role or a more public one, often means some change. Roz keeps what still works, spends where it will show, and you approve every cost first.',
+  },
+  {
+    q: 'What if I don’t like what Roz picks?',
+    a: 'Tell her, and she’ll suggest something else. Nothing is bought until you say yes, and if a new piece isn’t right when it arrives, we send it back for you.',
   },
   {
     q: 'What happens to the photos of my closet?',
@@ -279,6 +290,10 @@ const RETAINER_FAQS: Faq[] = [
   {
     q: 'Who will I be talking to?',
     a: 'Roz, the stylist behind Style Forage. A small team helps behind the scenes with sourcing, orders and scheduling, but every decision about what you wear, and every question, goes to her.',
+  },
+  {
+    q: 'How soon will I hear back?',
+    a: 'The first reply usually comes within minutes, from Style Forage’s AI assistant, which asks what’s coming up. Roz reads every message and picks up the conversation herself, by the next working day at the latest. If it’s urgent, say so, and she’s told right away, evenings and weekends included.',
   },
   {
     q: 'Do you dress men too?',
@@ -296,26 +311,30 @@ const RETAINER_SUMMARY =
   `around everything on your calendar. Your wardrobe is edited to match and photographed, and tailoring, shopping and returns are ` +
   `handled. It’s $${RETAINER.quarter.toLocaleString()} a quarter, in person in Toronto and remotely anywhere else. Clothing and alterations are separate.`;
 
+/** Roz at work, the same photo as the home page's "Why" section */
+const ROZ_PHOTO = '/images/closet/roz-closet.webp';
+const ROZ_ALT = 'Roz going through a full closet, holding up a dark top';
+
 const RETAINER_INTRO =
   'Evergreen is ongoing help from Roz, a personal stylist. She plans what you wear around everything on your calendar, ' +
   'and looks after the tailoring, shopping and returns.';
 
 const RETAINER_INCLUDED = [
   { title: 'How you want to come across', body: 'First, the thinking: where your work is going, the rooms you’ll be in and what you want people to take away. Everything else follows from it.' },
-  { title: 'A wardrobe for where you’re headed', body: 'What still suits your work stays. The rest is replaced as your calendar needs it, and the money goes first where it shows.' },
-  { title: 'Planned from your calendar', body: 'Connect your calendar once. Each month we look ahead and decide what you’ll wear, well before the week begins.' },
+  { title: 'A wardrobe for where you’re headed', body: 'What still suits your work stays. Roz replaces the rest as your calendar calls for it, starting with what people see most.' },
+  { title: 'Planned from your calendar', body: 'Connect your calendar once. Each month Roz looks ahead and decides what you’ll wear, well before the week begins.' },
   { title: 'Tailoring and alterations', body: 'We book the fittings and the hems. All you notice is that your clothes fit better.' },
   { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. Roz has always loved shopping, so leave that part to her. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
 const RETAINER_STEPS = [
-  { title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
-  { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
+  { when: 'Once, at the start', title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
+  { title: 'A call, then your closet', body: 'First, a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
   { title: 'Your client profile', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
-  { title: 'Roz plans your month', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
-  { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
+  { when: 'Every month', title: 'Roz plans your month', body: 'Connect your calendar once. Each month Roz looks at the next 60 to 90 days and texts you the plan: what each date calls for and what to wear to it, early enough to order a piece or book the tailor.' },
   { title: 'Everything else, handled', body: 'We book the tailor, order what you approve and return anything that isn’t right.' },
+  { when: 'When it matters', title: 'A call with Roz before the big days', body: 'Most dates only need a text. Before a board meeting, a talk or an interview, you and Roz go over the outfit on a video call, early enough to change anything.' },
 ];
 
 /** The home page's monthly plan, still: the client's calendar and the plan Roz sends */
@@ -351,7 +370,7 @@ export const WardrobeRetainer: React.FC = () => {
       <Head
         path="/evergreen/"
         title="Personal Stylist on Retainer in Toronto | Style Forage"
-        shareTitle="Your whole calendar, handled | Style Forage"
+        shareTitle="Dressed for your whole calendar | Style Forage"
         description={`A personal stylist on retainer: Roz plans what you’ll wear around your calendar and looks after the tailoring, shopping and returns. $${RETAINER.quarter.toLocaleString()} a quarter.`}
         name="Evergreen"
         faqs={RETAINER_FAQS}
@@ -372,7 +391,7 @@ export const WardrobeRetainer: React.FC = () => {
       <Hero
         id="retainer-hero"
         kicker="Evergreen · Toronto & remote"
-        title="Your whole calendar, handled."
+        title="Dressed for your whole calendar."
         summary={RETAINER_INTRO}
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -383,18 +402,18 @@ export const WardrobeRetainer: React.FC = () => {
         cta={{ label: 'Ask about Evergreen', chat: CHAT_RETAINER.retainer }}
         aside={<a href="/one-event/" className={textLink}><span className="link-thread link-thread-rest">Or start with one event</span> <ArrowRight size={15} aria-hidden className="link-arrow" /></a>}
         photo={{
-          women: '/images/morning-women.webp',
-          men: '/images/morning-men.webp',
-          alt: { women: 'A client at home in the morning, dressed and ready, checking her phone', men: 'A client at home in the morning, dressed and ready, checking his phone' },
-          position: { women: '76% 35%', men: '68% 40%' },
-          landscape: true,
+          women: ROZ_PHOTO,
+          men: ROZ_PHOTO,
+          alt: { women: ROZ_ALT, men: ROZ_ALT },
+          position: { women: '62% 40%', men: '62% 40%' },
         }}
+        caption="Roz Costanzo, your stylist"
       />
       <AtAGlance
         facts={[
           ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
-          ['For', 'Busy professionals whose work puts them in front of people'],
+          ['Your time', 'Four or five hours to start, then about 15 minutes in a typical month'],
         ]}
       />
 
@@ -408,15 +427,18 @@ export const WardrobeRetainer: React.FC = () => {
             <p className={`${lede} max-w-[52ch]`}>
               A new title, a first podcast, a board seat, a round to raise. How you come across matters more than it used
               to, and your days are already spoken for. You’d rather settle what to wear ahead of time, with
-              someone who knows, than work it out in front of the closet every morning.
+              an expert who knows you, than work it out in front of the closet every morning.
             </p>
             <p className={`${lede} max-w-[52ch]`}>
-              You already pay people to look after parts of your life. What you wear is the part everyone sees. Evergreen is built for people
-              in tech, finance, law, consulting and medicine, and works the same way for men and women.
+              You already pay people to look after parts of your life. What you wear is the part everyone sees. Evergreen works the same way
+              for men and women, whatever your field.
             </p>
           </div>
         </div>
       </section>
+
+      {/* Roz before the details: she's who you'd be hiring */}
+      <AboutRoz className="bg-sand-200" />
 
       <section className={`${section} border-t border-stone-200 bg-white`}>
         <div className={wrap}>
@@ -436,8 +458,8 @@ export const WardrobeRetainer: React.FC = () => {
                 <h3 className="mt-2 font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">Preferred pricing at partner brands</h3>
               </div>
               <p className="mt-2 max-w-[60ch] text-[16px] leading-[1.6] text-stone-600 lg:col-span-2 lg:mt-0">
-                When Roz orders from a brand Style Forage partners with, you get our preferred price, passed on to you in
-                full. She still chooses what’s right for you first, whoever makes it.
+                As Style Forage agrees preferred prices with brands, Evergreen clients get them, passed on in full. Roz
+                still chooses what’s right for you first, whoever makes it.
               </p>
             </li>
           </ul>
@@ -462,7 +484,7 @@ export const WardrobeRetainer: React.FC = () => {
             <p className={eyebrow}>Price</p>
             <h2 className={`${h2} mt-4`}>One fee each quarter.</h2>
             <p className={`${lede} mt-5 max-w-[40ch]`}>
-              It starts with one quarter. After that it renews each quarter, and you can cancel any time before the next renewal.
+              Evergreen starts with one quarter. After that it renews each quarter, and you can cancel any time before the next renewal.
             </p>
           </div>
           {/* The home page's Evergreen panel without the card: the same white marble. Over it, small text is stone-600 or
@@ -483,7 +505,7 @@ export const WardrobeRetainer: React.FC = () => {
                 'Your whole closet, photographed and\u00a0on\u00a0file',
                 'A plan each month for what’s on your calendar',
                 'Arranged for you: shopping, orders, returns and tailoring',
-                'Preferred pricing at partner brands, passed on to you in full',
+                'Preferred pricing as partner brands sign on, passed on in\u00a0full',
               ]}
             />
             <Button size="xl" fullWidth onClick={() => startChat(CHAT_RETAINER.retainer)} className="mt-8">
@@ -499,7 +521,6 @@ export const WardrobeRetainer: React.FC = () => {
         </div>
       </section>
 
-      <AboutRoz />
       <Questions faqs={RETAINER_FAQS} className="border-t border-stone-200 bg-white" />
       <Closing title="What’s coming up for you?" body="Send the next date on your calendar. You’ll hear how Roz would approach it before you pay anything." />
       <Foot />
@@ -513,7 +534,7 @@ export const WardrobeRetainer: React.FC = () => {
 const EVENT_FAQS: Faq[] = [
   {
     q: 'How much does a stylist for one event cost?',
-    a: `With Style Forage, one event is $${RETAINER.event}. Clothing and alterations are extra, and you approve each cost first.`,
+    a: `With Style Forage, one event is $${RETAINER.event}. Clothing and alterations are separate, and you approve every cost first.`,
   },
   {
     q: 'How quickly will I get my outfits?',
@@ -525,7 +546,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'When do I pay?',
-    a: 'Once you’ve heard how Roz would approach it and decided to go ahead, and before your video call.',
+    a: 'Once you’ve heard how Roz would approach your date and decided to go ahead, and before your video call.',
   },
   {
     q: 'How many outfits do I get?',
@@ -533,7 +554,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to buy something new?',
-    a: 'No. Roz starts with your closet. New pieces are suggested only where they’ll make a difference, each with its price, and only bought with your approval.',
+    a: 'No. Roz starts with your closet. She suggests new pieces only where they’ll make a difference, each with its price, and we buy them only once you say yes.',
   },
   {
     q: 'Does Roz keep anything from the video call?',
@@ -541,15 +562,15 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'Can you help if I’m not in Toronto?',
-    a: 'Yes. It’s done online, so it works wherever you are.',
+    a: 'Yes. One event is all online, so it works wherever you are.',
   },
   {
-    q: 'Do you work with men?',
+    q: 'Do you dress men too?',
     a: 'Yes. It works the same way for men and women.',
   },
   {
     q: 'Do you help with personal events too, like weddings?',
-    a: 'Yes. Most clients come for work moments, but a wedding or a milestone dinner works the same way.',
+    a: 'Yes. One event is built for work moments, but a wedding or a milestone dinner works the same way.',
   },
   {
     q: 'What if I need help with more than one event?',
@@ -559,18 +580,18 @@ const EVENT_FAQS: Faq[] = [
 
 /** For search and AI answers (structured data); the page's own opening is EVENT_INTRO */
 const EVENT_SUMMARY =
-  `Roz, a personal stylist, gets you ready for one moment that matters: a talk, a podcast or video appearance, an ` +
-  `interview, a first week in a new role. She works out how you want to come across, puts together one to ` +
+  `One event is help from a personal stylist for one moment that matters: a talk, a podcast or video appearance, an ` +
+  `interview, a first week in a new role. Roz works out how you want to come across, puts together one to ` +
   `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
   `online, and ready within 24 to 48 hours of a quick video call. Clothing and alterations are separate.`;
 
 const EVENT_INTRO =
-  'Roz, a personal stylist, gets you ready for one moment that matters, such as a talk or an interview. She works out how ' +
+  'One event is help from a personal stylist for one moment that matters, such as a talk or an interview. Roz works out how ' +
   'you want to come across, then puts together one to three outfits, from your closet first.';
 
 const OCCASIONS = [
-  { title: 'Talks and panels', body: 'A keynote, a conference panel, or moderating a room that knows you.' },
-  { title: 'Podcasts and video', body: 'A podcast circuit, a YouTube interview, an investor’s video series. Dressed for what the camera sees.' },
+  { title: 'Talks and panels', body: 'A keynote, a conference panel, or a talk to your own company.' },
+  { title: 'Podcasts and video', body: 'A podcast tour, a YouTube interview, a video series. Roz plans for what the camera sees.' },
   { title: 'Board and investor meetings', body: 'A first board meeting, a fundraising round, the quarterly review.' },
   { title: 'Headshots and profiles', body: 'A company page, a press kit, a profile that needs updating.' },
   { title: 'Awards and black tie', body: 'Awards dinners, charity galas and industry nights, and the dress code nobody can quite explain.' },
@@ -580,8 +601,8 @@ const OCCASIONS = [
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Walk her through your closet on a quick video call. She takes notes and screenshots as you go, then builds from what you already own.' },
-  { title: 'Get the plan', body: 'How to come across, and the outfits to match. Anything missing is priced for your approval.' },
-  { title: 'Wear it', body: 'Everything’s ready before the day. If something you ordered isn’t right, we send it back for you.' },
+  { title: 'Get the plan', body: 'How to come across, and the outfits to match. Roz prices anything missing for your approval.' },
+  { title: 'Wear it', body: 'Everything’s ready before the day. If a new piece isn’t right, we send it back for you.' },
 ];
 
 export const EventStyling: React.FC = () => {
@@ -591,7 +612,7 @@ export const EventStyling: React.FC = () => {
       <Head
         path="/one-event/"
         title="A Personal Stylist for One Event | Style Forage"
-        shareTitle="Your next big moment, handled | Style Forage"
+        shareTitle="Dressed for your next big moment | Style Forage"
         description={`A personal stylist for one big moment: a talk, a podcast, an interview, a first week. How to come across, then the outfits. Online, $${RETAINER.event}.`}
         name="One event"
         faqs={EVENT_FAQS}
@@ -608,7 +629,7 @@ export const EventStyling: React.FC = () => {
       <Hero
         id="event-hero"
         kicker="One event · online, anywhere"
-        title="Your next big moment, handled."
+        title="Dressed for your next big moment."
         summary={EVENT_INTRO}
         price={
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -627,7 +648,7 @@ export const EventStyling: React.FC = () => {
       />
       <AtAGlance
         facts={[
-          ['For', 'Work moments, and weddings and dinners too'],
+          ['For', 'Work moments, plus weddings and dinners'],
           ['When to text', 'Two days ahead, or right away if it’s urgent'],
           ['Where', 'Online, wherever you are'],
         ]}
@@ -652,7 +673,7 @@ export const EventStyling: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How it works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>From one text to a decision.</h2>
+            <h2 className={`${h2} mt-4 max-w-[14ch]`}>From one text to the day itself.</h2>
             <div className="mt-12"><Steps steps={EVENT_STEPS} /></div>
           </div>
           <article id="price" data-variant-pricing className="mt-14 scroll-mt-24 rounded-[20px] border border-stone-200 bg-white p-6 md:p-10 lg:sticky lg:top-28 lg:mt-24">
@@ -665,7 +686,7 @@ export const EventStyling: React.FC = () => {
             <Ticks
               className="mt-8 border-t border-stone-200 pt-6 text-[15px]"
               items={[
-                'How you want to come across, decided with you',
+                'How you want to come across, worked out with you',
                 'One to three outfits chosen for you, from your closet first',
                 'Anything missing priced for your approval, then ordered',
                 'Arranged for you: returns and alterations',

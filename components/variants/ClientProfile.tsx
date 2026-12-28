@@ -54,7 +54,7 @@ export const ClientProfile: React.FC = () => {
           <RozAvatar className="h-10 w-10" />
           <div>
             <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">Your client profile</h3>
-            <p className="mt-0.5 text-[14px] leading-snug text-stone-600">What Roz works from. You never have to open it.</p>
+            <p className="mt-0.5 text-[14px] leading-snug text-stone-600">What Roz works from. There’s no app for you to open.</p>
           </div>
         </div>
         <p data-line className={`flex items-center gap-3 pb-3 pt-4 text-[14px] leading-snug text-stone-600 ${show(2)}`}>
