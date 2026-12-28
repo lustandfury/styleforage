@@ -29,13 +29,13 @@ const STEPS = [
   },
   {
     when: 'Every month',
-    title: 'Your month gets planned',
-    body: 'Connect your calendar once, or a separate one if your work calendar is confidential. Roz texts you the plan while there’s still time to order a piece or book a tailor.',
+    title: 'Roz plans your month',
+    body: 'Connect your calendar once. If yours is confidential, a separate one works. Each month Roz texts you the plan, early enough to order a piece or book the tailor.',
   },
   {
     when: 'When it matters',
     title: 'The big days get sorted in advance',
-    body: 'Most dates only need a text. For a board meeting, you and Roz go through the outfit on a video call, with time left to change something.',
+    body: 'Most dates only need a text. For a board meeting, you and Roz go over the outfit on a video call, early enough to change anything.',
   },
 ];
 
@@ -184,9 +184,9 @@ export const OneDate: React.FC = () => {
     <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
       <div className={wrap}>
         <p className={eyebrow}>How it works</p>
-        <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>How one board meeting gets planned.</h2>
+        <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>How Roz gets you ready.</h2>
         <p className={`${lede} mt-5 max-w-[56ch] text-pretty`}>
-          Follow a sample client’s January 14. With Evergreen, our ongoing service, Roz plans every date on your calendar.
+          With Evergreen, Roz plans every date on your calendar. Say the next one is a board meeting on January 14.
         </p>
         <ol
           ref={card}
@@ -215,7 +215,7 @@ export const OneDate: React.FC = () => {
 
         <div className="mt-8 md:mt-12 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <p className={`${lede} max-w-[56ch] text-pretty`}>
-            After the first few weeks, Evergreen takes about 15 minutes of your time in most months, mostly yes or no texts. We order what you approve, book the tailor and return anything that isn’t right.
+            After the first few weeks, Evergreen takes about 15 minutes of your time in a typical month, mostly a yes or no by text. We order what you approve, book the tailor and return anything that isn’t right.
           </p>
           <p className="mt-4 text-[15px] text-stone-600 md:mt-0">
             Only one date on your mind?{' '}

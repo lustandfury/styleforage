@@ -77,7 +77,7 @@ function useAfterLoad(): boolean {
 const FAQS = [
   {
     q: 'How much of my time does this take?',
-    a: 'With Evergreen, plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in most months, mostly yes or no texts. A fitting, or a call before a big day, adds a little more. One event takes about an hour in all.',
+    a: 'With Evergreen, plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in a typical month, mostly a yes or no by text. A fitting, or a call before a big day, adds a little more. One event takes about an hour in all.',
   },
   {
     q: 'Do I have to connect my work calendar?',
@@ -93,7 +93,7 @@ const FAQS = [
   },
   {
     q: 'What if I don’t like what Roz picks?',
-    a: 'Tell her, and she’ll suggest something else. Nothing is bought until you say yes, and if a new piece isn’t right when it arrives, the return is taken care of.',
+    a: 'Tell her, and she’ll suggest something else. Nothing is bought until you say yes, and if a new piece isn’t right when it arrives, we send it back for you.',
   },
   {
     q: 'When do I pay?',
@@ -211,7 +211,7 @@ const Handled: React.FC = () => {
           <p className={eyebrow.replace('text-brand-600', 'text-brand-700')}>The days in between</p>
           <FullLifeHeadline className="mt-4 text-[clamp(2.75rem,13vw,4rem)] lg:text-[4.75rem]" />
           <p className={`${lede} mt-6 max-w-[44ch] text-pretty`}>
-            Getting dressed shouldn&rsquo;t take any more of your time. The decisions are made before you wake up, and by the time you&rsquo;ve poured the coffee, you&rsquo;re ready to take on the day.
+            Your closet holds only what works, and anything on your calendar is already planned. By the time you&rsquo;ve poured the coffee, you&rsquo;re ready to take on the day.
           </p>
           <a href="/evergreen/" className="mt-5 inline-flex items-center gap-1.5 py-2 text-[15px] font-medium text-brand-700 transition-colors duration-200 hover:text-brand-800">
             <span className="link-thread link-thread-rest">Everything Evergreen takes care of</span> <ArrowRight size={14} aria-hidden className="link-arrow" />
@@ -286,7 +286,7 @@ const Pricing: React.FC = () => {
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] leading-[1.5] text-stone-700">
             {[
               'How you want to come across, worked out together',
-              'What to wear planned ahead for what’s on your calendar',
+              'Outfits planned ahead for everything on your calendar',
               'Your closet edited, photographed and\u00a0on\u00a0file',
               'Arranged for you: shopping, orders, returns and tailoring',
             ].map((item) => (
@@ -310,7 +310,7 @@ const Pricing: React.FC = () => {
 
         <article className="membership-beside flex flex-col rounded-[20px] border border-stone-200 bg-white p-6 md:p-10">
           <h3 className="font-serif text-[1.9rem] font-semibold leading-tight text-stone-900">One event</h3>
-          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one high-visibility moment: a talk, a camera, an interview, a first week.</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-stone-600">For one moment that matters: a talk, a podcast, an interview, a first week.</p>
           <p className="mt-6 flex items-baseline gap-2 text-stone-900 md:mt-8">
             <span className="font-serif text-[3.25rem] font-semibold leading-none">${RETAINER.event}</span>
             <span className="text-[15px] text-stone-500">one event</span>

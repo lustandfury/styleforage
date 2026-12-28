@@ -75,7 +75,14 @@ you up" is a threat.
 - The same goes for any phrase that leans on something the page hasn't said, such as "the same question" or "in that room".
   Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
   next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
-- Say what Evergreen is the first time a page names it: "Evergreen, our ongoing service".
+- Say what Evergreen is the first time a page names it, in a plain sentence about what it does: "With Evergreen, Roz plans every
+  date on your calendar." Not wedged into the middle of a sentence: "With Evergreen, our ongoing service, Roz plans…" sounded
+  terrible to the owner (Dec 28).
+- Put the reader in the example, don't ask them to watch it (Dec 28): "Say the next one is a board meeting on January 14", not
+  "Follow a sample client's January 14". The sample note under the pictures already says it's a sample.
+- Headings and steps say who does it (Dec 28): "Roz plans your month", not "Your month gets planned". The same goes for "is
+  taken care of", "is arranged for you" and "happens in the background": say "we send it back for you". Use "Arranged for you:"
+  only to open a price panel's list.
 - The big day comes first, then the days in between (Dec 25): "plans what you’ll wear on the days that matter, and keeps your
   closet ready for all the others". The line stops there: "so you can focus on everything else" after it was one vague
   phrase on top of another. Only Evergreen looks after the days in between, so never promise them with One event. Show
@@ -167,8 +174,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Say only what Roz has confirmed about her background and her clients.
 - Of her past work, name Sharp Magazine and leave out the Huffington Post and Today's Parent (Dec 27): a credit earns its
   place only if these clients would see it as their world.
-- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "the agency The PR Department", or it reads as
-  Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
+- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "at an agency, The PR Department" (Dec 28; "the
+  agency The PR Department" read badly), or it reads as Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
   grow up there.
 - Roz loves shopping, and that's a benefit to someone who doesn't: say it that way. "Shopaholic" and "fashionista" stay off the
   site, because these clients worry about the cost and are hiring judgment. (**Proposed**)
