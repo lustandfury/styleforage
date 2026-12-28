@@ -467,7 +467,8 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
   Style Forage does; then the problem and its stakes in moments they recognise, then what this is, then how it works on one real-looking date.
   Lists of what's included live on the offer pages, one link away; the price panels keep to four lines each.
 - How it works is one card, not three sections (`components/variants/OneDate.tsx`, Dec 27): a sample client's board meeting on
-  January 14, followed through the closet, the plan and the call. Side by side from `lg`, stacked below, divided by hairlines. The small label
+  January 14, followed through the closet, the plan and the call. The intro above the card names the three steps, not the date (Dec 28).
+  Side by side from `lg`, stacked below, divided by hairlines. The small label
   over each title says how often the step happens ("Once, at the start", "Every month", "When it matters"), which explains
   the service to someone who only skims. The pictures play one after another with the scroll: the closet's photos turn into flat lays and pale until
   only the suit is left, beside the empty place of the missing knit; the plan arrives; Roz gives her verdict on the call and the outfit

@@ -40,7 +40,7 @@ Calm, warm, specific, honest. The lines on the right are made up, to show the di
 | | Sounds like us | Doesn't |
 | --- | --- | --- |
 | **Calm** | On the day, you get dressed and go. | Never stress about an outfit again! |
-| **Warm** | If it isn’t working, she’ll be the first to say so. | Our experts provide honest feedback. |
+| **Warm** | She tells you honestly what works, and sometimes that’s a piece you wouldn’t have picked yourself. | Our experts provide honest feedback. |
 | **Specific** | Three cities, two client dinners, one carry-on. | Perfect for busy travellers. |
 | **Honest** | The first few weeks take a bit more while we get to know your wardrobe. | Zero effort required. |
 
@@ -78,8 +78,13 @@ you up" is a threat.
 - Say what Evergreen is the first time a page names it, in a plain sentence about what it does: "With Evergreen, Roz plans every
   date on your calendar." Not wedged into the middle of a sentence: "With Evergreen, our ongoing service, Roz plans…" sounded
   terrible to the owner (Dec 28).
-- Put the reader in the example, don't ask them to watch it (Dec 28): "Say the next one is a board meeting on January 14", not
-  "Follow a sample client's January 14". The sample note under the pictures already says it's a sample.
+- Put the reader in the example, don't ask them to watch it (Dec 28): "your board meeting", not "Follow a sample client's
+  January 14". The sample note under the pictures already says it's a sample.
+- Only set up an example that what follows walks through, in order (Dec 28). "Say the next one is a board meeting on
+  January 14" over three steps that start weeks before any date didn't connect for the owner. An intro to steps says what
+  the steps are: "She gets to know you and your closet first, then plans each month ahead and goes over the big days with you."
+- Say a perk that isn't in place yet as coming, never as in place (Dec 28): "Preferred pricing as partner brands sign on", not
+  "Preferred pricing at partner brands" while none is signed.
 - Headings and steps say who does it (Dec 28): "Roz plans your month", not "Your month gets planned". The same goes for "is
   taken care of", "is arranged for you" and "happens in the background": say "we send it back for you". Use "Arranged for you:"
   only to open a price panel's list.
@@ -174,6 +179,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Say only what Roz has confirmed about her background and her clients.
 - Of her past work, name Sharp Magazine and leave out the Huffington Post and Today's Parent (Dec 27): a credit earns its
   place only if these clients would see it as their world.
+- Open Roz's background with the work, not the place (Dec 28): "She was a stylist for Sharp Magazine in Toronto", not "In
+  Toronto, Roz was a stylist…", which read like a dateline to the owner.
 - Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "at an agency, The PR Department" (Dec 28; "the
   agency The PR Department" read badly), or it reads as Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
   grow up there.
