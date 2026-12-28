@@ -5,7 +5,7 @@ import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { cn } from '../utils/cn';
 import { ClosingComposer, PrivacyLink } from '../components/sections/TextRoz';
-import { Foot, SERVICE_NAV, TopBar, eyebrow, lede, wrap } from '../components/variants/SiteChrome';
+import { Foot, SERVICE_NAV, TopBar, eyebrow, headlineWidth, lede, wrap } from '../components/variants/SiteChrome';
 
 const FORM_NAME = 'contact';
 const TITLE = 'Contact | Style Forage';
@@ -109,7 +109,7 @@ export const Contact: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16`}>
           <div>
             <p className={eyebrow}>Contact</p>
-            <h1 className="mt-4 max-w-[10ch] font-serif text-[clamp(3rem,12vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+            <h1 className={`${headlineWidth} mt-4 font-serif text-[clamp(3rem,12vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900`}>
               Get in touch.
             </h1>
             <p className={`${lede} mt-6 max-w-[40ch]`}>
@@ -175,7 +175,7 @@ export const Contact: React.FC = () => {
       <section className="border-t border-stone-200 bg-sand-200 py-16 md:py-24">
         <div className={wrap}>
           <p className={eyebrow}>Prefer to text?</p>
-          <h2 className="mt-4 max-w-[18ch] font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]">
+          <h2 className={`${headlineWidth} mt-4 font-serif text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.01em] text-stone-900 md:text-[3rem]`}>
             Tell Roz what’s coming up.
           </h2>
           <p className={`${lede} mt-4 max-w-[44ch]`}>Send the date and the occasion. You’ll hear how Roz would approach it before you pay anything.</p>

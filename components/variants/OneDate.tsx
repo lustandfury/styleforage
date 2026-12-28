@@ -11,7 +11,7 @@ import { RozAvatar } from '../ui/RozAvatar';
 import { SwapPhoto } from '../ui/SwapPhoto';
 import { scrollProgress, stepIn, useScrollDriven } from '../useScrollDriven';
 import { PlanLine } from './PlanLine';
-import { CalendarSynced, SampleNote, eyebrow, h2, lede, section, wrap } from './SiteChrome';
+import { CalendarSynced, SampleNote, eyebrow, h2, headlineWidth, lede, section, wrap } from './SiteChrome';
 import { RETAINER } from './shared';
 
 /**
@@ -185,7 +185,7 @@ export const OneDate: React.FC = () => {
     <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
       <div className={wrap}>
         <p className={eyebrow}>How it works</p>
-        <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>How Roz gets you ready.</h2>
+        <h2 className={`${h2} ${headlineWidth} mt-4`}>How Roz gets you ready.</h2>
         <p className={`${lede} mt-5 max-w-[56ch] text-pretty`}>
           With Evergreen, Roz plans every date on your calendar. She gets to know you and your closet first, then plans each
           month ahead and goes over the big days with you.

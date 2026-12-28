@@ -124,6 +124,9 @@ Rules:
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-16 md:py-28`; 80px on phones until Dec 27), separated by `border-t border-stone-200` or a change of surface.
 - Section heads: eyebrow, then title (`mt-4`), then lede (`mt-5`/`mt-6`); content starts `mt-8 md:mt-14` to `mt-10 md:mt-16` below.
+- Heading width (Dec 28, the owner's call): no width in characters. A heading runs the full width on phones and is capped at
+  half the screen from `md` (`headlineWidth` in `SiteChrome.tsx`: `md:max-w-[50vw]`, with `text-balance`). In a column, the column
+  sets the width. Laptops between `lg` and `xl` keep one fixed width, on "You'll still look like you.", so "you." isn't left alone.
 - Two-column sections use a 7/5 split (`grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`) with `gap-16` on desktop, stacked
   on phones.
 

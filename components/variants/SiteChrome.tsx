@@ -24,6 +24,9 @@ export const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-
 export const section = 'py-16 md:py-28';
 export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
+/** A heading's width (Dec 28): the full width on phones, at most half the screen from `md`. Inside a column, the column
+ *  sets it. Balanced, so a wider line doesn't leave one word alone. Use it in place of a width in characters */
+export const headlineWidth = 'text-balance md:max-w-[50vw]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
 /** Where the monthly plan starts: the client's connected calendar, not a message from them */

@@ -28,7 +28,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
+  Foot, Questions, TopBar, eyebrow, h2, headlineWidth, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -266,7 +266,7 @@ const Pricing: React.FC = () => {
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
-      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Two ways to work with Style Forage.</h2>
+      <h2 className={`${h2} ${headlineWidth} mt-4`}>Two ways to work with Style Forage.</h2>
 
       <div className="mt-10 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The Evergreen panel, white marble, with the black Evergreen card. Over the marble: stone-600, gold-700 and
@@ -344,7 +344,7 @@ const Pricing: React.FC = () => {
 const Closing: React.FC = () => (
   <section className={`${section} border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
-      <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+      <h2 className={`${headlineWidth} font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900`}>
         What’s coming up for you?
       </h2>
       <p className={`${lede} mt-5`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach it before you pay anything.</p>

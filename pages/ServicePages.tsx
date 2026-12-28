@@ -16,7 +16,7 @@ import { EvergreenName } from '../components/variants/EvergreenName';
 import { PlanLine } from '../components/variants/PlanLine';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, Foot, Questions, SERVICE_NAV, SampleNote, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, Foot, Questions, SERVICE_NAV, SampleNote, StickyCta, TopBar, eyebrow, h2, headlineWidth, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -184,7 +184,7 @@ const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }
 const Closing: React.FC<{ title: string; body: string }> = ({ title, body }) => (
   <section className={`${section} border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
-      <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+      <h2 className={`${headlineWidth} font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900`}>
         {title}
       </h2>
       <p className={`${lede} mt-5`}>{body}</p>
@@ -421,7 +421,7 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
           <div>
             <p className={eyebrow}>Who it’s for</p>
-            <h2 className={`${h2} mt-4 max-w-[12ch]`}>For when more people are watching.</h2>
+            <h2 className={`${h2} ${headlineWidth} mt-4`}>For when more people are watching.</h2>
           </div>
           <div className="mt-8 space-y-4 md:mt-2">
             <p className={`${lede} max-w-[52ch]`}>
@@ -443,7 +443,7 @@ export const WardrobeRetainer: React.FC = () => {
       <section className={`${section} border-t border-stone-200 bg-white`}>
         <div className={wrap}>
           <p className={eyebrow}>What’s included</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>Everything Evergreen covers.</h2>
+          <h2 className={`${h2} ${headlineWidth} mt-4`}>Everything Evergreen covers.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {RETAINER_INCLUDED.map((r) => (
               <li key={r.title} className="border-t border-stone-200 pt-5">
@@ -470,7 +470,7 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How a quarter works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>A plan each month, before you ask.</h2>
+            <h2 className={`${h2} ${headlineWidth} mt-4`}>A plan each month, before you ask.</h2>
             <div className="mt-12"><Steps steps={RETAINER_STEPS} /></div>
           </div>
           {/* In the steps' order: the profile, then the plan made from it */}
@@ -657,7 +657,7 @@ export const EventStyling: React.FC = () => {
       <section className={`${section} bg-sand-50`}>
         <div className={wrap}>
           <p className={eyebrow}>Good for</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>The moments when people are watching.</h2>
+          <h2 className={`${h2} ${headlineWidth} mt-4`}>The moments when people are watching.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {OCCASIONS.map((o) => (
               <li key={o.title} className="border-t border-stone-200 pt-5">
@@ -673,7 +673,7 @@ export const EventStyling: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How it works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>From one text to the day itself.</h2>
+            <h2 className={`${h2} ${headlineWidth} mt-4`}>From one text to the day itself.</h2>
             <div className="mt-12"><Steps steps={EVENT_STEPS} /></div>
           </div>
           <article id="price" data-variant-pricing className="mt-14 scroll-mt-24 rounded-[20px] border border-stone-200 bg-white p-6 md:p-10 lg:sticky lg:top-28 lg:mt-24">

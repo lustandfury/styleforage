@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { Foot, SERVICE_NAV, TopBar, wrap } from '../components/variants/SiteChrome';
+import { Foot, SERVICE_NAV, TopBar, headlineWidth, wrap } from '../components/variants/SiteChrome';
 import { RETAINER } from '../components/variants/shared';
 import { cn } from '../utils/cn';
 import { srcSetFor } from '../utils/srcSet';
@@ -49,7 +49,7 @@ export const NotFound: React.FC = () => (
       </div>
       <div className={cn(wrap, 'nf-words relative pb-16 text-center md:pb-20')}>
         <div className="nf-rise">
-          <h1 className="mx-auto max-w-[14ch] text-balance font-serif text-[clamp(2.6rem,11vw,3.75rem)] font-semibold leading-[1] tracking-[-0.02em] sm:max-w-none lg:text-[clamp(2.75rem,min(4.6vw,7.6svh),4.75rem)]">
+          <h1 className={`${headlineWidth} mx-auto font-serif text-[clamp(2.6rem,11vw,3.75rem)] font-semibold leading-[1] tracking-[-0.02em] lg:text-[clamp(2.75rem,min(4.6vw,7.6svh),4.75rem)]`}>
             <span className="sr-only">404: </span>Someone took a bite out of this page.
           </h1>
           <p className="mx-auto mt-4 max-w-[34ch] text-balance text-[17px] leading-[1.6] text-white/85 sm:max-w-none md:text-lg">

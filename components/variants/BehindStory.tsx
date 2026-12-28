@@ -3,7 +3,7 @@ import { ArrowUpRight, Instagram, Pause, Play, Volume2, VolumeX } from 'lucide-r
 import { useReducedMotion } from '../sections/year/yearData';
 import { RozCrew } from './RozCrew';
 import { RozStory } from './RozStory';
-import { h2 } from './SiteChrome';
+import { h2, headlineWidth } from './SiteChrome';
 
 /**
  * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
@@ -170,7 +170,7 @@ export const BehindStory: React.FC = () => {
 
         <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-14">
           {/* On small laptops it runs a little into the gap before the Reel, so "you." isn't left alone on a third line */}
-          <h2 className={`${h2} mx-auto max-w-[12ch] text-center lg:mx-0 lg:text-left lg:max-xl:w-[19.5rem]`}>
+          <h2 className={`${h2} ${headlineWidth} mx-auto text-center lg:mx-0 lg:text-left lg:max-xl:w-[19.5rem]`}>
             You’ll still look like you.
           </h2>
           <div className="flex flex-col items-center">
