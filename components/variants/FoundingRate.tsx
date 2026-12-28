@@ -20,7 +20,7 @@ export const FoundingRate: React.FC<{ className?: string }> = ({ className }) =>
     </p>
     <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.55] text-stone-600">
       {FOUNDING_OPEN
-        ? `Limited to our first ${FOUNDING_MEMBERS} clients, who help shape Style Forage. In return, you keep your starting rate for as long as you stay, plus exclusive perks throughout the year.`
+        ? `For our first ${FOUNDING_MEMBERS} clients. You help shape Style Forage, and in return your starting rate stays for as long as you do, with perks through the year.`
         : 'You can still join Evergreen at the rate above.'}
     </p>
   </div>

@@ -174,7 +174,7 @@ export const Why: React.FC = () => {
             You already have people for your taxes, your home and your health. Roz, the stylist behind Style Forage, looks after what you wear.
           </p>
           <p className={`${lede} mt-4 max-w-[48ch] text-pretty`}>
-            She knows you, your closet and your calendar, and has your outfits decided before the day arrives.
+            She knows you, your closet and your calendar, and decides what you’ll wear well before the day.
           </p>
         </div>
       </section>

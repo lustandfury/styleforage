@@ -153,9 +153,9 @@ const AboutRoz: React.FC = () => (
           <p className="text-[15px] text-stone-600">Roz Costanzo, founder and stylist</p>
         </div>
         <p className="mt-6 max-w-[56ch] font-serif text-[1.25rem] leading-[1.5] text-stone-800">
-          Style Forage began as a blog more than a decade ago and grew, season by season, into the service it is today.
-          In Toronto, Roz was a stylist for Sharp Magazine and did PR for food and fashion brands at the agency The PR
-          Department. She has also styled for national magazines and written for luxury fashion titles.
+          Style Forage started as a blog more than a decade ago. Roz has styled for national magazines and written for luxury
+          fashion titles. In Toronto, she was a stylist for Sharp Magazine, and she did PR for food and fashion brands at an
+          agency, The PR Department.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
           Now she looks after a small circle of clients: she learns how you want to come across, remembers what’s coming up,
@@ -246,7 +246,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'How is Evergreen different from a one-time closet edit?',
-    a: 'A closet edit goes through what you own, once. Evergreen starts with a closet edit and keeps going: each month Roz plans what you’ll wear to what’s on your calendar, and the shopping, tailoring and returns are taken care of.',
+    a: 'A closet edit goes through what you own, once. Evergreen starts with a closet edit and keeps going: each month Roz plans what you’ll wear to what’s on your calendar, and we look after the shopping, tailoring and returns.',
   },
   {
     q: 'Is there a minimum commitment?',
@@ -258,7 +258,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'How much of my time does it take?',
-    a: 'Plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in most months, mostly yes or no texts. A fitting, or a call before a big day, adds a little more.',
+    a: 'Plan on four or five hours across the first few weeks: a call, a closet edit with Roz and a photographer’s visit. After that it’s about 15 minutes in a typical month, mostly a yes or no by text. A fitting, or a call before a big day, adds a little more.',
   },
   {
     q: 'Do I have to connect my work calendar?',
@@ -302,9 +302,9 @@ const RETAINER_INTRO =
 
 const RETAINER_INCLUDED = [
   { title: 'How you want to come across', body: 'First, the thinking: where your work is going, the rooms you’ll be in and what you want people to take away. Everything else follows from it.' },
-  { title: 'A wardrobe for where you’re headed', body: 'Clothes that still suit your work stay, and the rest are replaced at the pace your calendar needs. A new chapter usually calls for some change, spent where it shows.' },
-  { title: 'Planned from your calendar', body: 'Connect your calendar once. We look ahead each month, and every decision is made before the week begins.' },
-  { title: 'Tailoring and alterations', body: 'Hems and fittings are arranged for you. You just find things fitting better.' },
+  { title: 'A wardrobe for where you’re headed', body: 'What still suits your work stays. The rest is replaced as your calendar needs it, and the money goes first where it shows.' },
+  { title: 'Planned from your calendar', body: 'Connect your calendar once. Each month we look ahead and decide what you’ll wear, well before the week begins.' },
+  { title: 'Tailoring and alterations', body: 'We book the fittings and the hems. All you notice is that your clothes fit better.' },
   { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. Roz has always loved shopping, so leave that part to her. You approve every cost by text first.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
@@ -313,9 +313,9 @@ const RETAINER_STEPS = [
   { title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'It starts with a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
   { title: 'Your client profile', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
-  { title: 'Your month gets planned', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
+  { title: 'Roz plans your month', body: 'Connect your calendar once. We read the next 60 to 90 days: a board meeting, an offsite, a podcast, a trip.' },
   { title: 'Decided before you need it', body: 'Each plan arrives ahead of time: what every moment calls for, and what to wear to it.' },
-  { title: 'Everything else, handled', body: 'Tailoring, orders and returns happen in the background.' },
+  { title: 'Everything else, handled', body: 'We book the tailor, order what you approve and return anything that isn’t right.' },
 ];
 
 /** The home page's monthly plan, still: the client's calendar and the plan Roz sends */
@@ -352,7 +352,7 @@ export const WardrobeRetainer: React.FC = () => {
         path="/evergreen/"
         title="Personal Stylist on Retainer in Toronto | Style Forage"
         shareTitle="Your whole calendar, handled | Style Forage"
-        description={`A personal stylist on retainer: Roz plans what you’ll wear around your calendar, with tailoring, shopping and returns taken care of. $${RETAINER.quarter.toLocaleString()} a quarter.`}
+        description={`A personal stylist on retainer: Roz plans what you’ll wear around your calendar and looks after the tailoring, shopping and returns. $${RETAINER.quarter.toLocaleString()} a quarter.`}
         name="Evergreen"
         faqs={RETAINER_FAQS}
         schema={{
@@ -394,7 +394,7 @@ export const WardrobeRetainer: React.FC = () => {
         facts={[
           ['Term', 'One quarter to start, then quarter by quarter'],
           ['Where', 'In person in Toronto, remotely anywhere else'],
-          ['For', 'Professionals with visible, full calendars'],
+          ['For', 'Busy professionals whose work puts them in front of people'],
         ]}
       />
 
@@ -411,7 +411,7 @@ export const WardrobeRetainer: React.FC = () => {
               someone who knows, than work it out in front of the closet every morning.
             </p>
             <p className={`${lede} max-w-[52ch]`}>
-              You already pay people to look after parts of your life; this is the most visible one. Evergreen is built for people
+              You already pay people to look after parts of your life. What you wear is the part everyone sees. Evergreen is built for people
               in tech, finance, law, consulting and medicine, and works the same way for men and women.
             </p>
           </div>
@@ -559,13 +559,13 @@ const EVENT_FAQS: Faq[] = [
 
 /** For search and AI answers (structured data); the page's own opening is EVENT_INTRO */
 const EVENT_SUMMARY =
-  `Help from Roz, a personal stylist, for one high-visibility moment: a talk, a podcast or video appearance, an ` +
+  `Roz, a personal stylist, gets you ready for one moment that matters: a talk, a podcast or video appearance, an ` +
   `interview, a first week in a new role. She works out how you want to come across, puts together one to ` +
   `three outfits, from your closet first, and handles any orders, returns and alterations. It’s $${RETAINER.event}, ` +
   `online, and ready within 24 to 48 hours of a quick video call. Clothing and alterations are separate.`;
 
 const EVENT_INTRO =
-  'Help from Roz, a personal stylist, for one high-visibility moment, such as a talk or an interview. She works out how ' +
+  'Roz, a personal stylist, gets you ready for one moment that matters, such as a talk or an interview. She works out how ' +
   'you want to come across, then puts together one to three outfits, from your closet first.';
 
 const OCCASIONS = [
@@ -581,7 +581,7 @@ const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Walk her through your closet on a quick video call. She takes notes and screenshots as you go, then builds from what you already own.' },
   { title: 'Get the plan', body: 'How to come across, and the outfits to match. Anything missing is priced for your approval.' },
-  { title: 'Wear it', body: 'On the day, you get dressed and go. If something you ordered isn’t right, the return is arranged for you.' },
+  { title: 'Wear it', body: 'Everything’s ready before the day. If something you ordered isn’t right, we send it back for you.' },
 ];
 
 export const EventStyling: React.FC = () => {
@@ -592,7 +592,7 @@ export const EventStyling: React.FC = () => {
         path="/one-event/"
         title="A Personal Stylist for One Event | Style Forage"
         shareTitle="Your next big moment, handled | Style Forage"
-        description={`A personal stylist for one high-visibility moment: a talk, a podcast, an interview, a first week. How to come across, then the outfits. Online, $${RETAINER.event}.`}
+        description={`A personal stylist for one big moment: a talk, a podcast, an interview, a first week. How to come across, then the outfits. Online, $${RETAINER.event}.`}
         name="One event"
         faqs={EVENT_FAQS}
         schema={{
