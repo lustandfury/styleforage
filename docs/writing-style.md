@@ -61,7 +61,8 @@ you up" is a threat.
 - **Decisions are Roz's** (Dec 28). We book, order and return; Roz decides. "Each month Roz looks ahead and decides what you'll
   wear", never "we decide". A line with no one in it hides who decides too: "Roz prices anything missing", not "anything
   missing is priced".
-- **I** appears only inside a text message, from Roz or from a client.
+- **I** appears only inside a text message, from Roz or from a client, and on Roz's own profiles and messages, such as
+  LinkedIn (**Proposed**, Dec 28), where she speaks for herself.
 - **The AI crew** does the legwork and never decides. The texting assistant always says it's an AI and never claims to be Roz. On the site it's "her AI assistant" or
   "Style Forage's AI assistant", never "her team", which reads as people (Dec 28).
 
@@ -134,7 +135,7 @@ She writes like someone who knows your wardrobe by heart, because she went throu
 - **Clients' texts** are short and a bit fed up, always about the clothes and never about their body. "In the black blazer I
   look like I’m going to a funeral."
 
-Texts to real people follow the same voice, plus: one question per message, under 300 characters, no emojis unless the client
+Texts to real people, and Roz's LinkedIn messages and comments (Dec 28, `strategy/linkedin-pilot.md`), follow the same voice, plus: one question per message, under 300 characters, no emojis unless the client
 uses them, nothing salesy, and no comment on anyone's body. The assistant's instructions in
 `netlify/functions/lib/onboarding.ts` repeat these rules, because it can't read this page. Change both together.
 
