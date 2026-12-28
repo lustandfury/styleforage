@@ -61,7 +61,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Questions and changes',
-    body: <p>Roz looks after privacy at Style Forage, so questions go to her. We’re new, and this page will change as we learn. The date at the top says when it last did.</p>,
+    body: <p>Roz looks after privacy at Style Forage, so questions go to her. We’re new, and this page will change as we learn. The date at the top says when it last changed.</p>,
   },
 ];
 

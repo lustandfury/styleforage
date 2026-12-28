@@ -61,7 +61,7 @@ Toronto prices come from search summaries on Dec 25, 2026. Check them again befo
 | --- | --- |
 | It will take too much of my time | Four or five hours across the first few weeks, then about 15 minutes in most months. One event takes about an hour. |
 | My work calendar is confidential | Connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. |
-| When do I pay? | Once you've heard how Roz would approach it and decided to go ahead. One event: before the video call. Evergreen: after the call with Roz, before the closet edit, then at the start of each quarter. |
+| When do I pay? | Once you've heard how Roz would approach your date and decided to go ahead. One event: before the video call. Evergreen: after the call with Roz, before the closet edit, then at the start of each quarter. |
 | I'll end up looking like someone else | Roz starts with what you like and what you'd never wear. |
 | What if I don't like it? | Tell her, and she'll suggest something else. Nothing is bought until you say yes. |
 | Is this another app? | No. Roz keeps your closet on file and plans from it. You get the plan by text. |
@@ -110,6 +110,8 @@ Newest first. Retire a line with a reason instead of deleting it.
   big day last. Two answers from the home page join its questions (how soon you hear back, and what if you don't like a pick), the
   list of fields is gone from "Who it's for", and the partner-brand perk is said as coming. The home page's How it works intro
   names the three steps instead of a date, and Roz's section there opens with who she is ("Stylist Roz Costanzo starts with you").
+  A pass over every public page's words, against writing-style.md, fixed 27 lines: an "it" with nothing to point to, "we" deciding
+  where Roz does, "most clients" before there are clients, "her team" for the AI assistant, and facts said two ways on two pages.
 - **Dec 27:** the home page is about a fifth shorter on a phone. The three steps are one card, and the list of what Evergreen takes
   care of moved to `/evergreen`. The crew's cards and the client card's flight stay.
 - **Dec 27:** adds two worries (a confidential work calendar, and when to pay) and puts hours on the time one. The hours and the

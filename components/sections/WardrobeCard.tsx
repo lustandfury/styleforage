@@ -13,7 +13,7 @@ import { useImagePref } from '../../utils/imagePref';
 type Program = 'membership' | 'retainer';
 const WORDS: Record<Program, { program: string; founding: string; member: string; since: string; card: string }> = {
   membership: { program: 'Executive Membership', founding: 'Founding Member', member: 'Member', since: 'Member since', card: 'Membership card only' },
-  retainer: { program: 'Evergreen', founding: 'Founding Client', member: 'Client', since: 'Since', card: 'Client card only' },
+  retainer: { program: 'Evergreen', founding: 'Founding client', member: 'Client', since: 'Since', card: 'Client card only' },
 };
 type Words = (typeof WORDS)[Program];
 const status = (number: number, words: Words) => (statusLabel(number) === 'Founding Member' ? words.founding : words.member);
@@ -242,7 +242,7 @@ export function WardrobeCard({ program = 'membership', finish = 'gunmetal', moti
       type="button"
       className={cardClass}
       aria-label={flipped
-        ? `It's handled.${clean ? ' Reach us any time.' : ''} Show card front`
+        ? `It’s handled.${clean ? ' Reach us any time.' : ''} Show card front`
         : `Style Forage ${words.program} card, ${member.name}, ${status(member.number, words)} ${memberNumber(member.number)}${clean ? '' : `, ${changeMessage(member.savingsThisYear)}`}. Turn the card over`}
       aria-pressed={flipped}
       onPointerMove={event => {
@@ -401,7 +401,7 @@ function CardFaces({ member, savings, words, clean = false }: { member: MemberCa
           </span>
           <span className="face back">
             <span className="back-head">
-              <span className="message">It's handled</span>
+              <span className="message">It’s handled</span>
               <span className="lookbook">
                 <QrMark />
                 <span className="label">{clean ? 'Reach us any time' : 'Opens your lookbook'}</span>

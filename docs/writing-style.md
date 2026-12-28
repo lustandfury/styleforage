@@ -58,8 +58,12 @@ you up" is a threat.
   the first screen has to say so: without it, Style Forage could be an app.
 - **You** is the reader. Most sentences should be about their day.
 - **We** is for answers and longer explanations, once Style Forage has been named. Not in headings. (**Proposed**)
+- **Decisions are Roz's** (Dec 28). We book, order and return; Roz decides. "Each month Roz looks ahead and decides what you'll
+  wear", never "we decide". A line with no one in it hides who decides too: "Roz prices anything missing", not "anything
+  missing is priced".
 - **I** appears only inside a text message, from Roz or from a client.
-- **The AI crew** does the legwork and never decides. The texting assistant always says it's an AI and never claims to be Roz.
+- **The AI crew** does the legwork and never decides. The texting assistant always says it's an AI and never claims to be Roz. On the site it's "her AI assistant" or
+  "Style Forage's AI assistant", never "her team", which reads as people (Dec 28).
 
 ## Building a page
 
@@ -72,12 +76,16 @@ you up" is a threat.
   what the section is, and never put two slogans in a row.
 - "It", "this" and "that" must point to a word the reader has just read, in the same sentence or the one before. A heading or
   the previous section doesn't count. If you can't put your finger on the word, name the thing instead.
+- Nor does an FAQ question count for its answer, or a step's title for its text (Dec 28): "Once you've heard how Roz would
+  approach your date", not "approach it"; "Evergreen starts with one quarter", not "It starts with one quarter".
 - The same goes for any phrase that leans on something the page hasn't said, such as "the same question" or "in that room".
   Say what the question or the room is. Not "Shopping on its own won't fix it. You get more clothes, and the same question
   next week", but "Another shopping trip gives you more clothes, but not necessarily an outfit."
 - Say what Evergreen is the first time a page names it, in a plain sentence about what it does: "With Evergreen, Roz plans every
   date on your calendar." Not wedged into the middle of a sentence: "With Evergreen, our ongoing service, Roz plans…" sounded
-  terrible to the owner (Dec 28).
+  terrible to the owner (Dec 28). The same goes for anyone or anything else a page introduces: give it a sentence of its own
+  when you can. "One event is help from a personal stylist for one moment that matters… Roz works out how you want to come
+  across", not "Roz, a personal stylist, gets you ready…".
 - Put the reader in the example, don't ask them to watch it (Dec 28): "your board meeting", not "Follow a sample client's
   January 14". The sample note under the pictures already says it's a sample.
 - Only set up an example that what follows walks through, in order (Dec 28). "Say the next one is a board meeting on
@@ -99,6 +107,9 @@ you up" is a threat.
 - Say who does what (Dec 27). "Shopping, tailoring and returns are taken care of, and on the day you get dressed and go" meant nothing to
   the owner. "We order what you approve, book the tailor and return anything that isn't right" does.
 - Say it once on the home page. The full list of what's included is on the offer's own page.
+- A fact that comes up on more than one page is said in the same words everywhere (Dec 28), or it reads as two promises:
+  "In person in Toronto, remotely anywhere else", "How you want to come across, worked out with you", "Clothing and
+  alterations are separate, and you approve every cost first", "Do you dress men too?".
 - Buttons say what happens next: "Text Style Forage", "Ask about Evergreen", "Start with one event". A button that
   opens the text questions says so: "Text to set up a call", not "Book a call".
 - Near a button, reassure in the same words every time: "You’ll hear how Roz would approach it before you pay anything."
@@ -118,6 +129,8 @@ She writes like someone who knows your wardrobe by heart, because she went throu
 - **She gets in touch first.** With Evergreen the calendar is connected once and the plan arrives. Never write it as the client
   checking in or sending a note.
 - **Brands** are ones these clients already own: Theory, Suitsupply, Vince, Frame. Two at most in one text, or it reads as an ad.
+- **Every detail has to fit the occasion** (Dec 28). "You'll be on your feet" doesn't fit a board meeting, where you're mostly
+  sitting. Read a sample as the client in that room would.
 - **Clients' texts** are short and a bit fed up, always about the clothes and never about their body. "In the black blazer I
   look like I’m going to a funeral."
 
@@ -163,7 +176,7 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
 - Give the client's time as a number, never "very little" (Dec 27): Evergreen is four or five hours across the first few weeks,
   then about 15 minutes in most months, and a little more for a fitting or a call before a big day. One event is about an
   hour in all. (**Proposed** until Roz confirms the hours.)
-- Payment comes after someone has heard how Roz would approach it and decided to go ahead (Dec 27): before the video call for
+- Payment comes after someone has heard how Roz would approach their date and decided to go ahead (Dec 27): before the video call for
   One event; after the call with Roz and before the closet edit for Evergreen, then at the start of each quarter. Near a
   button say "Nothing to pay until you decide to go ahead", not "until your plan is confirmed": the plan is also what they're
   buying. (**Proposed** until Roz confirms the timing.)
@@ -177,6 +190,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   working day at the latest; her AI assistant replies first, usually within minutes. And if a client doesn't like a pick, she
   suggests something else.
 - Say only what Roz has confirmed about her background and her clients.
+- No "most clients" or "many clients" until there are clients to count (Dec 28). Say what the service is built for instead:
+  "One event is built for work moments", not "Most clients come for work moments".
 - Of her past work, name Sharp Magazine and leave out the Huffington Post and Today's Parent (Dec 27): a credit earns its
   place only if these clients would see it as their world.
 - Open Roz's background with the work, not the place (Dec 28): "She was a stylist for Sharp Magazine in Toronto", not "In

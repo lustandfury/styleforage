@@ -63,7 +63,7 @@ export const SAMPLE_CLIENTS: Record<ImagePref, SampleClient> = {
     ],
     missing: 'One knit to go under it',
     call: {
-      line: 'The knit works. Brown loafers, not the heels: you’ll be on your feet.',
+      line: 'The knit works. Brown loafers, not the heels: it’s a long day.',
       outfit: [
         { piece: 'navy-jacket', name: 'Navy jacket' },
         { piece: 'new-knit', name: 'New knit' },

@@ -50,7 +50,7 @@ const Closet: React.FC<{ step: number }> = ({ step }) => {
   return (
     <>
       <p className="text-[15px] font-semibold leading-snug text-stone-900">Your closet, on file</p>
-      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Roz plans from it. You never have to open it.</p>
+      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Roz plans from it. There’s no app for you to open.</p>
       <div className="mt-4 grid grid-cols-6 gap-1.5" aria-hidden>
         {CLOSETS[pref].map(({ pieces }, row) => pieces.map((piece) => piece === 'new-knit' ? (
           <span key={piece} className={cn('rounded-lg border border-dashed transition-colors duration-500 motion-reduce:transition-none', picked ? 'border-brand-600 bg-brand-50' : 'border-stone-300')} />
