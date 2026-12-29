@@ -13,7 +13,7 @@ import { SampleNote } from './SiteChrome';
 /**
  * The client's virtual closet (the client profile until Dec 29; still that in /admin), which Roz works from, filling in as you
  * scroll (both ways): the closet as photos taken at home, each row turning into flat lays, then what she learned on the call.
- * On /evergreen; the home page shows a short version (OneDate.tsx). It is made and kept for the client, not an app they use:
+ * On /evergreen; the home page shows a short version (OneDate.tsx). It is made and kept for the client, not an app they use (they can open it at a private link, Dec 29, but most won't):
  * no tabs, search, counts or buttons ("anything that feels like software" doesn't land: docs/positioning.md), and the line
  * under the heading says what it saves them.
  */

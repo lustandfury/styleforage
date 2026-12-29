@@ -481,7 +481,7 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
   Roz confirms in step 3, so change them together.
 - The virtual closet (`components/variants/ClientProfile.tsx`, on `/evergreen`; the client profile until Dec 29) is the full version of step 1's picture: the closet as
   photos taken at home, each row turning into flat lays as it nears the middle of the screen, then Roz's notes. The piece the
-  notes call missing is a dashed empty place. It's **made and kept for the client, not an app they use**: no tabs, search, filters, counts or
+  notes call missing is a dashed empty place. It's **made and kept for the client, not an app they use** (they can open it at a private link, but most won't): no tabs, search, filters, counts or
   buttons, and wherever it shows, the line under its name says what it saves them ("Photographed for you, so you only have to
   show Roz your closet once").
 - A piece looks the same wherever it appears: the virtual closet, Roz's outfit card and the monthly plan (`PlanLine`) all use the

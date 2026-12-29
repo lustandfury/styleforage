@@ -281,7 +281,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'What happens to the photos of my closet?',
-    a: 'Roz plans what you wear from them. Only she and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.',
+    a: 'Roz plans what you wear from them. Only you, Roz and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.',
   },
   {
     q: 'Do you work with clients outside Toronto?',
@@ -331,7 +331,7 @@ const RETAINER_INCLUDED = [
 const RETAINER_STEPS = [
   { when: 'Once, at the start', title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'First, a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
-  { title: 'Your virtual closet', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your virtual closet. Roz plans from it, and we keep it up to date as pieces come and go. You have no app to download.' },
+  { title: 'Your virtual closet', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your virtual closet. Roz plans from it, and we keep it up to date as pieces come and go. If you ever want to look, it’s on your phone at a private link, with no app to download.' },
   { when: 'Every month', title: 'Roz plans your month', body: 'Connect your calendar once. Each month Roz looks at the next 60 to 90 days and texts you the plan: what each date calls for and what to wear to it, early enough to order a piece or book the tailor.' },
   { title: 'Everything else, handled', body: 'We book the tailor, order what you approve and return anything that isn’t right.' },
   { when: 'When it matters', title: 'A call with Roz before the big days', body: 'Most dates only need a text. Before a board meeting, a talk or an interview, you and Roz go over the outfit on a video call, early enough to change anything.' },

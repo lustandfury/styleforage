@@ -175,7 +175,9 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   Evergreen only: we send a photographer to the client's home, in Toronto or not, as part of the fee, so the client never takes the photos. For One
   event, Roz takes notes and screenshots on the video call; don't call that a virtual closet. Explain it by what it saves the client, "Photographed for you, so you only have to show Roz
   your closet once", not by what it isn't ("There's no app for you to open" was the line until Dec 29). "Virtual closet" is also
-  what wardrobe apps call themselves, so the page that explains it in full still says there's no app to download. About the photos themselves, say only what `/privacy` says.
+  what wardrobe apps call themselves, so the page that explains it in full still says there's no app to download. Clients can
+  open it at a private link (Dec 29), but most are too busy to, so say so only as an aside: "If you ever want to look, it's on
+  your phone at a private link". About the photos themselves, say only what `/privacy` says.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.

@@ -64,7 +64,7 @@ Toronto prices come from search summaries on Dec 25, 2026. Check them again befo
 | When do I pay? | Once you've heard how Roz would approach your date and decided to go ahead. One event: before the video call. Evergreen: after the call with Roz, before the closet edit, then at the start of each quarter. |
 | I'll end up looking like someone else | Roz starts with what you like and what you'd never wear. |
 | What if I don't like it? | Tell her, and she'll suggest something else. Nothing is bought until you say yes. |
-| Is this another app? | No. Your virtual closet is photographed for you and kept up to date, and Roz plans from it. You get the plan by text. |
+| Is this another app? | No. Your virtual closet is photographed for you and kept up to date, and Roz plans from it. You get the plan by text. If you ever want to look, it's on your phone at a private link. |
 | Is clothing included? | No. Clothing and alterations are separate, and you approve every cost first. |
 | It's a lot of money | Start with one event, $195. It counts in full toward the first quarter of Evergreen if you continue within 30 days. |
 | Why not a one-time closet edit? | Evergreen starts with one and keeps going. |
@@ -83,6 +83,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 29 | Clients can open their virtual closet at a private link, but most are too busy to, so the site leads with what it saves them and mentions the link only as an aside | The owner's decision and guess. Nothing is built yet. Watch whether clients ask for the link | Active |
 | Dec 29 | Call the closet in pictures "your virtual closet", and explain it by what it saves the client ("you only have to show Roz your closet once"), not by what it isn't | The owner's decision. "Virtual closet" is also what wardrobe apps call themselves, so watch for readers who expect an app they'd have to use | Active |
 | Dec 29 | Sell the complete service, not a traditional personal stylist: a heading about how it works names Style Forage ("How Style Forage gets you ready."), and Roz is named where her judgment is the point | The owner's decision. Ask the next readers whether they think they'd be hiring one person or a service | Active |
 | Dec 29 | Keep the home page's first screen to the headline, one sentence and the message box. Roz's credits come later on the home page, in her story, and stay under the buttons on the offer pages | The owner's decision: the credits line made the hero far too cluttered. Ask the next readers who Roz is after the first three screens | Active |
@@ -90,7 +91,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 | Dec 28 | Don't promise a perk as if it exists. Partner-brand pricing stays, said as coming, to test whether it matters | The owner's decision: no partnership is signed yet. Ask on each first call which parts of Evergreen made them want it | Active |
 | Dec 27 | A new kind of service needs a familiar start and one worked example, not more sections. The home page now opens from what clients already have (people for their taxes, home and health) and follows one board meeting through all three steps | A read of the site as the client in "Who it's for", not a real reader: the page ran to about 27 phone screens, with the price about 21 down (now about 22, and 17). Ask the next readers what they think this is after the first three screens | Active |
 | Dec 27 | Say who Roz has worked for on the first screen, and answer time, calendar and payment with specifics | A read of the live site as the client in "Who it's for", not a real reader. The credits were six phone screens down, "very little" gave no number, and nothing said what to do about a confidential work calendar | Active, except the credits on the home page's first screen, retired Dec 29 (too cluttered there); the hours and payment timing are estimates until Roz confirms them |
-| Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use (named "your virtual closet" on Dec 29). It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
+| Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use (named "your virtual closet" on Dec 29; since Dec 29 they can open it, but never have to). It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
 | Dec 27 | Say that clothing is separate right beside the price | One test reader couldn't tell whether it was included. The answer was in small print below both cards, nearly two phone screens from Evergreen's price | Fixed; ask the next readers what they think the price covers |
 | Dec 25 | The big day leads, and the closet that's ready in between comes second. A date is why someone texts this week; the rest of the year is why they stay, and what sets Evergreen apart from One event | The owner's decision; not tested with readers | Active |
 | Dec 25 | Say "personal stylist & image consultant" on the first screen | Neither the phone's nor the desktop's first screen said it; not tested with readers | Active |
@@ -109,6 +110,9 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 29:** clients can open their virtual closet at a private link, said as an aside on `/evergreen` and by the assistant.
+  The photo answers on `/privacy` and `/evergreen` now say "Only you, Roz and the people working on your wardrobe", and
+  `/privacy` describes the calendar we build when a client's own is confidential.
 - **Dec 29:** step 3 on the home page now reads "Roz is always a text away. For special occasions, or if you're just stuck, you and
   Roz go over the outfit on a video call" (was: most dates only need a text, and a board meeting gets a call). The owner's
   wording, with three typos fixed. It offers a call whenever the client is stuck, not only before a big day.

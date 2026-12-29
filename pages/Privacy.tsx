@@ -6,7 +6,7 @@ import { Foot, SERVICE_NAV, TopBar, eyebrow, lede, wrap } from '../components/va
 const TITLE = 'Privacy | Style Forage';
 const DESCRIPTION = 'What Style Forage keeps about you, what it’s for, who sees it, and how to have it deleted.';
 /** Change this with the words below, and keep them true: say only what happens today (docs/writing-style.md) */
-const UPDATED = 'December 27, 2026';
+const UPDATED = 'December 29, 2026';
 
 const link = 'link-thread link-thread-rest font-medium text-brand-700 hover:text-brand-800';
 
@@ -17,7 +17,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>With Evergreen, a photographer captures your closet. With one event, Roz takes notes and screenshots on the video call.</p>
-        <p>We use both to plan what you wear. Only Roz and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.</p>
+        <p>We use both to plan what you wear. Only you, Roz and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.</p>
       </>
     ),
   },
@@ -27,7 +27,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <ul className="list-disc space-y-2 pl-5 marker:text-stone-400">
         <li>When you text us: your number, your name and the conversation. If you ask us from the website to text you, also when you agreed to it and your internet (IP) address.</li>
         <li>When you use the contact form: what you put in it.</li>
-        <li>When you become a client: your sizes, what you like and don’t, Roz’s notes, your pictures, and the calendar you connect, which can be one with only the dates you want planned.</li>
+        <li>When you become a client: your sizes, what you like and don’t, Roz’s notes, your pictures, and the calendar you connect, or the one we build with your key events if yours is confidential.</li>
         <li>When you pay: a record of the payment. Stripe takes your card details, and we never see the full number.</li>
         <li>When you visit the site: Google Analytics uses cookies to count visits. If you tap to text us, we also save what you typed or chose, how you found us, and whether you’re on a phone or a computer.</li>
       </ul>
