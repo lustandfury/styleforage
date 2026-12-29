@@ -269,7 +269,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to connect my work calendar?',
-    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
+    a: 'No. If your work calendar is confidential, we’ll build one to coordinate your key events. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
@@ -331,7 +331,7 @@ const RETAINER_INCLUDED = [
 const RETAINER_STEPS = [
   { when: 'Once, at the start', title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'First, a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
-  { title: 'Your client profile', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
+  { title: 'Your virtual closet', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your virtual closet. Roz plans from it, and we keep it up to date as pieces come and go. You have no app to download.' },
   { when: 'Every month', title: 'Roz plans your month', body: 'Connect your calendar once. Each month Roz looks at the next 60 to 90 days and texts you the plan: what each date calls for and what to wear to it, early enough to order a piece or book the tailor.' },
   { title: 'Everything else, handled', body: 'We book the tailor, order what you approve and return anything that isn’t right.' },
   { when: 'When it matters', title: 'A call with Roz before the big days', body: 'Most dates only need a text. Before a board meeting, a talk or an interview, you and Roz go over the outfit on a video call, early enough to change anything.' },
@@ -473,7 +473,7 @@ export const WardrobeRetainer: React.FC = () => {
             <h2 className={`${h2} ${headlineWidth} mt-4`}>A plan each month, before you ask.</h2>
             <div className="mt-12"><Steps steps={RETAINER_STEPS} /></div>
           </div>
-          {/* In the steps' order: the profile, then the plan made from it */}
+          {/* In the steps' order: the virtual closet, then the plan made from it */}
           <div className="mt-14 space-y-10 lg:mt-24"><ClientProfile /><SampleCheckIn /></div>
         </div>
       </section>

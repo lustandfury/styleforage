@@ -80,7 +80,7 @@ const FAQS = [
   },
   {
     q: 'Do I have to connect my work calendar?',
-    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
+    a: 'No. If your work calendar is confidential, we’ll build one to coordinate your key events. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Who will I be talking to?',

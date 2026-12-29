@@ -4,7 +4,7 @@ import { FlatLay } from '../ui/FlatLay';
 
 /**
  * One date in the sample monthly plan (home page and /evergreen): what it is, what to wear, and the pieces themselves, in the
- * same pictures as the client profile they come from. Beside the words, or under them on a phone.
+ * same pictures as the virtual closet they come from. Beside the words, or under them on a phone.
  */
 export const PlanLine: React.FC<{ what: string; note: string; pieces: PieceId[] }> = ({ what, note, pieces }) => (
   <span className="block sm:flex sm:items-center sm:justify-between sm:gap-4">

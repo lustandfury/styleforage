@@ -479,11 +479,12 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
 - Every sample (texts, closet, plan, call, morning note) comes in two, for the Women / Men switch: `data/sampleClients.ts`,
   one client a side. Each side is one story: the suit and the missing knit in step 1 are what step 2's plan uses and what
   Roz confirms in step 3, so change them together.
-- The client profile (`components/variants/ClientProfile.tsx`, on `/evergreen`) is the full version of step 1's picture: the closet as
+- The virtual closet (`components/variants/ClientProfile.tsx`, on `/evergreen`; the client profile until Dec 29) is the full version of step 1's picture: the closet as
   photos taken at home, each row turning into flat lays as it nears the middle of the screen, then Roz's notes. The piece the
-  notes call missing is a dashed empty place. It's **Roz's file, not an app**: no tabs, search, filters, counts or buttons, and
-  wherever it shows, a line says the client never has to open it.
-- A piece looks the same wherever it appears: the profile, Roz's outfit card and the monthly plan (`PlanLine`) all use the
+  notes call missing is a dashed empty place. It's **made and kept for the client, not an app they use**: no tabs, search, filters, counts or
+  buttons, and wherever it shows, the line under its name says what it saves them ("Photographed for you, so you only have to
+  show Roz your closet once").
+- A piece looks the same wherever it appears: the virtual closet, Roz's outfit card and the monthly plan (`PlanLine`) all use the
   flat lays in `public/images/closet/`, listed in `data/closet.ts` and drawn by `scripts/closet-art.mjs`.
 - A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
   the welcome's photos, the One event page.

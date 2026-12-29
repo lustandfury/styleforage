@@ -171,9 +171,11 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   shopping, orders, returns and tailoring" and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
-- **The client profile** is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
+- **The virtual closet** (Dec 29; "client profile" until then) is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
   Evergreen only: we send a photographer to the client's home, in Toronto or not, as part of the fee, so the client never takes the photos. For One
-  event, Roz takes notes and screenshots on the video call; don't call that a profile. Say that the client has no app to download. About the photos themselves, say only what `/privacy` says.
+  event, Roz takes notes and screenshots on the video call; don't call that a virtual closet. Explain it by what it saves the client, "Photographed for you, so you only have to show Roz
+  your closet once", not by what it isn't ("There's no app for you to open" was the line until Dec 29). "Virtual closet" is also
+  what wardrobe apps call themselves, so the page that explains it in full still says there's no app to download. About the photos themselves, say only what `/privacy` says.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
   the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
@@ -184,8 +186,9 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   One event; after the call with Roz and before the closet edit for Evergreen, then at the start of each quarter. Near a
   button say "Nothing to pay until you decide to go ahead", not "until your plan is confirmed": the plan is also what they're
   buying. (**Proposed** until Roz confirms the timing.)
-- A work calendar can be confidential, so nobody has to connect theirs (Dec 27): a separate one with only the dates they want
-  planned works too. It's still connected once. Never write it as sending us dates.
+- A work calendar can be confidential, so nobody has to connect theirs (Dec 27). If theirs is confidential, we build one to
+  coordinate their key events (the owner's change, Dec 29; before that, they connected a separate one). Never write it as
+  sending us dates.
 - Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
   makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
   rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in

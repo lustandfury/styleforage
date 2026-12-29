@@ -60,11 +60,11 @@ Toronto prices come from search summaries on Dec 25, 2026. Check them again befo
 | They think | We say |
 | --- | --- |
 | It will take too much of my time | Four or five hours across the first few weeks, then about 15 minutes in most months. One event takes about an hour. |
-| My work calendar is confidential | Connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. |
+| My work calendar is confidential | We'll build one to coordinate your key events. Roz needs the day, the place and the kind of occasion. |
 | When do I pay? | Once you've heard how Roz would approach your date and decided to go ahead. One event: before the video call. Evergreen: after the call with Roz, before the closet edit, then at the start of each quarter. |
 | I'll end up looking like someone else | Roz starts with what you like and what you'd never wear. |
 | What if I don't like it? | Tell her, and she'll suggest something else. Nothing is bought until you say yes. |
-| Is this another app? | No. Roz keeps your closet on file and plans from it. You get the plan by text. |
+| Is this another app? | No. Your virtual closet is photographed for you and kept up to date, and Roz plans from it. You get the plan by text. |
 | Is clothing included? | No. Clothing and alterations are separate, and you approve every cost first. |
 | It's a lot of money | Start with one event, $195. It counts in full toward the first quarter of Evergreen if you continue within 30 days. |
 | Why not a one-time closet edit? | Evergreen starts with one and keeps going. |
@@ -83,13 +83,14 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 29 | Call the closet in pictures "your virtual closet", and explain it by what it saves the client ("you only have to show Roz your closet once"), not by what it isn't | The owner's decision. "Virtual closet" is also what wardrobe apps call themselves, so watch for readers who expect an app they'd have to use | Active |
 | Dec 29 | Sell the complete service, not a traditional personal stylist: a heading about how it works names Style Forage ("How Style Forage gets you ready."), and Roz is named where her judgment is the point | The owner's decision. Ask the next readers whether they think they'd be hiring one person or a service | Active |
 | Dec 29 | Keep the home page's first screen to the headline, one sentence and the message box. Roz's credits come later on the home page, in her story, and stay under the buttons on the offer pages | The owner's decision: the credits line made the hero far too cluttered. Ask the next readers who Roz is after the first three screens | Active |
 | Dec 28 | On `/evergreen`, show Roz before the details: her photo opens the page and her section follows "Who it's for". The steps follow the home page's rhythm (once, every month, when it matters), so the big day is in them | A read of `/evergreen` as the client in "Who it's for", not a real reader. Roz was a small avatar 12 phone screens down, out of 17, and the steps never mentioned the big day. Ask the next readers who they'd be working with after the first screen | Active |
 | Dec 28 | Don't promise a perk as if it exists. Partner-brand pricing stays, said as coming, to test whether it matters | The owner's decision: no partnership is signed yet. Ask on each first call which parts of Evergreen made them want it | Active |
 | Dec 27 | A new kind of service needs a familiar start and one worked example, not more sections. The home page now opens from what clients already have (people for their taxes, home and health) and follows one board meeting through all three steps | A read of the site as the client in "Who it's for", not a real reader: the page ran to about 27 phone screens, with the price about 21 down (now about 22, and 17). Ask the next readers what they think this is after the first three screens | Active |
 | Dec 27 | Say who Roz has worked for on the first screen, and answer time, calendar and payment with specifics | A read of the live site as the client in "Who it's for", not a real reader. The credits were six phone screens down, "very little" gave no number, and nothing said what to do about a confidential work calendar | Active, except the credits on the home page's first screen, retired Dec 29 (too cluttered there); the hours and payment timing are estimates until Roz confirms them |
-| Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use. It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
+| Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use (named "your virtual closet" on Dec 29). It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
 | Dec 27 | Say that clothing is separate right beside the price | One test reader couldn't tell whether it was included. The answer was in small print below both cards, nearly two phone screens from Evergreen's price | Fixed; ask the next readers what they think the price covers |
 | Dec 25 | The big day leads, and the closet that's ready in between comes second. A date is why someone texts this week; the rest of the year is why they stay, and what sets Evergreen apart from One event | The owner's decision; not tested with readers | Active |
 | Dec 25 | Say "personal stylist & image consultant" on the first screen | Neither the phone's nor the desktop's first screen said it; not tested with readers | Active |
@@ -102,12 +103,16 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 - What the next 90 days should aim for: how many Evergreen clients, and how many Roz can look after well.
 - Who isn't a fit.
-- The client profile, before the first client: the photographer agrees in writing to hand over the photos and keep no copies, and
+- The virtual closet, before the first client: the photographer agrees in writing to hand over the photos and keep no copies, and
   the AI tool that makes the flat lays doesn't keep them or train on them. `/privacy` depends on both.
 - How long to keep a past client's photos. `/privacy` says we delete them when asked, and no more than that.
 
 ## Changes
 
+- **Dec 29:** the client profile is now "your virtual closet", on the home page, `/evergreen` and in the texting assistant, with
+  "Photographed for you, so you only have to show Roz your closet once" in place of "There's no app for you to open". A confidential
+  calendar is now handled by building one with the client's key events, not by them connecting a separate one (home page step 2,
+  both calendar questions, the assistant). Both are the owner's changes.
 - **Dec 29:** How it works on the home page is headed "How Style Forage gets you ready." (was "How Roz gets you ready."), at
   the owner's request: we're selling the complete service, not a traditional personal stylist.
 - **Dec 29:** Roz's credits ("Your stylist, Roz, worked for Sharp Magazine…") are out of the home page's hero, at the owner's

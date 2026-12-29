@@ -20,7 +20,7 @@ import { RETAINER } from './shared';
  * Dec 27 this was a list of the steps and then a section for each, over six phone screens. The label over each title says how
  * often the step happens, because "once, every month, when it matters" is the service at a glance.
  * The same pieces run through all three pictures (the navy suit, and the knit the closet is missing), so change a side of
- * data/sampleClients.ts as a whole. The full client profile and the whole month's plan are on /evergreen.
+ * data/sampleClients.ts as a whole. The full virtual closet and the whole month's plan are on /evergreen.
  */
 const STEPS = [
   {
@@ -31,7 +31,7 @@ const STEPS = [
   {
     when: 'Every month',
     title: 'Roz plans your month',
-    body: 'Connect your calendar once. If yours is confidential, a separate one works. Each month Roz texts you the plan, early enough to order a piece or book the tailor.',
+    body: 'Connect your calendar or, if it’s confidential, we’ll build one to coordinate key events. Each month Roz texts you the plan, early enough to order a piece or book the tailor.',
   },
   {
     when: 'When it matters',
@@ -49,8 +49,8 @@ const Closet: React.FC<{ step: number }> = ({ step }) => {
   const picked = step >= 5;
   return (
     <>
-      <p className="text-[15px] font-semibold leading-snug text-stone-900">Your closet, on file</p>
-      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Roz plans from it. There’s no app for you to open.</p>
+      <p className="text-[15px] font-semibold leading-snug text-stone-900">Your virtual closet</p>
+      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Photographed for you, so you only have to show Roz your closet once.</p>
       <div className="mt-4 grid grid-cols-6 gap-1.5" aria-hidden>
         {CLOSETS[pref].map(({ pieces }, row) => pieces.map((piece) => piece === 'new-knit' ? (
           <span key={piece} className={cn('rounded-lg border border-dashed transition-colors duration-500 motion-reduce:transition-none', picked ? 'border-brand-600 bg-brand-50' : 'border-stone-300')} />
