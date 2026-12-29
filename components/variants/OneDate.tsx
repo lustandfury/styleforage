@@ -185,7 +185,7 @@ export const OneDate: React.FC = () => {
     <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
       <div className={wrap}>
         <p className={eyebrow}>How it works</p>
-        <h2 className={`${h2} ${headlineWidth} mt-4`}>How Roz gets you ready.</h2>
+        <h2 className={`${h2} ${headlineWidth} mt-4`}>How Style Forage gets you ready.</h2>
         <p className={`${lede} mt-5 max-w-[56ch] text-pretty`}>
           With Evergreen, Roz plans every date on your calendar. She gets to know you and your closet first, then plans each
           month ahead and goes over the big days with you.

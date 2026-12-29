@@ -53,6 +53,9 @@ you up" is a threat.
 ## Who is speaking
 
 - **Style Forage** is the brand, and the subject when we say what the service does: "Style Forage plans what you'll wear".
+  A heading about how the whole service works names Style Forage, not Roz (Dec 29): "How Style Forage gets you ready.", not
+  "How Roz gets you ready." We're selling the complete service, not a traditional personal stylist. Steps and sentences
+  still name Roz where her judgment is the point.
 - **Roz** is named when a person's judgment matters: getting to know you, deciding, the call. The first time on a page, say
   who she is: "Roz, the stylist behind Style Forage". In a label, she's a "personal stylist & image consultant" (Dec 25), and
   the first screen has to say so: without it, Style Forage could be an app.

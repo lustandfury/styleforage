@@ -83,6 +83,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 29 | Sell the complete service, not a traditional personal stylist: a heading about how it works names Style Forage ("How Style Forage gets you ready."), and Roz is named where her judgment is the point | The owner's decision. Ask the next readers whether they think they'd be hiring one person or a service | Active |
 | Dec 29 | Keep the home page's first screen to the headline, one sentence and the message box. Roz's credits come later on the home page, in her story, and stay under the buttons on the offer pages | The owner's decision: the credits line made the hero far too cluttered. Ask the next readers who Roz is after the first three screens | Active |
 | Dec 28 | On `/evergreen`, show Roz before the details: her photo opens the page and her section follows "Who it's for". The steps follow the home page's rhythm (once, every month, when it matters), so the big day is in them | A read of `/evergreen` as the client in "Who it's for", not a real reader. Roz was a small avatar 12 phone screens down, out of 17, and the steps never mentioned the big day. Ask the next readers who they'd be working with after the first screen | Active |
 | Dec 28 | Don't promise a perk as if it exists. Partner-brand pricing stays, said as coming, to test whether it matters | The owner's decision: no partnership is signed yet. Ask on each first call which parts of Evergreen made them want it | Active |
@@ -107,6 +108,8 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 29:** How it works on the home page is headed "How Style Forage gets you ready." (was "How Roz gets you ready."), at
+  the owner's request: we're selling the complete service, not a traditional personal stylist.
 - **Dec 29:** Roz's credits ("Your stylist, Roz, worked for Sharp Magazine…") are out of the home page's hero, at the owner's
   request: the hero was far too cluttered. The home page still names Sharp Magazine in Roz's story, and the offer pages keep the
   line under their buttons.
