@@ -53,6 +53,9 @@ you up" is a threat.
 ## Who is speaking
 
 - **Style Forage** is the brand, and the subject when we say what the service does: "Style Forage plans what you'll wear".
+  A heading about how the whole service works names Style Forage, not Roz (Dec 29): "How Style Forage gets you ready.", not
+  "How Roz gets you ready." We're selling the complete service, not a traditional personal stylist. Steps and sentences
+  still name Roz where her judgment is the point.
 - **Roz** is named when a person's judgment matters: getting to know you, deciding, the call. The first time on a page, say
   who she is: "Roz, the stylist behind Style Forage". In a label, she's a "personal stylist & image consultant" (Dec 25), and
   the first screen has to say so: without it, Style Forage could be an app.
@@ -61,7 +64,8 @@ you up" is a threat.
 - **Decisions are Roz's** (Dec 28). We book, order and return; Roz decides. "Each month Roz looks ahead and decides what you'll
   wear", never "we decide". A line with no one in it hides who decides too: "Roz prices anything missing", not "anything
   missing is priced".
-- **I** appears only inside a text message, from Roz or from a client.
+- **I** appears only inside a text message, from Roz or from a client, and on Roz's own profiles and messages, such as
+  LinkedIn (**Proposed**, Dec 28), where she speaks for herself.
 - **The AI crew** does the legwork and never decides. The texting assistant always says it's an AI and never claims to be Roz. On the site it's "her AI assistant" or
   "Style Forage's AI assistant", never "her team", which reads as people (Dec 28).
 
@@ -87,7 +91,7 @@ you up" is a threat.
   when you can. "One event is help from a personal stylist for one moment that matters… Roz works out how you want to come
   across", not "Roz, a personal stylist, gets you ready…".
 - Put the reader in the example, don't ask them to watch it (Dec 28): "your board meeting", not "Follow a sample client's
-  January 14". The sample note under the pictures already says it's a sample.
+  January 14". The pictures carry no "sample" line (owner, Dec 29: not needed).
 - Only set up an example that what follows walks through, in order (Dec 28). "Say the next one is a board meeting on
   January 14" over three steps that start weeks before any date didn't connect for the owner. An intro to steps says what
   the steps are: "She gets to know you and your closet first, then plans each month ahead and goes over the big days with you."
@@ -106,6 +110,10 @@ you up" is a threat.
   get sorted in advance" (the owner's, Dec 27), are one thread through the home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Say who does what (Dec 27). "Shopping, tailoring and returns are taken care of, and on the day you get dressed and go" meant nothing to
   the owner. "We order what you approve, book the tailor and return anything that isn't right" does.
+- Roz finds the new pieces, so the client never has to search (owner, Dec 29). Say it in these words: "Roz finds a few options
+  and sends the links, so you never have to search. Buy it yourself from the link, or we'll order it for you." Ordering is
+  the client's choice, so never write that we always order ("priced for your approval, then ordered"), or that the client
+  always buys. In a price list: "Anything missing found for you, with links to buy" and "finding new pieces".
 - Say it once on the home page. The full list of what's included is on the offer's own page.
 - A fact that comes up on more than one page is said in the same words everywhere (Dec 28), or it reads as two promises:
   "In person in Toronto, remotely anywhere else", "How you want to come across, worked out with you", "Clothing and
@@ -134,7 +142,7 @@ She writes like someone who knows your wardrobe by heart, because she went throu
 - **Clients' texts** are short and a bit fed up, always about the clothes and never about their body. "In the black blazer I
   look like I’m going to a funeral."
 
-Texts to real people follow the same voice, plus: one question per message, under 300 characters, no emojis unless the client
+Texts to real people, and Roz's LinkedIn messages and comments (Dec 28, `strategy/linkedin-pilot.md`), follow the same voice, plus: one question per message, under 300 characters, no emojis unless the client
 uses them, nothing salesy, and no comment on anyone's body. The assistant's instructions in
 `netlify/functions/lib/onboarding.ts` repeat these rules, because it can't read this page. Change both together.
 
@@ -164,14 +172,19 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   separate, and you approve every cost first." Never only in small print further down (Dec 27: a test reader couldn't tell).
   In a text, say it in the message that gives the price.
 - Near a price, make clear that the client is paying for the service. Start with what we do, then the things: "Arranged for you:
-  shopping, orders, returns and tailoring" and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
+  finding new pieces, orders, returns and tailoring" (Dec 29; "shopping" until then) and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
-- **The client profile** is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
+- **The virtual closet** (Dec 29; "client profile" until then) is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
   Evergreen only: we send a photographer to the client's home, in Toronto or not, as part of the fee, so the client never takes the photos. For One
-  event, Roz takes notes and screenshots on the video call; don't call that a profile. Say that the client has no app to download. About the photos themselves, say only what `/privacy` says.
+  event, Roz takes notes and screenshots on the video call; don't call that a virtual closet. Explain it by what it saves the client, "Photographed for you, so you only have to show Roz
+  your closet once", not by what it isn't ("There's no app for you to open" was the line until Dec 29). "Virtual closet" is also
+  what wardrobe apps call themselves, so the page that explains it in full still says there's no app to download. Clients can
+  open it at a private link (Dec 29), but most are too busy to, so say so only as an aside: "If you ever want to look, it's on
+  your phone at a private link". About the photos themselves, say only what `/privacy` says.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
-  the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
+  the live site (`data/clientQuote.ts`). Sample texts, plans, closets and the crew's cards no longer carry a "for
+  illustration" line (owner, Dec 29: not needed); they show how the service works, and none is a client's review.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
 - Give the client's time as a number, never "very little" (Dec 27): Evergreen is four or five hours across the first few weeks,
   then about 15 minutes in most months, and a little more for a fitting or a call before a big day. One event is about an
@@ -180,8 +193,9 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   One event; after the call with Roz and before the closet edit for Evergreen, then at the start of each quarter. Near a
   button say "Nothing to pay until you decide to go ahead", not "until your plan is confirmed": the plan is also what they're
   buying. (**Proposed** until Roz confirms the timing.)
-- A work calendar can be confidential, so nobody has to connect theirs (Dec 27): a separate one with only the dates they want
-  planned works too. It's still connected once. Never write it as sending us dates.
+- A work calendar can be confidential, so nobody has to connect theirs (Dec 27). If theirs is confidential, we build one to
+  coordinate their key events (the owner's change, Dec 29; before that, they connected a separate one). Never write it as
+  sending us dates.
 - Roz can help in an emergency, even today or tomorrow (Dec 27). Two days' notice is what to aim for, not a limit. Say what
   makes it possible (mostly their own closet, as there may be no time to order or alter), and never name a reply time or a
   rush fee: neither is decided. The assistant texts Roz about an urgent message at any hour (`alertRoz` in
@@ -196,8 +210,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   place only if these clients would see it as their world.
 - Open Roz's background with the work, not the place (Dec 28): "She was a stylist for Sharp Magazine in Toronto", not "In
   Toronto, Roz was a stylist…", which read like a dateline to the owner.
-- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "at an agency, The PR Department" (Dec 28; "the
-  agency The PR Department" read badly), or it reads as Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
+- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "at boutique agency The PR Department" (the owner's
+  wording, Dec 29; "at an agency, The PR Department" until then, and "the agency The PR Department" read badly), or it reads as Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
   grow up there.
 - Roz loves shopping, and that's a benefit to someone who doesn't: say it that way. "Shopaholic" and "fashionista" stay off the
   site, because these clients worry about the cost and are hiring judgment. (**Proposed**)

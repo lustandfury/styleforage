@@ -24,6 +24,9 @@ export const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:max-
 export const section = 'py-16 md:py-28';
 export const eyebrow = 'text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600';
 export const h2 = 'font-serif font-semibold text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-stone-900 md:text-[3.75rem]';
+/** A heading's width (Dec 28): the full width on phones, at most half the screen from `md`. Inside a column, the column
+ *  sets it. Balanced, so a wider line doesn't leave one word alone. Use it in place of a width in characters */
+export const headlineWidth = 'text-balance md:max-w-[50vw]';
 export const lede = 'text-[17px] leading-[1.6] text-stone-600 md:text-lg';
 
 /** Where the monthly plan starts: the client's connected calendar, not a message from them */
@@ -33,11 +36,6 @@ export const CalendarSynced: React.FC = () => (
     <span className="grid w-9 shrink-0 place-items-center text-brand-700" aria-hidden><CalendarCheck size={20} /></span>
     Your calendar is connected
   </p>
-);
-
-/** The small line under anything invented to show the service: a closet, a plan, a call, the crew's cards */
-export const SampleNote: React.FC<{ as?: 'p' | 'figcaption'; className?: string; children: React.ReactNode }> = ({ as: Tag = 'p', className, children }) => (
-  <Tag className={cn('mt-3 text-center text-[12px] text-stone-600', className)}>{children}</Tag>
 );
 
 /** `note`: the line under the label in the full-screen menu */

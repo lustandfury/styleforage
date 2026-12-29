@@ -16,7 +16,7 @@ import { EvergreenName } from '../components/variants/EvergreenName';
 import { PlanLine } from '../components/variants/PlanLine';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, Foot, Questions, SERVICE_NAV, SampleNote, StickyCta, TopBar, eyebrow, h2, lede, section, wrap,
+  CalendarSynced, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, headlineWidth, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -151,8 +151,8 @@ const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }
   <section className={cn(section, 'border-t border-stone-200', className)}>
     <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
       <div>
-        <p className={eyebrow}>Behind Style Forage</p>
-        <h2 className={`${h2} mt-4`}>Roz, the stylist.</h2>
+        <p className={eyebrow}>About</p>
+        <h2 className={`${h2} mt-4`}>The stylist behind <span className="whitespace-nowrap">Style Forage.</span></h2>
       </div>
       <div className="mt-8 md:mt-0">
         <div className="flex items-center gap-4">
@@ -160,8 +160,8 @@ const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }
           <p className="text-[15px] text-stone-600">Roz Costanzo, founder and stylist</p>
         </div>
         <p className="mt-6 max-w-[56ch] font-serif text-[1.25rem] leading-[1.5] text-stone-800">
-          Roz was a stylist for Sharp Magazine in Toronto, and did PR for food and fashion brands at an agency, The PR
-          Department. She has also styled for national magazines and written for luxury fashion titles. She started Style Forage
+          Roz was a stylist for Sharp Magazine in Toronto, and did PR for food and fashion brands at boutique agency The
+          PR Department. She has also styled for national magazines and written for luxury fashion titles. She started Style Forage
           as a blog more than a decade ago.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
@@ -184,7 +184,7 @@ const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }
 const Closing: React.FC<{ title: string; body: string }> = ({ title, body }) => (
   <section className={`${section} border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
-      <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+      <h2 className={`${headlineWidth} font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900`}>
         {title}
       </h2>
       <p className={`${lede} mt-5`}>{body}</p>
@@ -269,7 +269,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to connect my work calendar?',
-    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
+    a: 'No. If your work calendar is confidential, we’ll build one to coordinate your key events. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Do I have to buy a lot of new clothes?',
@@ -281,7 +281,7 @@ const RETAINER_FAQS: Faq[] = [
   },
   {
     q: 'What happens to the photos of my closet?',
-    a: 'Roz plans what you wear from them. Only she and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.',
+    a: 'Roz plans what you wear from them. Only you, Roz and the people working on your wardrobe can see them, and we don’t use them in marketing unless you’ve said yes in writing. Ask any time and we’ll delete them.',
   },
   {
     q: 'Do you work with clients outside Toronto?',
@@ -324,16 +324,16 @@ const RETAINER_INCLUDED = [
   { title: 'A wardrobe for where you’re headed', body: 'What still suits your work stays. Roz replaces the rest as your calendar calls for it, starting with what people see most.' },
   { title: 'Planned from your calendar', body: 'Connect your calendar once. Each month Roz looks ahead and decides what you’ll wear, well before the week begins.' },
   { title: 'Tailoring and alterations', body: 'We book the fittings and the hems. All you notice is that your clothes fit better.' },
-  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. Roz has always loved shopping, so leave that part to her. You approve every cost by text first.' },
+  { title: 'Shopping, orders and returns', body: 'When something new is worth having, Roz finds a few options and sends the links, so you never have to search. Buy it yourself from the link, or we’ll order it for you and handle any returns. Roz has always loved shopping, so leave that part to her.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
 const RETAINER_STEPS = [
   { when: 'Once, at the start', title: 'Your first text', body: 'Say what’s coming up. You’ll hear how Roz would approach it before you pay anything.' },
   { title: 'A call, then your closet', body: 'First, a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
-  { title: 'Your client profile', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your profile. It’s hers to plan from: you have no app to download, and nothing to keep up to date.' },
+  { title: 'Your virtual closet', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your virtual closet. Roz plans from it, and we keep it up to date as pieces come and go. If you ever want to look, it’s on your phone at a private link, with no app to download.' },
   { when: 'Every month', title: 'Roz plans your month', body: 'Connect your calendar once. Each month Roz looks at the next 60 to 90 days and texts you the plan: what each date calls for and what to wear to it, early enough to order a piece or book the tailor.' },
-  { title: 'Everything else, handled', body: 'We book the tailor, order what you approve and return anything that isn’t right.' },
+  { title: 'Everything else, handled', body: 'For anything new, Roz finds a few options and sends the links, so you never have to search. Buy it yourself from the link, or we’ll order it for you. We also book the tailor and return anything that isn’t right.' },
   { when: 'When it matters', title: 'A call with Roz before the big days', body: 'Most dates only need a text. Before a board meeting, a talk or an interview, you and Roz go over the outfit on a video call, early enough to change anything.' },
 ];
 
@@ -357,7 +357,6 @@ const SampleCheckIn: React.FC = () => {
       ))}
     </ul>
     </div>
-    <SampleNote as="figcaption">Sample monthly plan, for illustration.</SampleNote>
   </figure>
   );
 };
@@ -421,7 +420,7 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
           <div>
             <p className={eyebrow}>Who it’s for</p>
-            <h2 className={`${h2} mt-4 max-w-[12ch]`}>For when more people are watching.</h2>
+            <h2 className={`${h2} ${headlineWidth} mt-4`}>For when more people are watching.</h2>
           </div>
           <div className="mt-8 space-y-4 md:mt-2">
             <p className={`${lede} max-w-[52ch]`}>
@@ -443,7 +442,7 @@ export const WardrobeRetainer: React.FC = () => {
       <section className={`${section} border-t border-stone-200 bg-white`}>
         <div className={wrap}>
           <p className={eyebrow}>What’s included</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>Everything Evergreen covers.</h2>
+          <h2 className={`${h2} ${headlineWidth} mt-4`}>Everything Evergreen covers.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {RETAINER_INCLUDED.map((r) => (
               <li key={r.title} className="border-t border-stone-200 pt-5">
@@ -470,10 +469,10 @@ export const WardrobeRetainer: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How a quarter works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>A plan each month, before you ask.</h2>
+            <h2 className={`${h2} ${headlineWidth} mt-4`}>A plan each month, before you ask.</h2>
             <div className="mt-12"><Steps steps={RETAINER_STEPS} /></div>
           </div>
-          {/* In the steps' order: the profile, then the plan made from it */}
+          {/* In the steps' order: the virtual closet, then the plan made from it */}
           <div className="mt-14 space-y-10 lg:mt-24"><ClientProfile /><SampleCheckIn /></div>
         </div>
       </section>
@@ -504,7 +503,7 @@ export const WardrobeRetainer: React.FC = () => {
               items={[
                 'Your whole closet, photographed and\u00a0on\u00a0file',
                 'A plan each month for what’s on your calendar',
-                'Arranged for you: shopping, orders, returns and tailoring',
+                'Arranged for you: finding new pieces, orders, returns and tailoring',
                 'Preferred pricing as partner brands sign on, passed on in\u00a0full',
               ]}
             />
@@ -554,7 +553,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to buy something new?',
-    a: 'No. Roz starts with your closet. She suggests new pieces only where they’ll make a difference, each with its price, and we buy them only once you say yes.',
+    a: 'No. Roz starts with your closet, and suggests new pieces only where they’ll make a difference. For each, she finds a few options and sends the links, with prices, so you never have to search. Buy it yourself from the link, or we’ll order it for you once you say yes.',
   },
   {
     q: 'Does Roz keep anything from the video call?',
@@ -601,7 +600,7 @@ const OCCASIONS = [
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Walk her through your closet on a quick video call. She takes notes and screenshots as you go, then builds from what you already own.' },
-  { title: 'Get the plan', body: 'How to come across, and the outfits to match. Roz prices anything missing for your approval.' },
+  { title: 'Get the plan', body: 'How to come across, and the outfits to match. For anything missing, Roz finds a few options and sends the links, so you never have to search.' },
   { title: 'Wear it', body: 'Everything’s ready before the day. If a new piece isn’t right, we send it back for you.' },
 ];
 
@@ -657,7 +656,7 @@ export const EventStyling: React.FC = () => {
       <section className={`${section} bg-sand-50`}>
         <div className={wrap}>
           <p className={eyebrow}>Good for</p>
-          <h2 className={`${h2} mt-4 max-w-[16ch]`}>The moments when people are watching.</h2>
+          <h2 className={`${h2} ${headlineWidth} mt-4`}>The moments when people are watching.</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {OCCASIONS.map((o) => (
               <li key={o.title} className="border-t border-stone-200 pt-5">
@@ -673,7 +672,7 @@ export const EventStyling: React.FC = () => {
         <div className={`${wrap} lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-20`}>
           <div>
             <p className={eyebrow}>How it works</p>
-            <h2 className={`${h2} mt-4 max-w-[14ch]`}>From one text to the day itself.</h2>
+            <h2 className={`${h2} ${headlineWidth} mt-4`}>From one text to the day itself.</h2>
             <div className="mt-12"><Steps steps={EVENT_STEPS} /></div>
           </div>
           <article id="price" data-variant-pricing className="mt-14 scroll-mt-24 rounded-[20px] border border-stone-200 bg-white p-6 md:p-10 lg:sticky lg:top-28 lg:mt-24">
@@ -688,8 +687,8 @@ export const EventStyling: React.FC = () => {
               items={[
                 'How you want to come across, worked out with you',
                 'One to three outfits chosen for you, from your closet first',
-                'Anything missing priced for your approval, then ordered',
-                'Arranged for you: returns and alterations',
+                'Anything missing found for you, with links to buy',
+                'Arranged for you: orders, returns and alterations',
                 'Ready 24 to 48 hours after your call',
               ]}
             />

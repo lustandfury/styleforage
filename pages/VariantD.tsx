@@ -15,7 +15,6 @@ import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { ClientQuote } from '../components/variants/ClientQuote';
-import { RozCredits } from '../components/variants/RozCredits';
 import { ClothingNote } from '../components/variants/ClothingNote';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { FoundingRate } from '../components/variants/FoundingRate';
@@ -28,7 +27,7 @@ import { SwapPhoto } from '../components/ui/SwapPhoto';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  Foot, Questions, TopBar, eyebrow, h2, lede, section, wrap,
+  Foot, Questions, TopBar, eyebrow, h2, headlineWidth, lede, section, wrap,
 } from '../components/variants/SiteChrome';
 
 /**
@@ -81,7 +80,7 @@ const FAQS = [
   },
   {
     q: 'Do I have to connect my work calendar?',
-    a: 'No. If your work calendar is confidential, connect a separate one with only the dates you want planned. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
+    a: 'No. If your work calendar is confidential, we’ll build one to coordinate your key events. Roz needs the day, the place and the kind of occasion. Names and details can stay out of it.',
   },
   {
     q: 'Who will I be talking to?',
@@ -152,7 +151,6 @@ const Hero: React.FC = () => {
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others.
         </p>
-        <RozCredits className="hero-after mt-3" />
         <div className="hero-after mt-8 max-md:mb-auto">
           <HeroAsk>
             <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" />
@@ -266,7 +264,7 @@ const Pricing: React.FC = () => {
   <section id="services" data-variant-pricing className={`${section} scroll-mt-4 bg-sand-200`}>
     <div className={wrap}>
       <p className={eyebrow}>Price</p>
-      <h2 className={`${h2} mt-4 max-w-[18ch]`}>Two ways to work with Style Forage.</h2>
+      <h2 className={`${h2} ${headlineWidth} mt-4`}>Two ways to work with Style Forage.</h2>
 
       <div className="mt-10 grid gap-5 [container-type:inline-size] md:mt-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-stretch">
         {/* The Evergreen panel, white marble, with the black Evergreen card. Over the marble: stone-600, gold-700 and
@@ -288,7 +286,7 @@ const Pricing: React.FC = () => {
               'How you want to come across, worked out with you',
               'Outfits planned ahead for everything on your calendar',
               'Your closet edited, photographed and\u00a0on\u00a0file',
-              'Arranged for you: shopping, orders, returns and tailoring',
+              'Arranged for you: finding new pieces, orders, returns and tailoring',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
@@ -318,7 +316,7 @@ const Pricing: React.FC = () => {
           <ClothingNote className="mt-3" />
           <p className="mt-3 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] md:mt-8 leading-[1.5] text-stone-700">
-            {['How you want to come across, worked out with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
+            {['How you want to come across, worked out with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing found for you, with links to buy', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span className="text-pretty">{item}</span>
@@ -344,7 +342,7 @@ const Pricing: React.FC = () => {
 const Closing: React.FC = () => (
   <section className={`${section} border-t border-stone-200 bg-sand-200`}>
     <div className={wrap}>
-      <h2 className="max-w-[15ch] font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900">
+      <h2 className={`${headlineWidth} font-serif text-[clamp(2.75rem,11vw,5rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-stone-900`}>
         What’s coming up for you?
       </h2>
       <p className={`${lede} mt-5`}>Send the date while there’s still time to prepare. You’ll hear how Roz would approach it before you pay anything.</p>

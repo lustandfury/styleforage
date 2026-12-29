@@ -49,7 +49,7 @@ this site. If the skill and this page ever disagree, this page wins.
 - **A list of what's included uses plain names**, the ones a client would search for: "Tailoring and alterations". Save the
   character for the sentence under it.
 - **A tick means "you get this".** A cost, a limit or a condition goes in the small print, never beside a tick.
-- **No invented numbers**, in a sample card either. Sample plans, texts and calls say on the page that they're samples.
+- **No invented numbers**, in a sample card either. Sample plans, texts, closets, calls and the crew's cards carry no "Sample …, for illustration." line (owner, Dec 29: not needed; `SampleNote` is gone).
 - Short text of a sentence or two uses the width it has. Only a paragraph that would run past three lines is held to 50–60
   characters.
 
@@ -124,6 +124,9 @@ Rules:
 - Page width: the `wrap` constant (`max-w-[1200px]`, growing to 1440px on very wide screens, side padding 20–48px).
 - Sections: the `section` constant (`py-16 md:py-28`; 80px on phones until Dec 27), separated by `border-t border-stone-200` or a change of surface.
 - Section heads: eyebrow, then title (`mt-4`), then lede (`mt-5`/`mt-6`); content starts `mt-8 md:mt-14` to `mt-10 md:mt-16` below.
+- Heading width (Dec 28, the owner's call): no width in characters. A heading runs the full width on phones and is capped at
+  half the screen from `md` (`headlineWidth` in `SiteChrome.tsx`: `md:max-w-[50vw]`, with `text-balance`). In a column, the column
+  sets the width. (Laptops between `lg` and `xl` kept one fixed width on "You'll still look like you." until Dec 29, so "you." wasn't left alone; its replacement balances without it.)
 - Two-column sections use a 7/5 split (`grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`) with `gap-16` on desktop, stacked
   on phones.
 
@@ -418,9 +421,9 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
   browser's bars showing), and the photo starts below it. Spare height goes to the two photo buttons first, then evenly above
   and below the words and the box together. The words always sit 32px above the question or the box, so they read as one
   piece. On the smallest phones it grows past the screen.
-- Who Roz has worked for (`RozCredits`, 14px, 15px from 768px, the name in `stone-900`) sits 12px under the hero's second line,
-  before the question or the box, on every visit (Dec 27). It's two lines on a 390px phone: a third would push "Woman" and
-  "Man" off the first screen. On the offer pages it goes under the buttons, so the button stays on the first screen.
+- Who Roz has worked for (`RozCredits`, 14px, 15px from 768px, the name in `stone-900`) is not in the home page's hero (Dec 29:
+  the owner found it far too cluttered there); the home page says it in Roz's story. On the offer pages it goes under the
+  buttons, so the button stays on the first screen.
 - The two ticks ("Every message read by a real stylist", "Nothing to pay until you decide to go ahead") belong to the message
   box and show only with it, so nothing competes with the two answers.
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at
@@ -476,11 +479,12 @@ How Style Forage sounds, the words to use and avoid, and the checks for a line a
 - Every sample (texts, closet, plan, call, morning note) comes in two, for the Women / Men switch: `data/sampleClients.ts`,
   one client a side. Each side is one story: the suit and the missing knit in step 1 are what step 2's plan uses and what
   Roz confirms in step 3, so change them together.
-- The client profile (`components/variants/ClientProfile.tsx`, on `/evergreen`) is the full version of step 1's picture: the closet as
+- The virtual closet (`components/variants/ClientProfile.tsx`, on `/evergreen`; the client profile until Dec 29) is the full version of step 1's picture: the closet as
   photos taken at home, each row turning into flat lays as it nears the middle of the screen, then Roz's notes. The piece the
-  notes call missing is a dashed empty place. It's **Roz's file, not an app**: no tabs, search, filters, counts or buttons, and
-  wherever it shows, a line says the client never has to open it.
-- A piece looks the same wherever it appears: the profile, Roz's outfit card and the monthly plan (`PlanLine`) all use the
+  notes call missing is a dashed empty place. It's **made and kept for the client, not an app they use** (they can open it at a private link, but most won't): no tabs, search, filters, counts or
+  buttons, and wherever it shows, the line under its name says what it saves them ("Photographed for you, so you only have to
+  show Roz your closet once").
+- A piece looks the same wherever it appears: the virtual closet, Roz's outfit card and the monthly plan (`PlanLine`) all use the
   flat lays in `public/images/closet/`, listed in `data/closet.ts` and drawn by `scripts/closet-art.mjs`.
 - A new role goes last in every list of occasions: the hero's tabs, the message box's examples and questions, the moments,
   the welcome's photos, the One event page.

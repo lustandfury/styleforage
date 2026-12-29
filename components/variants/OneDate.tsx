@@ -11,7 +11,7 @@ import { RozAvatar } from '../ui/RozAvatar';
 import { SwapPhoto } from '../ui/SwapPhoto';
 import { scrollProgress, stepIn, useScrollDriven } from '../useScrollDriven';
 import { PlanLine } from './PlanLine';
-import { CalendarSynced, SampleNote, eyebrow, h2, lede, section, wrap } from './SiteChrome';
+import { CalendarSynced, eyebrow, h2, headlineWidth, lede, section, wrap } from './SiteChrome';
 import { RETAINER } from './shared';
 
 /**
@@ -20,7 +20,7 @@ import { RETAINER } from './shared';
  * Dec 27 this was a list of the steps and then a section for each, over six phone screens. The label over each title says how
  * often the step happens, because "once, every month, when it matters" is the service at a glance.
  * The same pieces run through all three pictures (the navy suit, and the knit the closet is missing), so change a side of
- * data/sampleClients.ts as a whole. The full client profile and the whole month's plan are on /evergreen.
+ * data/sampleClients.ts as a whole. The full virtual closet and the whole month's plan are on /evergreen.
  */
 const STEPS = [
   {
@@ -31,12 +31,12 @@ const STEPS = [
   {
     when: 'Every month',
     title: 'Roz plans your month',
-    body: 'Connect your calendar once. If yours is confidential, a separate one works. Each month Roz texts you the plan, early enough to order a piece or book the tailor.',
+    body: 'Connect your calendar or, if it’s confidential, we’ll build one to coordinate key events. Each month Roz texts you the plan, early enough to order a piece or book the tailor. For anything new, she finds a few options and sends the links, so you never have to search.',
   },
   {
     when: 'When it matters',
     title: 'The big days get sorted in advance',
-    body: 'Most dates only need a text. For a board meeting, you and Roz go over the outfit on a video call, early enough to change anything.',
+    body: 'Roz is always a text away. For special occasions, or if you’re just stuck, you and Roz go over the outfit on a video call, early enough to change anything.',
   },
 ];
 
@@ -49,8 +49,8 @@ const Closet: React.FC<{ step: number }> = ({ step }) => {
   const picked = step >= 5;
   return (
     <>
-      <p className="text-[15px] font-semibold leading-snug text-stone-900">Your closet, on file</p>
-      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Roz plans from it. There’s no app for you to open.</p>
+      <p className="text-[15px] font-semibold leading-snug text-stone-900">Your virtual closet</p>
+      <p className="mt-0.5 text-pretty text-[14px] leading-snug text-stone-600">Photographed for you, so you only have to show Roz your closet once.</p>
       <div className="mt-4 grid grid-cols-6 gap-1.5" aria-hidden>
         {CLOSETS[pref].map(({ pieces }, row) => pieces.map((piece) => piece === 'new-knit' ? (
           <span key={piece} className={cn('rounded-lg border border-dashed transition-colors duration-500 motion-reduce:transition-none', picked ? 'border-brand-600 bg-brand-50' : 'border-stone-300')} />
@@ -185,7 +185,7 @@ export const OneDate: React.FC = () => {
     <section id="how" className={`${section} scroll-mt-4 border-t border-stone-200 bg-sand-200`}>
       <div className={wrap}>
         <p className={eyebrow}>How it works</p>
-        <h2 className={`${h2} mt-4 max-w-[18ch] text-balance`}>How Roz gets you ready.</h2>
+        <h2 className={`${h2} ${headlineWidth} mt-4`}>How Style Forage gets you ready.</h2>
         <p className={`${lede} mt-5 max-w-[56ch] text-pretty`}>
           With Evergreen, Roz plans every date on your calendar. She gets to know you and your closet first, then plans each
           month ahead and goes over the big days with you.
@@ -213,7 +213,6 @@ export const OneDate: React.FC = () => {
             );
           })}
         </ol>
-        <SampleNote>Sample closet, plan and call, for illustration.</SampleNote>
 
         <div className="mt-8 md:mt-12 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <p className={`${lede} max-w-[56ch] text-pretty`}>

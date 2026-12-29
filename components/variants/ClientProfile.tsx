@@ -8,13 +8,13 @@ import { useReducedMotion } from '../sections/year/yearData';
 import { FlatLay } from '../ui/FlatLay';
 import { RozAvatar } from '../ui/RozAvatar';
 import { stepIn, useScrollDriven } from '../useScrollDriven';
-import { SampleNote } from './SiteChrome';
 
 /**
- * The client profile Roz works from, filling in as you scroll (both ways): the closet as photos taken at home, each row
- * turning into flat lays, then what she learned on the call. On /evergreen; the home page shows a short version (OneDate.tsx).
- * It is her file, not an app for the client: no tabs, search, counts or buttons, and the heading says they never have to
- * open it ("anything that feels like software" doesn't land: docs/positioning.md).
+ * The client's virtual closet (the client profile until Dec 29; still that in /admin), which Roz works from, filling in as you
+ * scroll (both ways): the closet as photos taken at home, each row turning into flat lays, then what she learned on the call.
+ * On /evergreen; the home page shows a short version (OneDate.tsx). It is made and kept for the client, not an app they use (they can open it at a private link, Dec 29, but most won't):
+ * no tabs, search, counts or buttons ("anything that feels like software" doesn't land: docs/positioning.md), and the line
+ * under the heading says what it saves them.
  */
 // Each line shows as its top comes this far up the screen, and a row of photos turns once it is up where the reader is
 // looking: clear of the floating text button, which would hide it on a phone (shares of the screen's height)
@@ -49,12 +49,12 @@ export const ClientProfile: React.FC = () => {
 
   return (
     <div>
-      <div ref={ref} className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7" role="group" aria-label="A sample client profile">
+      <div ref={ref} className="rounded-[20px] border border-stone-200 bg-white p-5 shadow-sm md:p-7" role="group" aria-label="A sample virtual closet">
         <div data-line className={`flex items-center gap-3 border-b border-stone-100 pb-4 ${show(1)}`}>
           <RozAvatar className="h-10 w-10" />
           <div>
-            <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">Your client profile</h3>
-            <p className="mt-0.5 text-[14px] leading-snug text-stone-600">What Roz works from. There’s no app for you to open.</p>
+            <h3 className="font-serif text-[1.4rem] font-semibold leading-tight text-stone-900">Your virtual closet</h3>
+            <p className="mt-0.5 text-[14px] leading-snug text-stone-600">Photographed for you, so you only have to show Roz your closet once.</p>
           </div>
         </div>
         <p data-line className={`flex items-center gap-3 pb-3 pt-4 text-[14px] leading-snug text-stone-600 ${show(2)}`}>
@@ -96,7 +96,6 @@ export const ClientProfile: React.FC = () => {
           ))}
         </dl>
       </div>
-      <SampleNote>Sample client profile, for illustration.</SampleNote>
     </div>
   );
 };
