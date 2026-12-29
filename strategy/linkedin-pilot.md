@@ -117,7 +117,7 @@ v11 calls LinkedIn the pilot channel, so the profile is the first page most pros
 
 > I plan what people wear for the days that matter: a talk, a podcast, a board meeting, an interview, a new role. Then I keep their closet ready for all the others.
 >
-> I was a stylist for Sharp Magazine in Toronto, and I did PR for food and fashion brands at an agency, The PR Department. Style Forage is how I work with clients: people whose work puts them in front of others.
+> I was a stylist for Sharp Magazine in Toronto, and I did PR for food and fashion brands at boutique agency The PR Department. Style Forage is how I work with clients: people whose work puts them in front of others.
 >
 > You don't need to have hired a stylist before. I start with what you like and what you'd never wear, and I tell you honestly what works. Style Forage orders what you approve, books the tailor and returns anything that isn't right.
 >

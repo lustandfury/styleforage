@@ -205,8 +205,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   place only if these clients would see it as their world.
 - Open Roz's background with the work, not the place (Dec 28): "She was a stylist for Sharp Magazine in Toronto", not "In
   Toronto, Roz was a stylist…", which read like a dateline to the owner.
-- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "at an agency, The PR Department" (Dec 28; "the
-  agency The PR Department" read badly), or it reads as Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
+- Sharp Magazine and The PR Department were two separate jobs (Dec 27). Say "at boutique agency The PR Department" (the owner's
+  wording, Dec 29; "at an agency, The PR Department" until then, and "the agency The PR Department" read badly), or it reads as Sharp's own PR department; where there's no room, say "did PR for food and fashion brands". Roz lives in Dundas now and didn't
   grow up there.
 - Roz loves shopping, and that's a benefit to someone who doesn't: say it that way. "Shopaholic" and "fashionista" stay off the
   site, because these clients worry about the cost and are hiring judgment. (**Proposed**)

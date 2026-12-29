@@ -110,6 +110,10 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 29:** the "Behind Style Forage" heading is now "A real stylist, with a crew of her own." (was: "You'll still look
+  like you."). The owner called it the wrong heading for the section. It answered a worry, which Roz's story already does in its
+  first line, and the section is Roz and then her AI crew; the heading now says both. Roz's background now says "at boutique
+  agency The PR Department" (the owner's wording; was "at an agency, The PR Department").
 - **Dec 29:** clients can open their virtual closet at a private link, said as an aside on `/evergreen` and by the assistant.
   The photo answers on `/privacy` and `/evergreen` now say "Only you, Roz and the people working on your wardrobe", and
   `/privacy` describes the calendar we build when a client's own is confidential.
