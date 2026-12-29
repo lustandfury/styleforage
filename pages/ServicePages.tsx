@@ -324,7 +324,7 @@ const RETAINER_INCLUDED = [
   { title: 'A wardrobe for where you’re headed', body: 'What still suits your work stays. Roz replaces the rest as your calendar calls for it, starting with what people see most.' },
   { title: 'Planned from your calendar', body: 'Connect your calendar once. Each month Roz looks ahead and decides what you’ll wear, well before the week begins.' },
   { title: 'Tailoring and alterations', body: 'We book the fittings and the hems. All you notice is that your clothes fit better.' },
-  { title: 'Shopping, orders and returns', body: 'When something new is worth having, we find it, order it and handle any returns. Roz has always loved shopping, so leave that part to her. You approve every cost by text first.' },
+  { title: 'Shopping, orders and returns', body: 'When something new is worth having, Roz finds a few options and sends the links, so you never have to search. Buy it yourself from the link, or we’ll order it for you and handle any returns. Roz has always loved shopping, so leave that part to her.' },
   { title: 'Roz, a text away', body: 'Every decision and every question goes to her. A small team handles sourcing, orders and scheduling behind the scenes.' },
 ];
 
@@ -333,7 +333,7 @@ const RETAINER_STEPS = [
   { title: 'A call, then your closet', body: 'First, a call about your work, where it’s heading and the moments ahead. In Toronto, Roz then comes to your home for a closet edit when she can. Anywhere else, she goes through your closet with you by video.' },
   { title: 'Your virtual closet', body: 'We send a photographer to your home to capture every piece you’re keeping, and AI turns each photo into a clean picture. The pictures and Roz’s notes make your virtual closet. Roz plans from it, and we keep it up to date as pieces come and go. If you ever want to look, it’s on your phone at a private link, with no app to download.' },
   { when: 'Every month', title: 'Roz plans your month', body: 'Connect your calendar once. Each month Roz looks at the next 60 to 90 days and texts you the plan: what each date calls for and what to wear to it, early enough to order a piece or book the tailor.' },
-  { title: 'Everything else, handled', body: 'We book the tailor, order what you approve and return anything that isn’t right.' },
+  { title: 'Everything else, handled', body: 'For anything new, Roz finds a few options and sends the links, so you never have to search. Buy it yourself from the link, or we’ll order it for you. We also book the tailor and return anything that isn’t right.' },
   { when: 'When it matters', title: 'A call with Roz before the big days', body: 'Most dates only need a text. Before a board meeting, a talk or an interview, you and Roz go over the outfit on a video call, early enough to change anything.' },
 ];
 
@@ -503,7 +503,7 @@ export const WardrobeRetainer: React.FC = () => {
               items={[
                 'Your whole closet, photographed and\u00a0on\u00a0file',
                 'A plan each month for what’s on your calendar',
-                'Arranged for you: shopping, orders, returns and tailoring',
+                'Arranged for you: finding new pieces, orders, returns and tailoring',
                 'Preferred pricing as partner brands sign on, passed on in\u00a0full',
               ]}
             />
@@ -553,7 +553,7 @@ const EVENT_FAQS: Faq[] = [
   },
   {
     q: 'Do I have to buy something new?',
-    a: 'No. Roz starts with your closet. She suggests new pieces only where they’ll make a difference, each with its price, and we buy them only once you say yes.',
+    a: 'No. Roz starts with your closet, and suggests new pieces only where they’ll make a difference. For each, she finds a few options and sends the links, with prices, so you never have to search. Buy it yourself from the link, or we’ll order it for you once you say yes.',
   },
   {
     q: 'Does Roz keep anything from the video call?',
@@ -600,7 +600,7 @@ const OCCASIONS = [
 const EVENT_STEPS = [
   { title: 'Text Roz about the moment', body: 'What it is, when and where, who’ll be there, and what you want people to take away.' },
   { title: 'Show her what you have', body: 'Walk her through your closet on a quick video call. She takes notes and screenshots as you go, then builds from what you already own.' },
-  { title: 'Get the plan', body: 'How to come across, and the outfits to match. Roz prices anything missing for your approval.' },
+  { title: 'Get the plan', body: 'How to come across, and the outfits to match. For anything missing, Roz finds a few options and sends the links, so you never have to search.' },
   { title: 'Wear it', body: 'Everything’s ready before the day. If a new piece isn’t right, we send it back for you.' },
 ];
 
@@ -687,8 +687,8 @@ export const EventStyling: React.FC = () => {
               items={[
                 'How you want to come across, worked out with you',
                 'One to three outfits chosen for you, from your closet first',
-                'Anything missing priced for your approval, then ordered',
-                'Arranged for you: returns and alterations',
+                'Anything missing found for you, with links to buy',
+                'Arranged for you: orders, returns and alterations',
                 'Ready 24 to 48 hours after your call',
               ]}
             />

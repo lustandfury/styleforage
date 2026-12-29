@@ -286,7 +286,7 @@ const Pricing: React.FC = () => {
               'How you want to come across, worked out with you',
               'Outfits planned ahead for everything on your calendar',
               'Your closet edited, photographed and\u00a0on\u00a0file',
-              'Arranged for you: shopping, orders, returns and tailoring',
+              'Arranged for you: finding new pieces, orders, returns and tailoring',
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-gold-600" aria-hidden />
@@ -316,7 +316,7 @@ const Pricing: React.FC = () => {
           <ClothingNote className="mt-3" />
           <p className="mt-3 text-[14px] text-stone-600">Continue with Evergreen within 30 days and the full ${RETAINER.event} counts toward your first quarter.</p>
           <ul className="mt-6 space-y-3 border-t border-stone-200 pt-6 text-[15px] md:mt-8 leading-[1.5] text-stone-700">
-            {['How you want to come across, worked out with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing priced for your approval, then ordered', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
+            {['How you want to come across, worked out with you', 'One to three outfits chosen for you, from your closet first', 'Anything missing found for you, with links to buy', 'Online, ready 24 to 48 hours after your video call'].map((item) => (
               <li key={item} className="flex gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand-600" aria-hidden />
                 <span className="text-pretty">{item}</span>

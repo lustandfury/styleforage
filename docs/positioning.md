@@ -83,6 +83,7 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 29 | Make clear that Roz finds the new pieces: a few options, sent as links, so the client never has to search. They buy from the link or we order it, their choice | The owner's decision. The lookbook's shopping list already works this way. Watch whether clients buy from the links or ask us to order | Active |
 | Dec 29 | Clients can open their virtual closet at a private link, but most are too busy to, so the site leads with what it saves them and mentions the link only as an aside | The owner's decision and guess. Nothing is built yet. Watch whether clients ask for the link | Active |
 | Dec 29 | Call the closet in pictures "your virtual closet", and explain it by what it saves the client ("you only have to show Roz your closet once"), not by what it isn't | The owner's decision. "Virtual closet" is also what wardrobe apps call themselves, so watch for readers who expect an app they'd have to use | Active |
 | Dec 29 | Sell the complete service, not a traditional personal stylist: a heading about how it works names Style Forage ("How Style Forage gets you ready."), and Roz is named where her judgment is the point | The owner's decision. Ask the next readers whether they think they'd be hiring one person or a service | Active |
@@ -110,6 +111,9 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 29:** the home page's step 2, both price lists, `/evergreen`'s shopping item and step, `/one-event`'s plan step and new-pieces answer
+  and the assistant now say Roz finds a few options and sends the links, so the client never has to search, and the client buys
+  from the link or we order it. Was: we find it and order it ("priced for your approval, then ordered").
 - **Dec 29:** the "Sample …, for illustration." lines are gone from under the closet, the plan, the call and the crew's cards (home
   and `/evergreen`). The owner: not needed. Made-up client reviews still never go on the live site.
 - **Dec 29:** Roz's section is now headed "The stylist behind Style Forage." under the label "About" (was: "You'll still look

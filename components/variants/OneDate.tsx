@@ -31,7 +31,7 @@ const STEPS = [
   {
     when: 'Every month',
     title: 'Roz plans your month',
-    body: 'Connect your calendar or, if it’s confidential, we’ll build one to coordinate key events. Each month Roz texts you the plan, early enough to order a piece or book the tailor.',
+    body: 'Connect your calendar or, if it’s confidential, we’ll build one to coordinate key events. Each month Roz texts you the plan, early enough to order a piece or book the tailor. For anything new, she finds a few options and sends the links, so you never have to search.',
   },
   {
     when: 'When it matters',

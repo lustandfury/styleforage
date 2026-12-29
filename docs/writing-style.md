@@ -110,6 +110,10 @@ you up" is a threat.
   get sorted in advance" (the owner's, Dec 27), are one thread through the home page, so keep "sorted" out of everything else. Use "handled" once or twice on a page at most. (**Proposed**)
 - Say who does what (Dec 27). "Shopping, tailoring and returns are taken care of, and on the day you get dressed and go" meant nothing to
   the owner. "We order what you approve, book the tailor and return anything that isn't right" does.
+- Roz finds the new pieces, so the client never has to search (owner, Dec 29). Say it in these words: "Roz finds a few options
+  and sends the links, so you never have to search. Buy it yourself from the link, or we'll order it for you." Ordering is
+  the client's choice, so never write that we always order ("priced for your approval, then ordered"), or that the client
+  always buys. In a price list: "Anything missing found for you, with links to buy" and "finding new pieces".
 - Say it once on the home page. The full list of what's included is on the offer's own page.
 - A fact that comes up on more than one page is said in the same words everywhere (Dec 28), or it reads as two promises:
   "In person in Toronto, remotely anywhere else", "How you want to come across, worked out with you", "Clothing and
@@ -168,7 +172,7 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   separate, and you approve every cost first." Never only in small print further down (Dec 27: a test reader couldn't tell).
   In a text, say it in the message that gives the price.
 - Near a price, make clear that the client is paying for the service. Start with what we do, then the things: "Arranged for you:
-  shopping, orders, returns and tailoring" and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
+  finding new pieces, orders, returns and tailoring" (Dec 29; "shopping" until then) and "outfits chosen for you", not "Shopping, orders…" or "one fee for everything".
 - Promise only what always happens: "in person in Toronto when she can". Anywhere else, and always for
   One event, Roz goes through the closet by video, never "by photo" (Dec 25).
 - **The virtual closet** (Dec 29; "client profile" until then) is the closet in pictures plus Roz's notes, and Roz plans from it. It comes with
