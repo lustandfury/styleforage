@@ -5,7 +5,6 @@ import { cn } from '../../utils/cn';
 import { useImagePref } from '../../utils/imagePref';
 import { RozAvatar } from '../ui/RozAvatar';
 import { CrewLine } from './CrewLine';
-import { SampleNote } from './SiteChrome';
 import { useReducedMotion } from '../sections/year/yearData';
 import { useCollectAndSpread } from '../useCollectAndSpread';
 
@@ -266,7 +265,6 @@ export const RozCrew: React.FC = () => {
           );
         })}
       </ul>
-      <SampleNote className="mt-4">Sample finds, dates and orders, for illustration.</SampleNote>
     </div>
   );
 };

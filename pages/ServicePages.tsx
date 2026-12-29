@@ -16,7 +16,7 @@ import { EvergreenName } from '../components/variants/EvergreenName';
 import { PlanLine } from '../components/variants/PlanLine';
 import { CHAT_RETAINER, RETAINER, startChat } from '../components/variants/shared';
 import {
-  CalendarSynced, Foot, Questions, SERVICE_NAV, SampleNote, StickyCta, TopBar, eyebrow, h2, headlineWidth, lede, section, wrap,
+  CalendarSynced, Foot, Questions, SERVICE_NAV, StickyCta, TopBar, eyebrow, h2, headlineWidth, lede, section, wrap,
   type Faq,
 } from '../components/variants/SiteChrome';
 import { WIDE_IN_TALL_SIZES } from '../utils/srcSet';
@@ -151,8 +151,8 @@ const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }
   <section className={cn(section, 'border-t border-stone-200', className)}>
     <div className={`${wrap} md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16`}>
       <div>
-        <p className={eyebrow}>Behind Style Forage</p>
-        <h2 className={`${h2} mt-4`}>Roz, the stylist.</h2>
+        <p className={eyebrow}>About</p>
+        <h2 className={`${h2} mt-4`}>The stylist behind <span className="whitespace-nowrap">Style Forage.</span></h2>
       </div>
       <div className="mt-8 md:mt-0">
         <div className="flex items-center gap-4">
@@ -160,8 +160,8 @@ const AboutRoz: React.FC<{ className?: string }> = ({ className = 'bg-sand-50' }
           <p className="text-[15px] text-stone-600">Roz Costanzo, founder and stylist</p>
         </div>
         <p className="mt-6 max-w-[56ch] font-serif text-[1.25rem] leading-[1.5] text-stone-800">
-          Roz was a stylist for Sharp Magazine in Toronto, and did PR for food and fashion brands at an agency, The PR
-          Department. She has also styled for national magazines and written for luxury fashion titles. She started Style Forage
+          Roz was a stylist for Sharp Magazine in Toronto, and did PR for food and fashion brands at boutique agency The
+          PR Department. She has also styled for national magazines and written for luxury fashion titles. She started Style Forage
           as a blog more than a decade ago.
         </p>
         <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-stone-600">
@@ -357,7 +357,6 @@ const SampleCheckIn: React.FC = () => {
       ))}
     </ul>
     </div>
-    <SampleNote as="figcaption">Sample monthly plan, for illustration.</SampleNote>
   </figure>
   );
 };

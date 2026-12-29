@@ -38,11 +38,6 @@ export const CalendarSynced: React.FC = () => (
   </p>
 );
 
-/** The small line under anything invented to show the service: a closet, a plan, a call, the crew's cards */
-export const SampleNote: React.FC<{ as?: 'p' | 'figcaption'; className?: string; children: React.ReactNode }> = ({ as: Tag = 'p', className, children }) => (
-  <Tag className={cn('mt-3 text-center text-[12px] text-stone-600', className)}>{children}</Tag>
-);
-
 /** `note`: the line under the label in the full-screen menu */
 export interface NavItem { id?: string; href?: string; label: string; note?: string }
 

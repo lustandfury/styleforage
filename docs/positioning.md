@@ -110,9 +110,12 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
-- **Dec 29:** the "Behind Style Forage" heading is now "A real stylist, with a crew of her own." (was: "You'll still look
-  like you."). The owner called it the wrong heading for the section. It answered a worry, which Roz's story already does in its
-  first line, and the section is Roz and then her AI crew; the heading now says both. Roz's background now says "at boutique
+- **Dec 29:** the "Sample …, for illustration." lines are gone from under the closet, the plan, the call and the crew's cards (home
+  and `/evergreen`). The owner: not needed. Made-up client reviews still never go on the live site.
+- **Dec 29:** Roz's section is now headed "The stylist behind Style Forage." under the label "About" (was: "You'll still look
+  like you." under "Behind Style Forage"). The owner called it the wrong heading for the section: it answered a worry, which Roz's
+  story already does in its first line. The owner picked it from five options, after turning down "A real stylist, with a crew
+  of her own." The offer pages' Roz section matches (was: "Roz, the stylist." under "Behind Style Forage"). Roz's background now says "at boutique
   agency The PR Department" (the owner's wording; was "at an agency, The PR Department").
 - **Dec 29:** clients can open their virtual closet at a private link, said as an aside on `/evergreen` and by the assistant.
   The photo answers on `/privacy` and `/evergreen` now say "Only you, Roz and the people working on your wardrobe", and

@@ -49,7 +49,7 @@ this site. If the skill and this page ever disagree, this page wins.
 - **A list of what's included uses plain names**, the ones a client would search for: "Tailoring and alterations". Save the
   character for the sentence under it.
 - **A tick means "you get this".** A cost, a limit or a condition goes in the small print, never beside a tick.
-- **No invented numbers**, in a sample card either. Sample plans, texts and calls say on the page that they're samples.
+- **No invented numbers**, in a sample card either. Sample plans, texts, closets, calls and the crew's cards carry no "Sample …, for illustration." line (owner, Dec 29: not needed; `SampleNote` is gone).
 - Short text of a sentence or two uses the width it has. Only a paragraph that would run past three lines is held to 50–60
   characters.
 

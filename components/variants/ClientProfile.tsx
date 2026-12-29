@@ -8,7 +8,6 @@ import { useReducedMotion } from '../sections/year/yearData';
 import { FlatLay } from '../ui/FlatLay';
 import { RozAvatar } from '../ui/RozAvatar';
 import { stepIn, useScrollDriven } from '../useScrollDriven';
-import { SampleNote } from './SiteChrome';
 
 /**
  * The client's virtual closet (the client profile until Dec 29; still that in /admin), which Roz works from, filling in as you
@@ -97,7 +96,6 @@ export const ClientProfile: React.FC = () => {
           ))}
         </dl>
       </div>
-      <SampleNote>Sample virtual closet, for illustration.</SampleNote>
     </div>
   );
 };

@@ -91,7 +91,7 @@ you up" is a threat.
   when you can. "One event is help from a personal stylist for one moment that matters… Roz works out how you want to come
   across", not "Roz, a personal stylist, gets you ready…".
 - Put the reader in the example, don't ask them to watch it (Dec 28): "your board meeting", not "Follow a sample client's
-  January 14". The sample note under the pictures already says it's a sample.
+  January 14". The pictures carry no "sample" line (owner, Dec 29: not needed).
 - Only set up an example that what follows walks through, in order (Dec 28). "Say the next one is a board meeting on
   January 14" over three steps that start weeks before any date didn't connect for the owner. An intro to steps says what
   the steps are: "She gets to know you and your closet first, then plans each month ahead and goes over the big days with you."
@@ -179,7 +179,8 @@ uses them, nothing salesy, and no comment on anyone's body. The assistant's inst
   open it at a private link (Dec 29), but most are too busy to, so say so only as an aside: "If you ever want to look, it's on
   your phone at a private link". About the photos themselves, say only what `/privacy` says.
 - Never present a made-up client, quote or testimonial as real. A stand-in quote may show on a preview, and never on
-  the live site (`data/clientQuote.ts`). Sample texts and plans say they're samples.
+  the live site (`data/clientQuote.ts`). Sample texts, plans, closets and the crew's cards no longer carry a "for
+  illustration" line (owner, Dec 29: not needed); they show how the service works, and none is a client's review.
 - One event is ready within 24 to 48 hours of the video call, not of the first text (Dec 25). Always say so.
 - Give the client's time as a number, never "very little" (Dec 27): Evergreen is four or five hours across the first few weeks,
   then about 15 minutes in most months, and a little more for a fitting or a call before a big day. One event is about an

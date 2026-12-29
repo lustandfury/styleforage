@@ -6,7 +6,7 @@ import { RozStory } from './RozStory';
 import { h2, headlineWidth } from './SiteChrome';
 
 /**
- * /d's "Behind Style Forage": a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
+ * /d's About section ("The stylist behind Style Forage."): a giant ROZ set across the back of the section in a pale warm tone, drifting slightly
  * sideways as the page scrolls, with Roz's footwear Reel floating in front of it in the middle, the headline on the
  * left and her story on the right, signed by Roz, with a link to more on Instagram under the Reel; the AI crew cards follow,
  * joined to the Reel by a fine line (CrewLine). Stacked on phones,
@@ -156,7 +156,7 @@ export const BehindStory: React.FC = () => {
 
   return (
     <section id="behind" className="relative overflow-hidden border-t border-stone-200 py-16 md:py-28">
-      <p className={`${eyebrow} text-center`}>Behind Style Forage</p>
+      <p className={`${eyebrow} text-center`}>About</p>
       <div ref={stage} className="relative mt-8 md:mt-14">
         {/* ROZ, behind everything: behind the headline on phones, across the middle side by side (lg) */}
         <div className="pointer-events-none absolute inset-x-0 top-0 select-none lg:top-1/2 lg:-translate-y-1/2" aria-hidden>
@@ -169,10 +169,11 @@ export const BehindStory: React.FC = () => {
         </div>
 
         <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:px-10 xl:max-w-[1360px] 2xl:max-w-[1440px] 2xl:px-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-14">
-          {/* What the section is: Roz, then her crew (Dec 29; "You'll still look like you." answered a worry instead, which
-              the story's first line already does) */}
+          {/* Says plainly what the section is (owner's pick, Dec 29), with Roz as part of the service, not a stylist on her
+              own. "You'll still look like you." answered a worry the story's first line already answers. The label above
+              says "About", like the menu link, so "behind Style Forage" isn't said twice */}
           <h2 className={`${h2} ${headlineWidth} mx-auto text-center lg:mx-0 lg:text-left`}>
-            A real stylist, with a crew of her own.
+            The stylist behind <span className="whitespace-nowrap">Style Forage.</span>
           </h2>
           <div className="flex flex-col items-center">
             <RozReel width="17rem" shadow="shadow-[0_40px_80px_-40px_rgba(28,25,23,0.45)]" />

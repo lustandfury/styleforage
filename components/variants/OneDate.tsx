@@ -11,7 +11,7 @@ import { RozAvatar } from '../ui/RozAvatar';
 import { SwapPhoto } from '../ui/SwapPhoto';
 import { scrollProgress, stepIn, useScrollDriven } from '../useScrollDriven';
 import { PlanLine } from './PlanLine';
-import { CalendarSynced, SampleNote, eyebrow, h2, headlineWidth, lede, section, wrap } from './SiteChrome';
+import { CalendarSynced, eyebrow, h2, headlineWidth, lede, section, wrap } from './SiteChrome';
 import { RETAINER } from './shared';
 
 /**
@@ -213,7 +213,6 @@ export const OneDate: React.FC = () => {
             );
           })}
         </ol>
-        <SampleNote>Sample closet, plan and call, for illustration.</SampleNote>
 
         <div className="mt-8 md:mt-12 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
           <p className={`${lede} max-w-[56ch] text-pretty`}>
