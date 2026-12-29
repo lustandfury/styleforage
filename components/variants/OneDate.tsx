@@ -36,7 +36,7 @@ const STEPS = [
   {
     when: 'When it matters',
     title: 'The big days get sorted in advance',
-    body: 'Most dates only need a text. For a board meeting, you and Roz go over the outfit on a video call, early enough to change anything.',
+    body: 'Roz is always a text away. For special occasions, or if you’re just stuck, you and Roz go over the outfit on a video call, early enough to change anything.',
   },
 ];
 

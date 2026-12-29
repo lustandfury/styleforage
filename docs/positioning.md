@@ -109,6 +109,9 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 29:** step 3 on the home page now reads "Roz is always a text away. For special occasions, or if you're just stuck, you and
+  Roz go over the outfit on a video call" (was: most dates only need a text, and a board meeting gets a call). The owner's
+  wording, with three typos fixed. It offers a call whenever the client is stuck, not only before a big day.
 - **Dec 29:** the client profile is now "your virtual closet", on the home page, `/evergreen` and in the texting assistant, with
   "Photographed for you, so you only have to show Roz your closet once" in place of "There's no app for you to open". A confidential
   calendar is now handled by building one with the client's key events, not by them connecting a separate one (home page step 2,
