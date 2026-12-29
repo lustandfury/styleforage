@@ -83,10 +83,11 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 | Date | Learning | Evidence | Status |
 | --- | --- | --- | --- |
+| Dec 29 | Keep the home page's first screen to the headline, one sentence and the message box. Roz's credits come later on the home page, in her story, and stay under the buttons on the offer pages | The owner's decision: the credits line made the hero far too cluttered. Ask the next readers who Roz is after the first three screens | Active |
 | Dec 28 | On `/evergreen`, show Roz before the details: her photo opens the page and her section follows "Who it's for". The steps follow the home page's rhythm (once, every month, when it matters), so the big day is in them | A read of `/evergreen` as the client in "Who it's for", not a real reader. Roz was a small avatar 12 phone screens down, out of 17, and the steps never mentioned the big day. Ask the next readers who they'd be working with after the first screen | Active |
 | Dec 28 | Don't promise a perk as if it exists. Partner-brand pricing stays, said as coming, to test whether it matters | The owner's decision: no partnership is signed yet. Ask on each first call which parts of Evergreen made them want it | Active |
 | Dec 27 | A new kind of service needs a familiar start and one worked example, not more sections. The home page now opens from what clients already have (people for their taxes, home and health) and follows one board meeting through all three steps | A read of the site as the client in "Who it's for", not a real reader: the page ran to about 27 phone screens, with the price about 21 down (now about 22, and 17). Ask the next readers what they think this is after the first three screens | Active |
-| Dec 27 | Say who Roz has worked for on the first screen, and answer time, calendar and payment with specifics | A read of the live site as the client in "Who it's for", not a real reader. The credits were six phone screens down, "very little" gave no number, and nothing said what to do about a confidential work calendar | Active; the hours and payment timing are estimates until Roz confirms them |
+| Dec 27 | Say who Roz has worked for on the first screen, and answer time, calendar and payment with specifics | A read of the live site as the client in "Who it's for", not a real reader. The credits were six phone screens down, "very little" gave no number, and nothing said what to do about a confidential work calendar | Active, except the credits on the home page's first screen, retired Dec 29 (too cluttered there); the hours and payment timing are estimates until Roz confirms them |
 | Dec 27 | Show the client's whole closet, as the file Roz plans from and never as a product they use. It makes "she knows your closet" something you can see | The owner's idea; not tested with readers. Watch for anyone who thinks they'd have to use it themselves | Active |
 | Dec 27 | Say that clothing is separate right beside the price | One test reader couldn't tell whether it was included. The answer was in small print below both cards, nearly two phone screens from Evergreen's price | Fixed; ask the next readers what they think the price covers |
 | Dec 25 | The big day leads, and the closet that's ready in between comes second. A date is why someone texts this week; the rest of the year is why they stay, and what sets Evergreen apart from One event | The owner's decision; not tested with readers | Active |
@@ -106,6 +107,9 @@ Newest first. Retire a line with a reason instead of deleting it.
 
 ## Changes
 
+- **Dec 29:** Roz's credits ("Your stylist, Roz, worked for Sharp Magazine…") are out of the home page's hero, at the owner's
+  request: the hero was far too cluttered. The home page still names Sharp Magazine in Roz's story, and the offer pages keep the
+  line under their buttons.
 - **Dec 28:** `/evergreen` opens with Roz's photo, and her section comes third. The steps are grouped by how often they happen, with the
   big day last. Two answers from the home page join its questions (how soon you hear back, and what if you don't like a pick), the
   list of fields is gone from "Who it's for", and the partner-brand perk is said as coming. The home page's How it works intro

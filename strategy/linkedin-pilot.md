@@ -19,17 +19,18 @@ v11 was written before the Dec 19 to 28 changes. Where they differ, the site and
 
 ## Fix before the first message
 
-The pilot sends people to the site and asks them to pay. Right now, three things would let them down.
+The pilot sends people to the site and asks them to pay. Right now, two things would let them down.
 
 1. **There's no way to pay, as far as I can see.** The texting assistant has slots for three payment links (One event; Evergreen's first quarter; the first quarter after One event, $1,305), set in `/admin/inbox`, which I can't read from here. The only Stripe account connected to these tools is the owner's design business, and it has no payment links. Style Forage needs its own Stripe account (or Roz's) and the three links. With live texting off, Roz sends the link herself.
-2. **The site promises a reply that doesn't happen.** The questions on `/` and `/evergreen` say the first reply "usually comes within minutes, from Style Forage's AI assistant". Live texting is switched off in production (the messaging service has no keys there), so a text goes straight to Roz's phone and no assistant answers. Either switch the assistant on, or change that answer to what happens now: Roz replies herself, by the next working day at the latest. **Recommended: keep the pilot manual and change the answer.** One to three conversations a day is a manageable load for Roz, her first replies will be better than the assistant's, and she'll hear clients' own words, which `writing-style.md` still lacks. (If the assistant is switched on later, note that the texting service's only line is not a Toronto number.)
-3. **Roz hasn't confirmed what the site already says.** The hours (four or five to start, then about 15 minutes in a typical month; about an hour for One event) and when each offer is paid are live, and both are marked as estimates until Roz confirms them. She should read them before anyone is sent to the site.
+2. **Roz hasn't confirmed what the site already says.** The hours (four or five to start, then about 15 minutes in a typical month; about an hour for One event) and when each offer is paid are live, and both are marked as estimates until Roz confirms them. She should read them before anyone is sent to the site.
 
 Also before Jan 4:
 
-4. **Release the waiting batch** as one merge, with the fix in 2.
-5. **Roz's LinkedIn profile** (below), and LinkedIn Premium or Sales Navigator. Free accounts can add a note to only five connection requests a month, which rules out a pilot. Premium allows a note on every request. LinkedIn also caps invitations each week (it doesn't publish the number; around 100 is commonly reported), so plan on 10 a day at most.
-6. **Ask an accountant about HST.** A business with $30,000 or less of taxable sales over four consecutive calendar quarters doesn't have to register. Five Evergreen clients come to $30,000 a year, so it could arrive within the year, and the prices on the site don't mention tax.
+3. **Release the waiting batch** as one merge.
+4. **Roz's LinkedIn profile** (below), and LinkedIn Premium or Sales Navigator. Free accounts can add a note to only five connection requests a month, which rules out a pilot. Premium allows a note on every request. LinkedIn also caps invitations each week (it doesn't publish the number; around 100 is commonly reported), so plan on 10 a day at most.
+5. **Ask an accountant about HST.** A business with $30,000 or less of taxable sales over four consecutive calendar quarters doesn't have to register. Five Evergreen clients come to $30,000 a year, so it could arrive within the year, and the prices on the site don't mention tax.
+
+**Not a blocker (the owner's decision, Dec 29):** live texting is off, so texts go to Roz's phone and the AI assistant the site describes doesn't answer yet. The pilot tests the offer against the market first, so the site keeps describing the service as designed and nothing waits for the assistant. While it's off, Roz replies herself, and answering within the hour during the day keeps the first reply close to what the site says.
 
 Before the first Evergreen closet edit, but not before the pilot starts: the photographer agrees in writing to hand over the photos and keep no copies, and the tool that makes the flat lays doesn't keep or train on them (`positioning.md`, "Still to decide"). `/privacy` depends on both.
 

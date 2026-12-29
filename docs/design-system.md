@@ -421,9 +421,9 @@ message box goes. Choosing brings the message box. The full-screen welcome (`Loo
   browser's bars showing), and the photo starts below it. Spare height goes to the two photo buttons first, then evenly above
   and below the words and the box together. The words always sit 32px above the question or the box, so they read as one
   piece. On the smallest phones it grows past the screen.
-- Who Roz has worked for (`RozCredits`, 14px, 15px from 768px, the name in `stone-900`) sits 12px under the hero's second line,
-  before the question or the box, on every visit (Dec 27). It's two lines on a 390px phone: a third would push "Woman" and
-  "Man" off the first screen. On the offer pages it goes under the buttons, so the button stays on the first screen.
+- Who Roz has worked for (`RozCredits`, 14px, 15px from 768px, the name in `stone-900`) is not in the home page's hero (Dec 29:
+  the owner found it far too cluttered there); the home page says it in Roz's story. On the offer pages it goes under the
+  buttons, so the button stays on the first screen.
 - The two ticks ("Every message read by a real stylist", "Nothing to pay until you decide to go ahead") belong to the message
   box and show only with it, so nothing competes with the two answers.
 - Past the hero, still unanswered: the floating "Text Style Forage" pill is the question instead (`StickyAsk`): Roz's bubble at

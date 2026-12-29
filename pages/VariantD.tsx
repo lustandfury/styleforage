@@ -15,7 +15,6 @@ import { SAMPLE_CLIENTS } from '../data/sampleClients';
 import { cn } from '../utils/cn';
 import { FullLifeHeadline } from '../components/variants/FullLifeHeadline';
 import { ClientQuote } from '../components/variants/ClientQuote';
-import { RozCredits } from '../components/variants/RozCredits';
 import { ClothingNote } from '../components/variants/ClothingNote';
 import { EvergreenName } from '../components/variants/EvergreenName';
 import { FoundingRate } from '../components/variants/FoundingRate';
@@ -152,7 +151,6 @@ const Hero: React.FC = () => {
         <p className="hero-after mt-6 text-pretty text-[17px] leading-[1.6] text-stone-700 md:text-lg">
           Style Forage plans what you’ll wear on the days that matter, and keeps your closet ready for all the others.
         </p>
-        <RozCredits className="hero-after mt-3" />
         <div className="hero-after mt-8 max-md:mb-auto">
           <HeroAsk>
             <HeroComposer inputId="d-hero-request" stackOnDesktop buttonLabel="Text Style Forage" />
